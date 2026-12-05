@@ -165,8 +165,29 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 #futurePanel .plan-fields { margin:12px 0; }
 @media screen and (max-width:600px) { .analysis-choice select { max-width:none; min-width:0; } }
 #futureProgress { width:100%; margin:0 0 10px; accent-color:var(--blue); }
+
+.future-range-chart { margin:14px 0; padding:12px; background:#f4f5fc; border:1px solid var(--line); border-radius:12px; }
+.future-range-key { display:flex; flex-wrap:wrap; gap:4px 14px; list-style:none; margin:6px 0 10px; padding:0; font-size:12px; }
+.future-range-key li { display:flex; align-items:center; gap:5px; }
+.future-range-key i { display:inline-block; flex:none; width:18px; height:9px; border-radius:5px; }
+.range-wide { background:#a9b6e2; }
+.range-inner { background:#596bb5; }
+.range-median { background:#17285b; }
+.future-range-key .range-median { width:9px; }
+.future-range-row { margin-bottom:8px; }
+.future-range-label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:2px 8px; font-size:13px; }
+.future-range-track { position:relative; height:24px; margin:0 5px; border-radius:8px; background:repeating-linear-gradient(90deg,#e5e9f5 0,#e5e9f5 1px,transparent 1px,transparent 25%); }
+.future-range-track i { position:absolute; top:50%; transform:translateY(-50%); border-radius:5px; }
+.future-range-track .range-wide { height:6px; }
+.future-range-track .range-inner { height:12px; }
+.future-range-track .range-median { width:10px; height:10px; transform:translate(-50%,-50%); border:1px solid white; }
+.future-range-axis { position:relative; min-height:2em; margin:0 5px; color:var(--muted); font-size:11px; }
+.future-range-axis span { position:absolute; transform:translateX(-50%); text-align:center; max-width:25%; overflow-wrap:anywhere; }
+.future-range-axis span:first-child { transform:none; text-align:left; }
+.future-range-axis span:last-child { transform:translateX(-100%); text-align:right; }
+@media(max-width:480px) { .future-range-axis span:nth-child(even) { visibility:hidden; } }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V3.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V4.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -258,8 +279,18 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <p class="summary-strip" id="futurePeriod"></p>
    <p id="futureAssumptions" class="hint"></p>
    <p id="futurePayments" class="hint"></p>
-   <div class="scroll"><table><thead><tr><th>제도</th><th>낮은 쪽 (하위 10%)</th><th>가운데 (중앙값)</th><th>높은 쪽 (상위 10% 경계)</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
-   <p class="hint">하위 10% 기준보다 적은 결과도, 상위 10% 경계보다 높은 결과도 나올 수 있습니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
+   <figure class="future-range-chart">
+    <figcaption><strong>기간이 끝났을 때 모인 금액 비교</strong></figcaption>
+    <ul class="future-range-key">
+     <li><i class="range-wide" aria-hidden="true"></i>가운데 80% (하위 10% ~ 상위 10% 경계)</li>
+     <li><i class="range-inner" aria-hidden="true"></i>가운데 40% (하위 30% ~ 상위 30% 경계)</li>
+     <li><i class="range-median" aria-hidden="true"></i>중앙값</li>
+    </ul>
+    <div id="futureRangeRows"></div>
+    <div id="futureRangeAxis" class="future-range-axis" aria-hidden="true"></div>
+   </figure>
+   <div class="scroll"><table><thead><tr><th>제도</th><th>하위 10% 경계</th><th>하위 30% 경계</th><th>중앙값</th><th>상위 30% 경계</th><th>상위 10% 경계</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
+   <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
   </div>
   <details><summary>미래 경로는 어떻게 만드나요?</summary>
    <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·XLK·SOX 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
@@ -1080,9 +1111,9 @@ function futureWorkerMain(){
     }
    }
    self.postMessage({done:count,sorting:true});
-   const ranges=[[example.db,example.db,example.db],...picks.map(values=>{
+   const ranges=[Array(5).fill(example.db),...picks.map(values=>{
     values.sort();
-    return [.1,.5,.9].map(fraction=>percentile(values,fraction));
+    return [.1,.3,.5,.7,.9].map(fraction=>percentile(values,fraction));
    })];
    self.postMessage({example,ranges,below});
   }catch(error){self.postMessage({error:error.message});}
@@ -1134,6 +1165,26 @@ function renderFutureCalibration(setup){
  })).join('');
  $('futureCalibration').hidden=false;
 }
+function renderFutureRangeChart(names,ranges){
+ const peak=Math.max(...ranges.map(range=>range[4]));
+ const roughStep=peak/4||1,magnitude=10**Math.floor(Math.log10(roughStep));
+ const step=([1,2,5,10].find(candidate=>candidate*magnitude>=roughStep)??10)*magnitude;
+ const limit=step*4;
+ const position=value=>Math.min(100,Math.max(0,value/limit*100));
+ $('futureRangeRows').innerHTML=names.map((name,i)=>{
+  const [p10,p30,median,p70,p90]=ranges[i];
+  const label=`${name}, 하위 10% ${won(p10)}, 하위 30% ${won(p30)}, 중앙값 ${won(median)}, 상위 30% 경계 ${won(p70)}, 상위 10% 경계 ${won(p90)}`;
+  return `<div class="future-range-row" role="img" aria-label="${escape(label)}">
+   <div aria-hidden="true" class="future-range-label"><span>${escape(name)}</span><strong>중앙값 ${compact(median)}</strong></div>
+   <div class="future-range-track" aria-hidden="true">
+    <i class="range-wide" style="left:${position(p10)}%;width:${position(p90)-position(p10)}%" title="하위·상위 10% 경계 ${won(p10)} ~ ${won(p90)}"></i>
+    <i class="range-inner" style="left:${position(p30)}%;width:${position(p70)-position(p30)}%" title="하위·상위 30% 경계 ${won(p30)} ~ ${won(p70)}"></i>
+    <i class="range-median" style="left:${position(median)}%" title="중앙값 ${won(median)}"></i>
+   </div>
+  </div>`;
+ }).join('');
+ $('futureRangeAxis').innerHTML=Array.from({length:5},(_,i)=>`<span style="left:${i*25}%">${compact(step*i)}</span>`).join('');
+}
 function runFuture(){
  if(futureWorker)return;
  const message=$('futureStatus'),years=$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
@@ -1174,9 +1225,10 @@ function runFuture(){
    $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
    const schedule=c.funding==='lump'?'가용 현금 전액을 일시투자':`월 매수 계획 DC ${preciseMonthly(example.dcMonthly)} · 혼합형 ${preciseMonthly(example.mixedMonthly)}`;
    $('futurePayments').textContent=`시작 퇴직금 ${compact(c.initial)} · 첫해 기본 DC 부담금 ${compact(example.dcAnnual)} · 연 성과금 ${compact(c.bonus)} · ${schedule}`;
+   renderFutureRangeChart(example.names,ranges);
    $('futureBody').innerHTML=example.names.map((name,i)=>{
-    const [low,median,high]=ranges[i];
-    return `<tr><td>${escape(name)}</td><td>${compact(low)}</td><td><strong>${compact(median)}</strong></td><td>${compact(high)}</td><td>${i?percent(below[i-1]/count):'—'}</td></tr>`;
+    const points=ranges[i].map((value,index)=>`<td title="${won(value)}">${index===2?`<strong>${compact(value)}</strong>`:compact(value)}</td>`).join('');
+    return `<tr><td>${escape(name)}</td>${points}<td>${i?percent(below[i-1]/count):'—'}</td></tr>`;
    }).join('');
    $('futureResults').hidden=false;finishFuture();
    message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
