@@ -3,9 +3,9 @@
 @media(max-width:850px){header{padding:23px 18px}.layout{grid-template-columns:1fr}.settings{position:static;max-height:none}.shell{padding:15px}.group .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}.chart-wrap{height:270px}.section{padding:15px}.sticky-actions{position:static}.metric .value{font-size:23px}}
 @media print{header{background:white;color:#132e4b;padding:0 0 15px}header p{color:#536881}.settings,.tabs,.buttons,.notice,.pager,.btn{display:none}.shell{padding:0}.layout{display:block}.card{box-shadow:none;break-inside:avoid}.chart-wrap{height:260px}.tab-panel[hidden]{display:block!important}.metric .value{font-size:22px}.section{margin-bottom:12px}body{background:white}}
 
-.mobile-toggle{display:none}.plan-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1150px){.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:850px){.mobile-toggle{display:inline-flex}.settings.mobile-collapsed #settingsForm{display:none}.settings h2{margin-bottom:0}.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.settings{overflow:visible}.settings h2{margin-bottom:0}.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .layout>section,.layout>aside,.section{min-width:0}.title-row{flex-wrap:wrap}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.title-row{gap:8px}.tab{padding:8px 10px}}
@@ -153,7 +153,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 #planAutoInputs { margin:6px 0; padding-inline-start:20px; }
 #planAutoInputs li { margin:4px 0; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V3.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V3.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -161,7 +161,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <p class="hint">위 금액은 퇴직연금 비교와 과거 투자 계산에 함께 씁니다. 월급을 비우면 예상퇴직금과 근무 기간으로 임시 월급을 계산합니다.</p>
 <button class="btn primary" type="submit" id="planRun">입력한 금액으로 계산</button>
 </form>
-<div class="layout"><aside class="card settings"><div class="title-row"><h2>비교 기간과 투자 방법</h2><div class="buttons"><button class="link-btn" id="reset">처음 설정으로</button><button class="btn mobile-toggle" id="toggleSettings" type="button" aria-expanded="false">설정 열기</button></div></div><form id="settingsForm" novalidate>
+<div class="layout"><aside class="card settings"><div class="title-row"><h2>비교 기간과 투자 방법</h2><div class="buttons"><button class="link-btn" id="reset">처음 설정으로</button></div></div><form id="settingsForm" novalidate>
 <div class="group"><h3>과거 분석 기간</h3><div class="fields"><div class="field"><label for="start">시작 달</label><select id="start"></select></div><div class="field"><label for="end">끝나는 달</label><select id="end"></select></div><div class="full buttons"><button class="btn" type="button" data-years="5">최근 5년</button><button class="btn" type="button" data-years="10">10년</button><button class="btn" type="button" data-years="16">16년</button><button class="btn" type="button" data-years="20">20년</button></div></div></div>
 <div hidden><div class="field full"><label for="initial">현시점 예상퇴직금 (원)</label><input id="initial" type="number" min="1" step="10000" value="170000000"></div><div class="field"><label for="monthlyGross">세전 월급 (원 · 미입력 0)</label><input id="monthlyGross" type="number" min="0" step="100000" value="9500000"></div><div class="field"><label for="annualEligibleBonus">산정대상 연상여 (원)</label><input id="annualEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="serviceYears">지금 회사에서 일한 기간 (년)</label><input id="serviceYears" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="wageGrowth">임금상승률 가정 (연 %)</label><input id="wageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="bonus">성과금 추가 적립 (연, 원)</label><input id="bonus" type="number" min="0" step="100000" value="2000000"></div></div><div class="group"><h3>투자 기본 설정</h3><div class="fields">
 <fieldset class="stock-weights full" aria-describedby="weightTotal">
@@ -169,7 +169,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  <div class="weight-row">
   <label for="weightQqq"><strong>QQQ</strong><small>나스닥100</small></label>
   <button type="button" class="help-button" data-ticker="QQQ" aria-label="QQQ 설명" aria-haspopup="dialog">?</button>
-  <input id="weightQqq" type="number" min="0" max="100" step="any" inputmode="decimal" value="70"><span aria-hidden="true">%</span>
+  <input id="weightQqq" type="number" min="0" max="100" step="any" inputmode="decimal" value="40"><span aria-hidden="true">%</span>
  </div>
  <div class="weight-row">
   <label for="weightXlk"><strong>XLK</strong><small>미국 정보기술</small></label>
@@ -179,7 +179,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  <div class="weight-row">
   <label for="weightSox"><strong id="chipWeightLabel">SOX</strong><small>필라델피아 반도체</small></label>
   <button type="button" class="help-button" data-ticker="SOX" aria-label="SOX 설명" aria-haspopup="dialog">?</button>
-  <input id="weightSox" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"><span aria-hidden="true">%</span>
+  <input id="weightSox" type="number" min="0" max="100" step="any" inputmode="decimal" value="30"><span aria-hidden="true">%</span>
  </div>
  <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p>
  <p id="activeChipData" class="hint">SOX 가격 지수 · 배당 제외</p>
@@ -308,7 +308,7 @@ const DAY=86400000,YEAR=365.2425,EPS=1e-7;
 const defaults={start:'2006-11-30',end:'2026-11-30',initial:170000000,bonus:2000000,base:0,growth:0,
  monthlyGross:9500000,annualEligibleBonus:0,serviceYears:17.83,wageGrowth:3,baseMode:'salary',baseGrowth:null,bonusGrowth:null,
  bonusTiming:'cycle12',bonusMonth:2,baseTiming:'monthly',cashRate:3,budgetMode:'fixed',monthly:1000000,flush:true,
- alpha:70,semiconductor:0,minSafe:30,safeTdf:100,tdfStock:80,policy:'cashFirst',frequency:1,funding:'monthly',extraFee:0,
+ alpha:40/70*100,semiconductor:30,minSafe:30,safeTdf:100,tdfStock:80,policy:'cashFirst',frequency:1,funding:'monthly',extraFee:0,
  commission:0,slippage:0,fxMode:'actual'};
 function dateMs(d){return Date.parse(d+'T00:00:00Z');}
 function years(a,b){return (dateMs(b)-dateMs(a))/DAY/YEAR;}
@@ -711,7 +711,7 @@ function render(){
  const yearly=r.marks.filter(x=>x.month>0&&(x.month%12===0||x.month===r.months));
  $('yearlyBody').innerHTML=yearly.map(x=>`<tr><td>${(x.month/12).toFixed(x.month%12?1:0)}년 · ${x.date}</td><td><b>${compact(x.value)}</b></td><td>${compact(x.cash)}</td><td>${compact(x.tdf+x.mix)}</td><td>${percent(x.safeRatio)}</td><td>${compact(x.external)}</td></tr>`).join('');
  monthlyTable();
- const reference={...E.defaults,initial:176265688,monthlyGross:0,baseMode:'manual',base:0,budgetMode:'auto',monthly:c.monthly};
+ const reference={...E.defaults,alpha:70,semiconductor:0,initial:176265688,monthlyGross:0,baseMode:'manual',base:0,budgetMode:'auto',monthly:c.monthly};
  const matchesReference=Object.entries(reference).every(([key,value])=>c[key]===value);
  $('baselineNote').textContent=matchesReference?`이론 월액 기준: JavaScript ${won(r.final)} / 독립 Python 기준 2,320,282,921원.`:'기본 월 매수액은 직접 입력 1백만 원입니다. 기존 독립 Python 기준인 23억 2,028만원은 이론 월액 모드의 결과입니다.';
 }
@@ -965,8 +965,6 @@ function init(){
  for(const id of ['start','end'])for(const d of DATA.dates){const o=document.createElement('option');o.value=d;o.textContent=d;$(id).append(o);}
  for(let m=1;m<=12;m++){const o=document.createElement('option');o.value=m;o.textContent=m+'월';$('bonusMonth').append(o);}
  set(E.defaults);
- if(window.matchMedia('(max-width:850px)').matches)document.querySelector('.settings').classList.add('mobile-collapsed');
- $('toggleSettings').onclick=()=>{const el=document.querySelector('.settings');el.classList.toggle('mobile-collapsed');const open=!el.classList.contains('mobile-collapsed');$('toggleSettings').textContent=open?'설정 접기':'설정 열기';$('toggleSettings').setAttribute('aria-expanded',String(open));};
  $('settingsForm').addEventListener('submit',e=>{e.preventDefault();run();});
  $('settingsForm').addEventListener('input',e=>{if(e.target.id==='monthlyGross'&&Number(e.target.value)>0&&Number($('base').value)===0)$('baseMode').value='salary';if(e.target.id!=='configFile')markDirty();});
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
@@ -981,7 +979,7 @@ function init(){
  $('prevPage').onclick=()=>{page--;monthlyTable();};$('nextPage').onclick=()=>{page++;monthlyTable();};
  $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:1,config:cfg,plan:planAssumptions(),search:optSearch(),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');}catch(e){status(e.message,true);}};
  $('loadConfig').onclick=()=>$('configFile').click();
- $('configFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertFile(file.size<1000000);const parsed=JSON.parse(await file.text());const cfg=E.config(parsed.config||parsed,DATA);
+ $('configFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertFile(file.size<1000000);const parsed=JSON.parse(await file.text());const cfg=E.config({semiconductor:0,...(parsed.config||parsed)},DATA);
   if(cfg.semiconductor&&parsed.semiconductorSource&&parsed.semiconductorSource!==DATA.semiconductor.source)throw Error('저장한 설정과 같은 종류의 반도체 가격표를 불러오세요.');
   $('planDcGrowthMode').value='wage';
   if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=parsed.plan[key];}
