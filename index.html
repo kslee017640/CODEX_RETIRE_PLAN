@@ -166,7 +166,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 @media screen and (max-width:600px) { .analysis-choice select { max-width:none; min-width:0; } }
 #futureProgress { width:100%; margin:0 0 10px; accent-color:var(--blue); }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V3.8</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V3.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -239,7 +239,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     <option value="gbm" selected>과거 성장률·변동성·상관관계로 계산 (GBM)</option>
     <option value="bootstrap">과거 3개월씩 다시 뽑기</option>
    </select></div>
-   <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000" selected>1,000개</option><option value="10000">10,000개</option><option value="100000">100,000개</option><option value="1000000">1,000,000개</option></select></div>
+   <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000" selected>1,000개</option><option value="10000">10,000개</option><option value="100000">100,000개</option></select></div>
   </div>
   <p class="hint">기본 방식은 과거 시장 기록에서 자산별 통계값을 구해 미래 경로를 만듭니다. 만든 경로에 지금 입력한 퇴직금·월급·성과금과 계좌별 월 매수 계획을 적용합니다.</p>
   <p class="hint">경로 수가 많거나 기간이 길면 시간이 더 걸립니다. 진행률을 보면서 언제든 중단할 수 있습니다.</p>
@@ -1140,7 +1140,7 @@ function runFuture(){
  $('futureResults').hidden=true;
  try{
   if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
-  if(![1000,10000,100000,1000000].includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
+  if(![1000,10000,100000].includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
   const setup=readFutureSetup();
   renderFutureCalibration(setup);
   const {config:c,first,last,model}=setup;

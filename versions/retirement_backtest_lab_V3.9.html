@@ -1,0 +1,1389 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>퇴직연금 투자 실험실</title><style>:root{color-scheme:light;--ink:#152b43;--muted:#63758b;--line:#dce5ef;--blue:#175ed4;--green:#157d69;--bg:#f3f6fb;--panel:#fff;--orange:#be6f20}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #86b5ff;outline-offset:2px}header{background:#102b4b;color:white;padding:28px max(24px,calc((100vw - 1440px)/2)) 30px}header .eyebrow{font-size:11px;letter-spacing:.16em;color:#aac7ed}h1{font-size:29px;line-height:1.3;margin:7px 0 10px;letter-spacing:-.04em}header p{max-width:830px;color:#c2d2e7;margin:0}.headrow{display:flex;justify-content:space-between;align-items:center;gap:20px}.badge{border:1px solid #6e90b4;border-radius:20px;padding:5px 12px;color:#d8e7f7;white-space:nowrap;font-size:12px}.shell{max-width:1488px;margin:auto;padding:22px 24px 44px}.notice{padding:12px 16px;border:1px solid #e8d8a2;background:#fff8e4;color:#756022;border-radius:9px;margin-bottom:18px;font-size:12px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 15px #18385104}.settings{padding:19px;position:sticky;top:16px;max-height:calc(100vh - 35px);overflow:auto;scrollbar-width:thin}.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.title-row h2,h2{font-size:16px;margin:0 0 12px}.group{padding:16px 0;border-top:1px solid var(--line)}.group:first-of-type{border-top:0}.group h3{font-size:12px;color:#536881;margin:0 0 11px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}label{display:block;font-size:12px;color:#536881;margin-bottom:4px}input:not([type=checkbox]):not([type=range]),select{width:100%;border:1px solid #cdd9e6;border-radius:6px;padding:8px 9px;background:white;color:var(--ink);min-height:37px}input:disabled,select:disabled{background:#f0f3f7!important;color:#8490a0!important}.full{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin:6px 0 0}.hint strong{color:#415979}input[type=range]{width:100%;accent-color:var(--blue)}.range-label{display:flex;justify-content:space-between;align-items:center}.range-label output{color:var(--blue);font-weight:700}.check{display:flex;gap:7px;align-items:center;margin-top:9px;font-size:12px}.check input{accent-color:var(--blue)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:8px 12px;border:1px solid #cbd9e8;border-radius:7px;background:white;color:#294560;font-weight:600;font-size:12px;text-decoration:none}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.wide{width:100%;padding:11px;margin-top:7px}.btn:hover{filter:brightness(.97)}.btn:disabled{opacity:.6;cursor:wait}.buttons{display:flex;gap:7px;flex-wrap:wrap}.link-btn{border:0;background:none;padding:0;color:#3772ba;font-size:11px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid transparent;border-radius:7px;background:none;color:var(--muted);font-weight:600;padding:8px 14px}.tab.active{background:#e8f0ff;border-color:#c7dafe;color:#174e9f}.tab-panel[hidden]{display:none}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{padding:15px 17px}.metric .label{color:var(--muted);font-size:11px}.metric .value{font-size:24px;font-weight:750;line-height:1.45;letter-spacing:-.035em;white-space:nowrap}.metric .sub{font-size:11px;color:var(--muted)}.metric.big{border-color:#b9d1f5;background:#f8fbff}.positive{color:var(--blue)}.section{padding:20px;margin-bottom:16px}.subtitle{font-size:12px;color:var(--muted);margin:-4px 0 14px}.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{border-radius:20px;padding:4px 10px;background:#edf3fa;color:#42617f;font-size:11px}.pill.ok{background:#e8f6ef;color:#197557}.pill.warn{background:#fff3de;color:#95601a}.chart-wrap{position:relative;width:100%;height:320px}.chart-wrap.short{height:240px}canvas{display:block;width:100%;height:100%}.tooltip{pointer-events:none;position:absolute;display:none;background:#153452ee;color:white;padding:10px 13px;border-radius:7px;font-size:12px;z-index:2;box-shadow:0 5px 18px #17365122;white-space:nowrap}.legend{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:10px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e4ebf3;padding:9px 10px}th{color:#5d7188;font-weight:600;background:#f7f9fc}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#f7faff}.table-note{font-size:11px;color:var(--muted);margin:10px 0 0}.status{margin:10px 0;font-size:11px;color:var(--muted);min-height:17px}.error{color:#a13f3f;background:#fff0f0;padding:10px;border-radius:7px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.note-list{padding-left:18px;color:#536881;font-size:12px}.note-list li{margin:7px 0}.code{background:#edf2f8;border-radius:6px;padding:11px 13px;word-break:keep-all;font-size:12px;color:#35516f}.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;font-size:12px}.select-small{max-width:130px}.empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:13px}.summary-strip{background:#eaf3ff;padding:12px 15px;border-radius:8px;font-size:12px;margin-bottom:16px;color:#2b527e}.pending{color:#a86d20;background:#fff6e5}.statline{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.statline b{color:var(--ink)}a{color:#2568ba}.small-kpi{font-size:19px;font-weight:700;color:var(--ink)}details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}summary{font-size:12px;color:#426181;cursor:pointer}footer{font-size:11px;color:#78899d;margin-top:18px}#baselineNote{color:#4e739b}#allocationSummary{font-weight:500}.sticky-actions{position:sticky;bottom:-19px;background:white;padding:11px 0 3px;border-top:1px solid var(--line);margin-top:0}.data-list{font-size:12px;display:grid;grid-template-columns:110px 1fr;gap:9px 12px;color:#536881}.data-list dt{font-weight:600}.data-list dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:1150px){.layout{grid-template-columns:295px minmax(0,1fr)}.metric .value{font-size:21px}.shell{padding:18px 18px 35px}.settings{padding:16px}.metrics{gap:9px}.metric{padding:13px}.info-grid{grid-template-columns:1fr}.headrow .badge{display:none}}
+@media(max-width:850px){header{padding:23px 18px}.layout{grid-template-columns:1fr}.settings{position:static;max-height:none}.shell{padding:15px}.group .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}.chart-wrap{height:270px}.section{padding:15px}.sticky-actions{position:static}.metric .value{font-size:23px}}
+@media print{header{background:white;color:#132e4b;padding:0 0 15px}header p{color:#536881}.settings,.tabs,.buttons,.notice,.pager,.btn{display:none}.shell{padding:0}.layout{display:block}.card{box-shadow:none;break-inside:avoid}.chart-wrap{height:260px}.tab-panel[hidden]{display:block!important}.metric .value{font-size:22px}.section{margin-bottom:12px}body{background:white}}
+
+.plan-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1150px){.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.settings{overflow:visible}.settings h2{margin-bottom:0}.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.layout>section,.layout>aside,.section{min-width:0}.title-row{flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.title-row{gap:8px}.tab{padding:8px 10px}}
+
+@media screen { [hidden] { display:none !important; } }
+details > summary { display:flex; align-items:center; gap:8px; list-style:none; }
+details > summary::-webkit-details-marker { display:none; }
+details > summary::before { content:"+"; width:1em; flex:none; color:var(--accent,#175ed4); font-weight:750; }
+details[open] > summary::before { content:"−"; }
+.disclosure[open] > summary { margin-bottom:12px; }
+.disclosure.section { padding:12px 16px; }
+.extra-tabs { margin:0; }
+.extra-tabs .buttons { flex-wrap:wrap; }
+.plan-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.plan-total { padding:12px; border:1px solid var(--line); border-radius:10px; }
+.plan-total b { display:block; font-size:clamp(16px,2vw,23px); margin-top:4px; }
+@media(max-width:520px) { .plan-totals { grid-template-columns:1fr; } }
+.asset-definitions { margin: 8px 0 0; }
+.asset-definitions dt { font-weight: 700; margin-top: 10px; }
+.asset-definitions dd { margin: 2px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+#resultAssetMix { margin: 0 0 8px; }
+
+@media screen {
+  :root {
+    --ink:#20273d; --muted:#47536b; --line:#d5dce8; --blue:#3847a9;
+    --green:#176653; --bg:#f5f6fc; --panel:#fff;
+  }
+  body { font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif; font-size:15px; }
+  header { background:linear-gradient(115deg,#e9e5ff,#e0f4ef 72%,#f7ecd9); color:var(--ink); border-bottom:1px solid #d7deee; }
+  header .eyebrow { color:#3f437d; letter-spacing:.1em; font-weight:750; }
+  header h1 { font-size:clamp(27px,3.5vw,42px); }
+  header p { color:var(--muted); }
+  .headrow .badge { background:#fff; color:#33465c; border:1px solid #d2dce6; }
+  .notice { background:#fff3df; color:#604522; border-color:#e9d7b7; font-size:13px; border-radius:12px; }
+  .card { border-radius:17px; box-shadow:0 4px 16px #252c4810; }
+  .tabs { gap:8px; padding:6px; border-radius:14px; background:#ebeef8; }
+  .tab { border-radius:9px; color:#3a4765; }
+  .tab.active { background:#dddffc; color:#29296f; border-color:#b9bdea; }
+  .summary-strip { background:#e8f3f3; color:#264858; font-size:13px; border-radius:12px; }
+  .plan-total { background:#f0edff; border-color:#ded9fb; border-radius:13px; }
+  .plan-total:nth-child(2) { background:#e7f6ef; border-color:#cfe8df; }
+  .plan-total:nth-child(3) { background:#fff1e3; border-color:#eedbc7; }
+  .plan-total b,.metric .value { font-variant-numeric:tabular-nums; }
+  .metric .value { white-space:normal; overflow-wrap:anywhere; }
+  .metric.big { background:#eaeaff; border-color:#d4d6f2; }
+  .metric .label,.metric .sub,.table-note,.status,summary { font-size:13px; }
+  .settings input:not([type=checkbox]):not([type=range]),.settings select,.plan-fields input,.plan-fields select {
+    background:#fafbff; border-color:#a8b4c9; border-radius:9px;
+  }
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+    outline:3px solid #4f46a6; outline-offset:2px;
+  }
+}
+.ticker-help { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 8px; }
+.ticker-help span {
+  display:inline-flex; align-items:center; gap:5px; padding:0 5px 0 9px;
+  border-radius:10px; background:#eeecfc; color:#37316c; font-weight:700;
+}
+.help-button {
+  display:inline-grid; place-items:center; min-width:28px; min-height:36px;
+  padding:0; border:0; border-radius:8px; background:transparent; color:inherit; font-weight:800;
+}
+.help-button:hover { background:#dedaf5; }
+.ticker-dialog {
+  width:min(30rem,calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:24px;
+  color:var(--ink); background:#fbfaff; border:1px solid #d4cfee; border-radius:18px;
+  box-shadow:0 18px 60px #1d203746;
+}
+.ticker-dialog::backdrop { background:#23273d75; }
+.ticker-dialog p { color:var(--muted); margin:10px 0 20px; }
+.ticker-dialog form { display:flex; justify-content:flex-end; }
+@media print { .ticker-help,.ticker-dialog { display:none; } }
+
+@media screen {
+  #planTotals .plan-total { padding:15px 13px; }
+  #planTotals .plan-total span { display:block; font-size:14px; font-weight:650; }
+  #planTotals .plan-total b { font-size:clamp(20px,2.1vw,32px); line-height:1.25; overflow-wrap:anywhere; }
+  #metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #metrics .metric.big { grid-column:1/-1; padding:20px; }
+  #metrics .metric.big .value { font-size:clamp(27px,4.2vw,52px); }
+  #secondaryMetrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .amount-pending { background:#fff0d7; color:#674516; }
+  .amount-preview { min-height:1.35em; font-size:13px; font-weight:650; color:var(--blue); }
+}
+@media screen and (max-width:660px) {
+  #metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #metrics .metric:last-child { grid-column:1/-1; }
+}
+.settings .ticker-help { display:grid; justify-items:start; }
+.settings .ticker-help span { flex-wrap:wrap; gap:4px; }
+.settings .ticker-help small { font-size:12px; font-weight:650; }
+
+.plan-buy { margin:10px 0 0; padding-top:8px; border-top:1px solid #222b471f; color:var(--muted); font-size:13px; }
+.plan-buy strong { color:var(--ink); margin-inline-start:4px; font-variant-numeric:tabular-nums; }
+@media screen { .metric.buy-metric { background:#e7f6ef; border-color:#cfe8df; } }
+.plan-funding { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.plan-funding strong { color:var(--ink); }
+h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
+
+#planTotals { align-items:start; }
+.plan-total .monthly-breakdown { margin:10px 0 0; }
+.plan-total .monthly-breakdown[open] { background:#ffffffd9; padding:8px; border-radius:8px; }
+.monthly-formula { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px; font-size:13px; }
+.monthly-formula dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+.monthly-formula dt:last-of-type,.monthly-formula dd:last-of-type { border-top:1px solid var(--line); padding-top:6px; }
+
+.basic-monthly-note { border-radius:10px; padding:10px 12px; background:#e8f3f3; }
+.basic-monthly-note h4 { margin:0 0 6px; }
+.basic-monthly-note p { margin:4px 0; }
+.comparison-buy-label { display:flex; align-items:center; gap:6px; }
+.comparison-buy-label .help-button { background:#eeecfc; color:#37316c; flex:none; }
+
+.profile { margin-bottom:18px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; }
+.profile h2,.profile p { margin:0; }
+.profile .btn { grid-column:2; grid-row:1; }
+.profile-fields,.profile p { grid-column:1/-1; }
+.profile-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.mobile-cell-label { display:none; }
+@media screen and (max-width:600px) {
+ .shell { padding-inline:12px; }
+ .layout { gap:14px; }
+ .profile-fields,.plan-fields { grid-template-columns:minmax(0,1fr); }
+ .profile { grid-template-columns:minmax(0,1fr); }
+ .profile .btn { grid-column:1; grid-row:4; }
+ .layout select,.profile input,.tab-panel input { min-width:0; font-size:16px; }
+ .scroll { overflow:visible; }
+ .responsive-table { white-space:normal; }
+ .responsive-table,.responsive-table tbody,.responsive-table tr { display:block; width:100%; }
+ .responsive-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .responsive-table tr { padding:6px 10px; margin-bottom:8px; border:1px solid var(--line); border-radius:10px; }
+ .responsive-table td { display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  padding:5px 0; font-size:13px; text-align:right; overflow-wrap:anywhere; }
+ .responsive-table td:last-child { border-bottom:0; }
+ .mobile-cell-label { display:block; text-align:left; font-weight:650; color:var(--muted); max-width:54%; }
+}
+
+.stock-weights { min-width:0; border:0; margin:0; padding:0; }
+.stock-weights legend { font-weight:700; padding:0; margin-bottom:5px; }
+.weight-row { display:grid; grid-template-columns:minmax(0,1fr) auto 66px auto; align-items:center; gap:5px; margin-bottom:5px; }
+.weight-row label { margin:0; }
+.weight-row small { display:block; color:var(--muted); overflow-wrap:anywhere; }
+.weight-warning { color:#813e21; font-weight:700; }
+
+#planAutoExplanation { margin:10px 0; }
+#planAutoInputs { margin:6px 0; padding-inline-start:20px; }
+#planAutoInputs li { margin:4px 0; }
+
+.result-context { background:#eef4fa; border-radius:12px; padding:12px; margin-bottom:12px; color:var(--ink); }
+.result-context p { margin:4px 0; }
+.result-context h2 { margin:0 0 6px; }
+.context-tag { display:inline-block; padding:2px 7px; border-radius:6px; color:#36447c; background:#e3e8fd; font-size:12px; font-weight:700; }
+.plan-primary-settings { margin:0 0 14px; }
+.plan-primary-settings .summary-strip { margin-bottom:8px; }
+
+.analysis-choice { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.analysis-choice select { flex:1 1 220px; max-width:385px; }
+#futurePanel .plan-fields { margin:12px 0; }
+@media screen and (max-width:600px) { .analysis-choice select { max-width:none; min-width:0; } }
+#futureProgress { width:100%; margin:0 0 10px; accent-color:var(--blue); }
+</style></head><body>
+<header><div class="headrow"><div><div class="eyebrow">V3.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
+<form id="profileForm" class="card section profile" novalidate>
+ <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
+ <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" value="170000000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" value="9500000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field"><label for="planBonus">매년 DC에 넣을 성과금 (원)</label><input id="planBonus" type="number" inputmode="numeric" min="0" step="100000" value="2000000" aria-describedby="planBonusReadable"><small class="amount-preview" id="planBonusReadable"></small></div></div>
+<p class="hint">위 금액은 퇴직연금 비교와 과거 투자 계산에 함께 씁니다. 월급을 비우면 예상퇴직금과 근무 기간으로 임시 월급을 계산합니다.</p>
+<button class="btn primary" type="submit" id="planRun">입력한 금액으로 계산</button>
+</form>
+<div class="layout"><aside class="card settings"><div class="title-row"><h2>비교 기간과 투자 방법</h2><div class="buttons"><button class="link-btn" id="reset">처음 설정으로</button></div></div><form id="settingsForm" novalidate>
+<div class="group"><h3>과거 분석 기간</h3><div class="fields"><div class="field"><label for="start">시작 달</label><select id="start"></select></div><div class="field"><label for="end">끝나는 달</label><select id="end"></select></div><div class="full buttons"><button class="btn" type="button" data-years="5">최근 5년</button><button class="btn" type="button" data-years="10">10년</button><button class="btn" type="button" data-years="16">16년</button><button class="btn" type="button" data-years="20">20년</button></div></div></div>
+<div hidden><div class="field full"><label for="initial">현시점 예상퇴직금 (원)</label><input id="initial" type="number" min="1" step="10000" value="170000000"></div><div class="field"><label for="monthlyGross">세전 월급 (원 · 미입력 0)</label><input id="monthlyGross" type="number" min="0" step="100000" value="9500000"></div><div class="field"><label for="annualEligibleBonus">산정대상 연상여 (원)</label><input id="annualEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="serviceYears">지금 회사에서 일한 기간 (년)</label><input id="serviceYears" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="wageGrowth">임금상승률 가정 (연 %)</label><input id="wageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="bonus">성과금 추가 적립 (연, 원)</label><input id="bonus" type="number" min="0" step="100000" value="2000000"></div></div><div class="group"><h3>투자 기본 설정</h3><div class="fields">
+<fieldset class="stock-weights full" aria-describedby="weightTotal">
+ <legend>일반 주식을 어떻게 나눌까요?</legend>
+ <div class="weight-row">
+  <label for="weightQqq"><strong>QQQ</strong><small>TIGER 미국나스닥100 대용 (133690)</small></label>
+  <button type="button" class="help-button" data-ticker="QQQ" aria-label="QQQ 설명" aria-haspopup="dialog">?</button>
+  <input id="weightQqq" type="number" min="0" max="100" step="any" inputmode="decimal" value="40"><span aria-hidden="true">%</span>
+ </div>
+ <div class="weight-row">
+  <label for="weightXlk"><strong>XLK</strong><small>TIGER 미국테크TOP10 INDXX 대용 (381170)</small></label>
+  <button type="button" class="help-button" data-ticker="XLK" aria-label="XLK 설명" aria-haspopup="dialog">?</button>
+  <input id="weightXlk" type="number" min="0" max="100" step="any" inputmode="decimal" value="30"><span aria-hidden="true">%</span>
+ </div>
+ <div class="weight-row">
+  <label for="weightSox"><strong id="chipWeightLabel">SOX</strong><small id="chipProductLabel">TIGER 미국필라델피아반도체나스닥 대용 (381180)</small></label>
+  <button type="button" class="help-button" data-ticker="SOX" aria-label="SOX 설명" aria-haspopup="dialog">?</button>
+  <input id="weightSox" type="number" min="0" max="100" step="any" inputmode="decimal" value="30"><span aria-hidden="true">%</span>
+ </div>
+ <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p>
+ <p id="activeChipData" class="hint">SOX 가격 지수 · 배당 제외</p>
+</fieldset>
+<div class="field full">
+ <label for="equityData">백테스트에 어떤 가격을 쓸까요?</label>
+ <select id="equityData">
+  <option value="domestic" selected>가격 기록이 있으면 국내 ETF 사용</option>
+  <option value="proxy">전체 기간에 해외 대용 자료 사용</option>
+ </select>
+ <p class="hint">국내 ETF는 원화 종가(분배금 별도 미반영)를 씁니다. 이전 달과 이번 달 가격이 모두 있는 달부터 적용하고, 그 전은 해외 자료를 씁니다.</p>
+</div>
+<div class="field full"><label for="budgetMode">매달 얼마를 살까요?</label><select id="budgetMode"><option value="auto">마지막에 현금이 남지 않도록 월 금액 계산</option><option value="smooth">중간에 현금이 모자라지 않게 월 금액 계산</option><option value="fixed" selected>월 매수액 직접 입력</option></select></div><div class="field full"><label for="monthly">매달 살 금액 (원)</label><input id="monthly" type="number" value="1000000" min="0" step="100000" inputmode="numeric" aria-describedby="monthlyReadable"><small class="amount-preview" id="monthlyReadable"></small></div></div></div><details class="disclosure" id="chipSettings"><summary>반도체 가격표 바꾸기 (선택)</summary>
+  <p class="hint">기본 SOX 데이터로 바로 비교할 수 있습니다. TIGER 미국필라델피아반도체나스닥(381180)의 실제 수익률을 보려면 보유한 월별 파일을 가져오세요.</p>
+  <div class="field"><label for="chipSource">가져올 자료 종류</label><select id="chipSource"><option value="tiger">TIGER 381180 총수익 또는 수정 가격 (원화)</option><option value="sox">SOX 지수 종가 (달러, 배당 제외)</option></select></div>
+  <div class="field"><label for="chipFile">월별 가격표 (CSV)</label><input id="chipFile" type="file" accept=".csv,text/csv" aria-describedby="chipDataStatus"></div>
+  <p class="hint">첫 줄은 <code>date,price</code>, 값은 <code>YYYY-MM-DD,가격</code>으로 넣으세요. 달마다 마지막 거래일의 값을 한 줄씩 사용합니다.</p>
+  <p id="chipDataStatus" class="hint" role="status">내장 SOX 월말 자료를 사용하고 있습니다.</p>
+  <button id="chipUsePeriod" class="btn" type="button" disabled>가격표가 있는 기간으로 맞추기</button>
+  <button id="chipRestore" class="btn" type="button" hidden>기본 SOX 자료로 돌아가기</button>
+  <p class="hint">가져온 파일은 이 화면에서만 사용합니다. 페이지를 다시 열면 기본 SOX 자료로 돌아갑니다.</p>
+</details>
+<div data-asset-guide></div><details class="disclosure "><summary>자세한 설정</summary><details class="disclosure "><summary>계좌에 더 들어오는 돈</summary><div class="group"><div class="fields"><div class="field full"><label for="baseMode">회사가 DC에 넣는 돈을 어떻게 정할까요?</label><select id="baseMode"><option value="manual">확인한 1년치 금액 입력</option><option value="salary">월급과 상여금으로 계산</option></select></div><div class="field"><label for="base">기본 DC 부담금 (연, 원)</label><input id="base" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="bonusTiming">성과금은 언제 들어오나요?</label><select id="bonusTiming"><option value="cycle12">12번째 달마다</option><option value="cycle1">첫 달에 받고 이후 12개월마다</option><option value="calendar">매년 같은 달에 받기</option></select></div><div class="field"><label for="bonusMonth">성과금을 받는 달</label><select id="bonusMonth"></select></div><div class="field"><label for="baseTiming">회사 돈은 언제 들어오나요?</label><select id="baseTiming"><option value="monthly">1년치 금액을 12번에 나눠 매달</option><option value="cycle12">12번째 달마다 1년치 한 번에</option></select></div><div class="field"><label for="growth">따로 정하지 않은 입금액이 해마다 변하는 비율 (%)</label><input id="growth" type="number" value="0" min="-90" max="100" step="0.5"></div></div><p class="hint" id="contributionHint">기본 DC 부담금은 0원으로 가정했습니다. 성과금 외에 별도 입금이 있으면 입력해 주세요.</p></div>
+</details><details class="disclosure "><summary>남겨 둔 현금과 투자 방법</summary><div class="group"><div class="fields"><div class="field"><label for="cashRate">투자하지 않은 현금에 붙는 이자 (연 %)</label><input id="cashRate" type="number" value="3" min="-20" max="100" step="0.1"></div><div class="field"><label for="funding">투자 방식</label><select id="funding"><option value="monthly">매달 나눠 사기</option><option value="lump">시작할 때 한꺼번에 사기</option></select></div></div><label class="check"><input type="checkbox" id="flush" checked>마지막 달 남은 현금을 전액 투자</label><p class="hint">계좌에 남은 현금으로만 삽니다. 성과금이 들어오기 전에 돈이 부족하면 그달에는 덜 사고 마지막 달에 남은 돈을 투자할 수 있습니다.</p></div>
+</details><details class="disclosure "><summary>안전자산과 환율</summary><div class="group"><div class="fields"><div class="field full"><label for="policy">안전자산 비중은 어떻게 맞출까요?</label><select id="policy"><option value="cashFirst">현금으로 먼저 채우고 부족한 만큼만 ETF 사기</option><option value="etfFixed">ETF에 투자하는 돈부터 안전자산 비중 맞추기</option></select></div><div class="field"><label for="minSafe">계좌에서 안전자산으로 남겨 둘 최소 비율 (%)</label><input id="minSafe" type="number" min="30" max="100" step="5" value="30"></div><div class="field"><label for="frequency">처음 정한 비율로 얼마나 자주 되돌릴까요?</label><select id="frequency"><option value="1">매월</option><option value="3">3개월마다</option><option value="12">12개월마다</option><option value="0">안전자산이 기준보다 적을 때만 조정</option></select></div><div class="field full"><label class="range-label" for="safeTdf">안전자산 ETF 중 TDF를 얼마나 담을까요? <output id="safeTdfValue">100%</output></label><input id="safeTdf" type="range" min="0" max="100" step="5" value="100"><p class="hint">나머지는 나스닥100(QQQ)과 미국 초단기 국채(BIL)를 절반씩 섞은 모형입니다.</p></div><div class="field"><label for="tdfStock">TDF 예시에서 주식이 차지하는 비율 (%)</label><input id="tdfStock" type="number" min="0" max="80" step="5" value="80"></div><div class="field"><label for="fxMode">환율 적용</label><select id="fxMode"><option value="actual">과거 원/달러 반영</option><option value="fixed">환율이 그대로라고 가정</option></select></div></div><p class="hint">이 계산에서는 TDF의 주식·채권 비율을 일정하게 둡니다. 실제 TDF는 은퇴 시점에 가까워지면 비율을 바꾸기도 합니다. 안전자산 기준은 매달 확인합니다.</p></div>
+</details><details><summary>회사 돈과 성과금이 해마다 얼마나 변하나요?</summary><div class="fields" style="margin-top:12px"><div class="field"><label for="baseGrowth">기본 DC 증가율 (연 %)</label><input id="baseGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div><div class="field"><label for="bonusGrowth">성과금 증가율 (연 %)</label><input id="bonusGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div></div><p class="hint">빈칸이면 공통 증가율을 사용합니다. 급여 기준 DC는 임금상승률을 적용합니다.</p></details><details><summary>비용 설정</summary><div class="fields" style="margin-top:12px"><div class="field full"><label for="extraFee">해마다 추가로 드는 비용 (%)</label><input id="extraFee" type="number" min="0" max="20" step="0.05" value="0"></div><div class="field"><label for="commission">사거나 팔 때 내는 수수료 (1bp = 0.01%)</label><input id="commission" type="number" min="0" max="100" step="0.1" value="0"></div><div class="field"><label for="slippage">거래 가격 차이로 생기는 추가 비용 (1bp = 0.01%)</label><input id="slippage" type="number" min="0" max="100" step="0.1" value="0"></div></div><p class="hint">미국 ETF의 기존 운용 비용은 과거 가격에 들어 있습니다. 여기에는 더 내는 비용이 있을 때만 입력하세요.</p></details>
+<details class="disclosure "><summary>설정 파일</summary><div class="buttons"><button class="btn" type="button" id="saveConfig">설정 저장</button><button class="btn" type="button" id="loadConfig">설정 불러오기</button><input id="configFile" type="file" accept=".json,application/json" hidden></div></details></details><div class="sticky-actions"><button class="btn primary wide" type="submit" id="run">설정으로 다시 계산</button></div></form></aside>
+<section>
+<div class="card section analysis-choice">
+ <label for="analysisMode"><strong>무엇을 계산할까요?</strong></label>
+ <select id="analysisMode">
+  <option value="historical" selected>과거 기록으로 비교 (백테스트)</option>
+  <option value="future">앞으로의 결과 범위 보기 (몬테카를로)</option>
+ </select>
+</div>
+<nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav><div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="futurePanel" class="tab-panel" hidden>
+ <div class="card section">
+  <h2>미래 퇴직연금 시나리오 (몬테카를로)</h2>
+  <p>과거 시장의 여러 구간을 무작위로 이어 붙여, 앞으로 얼마가 모일 수 있는지 범위로 비교합니다. 미래 금액을 확정하는 계산은 아닙니다.</p>
+  <div class="fields plan-fields">
+   <div class="field"><label for="futureYears">앞으로 몇 년을 비교할까요?</label><input type="number" id="futureYears" min="1" max="30" step="1" inputmode="numeric" value="20"></div>
+   <div class="field"><label for="futureModel">미래 수익률을 어떻게 만들까요?</label><select id="futureModel">
+    <option value="gbm" selected>과거 성장률·변동성·상관관계로 계산 (GBM)</option>
+    <option value="bootstrap">과거 3개월씩 다시 뽑기</option>
+   </select></div>
+   <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000" selected>1,000개</option><option value="10000">10,000개</option><option value="100000">100,000개</option></select></div>
+  </div>
+  <p class="hint">기본 방식은 과거 시장 기록에서 자산별 통계값을 구해 미래 경로를 만듭니다. 만든 경로에 지금 입력한 퇴직금·월급·성과금과 계좌별 월 매수 계획을 적용합니다.</p>
+  <p class="hint">경로 수가 많거나 기간이 길면 시간이 더 걸립니다. 진행률을 보면서 언제든 중단할 수 있습니다.</p>
+  <div class="buttons"><button id="futureCalibrate" class="btn" type="button">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
+  <p id="futureStatus" class="status" role="status"></p><progress id="futureProgress" max="1" value="0" aria-label="미래 경로 계산 진행률" hidden></progress>
+  <div id="futureCalibration" class="basic-monthly-note" hidden>
+   <h4>과거 시장에서 구한 값</h4>
+   <p id="futureCalibrationDates" class="hint"></p>
+   <div class="scroll"><table><thead><tr><th>자료</th><th>연평균 성장률 (CAGR)</th><th>연 변동성</th></tr></thead><tbody id="futureCalibrationBody"></tbody></table></div>
+   <details><summary>자산 간 상관관계 보기</summary>
+    <p class="hint">+1에 가까울수록 같은 방향, −1에 가까울수록 반대 방향으로 움직였습니다. 0에 가까울수록 일정한 관계가 약했습니다.</p>
+    <ul id="futureCorrelations"></ul>
+   </details>
+  </div>
+  <div id="futureResults" hidden>
+   <p class="summary-strip" id="futurePeriod"></p>
+   <p id="futureAssumptions" class="hint"></p>
+   <p id="futurePayments" class="hint"></p>
+   <div class="scroll"><table><thead><tr><th>제도</th><th>낮은 쪽 (하위 10%)</th><th>가운데 (중앙값)</th><th>높은 쪽 (상위 10% 경계)</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
+   <p class="hint">하위 10% 기준보다 적은 결과도, 상위 10% 경계보다 높은 결과도 나올 수 있습니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
+  </div>
+  <details><summary>미래 경로는 어떻게 만드나요?</summary>
+   <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·XLK·SOX 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
+   <p>난수의 시작값을 2026으로 고정해, 같은 설정과 경로 수로 다시 계산하면 같은 결과가 나옵니다. 경로 수를 바꿔도 기간이나 수익률을 뽑는 방식은 같습니다. 과거에 없었던 충격, 시장 구조의 변화, 물가와 세금은 따로 반영하지 않습니다.</p>
+  </details>
+ </div>
+</div>
+<div id="planPanel" class="tab-panel"><div class="card section"><div class="title-row"><h2>퇴직연금 비교(백테스트) <button type="button" class="help-button" data-ticker="DC" aria-label="DC 부담금과 월 매수액 설명" aria-haspopup="dialog">?</button></h2><div class="pills"><span id="planPending" class="pill amount-pending" hidden>이전 계산 결과</span><span id="planPeriod" class="pill"></span></div></div>
+<div class="result-context" aria-label="제도 비교 기간과 계산 기준">
+ <p><strong id="planDates"></strong> <span class="context-tag">미래 예측 아님</span></p>
+ <p><strong>DB</strong>는 선택한 기간 동안 월급이 얼마나 오를지 설정한 값으로 계산합니다. <strong>DC</strong>는 지금의 시작자금과 입금 조건을 그때의 시장에 적용합니다. <strong>혼합형</strong>은 DB 계산액과 DC 모의 투자 결과를 더합니다.</p>
+ <p id="planEquitySources" class="hint"></p>
+ <p class="hint">옆의 ‘과거로 투자해 보기’는 DB·혼합형과 비교하지 않고 투자 계좌 하나의 결과를 자세히 보여 줍니다.</p>
+</div>
+<div class="plan-primary-settings">
+<div class="fields plan-fields"><div class="field">
+<div class="comparison-buy-label">
+  <label for="planDcSpeed">DC와 혼합형에서 매달 얼마를 살까요?</label>
+  <button type="button" class="help-button" data-ticker="DC-BUY" aria-label="두 월 매수 방식 설명" aria-haspopup="dialog">?</button>
+</div>
+<select id="planDcSpeed" aria-describedby="planMonthlyRule">
+  <option value="same" id="planSameMonthlyOption" selected>두 계좌에 같은 월 매수액 적용</option>
+  <option value="auto">마지막 달까지 현금을 쓰도록 계산</option>
+</select>
+<p id="planMonthlyRule" class="hint" aria-live="polite"></p>
+</div><div class="field">
+<label for="planDcGrowthMode">기본 DC 부담금 증가율</label>
+<select id="planDcGrowthMode" aria-describedby="planDcGrowthApplied">
+  <option value="flat" selected>임금상승률 미반영 (연 0%)</option>
+  <option value="wage">임금상승률 반영</option>
+</select>
+</div></div>
+<p id="planDcGrowthApplied" class="summary-strip" aria-live="polite"></p>
+<div id="planAutoExplanation" class="basic-monthly-note" hidden>
+ <h4>자동으로 정한 월 매수액은 어떻게 나왔나요?</h4>
+ <p id="planAutoBasis"></p>
+ <ul id="planAutoInputs"></ul>
+ <p class="hint">항목별로 월 매수액에 얼마씩 더해졌는지는 각 결과 카드의 ‘매달 살 금액은 어떻게 나왔나요?’에서 확인할 수 있습니다.</p>
+</div>
+<p id="dcFundingSource" class="hint"></p>
+</div>
+<div id="planTotals" class="plan-totals"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
+<p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
+<p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
+<p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
+</details>
+<p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>금액을 나눠 보고 그래프로 확인하기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p><div class="chart-wrap"><canvas id="planChart" aria-label="DB DC 혼합형 비교"></canvas></div><div class="legend"><span><i class="dot" style="background:#788aa0"></i>DB + 따로 모은 성과금</span><span><i class="dot" style="background:#175ed4"></i>DC + 성과금</span><span><i class="dot" style="background:#26967c"></i>혼합형</span></div></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
+<details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
+<details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan16Years">최근 16년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
+<div id="planSummary" class="summary-strip" aria-live="polite"></div>
+<details class="disclosure section"><summary>월급이 오르는 비율별로 비교</summary><div class="card section"><div class="title-row"><h2>월급이 더 오르거나 덜 오르면?</h2><button class="btn" id="planSensitivity">연 0~8% 비교</button></div><p class="subtitle">급여상승률은 확정값이 아닙니다. DC 기본 부담금은 선택한 증가 방식, 성과금은 별도 증가율을 적용합니다.</p><div class="scroll"><table><thead><tr><th>임금상승률</th><th>DB 합계</th><th>DC + 성과금</th><th>혼합형</th></tr></thead><tbody id="planSensitivityBody"></tbody></table></div></div></details>
+<details class="disclosure section"><summary>입력한 금액으로 계산 기준</summary><div class="card section"><h2>제도 비교의 계산 기준</h2><ul class="note-list"><li>DB 급여 근사 = 기준 월평균임금 × (1+임금상승률)<sup>경과년수</sup> × (현재 근속연수+경과년수). 기본값은 현재 퇴직금과 일치하도록 월평균임금을 역산합니다.</li><li>DC 전환은 현재 퇴직금 전액을 DC로 옮기고, 이후 기본 DC 부담금과 선택한 성과금을 추가합니다.</li><li>혼합형은 현재 퇴직금의 99%를 DB로, 1%를 DC로 놓습니다. 이후 기본 DC 부담금은 전액의 1%만 DC에 넣고, 성과금 DC 적립분은 전체를 넣습니다.</li><li>혼합형의 DB 급여는 DC 계좌의 안전자산 한도 계산에 합산하지 않습니다. 각 DC 계좌 안에서 안전자산 한도를 적용합니다.</li><li>세전 월급, 연간 임금총액÷12, DB 산정 월평균임금은 서로 다를 수 있습니다. 실제 연부담금과 평균임금을 알면 직접 지정해 주세요.</li><li>원금 이전 시점·임금피크제·승진·휴직·실제 회사 규약·세금은 별도 확인이 필요합니다. 이 비교만으로 제도 변경을 확정하는 도구는 아닙니다.</li><li>산정 참고: <a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener">고용노동부 퇴직금 계산 안내</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000319102" target="_blank" rel="noopener">DC 부담금·납입주기 안내</a></li></ul></div></details></div>
+<div id="optPanel" class="tab-panel" hidden><div class="card section"><div data-asset-guide></div></div><div class="card section"><div class="title-row"><h2>과거에는 어떤 투자 비율이 좋았을까요?</h2><button class="btn primary" id="optRun">여러 비율로 계산하기</button></div><p class="subtitle">기간, 넣는 돈, 이자와 반도체 비율은 그대로 두고 QQQ·XLK 및 안전자산 안의 배분을 비교합니다. 원하는 경우 처음 정한 비율로 얼마나 자주 되돌릴지도 함께 비교합니다.</p><div class="fields plan-fields"><div class="field"><label for="optTarget">어느 계좌를 비교할까요?</label><select id="optTarget"><option value="investment">왼쪽에서 정한 투자 계좌</option><option value="dc">DC 전환 계좌와 성과금</option><option value="mixed">혼합형에서 직접 투자하는 DC 부분</option></select></div><div class="field"><label for="optObjective">어떤 결과를 찾을까요?</label><select id="optObjective"><option value="final">마지막에 가장 많은 돈이 남는 비율</option><option value="limited">정한 하락 폭 안에서 가장 많은 돈이 남는 비율</option></select></div><div class="field"><label for="optMaxMdd">월말 기준으로 어디까지 떨어져도 괜찮나요? (%)</label><input id="optMaxMdd" type="number" min="0" max="100" value="25" step="1"></div><div class="field"><label for="optRiskStep">QQQ·XLK 비율을 몇 %씩 바꿔 볼까요?</label><select id="optRiskStep"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option><option value="25">25%</option><option value="50">50%</option></select></div><div class="field"><label for="optSafeStep">TDF·국채혼합 비율을 몇 %씩 바꿔 볼까요?</label><select id="optSafeStep"><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option><option value="25" selected>25%</option><option value="50">50%</option><option value="100">100%</option></select></div><div class="field"><label for="optTrain">앞부분 몇 %로 투자 비율을 고를까요?</label><select id="optTrain"><option value="50">전체 기간의 50%</option><option value="60">60%</option><option value="70" selected>70%</option><option value="80">80%</option></select></div><div class="field"><label class="check" style="margin-top:27px"><input id="optFrequency" type="checkbox">매달·3개월마다·1년마다 비율을 맞추는 방법도 비교</label></div></div><p class="hint">낙폭 제한은 과거 결과를 거르는 조건이며 미래 손실을 제한하는 장치가 아닙니다. TDF 내부 주식 비중은 공통 설정값으로 고정합니다.</p><div class="buttons" style="margin-top:13px"><button class="btn" id="optCancel" disabled>계산 멈추기</button><button class="btn" id="optApply" disabled>과거 결과가 가장 좋았던 비율 사용</button><button class="btn" id="optExport">비교 결과 받기 (JSON)</button></div><div id="optStatus" class="status" role="status" aria-live="polite"></div></div>
+<div id="optSummary" class="summary-strip">과거 전체를 보고 고른 비율과, 앞부분만 보고 고른 비율의 뒷부분 성적을 따로 보여 줍니다.</div><div class="card section"><h2>과거 전체 기간에서 결과가 좋았던 비율</h2><div class="scroll"><table><thead><tr><th>순위</th><th>QQQ·XLK·반도체 실제 배분</th><th>안전자산 TDF : 국채혼합</th><th>복원 주기</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="optBody"></tbody></table></div></div>
+<div class="card section"><h2>앞부분에서 고른 비율을 뒷부분에서 시험</h2><p class="subtitle">앞부분의 기록만 보고 투자 비율을 고릅니다. 뒷부분을 시작할 때 현재 방법으로 모은 현금과 투자금은 그대로 두고, 투자 비율만 바꿔 성적을 비교합니다.</p><div id="validationSummary" class="summary-strip"></div><div class="scroll"><table><thead><tr><th>뒷부분 투자 방법</th><th>마지막 계좌 금액</th><th>뒷부분 연 수익률 (XIRR)</th><th>뒷부분 최대 하락 폭 (월말)</th></tr></thead><tbody id="validationBody"></tbody></table></div><p class="table-note">후반 XIRR는 이월 평가액을 시작 원금으로 계산합니다. 원래 월 매수액과 성과금·기본부담금 일정을 유지합니다. 한 번의 기간 분리 검증도 미래 성과를 보장하지 않습니다.</p></div></div>
+
+<div id="resultPanel" class="tab-panel" hidden>
+<div class="card section result-context">
+ <h2>투자 계좌 하나의 과거 성적 <span class="context-tag">과거 백테스트</span></h2>
+ <p><strong id="backtestPeriod"></strong></p>
+ <p>현재 입력한 조건으로 이 기간에 투자했다고 가정한 결과입니다. DB·혼합형까지 비교하려면 ‘퇴직연금 비교(백테스트)’를 보세요.</p>
+</div>
+<div class="metrics" id="metrics"></div><div id="runSummary" class="summary-strip"></div>
+<details class="disclosure section"><summary>남은 현금과 안전자산 자세히 보기</summary><div id="secondaryMetrics" class="metrics"></div></details>
+<div class="card section"><h2>무엇에 투자했나요?</h2><p id="resultAssetMix"></p>
+<p id="resultEquitySources" class="hint"></p>
+<p id="resultEndWeights" class="hint"></p><div class="ticker-help">
+  <span>QQQ <button type="button" class="help-button" data-ticker="QQQ" aria-label="QQQ 설명" aria-haspopup="dialog">?</button></span>
+  <span>XLK <button type="button" class="help-button" data-ticker="XLK" aria-label="XLK 설명" aria-haspopup="dialog">?</button></span>
+  <span><strong id="resultChipLabel">SOX</strong> <button type="button" class="help-button" data-ticker="SOX" aria-label="SOX와 TIGER 반도체 자료 설명" aria-haspopup="dialog">?</button></span>
+</div><div data-asset-guide></div></div>
+<div class="card section"><div class="title-row"><h2>계좌 평가액</h2><div class="pills"><span class="pill" id="periodPill"></span><span class="pill ok" id="auditPill">검산 완료</span></div></div><div class="legend"><span><i class="dot" style="background:#175ed4"></i>전체 계좌</span><span><i class="dot" style="background:#9aa9bb"></i>계좌에 넣은 원금</span></div><div class="chart-wrap"><canvas id="equityChart" aria-label="계좌 평가액 시계열"></canvas><div class="tooltip" id="equityTip"></div></div></div>
+<details class="disclosure section"><summary>안전자산 구성</summary><div class="card section"><div class="title-row"><h2>안전자산에 무엇이 들어 있나요?</h2><span class="pill" id="firstSafePill"></span></div><p class="subtitle">대기자금이 줄어들면 안전자산 ETF로 부족분을 채웁니다. 안전자산 분류는 원금 보장을 의미하지 않습니다.</p><div class="legend"><span><i class="dot" style="background:#b9ccdf"></i>대기자금</span><span><i class="dot" style="background:#58a68d"></i>TDF 대용</span><span><i class="dot" style="background:#dfaa62"></i>국채혼합 대용</span><span><i class="dot" style="background:#286bc4"></i>QQQ·XLK</span><span id="allocationChipLegend" hidden><i class="dot" style="background:#7848ab"></i><span id="allocationChipLabel">SOX</span></span></div><div class="chart-wrap short"><canvas id="allocationChart" aria-label="계좌 자산 구성비"></canvas></div><p class="table-note" id="exposureNote"></p></div></details>
+<details class="disclosure section"><summary>시간이 지나며 얼마나 모였나요?</summary><div class="card section"><div class="title-row"><h2>해마다 계좌에 남은 돈</h2><button class="btn" id="exportYearly">해마다의 금액 표 받기 (CSV)</button></div><div class="scroll"><table><thead><tr><th>지난 기간 / 확인 날짜</th><th>계좌 평가액</th><th>대기자금</th><th>안전자산 ETF</th><th>안전자산 비중</th><th>계좌에 넣은 원금</th></tr></thead><tbody id="yearlyBody"></tbody></table></div><p class="table-note">선택한 시작일에서 경과한 결과입니다. 해당 미래 연령의 예상 퇴직금을 뜻하지 않습니다.</p></div></details>
+<details class="disclosure section"><summary>달마다 들어오고 나간 돈</summary><div class="card section"><div class="title-row"><h2>월별 자금 흐름</h2><div class="buttons"><button class="btn" id="exportMonthly">월별 CSV</button><button class="btn" id="exportLedger">사고판 기록 받기 (CSV)</button></div></div><div class="scroll"><table><thead><tr><th>회차 / 날짜</th><th>계좌에 더 들어오는 돈</th><th>현금→ETF</th><th>월 현금이자</th><th>대기 잔액</th><th>안전자산 비중</th></tr></thead><tbody id="monthlyBody"></tbody></table></div><div class="pager"><button class="btn" id="prevPage">이전 12개월</button><span id="pageLabel"></span><button class="btn" id="nextPage">다음 12개월</button></div></div></details>
+</div>
+<div id="comparePanel" class="tab-panel" hidden><div class="card section"><div data-asset-guide></div></div><div class="card section"><div class="title-row"><h2>같은 돈으로 투자 방법만 바꿔 보기</h2><button class="btn primary" id="compareRun">투자 방법별로 계산하기</button></div><p class="subtitle">현재 화면의 기간·비용·입금 조건을 유지하고 투자 방식만 바꿉니다.</p><div class="scroll"><table><thead><tr><th>전략</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th><th>남은 현금</th></tr></thead><tbody id="compareBody"><tr><td colspan="5" class="empty">비교 실행 후 결과가 표시됩니다.</td></tr></tbody></table></div><div class="chart-wrap"><canvas id="compareChart" aria-label="전략별 평가액 비교"></canvas></div><div id="compareLegend" class="legend"></div></div>
+<div class="card section"><div class="title-row"><h2>반도체 비율을 유지하고 QQQ·XLK 비율 바꾸기</h2><button class="btn primary" id="gridRun">비율을 5%씩 바꿔 계산</button></div><p class="subtitle">전체 과거 기간을 본 뒤 비교한 결과입니다. 가장 높았던 비중을 미래 최적 비중으로 해석하지 마세요.</p><div id="gridSummary" class="summary-strip">기간을 나누어 확인하면 우세한 비중이 달라질 수 있습니다.</div><div class="scroll"><table><thead><tr><th>QQQ·XLK·반도체 실제 배분</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="gridBody"></tbody></table></div><button class="btn" id="exportGrid" style="margin-top:12px">비중 비교 CSV</button></div>
+<div class="card section"><div class="title-row"><h2>다른 해에 시작했다면?</h2><div class="buttons"><select id="rollingYears" aria-label="분석 구간 길이" class="select-small"><option value="5">5년 구간</option><option value="10" selected>10년 구간</option><option value="15">15년 구간</option><option value="20">20년 구간</option></select><button class="btn primary" id="rollingRun">시작 연도를 바꿔 계산</button></div></div><p class="subtitle">선택 기간 안에서 시작점을 1년씩 이동합니다. 각 구간은 같은 초기 원금으로 새로 시작하며, 자동 월액은 구간 길이에 맞춰 재계산합니다. 기간이 서로 겹치므로 각 결과가 완전히 별개인 것은 아닙니다.</p><div id="rollingSummary" class="statline"></div><div class="scroll" style="margin-top:12px"><table><thead><tr><th>과거 구간</th><th>월 계획액</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="rollingBody"></tbody></table></div></div></div>
+<div id="dataPanel" class="tab-panel" hidden><div class="card section"><h2>사용한 데이터</h2>
+<p>국내 ETF는 네이버 증권의 일별 원화 종가에서 각 달 마지막 거래일 값을 뽑았습니다. 현금 분배금을 따로 더하지 않았습니다. 해외 대용 자료는 기존 내장 자료를 쓰며, 자료의 종류에 따라 분배금 반영 여부가 다릅니다.</p>
+<details><summary>국내 ETF와 대신 사용한 자료, 미국테크TOP10 대안</summary>
+ <ul>
+  <li><a href="https://finance.naver.com/item/main.naver?code=133690">TIGER 미국나스닥100(133690)</a> · 나스닥100을 따르는 QQQ 수정종가.</li>
+  <li><a href="https://www.k-etf.com/etf/381170">TIGER 미국테크TOP10 INDXX(381170)</a> · 현재는 XLK 수정종가. 실제 지수는 Indxx US Tech Top 10 Index입니다.</li>
+  <li><a href="https://finance.naver.com/item/main.naver?code=381180">TIGER 미국필라델피아반도체나스닥(381180)</a> · SOX 가격 지수. 배당과 국내 ETF 비용은 SOX에 포함되지 않습니다.</li>
+ </ul>
+ <p><strong>10개 종목 집중도를 비교할 때</strong> <a href="https://www.ice.com/equity-index/fangplus">NYSE FANG+</a>가 참고할 만합니다. 성장주 10개에 같은 비율로 투자하며, 공식 기록은 2017년 시작이고 2014년부터의 과거 재현 자료가 있습니다. 종목 선정과 비중 방식이 Indxx와 다릅니다.</p>
+ <p><strong>20년 비교 후보</strong>로는 <a href="https://indexes.nasdaqomx.com/Index/Overview/NDXT">나스닥100 기술 섹터(NDXT)</a>가 있습니다. 2006년 시작한 기술주 동일 비중 지수이며, 10종목 집중형과 다릅니다. <a href="https://www.ishares.com/us/products/239769/ishares-north-american-tech-etf">IGM</a>은 2001년에 출시된 ETF로 기술주와 일부 커뮤니케이션 기업을 포함하지만 미국·캐나다에 걸쳐 있고 분산 범위가 더 넓습니다. 여기서는 데이터와 수익률 기준을 통일한 추가 검증 전까지 기존 XLK를 사용합니다.</p>
+</details><dl id="dataInfo" class="data-list"></dl><p id="baselineNote" class="table-note"></p></div>
+<div class="info-grid"><div class="card section"><h2>매월 계산 순서</h2><ol class="note-list"><li>기존 ETF 평가액과 환율을 월말 값으로 갱신합니다.</li><li>대기자금 이자와 추가 보수 가정을 반영합니다.</li><li>성과금·기본 DC 부담금을 현금으로 추가합니다.</li><li>계획 월액을 가용 현금 이내에서 ETF로 이동합니다.</li><li>설정한 주기로 비중을 복원합니다. 한도는 매월 별도 확인합니다.</li><li>매매비용을 투자금 안에서 차감하고 현금·보유단위·손익을 검산합니다.</li></ol><div class="code">안전자산 ETF 목표액 = max(0, 계좌 평가액 × 최소 안전자산 비중 − 대기자금)</div></div><div class="card section"><h2>결과를 읽는 방법</h2><ul class="note-list"><li><strong>XIRR</strong>: 외부 납입 시점을 반영한 계좌 수익률입니다. 현금→ETF 이동은 계좌에 더 들어오는 돈이 아닙니다.</li><li><strong>최대 낙폭</strong>: 추가로 넣은 돈의 영향을 빼고, 월말마다 비교해 이전 고점보다 가장 많이 떨어졌을 때의 비율을 계산합니다.</li><li><strong>현금 금리</strong>: 입력한 이자율을 기간 내내 사용합니다. 과거 예금 이자의 변동은 반영하지 않습니다.</li><li><strong>환율 고정</strong>: 환율 영향 제거 실험입니다. 실제 환헤지 상품의 성과가 아닙니다.</li><li><strong>투자 단위</strong>: 소수 지수단위의 금액배분 모형입니다. 실제 국내 ETF 정수주 체결을 재현하지 않습니다.</li><li><strong>세금</strong>: 최종 퇴직급여 수령세금과 국내 상품별 과세 차이는 반영하지 않았습니다.</li></ul></div></div>
+<div class="card section"><h2>어떤 자료를 썼고 무엇이 빠졌나요?</h2><ul class="note-list"><li>나스닥100은 QQQ, 테크는 정보기술 섹터 ETF XLK로 근사합니다. XLK는 실제 미국테크TOP10이 아닙니다.</li><li>TDF는 IOO 글로벌 대형주 100개와 AGG 미국 투자등급 채권의 고정 비중입니다. 실제 TDF2040·2050·2060이 거둔 수익이나 시간이 지나며 바뀌는 주식 비율과는 차이가 있습니다.</li><li>국채혼합은 QQQ와 BIL 50:50의 일별 비중 복원 모형입니다. BIL이 없는 초반 122개 일별 수익률은 SHY로 연결했습니다. 국내 국고채 혼합 상품의 재현이 아닙니다.</li><li>현재의 적격 상품 분류를 과거에 가상 적용했습니다. 2006년에 해당 국내 상품을 매수할 수 있었다는 뜻은 아닙니다.</li><li>데이터는 이 HTML에 내장되어 있습니다. 실행 시 인터넷에서 자동 갱신하거나 금융계좌에 접근하지 않습니다.</li><li>국내 ETF의 실제 가격, TDF가 은퇴 연도에 맞춰 비율을 바꾸는 과정, 매일의 거래, 예금 만기와 중도해지는 이 계산에 들어 있지 않습니다.</li></ul><div class="buttons"><button class="btn" id="exportResult">현재 계산 결과 받기 (JSON)</button><button class="btn" id="exportData">가격과 환율 자료 받기 (JSON)</button><button class="btn" onclick="window.print()">현재 화면 인쇄</button></div></div></div>
+<footer>RETIREMENT INVESTMENT LAB · 데이터 조회 기준 2026-12-05 · 특정 과거 구간을 재생하는 시나리오 도구입니다.</footer></section></div></main>
+<dialog id="tickerDialog" class="ticker-dialog" aria-labelledby="tickerTitle" aria-describedby="tickerDescription">
+  <h2 id="tickerTitle"></h2>
+  <p id="tickerDescription"></p>
+  <form method="dialog"><button type="submit" class="btn primary" autofocus>닫기</button></form>
+</dialog>
+<template id="dcFundingHelp">
+  <dt data-ticker-definition="DC">기본 DC 부담금과 매달 사기로 한 금액</dt>
+  <dd>
+    기본 DC 부담금은 회사가 퇴직연금 계좌에 넣는 돈입니다. 이 화면에서는 입력한 연 부담금을 우선 사용하고, 급여 기준을 선택하면 (세전 월급 × 12 + 산정대상 연상여) ÷ 12로 근사합니다. 월급이 비어 있으면 현재 예상퇴직금 ÷ 근속연수를 임시 월급으로 사용합니다. 이 경우 실제 급여나 회사 납입액과 차이가 날 수 있습니다.<br><br>
+    DC 전환은 현재 퇴직금 전액과 기본 부담금 전액을 DC 계좌에 넣습니다. 혼합형은 퇴직금과 기본 부담금의 1%만 DC 계좌에 넣고, 선택한 성과금 DC 적립액은 두 계좌에 같은 금액을 적용합니다. 카드의 연 부담금과 성과금은 첫해 기준입니다.<br><br>
+    매달 사기로 한 금액은 계좌 안의 대기자금에서 ETF로 옮길 금액입니다. 제도별 자동 산정은 시작 현금, 추가 입금, 대기금리를 각 계좌에 따로 적용하므로 두 월액이 달라집니다. 같은 금액으로 비교하려면 두 계좌에 같은 월 매수액을 적용하는 선택지를 고르세요. 가용 현금이 적은 달에는 남은 현금까지만 매수합니다.
+    <br><br>각 결과 카드의 ‘매달 살 금액은 어떻게 나왔나요?’에는 첫해 연 부담금 ÷ 12와 전체 기간 월 환산액이 따로 표시됩니다. 기본 DC 부담금에 임금상승률을 반영할지, 첫해 부담금을 유지할지 선택할 수 있습니다. 이 선택은 DC와 혼합형의 기본 부담금에 적용합니다. DB의 임금상승률, 성과금 증가율, 대기자금 금리는 각자의 설정을 따릅니다. 첫해의 단순 월평균은 첫해 연 부담금만 12개월로 나눈 참고값입니다. 나중에 들어오는 돈은 입금하는 날짜와 대기자금 금리를 반영해 시작일 가치로 환산합니다. 각 항목의 시작일 가치를 동일한 월 매수 일정으로 나눈 뒤 더합니다. 중간 현금 부족 방지 방식을 쓰면 부족을 피할 만큼 계획액을 낮춥니다.
+  </dd>
+  <dt data-ticker-definition="DC-BUY">두 월 매수 방식의 차이</dt>
+  <dd>
+    <strong>두 계좌에 같은 월 매수액 적용</strong><br>
+    투자 기본 설정의 월 매수액이 100만원이면 선택지에 ‘두 계좌 모두 월 100만원’이 표시됩니다. 투자 기본 설정에서 월 매수액을 자동으로 계산하면, 그 금액을 두 계좌에 똑같이 적용합니다.<br><br>
+    <strong>마지막 달까지 현금을 쓰도록 계산</strong><br>
+    계좌마다 시작 퇴직금에 앞으로 들어올 회사 부담금과 성과금을 더합니다. 돈이 들어오는 날짜와 남은 현금에 붙는 이자를 반영해, 마지막 달까지 쓸 수 있는 월 매수액을 구합니다. 혼합형 DC에 들어가는 시작 퇴직금과 기본 부담금은 일반 DC의 1%입니다. 따라서 두 계좌의 월 매수액이 달라질 수 있습니다.<br><br>
+    월 매수액은 계좌 안에서 ETF를 사는 데 옮기는 돈입니다. 두 방식 모두 해당 달에 가용 현금이 적으면 남은 현금까지만 매수합니다.
+  </dd>
+</template>
+<template id="assetGuide">
+  <details class="disclosure">
+    <summary>종목과 자산 구성 보기</summary>
+    <dl class="asset-definitions">
+      <dt data-ticker-definition="QQQ">나스닥100 · QQQ</dt>
+      <dd><strong>대신 비교하는 국내 ETF는 TIGER 미국나스닥100(133690)입니다.</strong> QQQ는 나스닥에 상장된 대형 비금융 기업 중심의 미국 ETF입니다. 이 백테스트에서는 국내 상장 미국 나스닥100 ETF의 장기 대용으로 사용합니다. 실제 국내 상품의 수익률과는 환율 처리, 보수, 추적 오차 등에 따라 차이가 날 수 있습니다.</dd>
+      <dt data-ticker-definition="XLK">미국 정보기술 · XLK</dt>
+      <dd><strong>대신 비교하는 국내 ETF는 TIGER 미국테크TOP10 INDXX(381170)입니다.</strong> 실제 상품의 추종 지수는 Indxx US Tech Top 10 Index입니다. XLK는 S&amp;P 500에서 정보기술로 분류된 기업들에 투자하는 ETF입니다. 장기 비교에서 국내 상장 미국테크TOP10 ETF의 대용으로 사용하며, 구성 종목과 비중은 실제 TOP10 상품과 다릅니다. QQQ와 편입 기업이 겹칠 수 있습니다.</dd>
+      <dt data-ticker-definition="SOX">미국 필라델피아 반도체 · SOX / TIGER 381180</dt>
+<dd><strong>대신 비교하는 국내 ETF는 TIGER 미국필라델피아반도체나스닥(381180)입니다.</strong> SOX는 이 ETF가 추종하는 필라델피아 반도체 가격 지수입니다. 기본 SOX 가격 지수는 2006년 11월부터 2026년 11월까지 내장되어 있습니다. TIGER의 원화 수정 가격은 불러온 자료를 그대로 쓰고, SOX 지수는 가격 변화만 반영합니다. SOX에는 TIGER의 분배금이나 실제 상품 비용이 들어 있지 않습니다.</dd>
+      <dt>TDF 모형 · IOO + AGG</dt>
+      <dd>TDF는 목표 은퇴 시점이 가까워질수록 보통 주식 비중을 낮추는 펀드입니다. 여기서는 글로벌 대형주(IOO)와 미국 투자등급 채권(AGG)을 기본 80:20으로 고정합니다. 실제 TDF의 연도별 비중 변화는 반영하지 않습니다.</dd>
+      <dt>나스닥100·미국 초단기 국채 혼합 · QQQ + BIL</dt>
+      <dd>QQQ와 미국 초단기 국채 ETF BIL을 각각 50%로 놓고 매 거래일 비중을 복원합니다. BIL 데이터가 없는 초반에는 미국 단기 국채 ETF SHY를 사용합니다.</dd>
+<dt>대기자금 · 현금</dt>
+      <dd>아직 ETF로 옮기지 않은 돈입니다. 입력한 연 금리로 이자가 붙습니다. 기본 현금 우선 설정에서는 대기자금으로 안전자산 기준을 먼저 채우고 부족분만 TDF·국채혼합 모형으로 채웁니다.</dd>
+    </dl>
+    <p class="hint">두 혼합 모형은 백테스트에서 안전자산으로 분류하지만 주식이 포함되어 손실이 날 수 있습니다. 실제 국내 퇴직연금의 매수 가능 여부와 분류는 상품별로 확인해야 합니다.</p>
+  </details>
+</template>
+<script type="application/json" id="marketData">{"version":1,"dates":["2006-11-30","2006-12-29","2007-01-31","2007-02-28","2007-03-30","2007-04-30","2007-05-31","2007-06-29","2007-07-31","2007-08-31","2007-09-28","2007-10-31","2007-11-30","2007-12-31","2008-01-31","2008-02-29","2008-03-31","2008-04-30","2008-05-30","2008-06-30","2008-07-31","2008-08-29","2008-09-30","2008-10-31","2008-11-28","2008-12-31","2009-01-30","2009-02-27","2009-03-31","2009-04-30","2009-05-29","2009-06-30","2009-07-31","2009-08-31","2009-09-30","2009-10-30","2009-11-30","2009-12-31","2010-01-29","2010-02-26","2010-03-31","2010-04-30","2010-05-28","2010-06-30","2010-07-30","2010-08-31","2010-09-30","2010-10-29","2010-11-30","2010-12-31","2011-01-31","2011-02-28","2011-03-31","2011-04-29","2011-05-31","2011-06-30","2011-07-29","2011-08-31","2011-09-30","2011-10-31","2011-11-30","2011-12-30","2012-01-31","2012-02-29","2012-03-30","2012-04-30","2012-05-31","2012-06-29","2012-07-31","2012-08-31","2012-09-28","2012-10-31","2012-11-30","2012-12-31","2013-01-31","2013-02-28","2013-03-28","2013-04-30","2013-05-31","2013-06-28","2013-07-31","2013-08-30","2013-09-30","2013-10-31","2013-11-29","2013-12-31","2014-01-31","2014-02-28","2014-03-31","2014-04-30","2014-05-30","2014-06-30","2014-07-31","2014-08-29","2014-09-30","2014-10-31","2014-11-28","2014-12-31","2015-01-30","2015-02-27","2015-03-31","2015-04-30","2015-05-29","2015-06-30","2015-07-31","2015-08-31","2015-09-30","2015-10-30","2015-11-30","2015-12-31","2016-01-29","2016-02-29","2016-03-31","2016-04-29","2016-05-31","2016-06-30","2016-07-29","2016-08-31","2016-09-30","2016-10-31","2016-11-30","2016-12-30","2017-01-31","2017-02-28","2017-03-31","2017-04-28","2017-05-31","2017-06-30","2017-07-31","2017-08-31","2017-09-29","2017-10-31","2017-11-30","2017-12-29","2018-01-31","2018-02-28","2018-03-29","2018-04-30","2018-05-31","2018-06-29","2018-07-31","2018-08-31","2018-09-28","2018-10-31","2018-11-30","2018-12-31","2019-01-31","2019-02-28","2019-03-29","2019-04-30","2019-05-31","2019-06-28","2019-07-31","2019-08-30","2019-09-30","2019-10-31","2019-11-29","2019-12-31","2020-01-31","2020-02-28","2020-03-31","2020-04-30","2020-05-29","2020-06-30","2020-07-31","2020-08-31","2020-09-30","2020-10-30","2020-11-30","2020-12-31","2021-01-29","2021-02-26","2021-03-31","2021-04-30","2021-05-28","2021-06-30","2021-07-30","2021-08-31","2021-09-30","2021-10-29","2021-11-30","2021-12-31","2022-01-31","2022-02-28","2022-03-31","2022-04-29","2022-05-31","2022-06-30","2022-07-29","2022-08-31","2022-09-30","2022-10-31","2022-11-30","2022-12-30","2023-01-31","2023-02-28","2023-03-31","2023-04-28","2023-05-31","2023-06-30","2023-07-31","2023-08-31","2023-09-29","2023-10-31","2023-11-30","2023-12-29","2024-01-31","2024-02-29","2024-03-28","2024-04-30","2024-05-31","2024-06-28","2024-07-31","2024-08-30","2024-09-30","2024-10-31","2024-11-29","2024-12-31","2025-01-31","2025-02-28","2025-03-31","2025-04-30","2025-05-30","2025-06-30","2025-07-31","2025-08-29","2025-09-30","2025-10-31","2025-11-28","2025-12-31","2026-01-30","2026-02-27","2026-03-31","2026-04-30","2026-05-29","2026-06-30","2026-07-31","2026-08-31","2026-09-30","2026-10-30","2026-11-30"],"fx":[919.8099975585938,916.9400024414062,924.0399780273438,928.5999755859376,932.3599853515624,930.5499877929688,931.4099731445312,921.5599975585938,920.4400024414062,937.0999755859376,911.3900146484376,898.6900024414062,919.47998046875,926.3599853515624,941.219970703125,937.8400268554688,992.280029296875,1002.4000244140624,1029.0999755859375,1046.0,1010.7000122070312,1088.4000244140625,1204.800048828125,1289.199951171875,1467.9000244140625,1242.199951171875,1377.0999755859375,1530.300048828125,1375.0999755859375,1278.0999755859375,1250.0999755859375,1272.5999755859375,1223.0999755859375,1249.5,1173.699951171875,1185.5,1160.5999755859375,1151.0999755859375,1158.199951171875,1161.4000244140625,1131.5999755859375,1107.9000244140625,1203.300048828125,1227.199951171875,1184.0999755859375,1193.0999755859375,1139.199951171875,1132.4000244140625,1163.0,1127.0999755859375,1117.4000244140625,1127.0999755859375,1098.300048828125,1068.800048828125,1075.300048828125,1068.9000244140625,1049.0,1071.800048828125,1177.0,1104.0,1140.300048828125,1155.4000244140625,1125.699951171875,1124.5999755859375,1138.0,1131.699951171875,1179.699951171875,1157.0999755859375,1136.5999755859375,1133.5999755859375,1115.4000244140625,1090.300048828125,1082.0999755859375,1038.0999755859375,1085.4000244140625,1083.9000244140625,1110.5,1103.199951171875,1127.5999755859375,1147.199951171875,1113.300048828125,1111.699951171875,1075.800048828125,1058.199951171875,1060.0999755859375,1054.300048828125,1079.300048828125,1068.699951171875,1066.550048828125,1029.43994140625,1018.5399780273438,1013.2999877929688,1023.5999755859376,1014.2000122070312,1052.199951171875,1053.800048828125,1099.0999755859375,1095.300048828125,1098.800048828125,1100.6700439453125,1105.5,1068.969970703125,1107.0,1118.219970703125,1170.77001953125,1177.5999755859375,1194.1600341796875,1139.8599853515625,1154.8299560546875,1175.43994140625,1205.6300048828125,1241.1300048828125,1140.22998046875,1134.0,1198.449951171875,1152.1500244140625,1123.3499755859375,1118.3800048828125,1101.6199951171875,1146.699951171875,1167.8599853515625,1205.2900390625,1169.2099609375,1133.93994140625,1117.02001953125,1129.93994140625,1123.9000244140625,1146.1400146484375,1124.050048828125,1123.3299560546875,1145.93994140625,1123.449951171875,1080.6600341796875,1069.489990234375,1072.5400390625,1079.3900146484375,1063.4100341796875,1067.5999755859375,1075.030029296875,1120.5400390625,1116.6700439453125,1115.449951171875,1112.31005859375,1137.699951171875,1117.02001953125,1116.300048828125,1109.0,1115.0999755859375,1134.3199462890625,1158.7900390625,1188.3800048828125,1155.510009765625,1180.6500244140625,1207.1600341796875,1201.9100341796875,1163.699951171875,1177.010009765625,1156.3499755859375,1187.1199951171875,1211.31005859375,1222.699951171875,1210.7900390625,1237.97998046875,1198.489990234375,1189.56005859375,1179.5899658203125,1167.8599853515625,1129.52001953125,1104.3299560546875,1086.4200439453125,1112.2900390625,1119.1300048828125,1132.3199462890625,1106.6300048828125,1117.300048828125,1130.510009765625,1142.1199951171875,1165.510009765625,1187.4300537109375,1167.3699951171875,1190.739990234375,1189.8900146484375,1207.7099609375,1197.5899658203125,1210.43994140625,1272.2900390625,1236.1700439453125,1301.72998046875,1295.1500244140625,1350.18994140625,1430.1700439453125,1421.6500244140625,1325.3699951171875,1260.260009765625,1231.5,1318.3499755859375,1296.5,1339.3900146484375,1319.7900390625,1323.0699462890625,1272.3900146484375,1323.030029296875,1347.8499755859375,1348.0699462890625,1288.3599853515625,1277.8399658203125,1326.6199951171875,1333.3800048828125,1349.800048828125,1374.6400146484375,1375.6199951171875,1386.949951171875,1383.5,1332.8800048828125,1309.300048828125,1378.5699462890625,1393.300048828125,1467.3900146484375,1441.6600341796875,1449.8599853515625,1469.4100341796875,1431.1600341796875,1370.4100341796875,1363.5899658203125,1392.52001953125,1384.4100341796875,1399.3299560546875,1424.02001953125,1461.4000244140625,1437.9100341796875,1428.760009765625,1432.3199462890625,1516.1300048828125,1487.3800048828125,1495.2900390625,1541.72998046875,1420.5999755859375,1377.1099853515625,1350.5,1337.97998046875,1331.469970703125],"price":{"nasdaq":[37.63899230957031,36.931861877441406,37.71055603027344,37.07735061645508,37.271949768066406,39.35259628295898,40.59413909912109,40.788700103759766,40.72871017456055,41.87696075439453,44.07640838623047,47.18000411987305,43.99066162109375,43.959285736083984,38.73256301879883,36.86159896850586,37.5517692565918,40.54938888549805,42.9543342590332,38.82424545288086,39.07352066040039,39.64080047607422,33.46624755859375,28.28847885131836,25.04593276977539,25.6163272857666,25.03060531616211,23.71274757385254,26.15908432006836,29.57565116882324,30.52468490600586,31.426055908203125,34.0780029296875,34.57900619506836,36.532020568847656,35.4166259765625,37.66476821899414,39.62437057495117,37.06069564819336,38.76692581176758,41.75621032714844,42.69261932373047,39.53660583496094,37.17403793334961,39.872215270996094,37.82682037353516,42.8096809387207,45.52290725708008,45.44438934326172,47.60622787475586,48.95243835449219,50.49966430664063,50.273284912109375,51.71767807006836,51.087398529052734,50.0526237487793,50.886112213134766,48.30670928955078,46.13734817504883,50.9365234375,49.56534194946289,49.26091766357422,53.40789031982422,56.83137130737305,59.70309829711914,59.00485229492188,54.8508415222168,56.83721160888672,57.40417098999024,60.38069152832031,60.91714859008789,57.70113754272461,58.4562873840332,58.18330764770508,59.73773193359375,59.943206787109375,61.75634765625,63.32331466674805,65.58869934082031,64.0176773071289,68.05976104736328,67.79026794433594,71.06604766845703,74.58870697021484,77.23746490478516,79.49829864501953,77.97087860107422,81.98828125,79.74705505371094,79.49234771728516,83.05812072753906,85.65267944335938,86.66506958007812,91.00653839111328,90.31795501708984,92.70411682128906,96.91878509521484,94.7471923828125,92.77420806884766,99.47306060791016,97.12649536132812,98.9936294555664,101.21946716308594,98.70504760742188,103.20384216308594,96.16069793701172,94.03813934326172,104.73018646240234,105.36782836914062,103.68744659423828,96.52222442626952,95.01128387451172,101.5220184326172,98.2867202758789,102.58189392089844,100.24504852294922,107.41339111328124,108.54132080078124,110.94393157958984,109.32721710205078,109.8038330078125,111.0470733642578,116.7549819946289,121.8630599975586,124.3331527709961,127.72367095947266,132.7014617919922,129.62554931640625,134.89010620117188,137.6871337890625,137.2806396484375,143.6042938232422,146.43580627441406,147.31895446777344,160.21978759765625,158.1484832763672,151.69790649414062,152.46519470214844,161.1144256591797,162.95924377441406,167.51626586914062,177.19984436035156,176.7008056640625,161.51210021972656,161.08404541015625,147.13308715820312,160.39089965820312,165.18849182128906,171.67141723632812,181.11209106445312,166.21530151367188,178.83114624023438,183.00650024414065,179.53024291992188,181.17808532714844,189.11378479003903,196.80960083007807,204.45835876464844,210.6707000732422,197.9095001220703,183.4901428222656,210.9654235839844,224.89105224609372,239.0292053222656,256.5894775390625,284.6725769042969,268.2225036621094,260.0552673339844,289.24853515625,303.4286499023437,304.22174072265625,303.8155822753906,309.0314025878906,327.29461669921875,323.36297607421875,343.6124572753906,353.44293212890625,368.3535461425781,347.41949462890625,374.7405395507813,382.2235412597656,386.6280517578125,352.8096618652344,337.0180358886719,352.7496643066406,304.7906799316406,299.95489501953125,273.2351989746094,307.5310363769531,291.7479553222656,261.0106811523437,271.45074462890625,286.50048828125,260.67626953125,288.4198303222656,287.38214111328125,314.6625366210937,316.2607116699219,341.1940612792969,362.702392578125,376.7030334472656,371.1164855957031,352.26434326171875,344.9883728027344,382.3120422363281,403.671630859375,411.0153503417969,432.730712890625,438.2478942871094,419.0799255371094,444.8609008789063,473.6440124511719,465.6957702636719,470.83642578125,483.1798706054688,479.0021362304688,504.6326904296875,506.92388916015625,517.8906860351562,503.8896484375,465.6636352539063,472.1681823730469,515.5050659179688,548.4244384765625,561.716552734375,567.0751342773438,597.5623168945312,626.1281127929688,616.3540649414062,612.2249145507812,619.7592163085938,605.228759765625,575.9462280273438,666.3126220703125,736.7318115234375,735.6334838867188,687.2738647460938,716.013916015625,739.77001953125,690.489990234375,658.1500244140625],"tech":[9.070738792419434,9.021878242492676,9.204176902770996,8.955940246582031,9.045148849487305,9.471809387207031,9.948887825012209,9.936466217041016,9.91706085205078,10.107254028320312,10.489147186279297,11.045305252075195,10.213010787963867,10.416390419006348,9.084061622619627,8.654276847839355,8.754327774047852,9.301470756530762,9.90724277496338,8.979193687438965,8.759712219238281,8.916483879089355,7.806561946868896,6.5480732917785645,5.997486591339111,6.092835426330566,5.804205417633057,5.582791328430176,6.20700216293335,6.854723930358887,7.013675689697266,7.268951416015625,7.863718032836914,7.991458415985107,8.361648559570312,8.25748062133789,8.714224815368652,9.21998405456543,8.427857398986816,8.721391677856445,9.317914009094238,9.434889793395996,8.728984832763672,8.257917404174805,8.873210906982422,8.37530517578125,9.352171897888184,9.892505645751951,9.730000495910645,10.27056121826172,10.596739768981934,10.829141616821287,10.661189079284668,10.939380645751951,10.824830055236816,10.556017875671388,10.601197242736816,10.03848648071289,9.73034381866455,10.72399616241455,10.56319522857666,10.539016723632812,11.193306922912598,11.988391876220703,12.529568672180176,12.388323783874512,11.603142738342283,11.981839179992676,12.202875137329102,12.715850830078123,12.910759925842283,12.089963912963867,12.198845863342283,12.151094436645508,12.382744789123535,12.479616165161133,12.80130100250244,13.02544403076172,13.389140129089355,13.001960754394531,13.486502647399902,13.346240997314451,13.684185028076172,14.371808052062988,14.815985679626465,15.339691162109377,14.944823265075684,15.601497650146484,15.668621063232422,15.7117280960083,16.302263259887695,16.606937408447266,16.888404846191406,17.442689895629883,17.352506637573242,17.630840301513672,18.478893280029297,18.07665252685547,17.442768096923828,18.837316513061523,18.19014549255371,18.69055557250977,19.037328720092773,18.254356384277344,18.7746524810791,17.738468170166016,17.495121002197266,19.33321762084961,19.47052001953125,19.065309524536133,18.35753631591797,18.237350463867188,19.846193313598636,18.8485164642334,19.7701416015625,19.497743606567383,20.88241577148437,21.12517547607422,21.56918716430664,21.40667533874512,21.442790985107425,21.927364349365234,22.70724296569824,23.73650932312012,24.264892578125,24.75191116333008,25.73052215576172,25.00702476501465,26.122100830078125,26.885292053222656,27.10517692565918,28.870906829833984,29.279088973999023,29.43890190124512,31.51043128967285,31.381540298461918,30.209815979003903,30.228281021118164,32.278594970703125,32.193660736083984,32.8656120300293,35.03441619873047,35.02766418457031,32.223785400390625,31.591398239135746,28.94513702392578,30.953275680541992,33.092166900634766,34.67022705078125,36.876953125,33.68165969848633,36.69222640991211,37.97579193115234,37.39278030395508,37.980918884277344,39.461856842041016,41.57950210571289,43.3759880065918,45.10782241821289,41.81451416015625,38.22769546508789,43.47883224487305,46.59906768798828,49.83726501464844,52.67037963867188,58.92806625366211,55.78418731689453,52.99258041381836,59.02511978149414,62.296085357666016,61.77382659912109,62.61709213256836,63.76715850830078,67.0753173828125,66.45113372802734,71.0271987915039,73.78823852539062,76.41461944580078,71.9520263671875,77.8355941772461,81.3001708984375,83.9402847290039,78.19525909423828,74.3813247680664,76.869384765625,68.4003677368164,67.93119812011719,61.6436882019043,69.9359130859375,65.5909652709961,57.74161911010742,62.16047286987305,66.09320831298828,60.66676712036133,66.28298950195312,66.55599975585938,73.78263092041016,73.6947021484375,80.26630401611328,85.12496948242188,87.3233413696289,86.00627136230469,80.43450927734375,80.47373962402344,90.85128784179688,94.65130615234376,97.20838165283205,101.78163146972656,102.58512115478516,96.67440795898438,103.51605987548828,111.6269302368164,107.96082305908205,108.71574401855467,111.59512329101562,109.85516357421876,115.53475952148438,115.12496948242188,114.27832794189452,111.66410064697266,102.41158294677734,104.14258575439452,114.52857208251952,125.8071746826172,130.53184509277344,130.38778686523438,140.21080017089844,149.57278442382812,142.3796844482422,143.4525604248047,143.36288452148438,138.26129150390625,132.5869903564453,159.1243438720703,190.5701141357422,190.2979278564453,175.14561462402344,186.28260803222656,195.75,179.50999450683594,161.85000610351562],"world":[23.37625312805176,23.823673248291016,24.04865837097168,23.466894149780277,23.797962188720703,25.10613441467285,25.829330444335938,25.80361557006836,25.225061416625977,25.446840286254883,26.71324348449707,27.51357078552246,26.703601837158203,26.46906089782715,24.17095947265625,23.66753578186035,23.830984115600582,25.076465606689453,24.91301155090332,22.91361618041992,22.740842819213867,22.395273208618164,20.64086532592773,17.494232177734375,16.27146339416504,16.912551879882812,14.74704647064209,13.151585578918455,14.251197814941406,15.539713859558104,17.1385498046875,17.005796432495117,18.59912109375,19.34404754638672,20.09242820739746,19.861364364624023,20.95806312561035,20.973819732666016,19.814603805541992,19.96776962280273,21.165285110473636,20.691850662231445,18.672792434692383,17.952058792114258,19.900375366210938,19.01638412475586,20.639387130737305,21.530447006225582,20.724252700805664,22.20061492919922,22.95644187927246,23.676610946655277,23.2987003326416,24.557222366333008,23.91904830932617,23.59132957458496,22.97442054748535,21.19989585876465,19.458032608032227,21.544641494750977,21.167240142822266,21.278478622436523,22.237003326416016,23.08167839050293,23.353443145751957,22.89071273803711,20.84145164489746,22.033201217651367,22.205249786376957,22.70642852783203,23.338512420654297,23.38712882995605,23.51430320739746,24.189699172973636,25.42641830444336,25.16546058654785,25.638208389282227,26.561019897460938,26.727428436279297,25.968822479248047,27.24112701416016,26.44929313659668,27.65240478515625,28.84014892578125,29.45900154113769,29.98634529113769,28.50721549987793,29.95917320251465,30.22703742980957,30.859848022460938,31.092777252197266,31.323213577270508,30.73843002319336,31.446542739868164,30.818002700805664,30.845849990844727,31.542007446289062,30.60858917236328,29.84558486938477,31.58845329284668,30.88969039916992,31.749082565307617,31.78923797607422,30.72452735900879,31.1817626953125,29.046640396118164,28.246479034423828,30.822513580322266,30.70411491394043,30.066104888916016,28.44781875610352,27.82858085632324,29.690418243408203,29.85142517089844,30.148664474487305,30.11090469360352,31.21134757995605,31.42975807189941,31.48435401916504,31.13573837280273,31.44235038757324,32.585601806640625,33.027320861816406,34.10190200805664,34.7177619934082,35.231685638427734,36.302024841308594,36.30906295776367,37.04618835449219,37.26603698730469,38.033348083496094,39.25758361816406,39.90420150756836,40.26287841796875,42.32362747192383,40.53242874145508,39.67596054077149,40.08897018432617,40.3802604675293,40.423866271972656,42.13428497314453,42.84842300415039,43.033573150634766,40.5296745300293,40.78534698486328,37.757022857666016,40.17917251586914,41.33682632446289,42.34309005737305,44.03502655029297,41.31901168823242,44.08341598510742,44.23686218261719,43.298152923583984,44.63401412963867,45.960845947265625,47.24254989624024,49.08827209472656,49.27028274536133,45.06583786010742,40.64298629760742,45.14774703979492,46.60383224487305,48.50535583496094,50.68341445922852,54.61677551269531,51.740272521972656,50.13200378417969,55.67363357543945,58.22286987304688,58.232120513916016,59.23165893554688,61.0919075012207,64.0719985961914,64.7661361694336,66.28627014160156,67.89230346679688,69.73176574707031,66.42633056640625,70.62816619873047,70.21731567382812,73.37679290771484,71.43912506103516,69.26632690429688,71.53319549560547,65.6826171875,66.15291595458984,60.944297790527344,65.77645111083984,62.57086944580078,56.61626815795898,60.64941787719727,64.60646057128906,61.38756942749024,65.13504028320312,63.31401062011719,67.14773559570312,69.76425170898438,69.91761016845703,73.65290832519531,75.5799331665039,74.33075714111328,70.92216491699219,69.86664581298828,75.76392364501953,78.39639282226562,80.0223617553711,83.95580291748047,87.05193328857422,84.90995788574219,90.673828125,94.6790771484375,94.37517547607422,96.1887664794922,97.2082977294922,95.541748046875,98.52191925048828,99.20382690429688,100.6313018798828,100.23751068115234,94.79346466064452,94.64579010009766,101.23181915283205,106.86559295654295,110.65213012695312,113.74480438232422,118.95873260498048,124.95572662353516,125.74872589111328,126.00948333740234,128.1681671142578,126.91474151611328,120.3392105102539,134.53480529785156,142.3040771484375,136.60000610351562,141.36000061035156,144.14999389648438,144.00999450683594,140.8800048828125,134.9600067138672],"bond":[54.36124801635742,54.0347900390625,53.996803283691406,54.87449645996094,54.76749420166016,55.0904655456543,54.58510208129883,54.37945556640625,54.96297836303711,55.66622543334961,56.01848220825195,56.58315658569336,57.60363006591797,57.59829711914063,58.93053436279297,58.83623504638672,58.912540435791016,59.10552978515625,58.35765075683594,58.249759674072266,58.47920227050781,58.9130973815918,57.87641906738281,56.55622863769531,58.2666015625,62.14857482910156,60.91398239135742,60.27105712890625,60.9359130859375,61.2498664855957,61.684532165527344,61.94407653808594,62.73019027709961,63.49558639526367,64.25006866455078,64.3926010131836,65.22086334228516,63.993934631347656,64.8994140625,65.0280990600586,65.0237808227539,65.65660858154297,66.3673324584961,67.54116821289062,68.11846923828125,68.99498748779297,69.0000991821289,69.10514068603516,68.52812957763672,68.06532287597656,68.00739288330078,68.20492553710938,68.05278015136719,69.11949920654297,69.97648620605469,69.66497802734375,70.83995819091797,71.91707611083984,72.47126770019531,72.56293487548828,72.32289123535156,73.30412292480469,73.83601379394531,73.82604217529297,73.4030990600586,74.06802368164062,74.8666000366211,74.85187530517578,75.87138366699219,75.87139129638672,76.0737075805664,76.03770446777344,76.24354553222656,76.0566177368164,75.5842056274414,76.0307388305664,76.10569763183594,76.84284973144531,75.30513000488281,74.12628936767578,74.32579803466797,73.71157836914062,74.53758239746094,75.15819549560547,74.9698257446289,74.55241394042969,75.70120239257812,75.98615264892578,75.87360382080078,76.4970932006836,77.39904022216797,77.35448455810547,77.16036224365234,78.04745483398438,77.56756591796875,78.3929214477539,78.90803527832031,79.02454376220703,80.64635467529297,79.92466735839844,80.22418975830078,79.96530151367188,79.61552429199219,78.75822448730469,79.43730163574219,79.1705551147461,79.81295776367188,79.86771392822266,79.55691528320312,79.40441131591797,80.3895034790039,81.10265350341797,81.81201934814453,82.0206069946289,82.03170776367188,83.61914825439453,84.07443237304688,83.89338684082031,83.9366455078125,83.25074768066406,81.11495208740234,81.32109832763672,81.49420166015625,82.0205078125,81.97514343261719,82.71868133544922,83.28703308105469,83.27185821533203,83.5499496459961,84.33639526367188,83.8543701171875,83.93643188476562,83.81195068359375,84.210205078125,83.26280212402344,82.42286682128906,82.97605895996094,82.19522857666016,82.73925018310547,82.82418823242188,82.79996490478516,83.27025604248047,82.75425720214844,82.22119140625,82.85562896728516,84.49713897705078,85.2668228149414,85.16978454589844,86.97757720947266,86.80331420898438,88.4619369506836,89.43384552001953,89.59648132324219,92.08969116210938,91.52603149414062,91.71647644042967,91.68485260009766,91.64196014404295,93.50132751464844,94.98307037353516,94.4826889038086,96.10689544677734,96.75328826904295,97.3909683227539,98.68934631347656,97.87659454345705,97.78131103515624,97.23542022705078,98.40878295898438,98.49317932128906,97.75982666015624,96.27572631835938,95.17208862304688,95.86878204345705,96.06417083740234,96.85948181152344,97.94098663330078,97.74476623535156,96.84823608398438,96.83977508544922,97.10204315185548,96.75373840332033,94.82001495361328,93.7336883544922,91.09774017333984,87.63066864013672,88.29713439941406,86.9259033203125,89.13214874267578,86.42051696777344,82.8383560180664,81.77926635742188,84.893798828125,84.15479278564453,86.95734405517578,84.63935089111328,86.87489318847656,87.3749008178711,86.37503051757812,86.05699157714844,86.04379272460938,85.50059509277344,83.28644561767578,81.97831726074219,85.74351501464844,88.91398620605469,88.77962493896484,87.47048950195312,88.25992584228516,86.0726089477539,87.50967407226562,88.28453826904297,90.4203109741211,91.74173736572266,92.9644775390625,90.62296295166016,91.62976837158205,90.07811737060548,90.54290771484376,92.56869506835938,92.5443878173828,92.94329071044922,92.37923431396484,93.7236785888672,93.47628021240234,94.58898162841795,95.65477752685548,96.2435073852539,96.82645416259766,96.55633544921876,96.79801940917967,98.34496307373048,96.58010864257812,96.74314880371094,97.0271987915039,97.27387237548828,96.01270294189452,96.38673400878906,93.87164306640624,96.01799774169922,96.1999969482422],"mix":[10000.0,9910.234663708772,10024.450735032713,9979.289117360855,10030.58787141723,10323.77398003017,10486.757442547629,10536.531407975617,10552.510991732614,10729.317772319104,11020.65406428887,11429.354148855204,11069.16740029352,11082.727818427204,10432.655944668217,10190.516118833588,10307.60641898527,10714.92413941906,11037.70429684875,10513.829075715852,10564.310766673161,10650.075943529388,9835.937900960671,9094.914695572128,8585.747957918891,8703.123464304628,8624.13779441339,8402.718179822421,8842.698858472058,9412.77760383407,9568.758629506721,9712.530551899568,10115.643227806913,10196.539931396575,10484.301033205948,10327.745745817263,10651.211439977355,10928.244576987336,10573.134729921272,10815.394131767198,11225.891110382558,11351.048358066304,10939.350411415899,10616.806513482035,10997.612980805705,10715.639287422315,11403.159241794798,11762.704629443959,11755.698441219864,12031.922824469151,12203.322048095702,12397.338162422602,12374.185402753357,12552.131743147029,12478.98891736357,12356.92678536017,12463.412072409854,12172.76478835127,11903.149520662724,12514.429968251365,12357.93910522713,12323.146593278907,12831.64540265246,13239.514974054651,13570.4663516948,13496.839397702723,13017.335067559834,13255.732208365049,13325.280236104129,13668.046534601683,13731.164520254448,13367.97452875109,13457.658626159913,13429.048827848157,13609.703300554225,13635.796616763226,13841.563816024298,14018.751915344732,14270.278253972332,14100.296685234043,14540.261735818494,14513.737973669053,14859.772407865148,15225.514641970054,15493.857266066649,15720.404729686072,15572.399421758073,15973.198104629715,15754.171727356254,15736.005885474175,16087.22276017035,16335.413376893739,16432.849052623886,16842.31688036545,16781.07118138683,17007.986748884665,17391.013697019975,17197.69560787628,17021.635064782102,17627.365105714354,17422.228505592266,17589.789839841455,17787.642772206764,17568.55356811615,17968.491575728516,17362.518169617408,17177.062422311712,18130.554060924303,18190.790158514053,18050.850612305625,17432.881061473385,17304.990200354736,17892.3468195873,17612.116547531634,17996.23501700418,17796.39846355301,18427.51515780571,18524.8327340923,18735.292808127437,18601.80606934596,18642.490550642404,18752.18629138463,19233.450842042523,19655.248379618886,19853.171431394927,20130.689072385474,20523.58172567158,20300.529076884664,20714.263785405496,20944.342930995062,20922.615947131017,21409.442728850296,21627.706670313608,21702.44741972201,22651.264456170644,22533.163088443594,22099.37609308473,22178.990250330055,22819.89755134773,22971.64903774108,23312.46324077099,23998.45829508639,23984.396473203662,22979.77758457199,22988.345556824457,22019.640782439616,23026.187787759565,23391.83552632667,23872.41146305156,24545.470518696,23549.663762174554,24457.24182368967,24766.98750169829,24569.752052584467,24706.818283883014,25268.664199021277,25793.138850156087,26306.54907895254,26725.317231983558,25940.026484816288,25214.473443331994,27082.58518641734,27971.714001774333,28857.881574311505,29916.78688789463,31521.956606189873,30634.45341452636,30190.860351810956,31857.61675156114,32634.525467151514,32692.36720706041,32682.08500470196,32991.310644274374,33960.586307192374,33767.523523055104,34810.31270686001,35307.10801021133,36046.48284742668,35017.09178905806,36374.30213836211,36741.17921227858,36973.517955433555,35348.657096572846,34578.95126145794,35426.10710480314,32969.03607445297,32769.951346430826,31333.602929011082,33273.02795883035,32462.669671788008,30764.95487851711,31434.240111217183,32390.46571392448,30969.783107064675,32639.290811796607,32655.982422720048,34255.25308520992,34412.49298728442,35822.20740112037,37029.63917004122,37818.09167928372,37643.487123306855,36755.823600236174,36466.464794781576,38488.134390613704,39638.66064745975,40093.573808044406,41241.000682771664,41597.11280444614,40780.1157976636,42118.90323119747,43553.4622750123,43309.67332400455,43677.99936073933,44358.70946302498,44265.752735716196,45530.664789683746,45744.157630683905,46335.53875002612,45793.812222196764,44128.93529724391,44658.84661725847,46767.63174585122,48326.17915537499,48998.66669811378,49334.74734197095,50731.16607071663,52041.432956303644,51730.290665726425,51652.14614185489,52054.84251385746,51525.834136943624,50362.73182184857,54266.9521576187,57170.263392377296,57268.25612499855,55481.16302712711,56725.96169086341,57755.834358386455,55928.306148514246,54805.70651170969]},"metadata":{"retrieved":"2026-12-05","currency":"USD series + KRW/USD month-end FX","source":"Yahoo Finance adjusted close","frequency":"month-end","proxies":{"nasdaq":"QQQ — Nasdaq100 proxy","tech":"XLK — information technology sector, NOT actual TechTOP10","world":"IOO — global large-cap 100 stocks, NOT whole-world equity","bond":"AGG — US investment-grade aggregate bonds","mix":"50% QQQ +50% BIL daily reset; first 122 return sessions use SHY instead of BIL"},"limits":["Korean ETFs did not exist throughout this interval.","TDF proxy uses fixed stock/bond weights, no glidepath.","Embedded US ETF fees included; actual Korean ETF fee differences and final withdrawal taxes excluded.","Drawdown is month-end, not daily.","Qualified product classification is a hypothetical current-rule replay."],"urls":{"QQQ":"https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits","XLK":"https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits","IOO":"https://query1.finance.yahoo.com/v8/finance/chart/IOO?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits","AGG":"https://query1.finance.yahoo.com/v8/finance/chart/AGG?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits","SHY":"https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits","BIL":"https://query1.finance.yahoo.com/v8/finance/chart/BIL?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits","FX":"https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?period1=1162339200&period2=1796083200&interval=1d&events=div%2Csplits"},"quality":{"QQQ":{"rows":5050,"nulls":0,"first":"2006-11-01","last":"2026-11-30","sha256":"8a861ff9cd70f10446aebf99a2e81a24563d6057e6ab2bfeb21b3fe33c16a76f"},"XLK":{"rows":5050,"nulls":0,"first":"2006-11-01","last":"2026-11-30","sha256":"d2f5feac1ddc19f879342d1712e11b05fa939c4004b54381a1a1592ce7a92cf2"},"IOO":{"rows":5050,"nulls":0,"first":"2006-11-01","last":"2026-11-30","sha256":"72871f8659b02145ecfb8fc9ee34d589f73820451e1aae46c9d6d33f3ff8336b"},"AGG":{"rows":5050,"nulls":0,"first":"2006-11-01","last":"2026-11-30","sha256":"da705ab3c737410bb3b75ea9250c74b9bd668fa41d3ccb12985019957b546995"},"SHY":{"rows":5050,"nulls":0,"first":"2006-11-01","last":"2026-11-30","sha256":"3e5d0ad50519764c59abac7d655fb1755723525c07e753a3e863d0cb755141ec"},"BIL":{"rows":4908,"nulls":0,"first":"2007-05-30","last":"2026-11-30","sha256":"b9d6942202030eb77b195e27ad8d251d7626de27cbc5e5135051ec250a08efa1"},"FX":{"rows":5240,"nulls":34,"first":"2006-11-01","last":"2026-12-01","sha256":"9bf5ae595049d6def91dbdd33f082674344f5fb3965fb937873049e8bf7ddf8e"},"t_bill_bridge_sessions":122,"month_end_fx_missing":0},"sox":{"name":"PHLX Semiconductor Sector Index (SOX)","return_type":"USD price index; excludes dividends","retrieved":"2026-12-05","frequency":"last trading day of each month, matching the embedded QQQ calendar","fred_url":"https://fred.stlouisfed.org/series/NASDAQSOX","fred_sha256":"09b88092fcd926499a6856df47cacd3f701e111af92fb5521b0565999a2b5f2c","nasdaq_url":"https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&fromdate=2008-04-01&todate=2008-12-01&limit=300","nasdaq_sha256":"0436ac0d6421afd17094fa22d5117f441a42dcbc8df788ab359e5e8ea682ef4e","nasdaq_filled_dates":["2008-05-30","2008-06-30","2008-07-31","2008-08-29","2008-09-30","2008-10-31"]}},"semiconductor":{"source":"sox","prices":[479.02,467.92,458.93,473.55,465.57,492.94,488.26,501.16,499.08,497.44,500.09,463.39,414.58,408.04,359.0,348.05,343.94,385.16,415.2,368.16,340.86,352.82,306.89,239.47,198.24,212.17,208.26,199.0,230.91,258.54,271.31,263.15,301.74,306.18,325.75,296.61,310.05,359.91,316.07,338.86,366.57,376.07,355.66,332.3,348.81,307.49,349.24,372.64,390.12,411.82,440.51,458.62,437.36,449.56,439.6,410.35,386.94,355.79,338.82,386.49,373.32,364.44,408.94,424.17,438.64,413.39,368.37,385.46,383.72,396.18,382.27,367.03,374.35,384.06,412.73,426.63,436.66,444.36,468.63,468.43,477.78,457.7,490.83,507.09,510.25,535.03,529.18,563.83,586.74,575.97,599.59,635.93,607.55,645.25,638.48,640.86,685.74,686.87,653.14,714.65,695.48,686.29,745.41,680.54,646.29,611.04,602.73,662.52,677.14,663.48,613.68,622.11,676.89,645.34,699.36,691.67,766.78,801.48,835.6,823.52,879.47,906.47,944.28,969.38,1011.4,1005.53,1091.42,1034.91,1085.15,1114.31,1171.74,1275.61,1272.55,1253.05,1361.5,1362.02,1328.9,1244.4,1379.0,1313.7,1367.47,1401.2,1366.74,1202.3,1239.6,1155.17,1272.09,1350.2,1395.51,1556.18,1296.18,1458.96,1542.44,1504.92,1558.75,1651.22,1716.84,1849.62,1789.93,1705.54,1510.59,1731.24,1852.49,1996.44,2136.41,2260.43,2244.12,2246.15,2663.49,2795.5,2887.08,3067.62,3124.94,3108.99,3186.56,3345.31,3356.53,3417.72,3258.09,3451.27,3833.22,3946.16,3483.21,3429.53,3429.0,2919.74,3098.69,2556.25,2967.14,2677.39,2306.7,2384.45,2826.85,2532.11,2921.92,2958.39,3230.86,2994.97,3453.18,3673.06,3861.63,3670.93,3434.29,3215.89,3724.58,4175.47,4260.92,4726.92,4905.21,4673.3,5123.36,5472.26,5233.18,5158.82,5173.06,4946.75,4926.56,4979.93,5015.85,4766.75,4270.43,4230.08,4758.06,5546.54,5607.92,5668.94,6369.82,7228.66,7025.15,7083.13,7998.47,8098.37,7588.2,10503.7,12829.38,14246.96,11311.08,11535.05,12628.62,10688.8,9438.71],"first":0,"last":240,"embedded":true},"localEtf":{"nasdaq":{"code":"133690","name":"TIGER 미국나스닥100","records":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["2010-10-29",9994],["2010-11-30",10390],["2010-12-30",10585],["2011-01-31",10634],["2011-02-28",11045],["2011-03-31",10690],["2011-04-29",10767],["2011-05-31",10575],["2011-06-30",10283],["2011-07-29",10445],["2011-08-31",10082],["2011-09-30",10820],["2011-10-31",11089],["2011-11-30",10614],["2011-12-29",11049],["2012-01-31",11717],["2012-02-29",12406],["2012-03-30",13199],["2012-04-30",13054],["2012-05-31",12709],["2012-06-29",12501],["2012-07-31",12719],["2012-08-31",13253],["2012-09-28",13315],["2012-10-31",12353],["2012-11-30",12314],["2012-12-28",12013],["2013-01-31",12641],["2013-02-28",12606],["2013-03-29",13360],["2013-04-30",13389],["2013-05-31",14381],["2013-06-28",14222],["2013-07-31",14748],["2013-08-30",14687],["2013-09-30",14753],["2013-10-31",15109],["2013-11-29",15795],["2013-12-30",16055],["2014-01-29",16084],["2014-02-28",16763],["2014-03-31",16325],["2014-04-30",15647],["2014-05-30",16196],["2014-06-30",16590],["2014-07-31",17376],["2014-08-29",17604],["2014-09-30",18264],["2014-10-31",18479],["2014-11-28",20393],["2014-12-30",20297],["2015-01-30",19576],["2015-02-27",20964],["2015-03-31",20774],["2015-04-30",20518],["2015-05-29",21541],["2015-06-30",21002],["2015-07-31",23070],["2015-08-31",21809],["2015-09-30",20978],["2015-10-30",22857],["2015-11-30",23279],["2015-12-30",23657],["2016-01-29",21732],["2016-02-29",22413],["2016-03-31",22083],["2016-04-29",21443],["2016-05-31",23289],["2016-06-30",21684],["2016-07-29",22726],["2016-08-31",23050],["2016-09-30",22894],["2016-10-31",23862],["2016-11-30",24680],["2016-12-29",25666],["2017-01-31",25730],["2017-02-28",26190],["2017-03-31",26303],["2017-04-28",27381],["2017-05-31",28182],["2017-06-30",27995],["2017-07-31",28638],["2017-08-31",29054],["2017-09-29",29501],["2017-10-31",30256],["2017-11-30",29655],["2017-12-28",30009],["2018-01-31",32185],["2018-02-28",32507],["2018-03-30",30421],["2018-04-30",31084],["2018-05-31",32710],["2018-06-29",34206],["2018-07-31",34924],["2018-08-31",36984],["2018-09-28",36879],["2018-10-31",33925],["2018-11-30",33406],["2018-12-28",30401],["2019-01-31",32996],["2019-02-28",34550],["2019-03-29",36445],["2019-04-30",39506],["2019-05-31",37153],["2019-06-28",38461],["2019-07-31",40919],["2019-08-30",40381],["2019-09-30",40064],["2019-10-31",40954],["2019-11-29",43250],["2019-12-30",44226],["2020-01-31",47278],["2020-02-28",43616],["2020-03-31",41536],["2020-04-29",46684],["2020-05-29",50634],["2020-06-30",52159],["2020-07-31",56249],["2020-08-31",62231],["2020-09-29",57984],["2020-10-30",54511],["2020-11-30",58700],["2020-12-30",60934],["2021-01-29",63212],["2021-02-26",62318],["2021-03-31",63529],["2021-04-30",67372],["2021-05-31",66271],["2021-06-30",71520],["2021-07-30",74413],["2021-08-31",79155],["2021-09-30",76706],["2021-10-29",79702],["2021-11-30",84557],["2021-12-30",85430],["2022-01-28",74479],["2022-02-28",72665],["2022-03-31",80013],["2022-04-29",73345],["2022-05-31",68655],["2022-06-30",65308],["2022-07-29",73102],["2022-08-31",72720],["2022-09-30",70066],["2022-10-31",71536],["2022-11-30",66370],["2022-12-29",59385],["2023-01-31",64031],["2023-02-28",69892],["2023-03-31",73792],["2023-04-28",76940],["2023-05-31",83012],["2023-06-30",86456],["2023-07-31",87768],["2023-08-31",89572],["2023-09-27",86351],["2023-10-31",84391],["2023-11-30",90723],["2023-12-28",95865],["2024-01-31",101575],["2024-02-29",104462],["2024-03-29",108438],["2024-04-30",107812],["2024-05-31",112442],["2024-06-28",120196],["2024-07-31",115257],["2024-08-30",114064],["2024-09-30",114681],["2024-10-31",122838],["2024-11-29",127869],["2024-12-30",139235],["2025-01-31",138262],["2025-02-28",132536],["2025-03-31",123448],["2025-04-30",121789],["2025-05-30",129537],["2025-06-30",134889],["2025-07-31",144606],["2025-08-29",145042],["2025-09-30",152300],["2025-10-31",163592],["2025-11-28",164115],["2025-12-30",162149],["2026-01-30",162929],["2026-02-27",158412],["2026-03-31",156325],["2026-04-30",177511],["2026-05-29",201402],["2026-06-30",204499],["2026-07-31",179625],["2026-08-31",178317],["2026-09-30",181583],["2026-10-30",170475],["2026-11-30",158870]],"source":"https://api.finance.naver.com/siseJson.naver?symbol=133690&requestType=1&startTime=20100101&endTime=20261130&timeframe=day","sha256":"a2bd32bf5ca4512c5c49ffd02a980469873f0d803f3e719cc74f1963c5516077"},"tech":{"code":"381170","name":"TIGER 미국테크TOP10 INDXX","records":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["2021-04-30",10040],["2021-05-31",9751],["2021-06-30",10689],["2021-07-30",11242],["2021-08-31",12085],["2021-09-30",11616],["2021-10-29",12190],["2021-11-30",13043],["2021-12-30",13232],["2022-01-28",11631],["2022-02-28",11127],["2022-03-31",12564],["2022-04-29",11172],["2022-05-31",10200],["2022-06-30",9816],["2022-07-29",11088],["2022-08-31",11008],["2022-09-30",10459],["2022-10-31",10130],["2022-11-30",9097],["2022-12-29",7935],["2023-01-31",8853],["2023-02-28",9836],["2023-03-31",10694],["2023-04-28",11287],["2023-05-31",12768],["2023-06-30",13422],["2023-07-31",13696],["2023-08-31",14105],["2023-09-27",13487],["2023-10-31",13402],["2023-11-30",14469],["2023-12-28",14888],["2024-01-31",16006],["2024-02-29",16844],["2024-03-29",17682],["2024-04-30",17956],["2024-05-31",19263],["2024-06-28",21328],["2024-07-31",20006],["2024-08-30",19727],["2024-09-30",20051],["2024-10-31",21841],["2024-11-29",22565],["2024-12-30",25822],["2025-01-31",25104],["2025-02-28",23238],["2025-03-31",21143],["2025-04-30",20894],["2025-05-30",22854],["2025-06-30",24171],["2025-07-31",26755],["2025-08-29",27014],["2025-09-30",28640],["2025-10-31",31388],["2025-11-28",31548],["2025-12-30",30605],["2026-01-30",29975],["2026-02-27",28640],["2026-03-31",27730],["2026-04-30",32490],["2026-05-29",35065],["2026-06-30",32430],["2026-07-31",30515],["2026-08-31",30650],["2026-09-30",31235],["2026-10-30",29045],["2026-11-30",27145]],"source":"https://api.finance.naver.com/siseJson.naver?symbol=381170&requestType=1&startTime=20100101&endTime=20261130&timeframe=day","sha256":"addf834e7bdb5ab29d4e138789664a5b2c01bba0d2a5cc8b076e9083c9bd8b36"},"semiconductor":{"code":"381180","name":"TIGER 미국필라델피아반도체나스닥","records":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["2021-04-30",9146],["2021-05-31",9165],["2021-06-30",9763],["2021-07-30",9783],["2021-08-31",10382],["2021-09-30",10094],["2021-10-29",10275],["2021-11-30",11902],["2021-12-30",12302],["2022-01-28",10289],["2022-02-28",10481],["2022-03-31",11138],["2022-04-29",9915],["2022-05-31",9967],["2022-06-30",8607],["2022-07-29",9865],["2022-08-31",9532],["2022-09-30",8768],["2022-10-31",8946],["2022-11-30",9144],["2022-12-29",8148],["2023-01-31",9111],["2023-02-28",10164],["2023-03-31",10817],["2023-04-28",10272],["2023-05-31",12124],["2023-06-30",12407],["2023-07-31",12690],["2023-08-31",12519],["2023-09-27",11770],["2023-10-31",11151],["2023-11-30",12670],["2023-12-28",14273],["2024-01-31",14933],["2024-02-29",16028],["2024-03-29",17260],["2024-04-30",17145],["2024-05-31",18643],["2024-06-28",19647],["2024-07-31",18296],["2024-08-30",17739],["2024-09-30",17680],["2024-10-31",18365],["2024-11-29",17831],["2024-12-30",19637],["2025-01-31",19239],["2025-02-28",17984],["2025-03-31",16155],["2025-04-30",15487],["2025-05-30",17477],["2025-06-30",19670],["2025-07-31",20872],["2025-08-29",21086],["2025-09-30",23169],["2025-10-31",27137],["2025-11-28",26689],["2025-12-30",26997],["2026-01-30",30706],["2026-02-27",30586],["2026-03-31",28782],["2026-04-30",39666],["2026-05-29",50711],["2026-06-30",55785],["2026-07-31",43601],["2026-08-31",41099],["2026-09-30",44259],["2026-10-30",38285],["2026-11-30",32345]],"source":"https://api.finance.naver.com/siseJson.naver?symbol=381180&requestType=1&startTime=20100101&endTime=20261130&timeframe=day","sha256":"0bbcb53a32a46be3f925d70566b596e5a986f1d6f3aac618adf275f2af0595b7"}}}</script><script id="retirementEngine">(function(root){
+'use strict';
+const DAY=86400000,YEAR=365.2425,EPS=1e-7;
+const defaults={start:'2006-11-30',end:'2026-11-30',initial:170000000,bonus:2000000,base:0,growth:0,
+ monthlyGross:9500000,annualEligibleBonus:0,serviceYears:17.83,wageGrowth:3,baseMode:'salary',baseGrowth:null,bonusGrowth:null,
+ bonusTiming:'cycle12',bonusMonth:2,baseTiming:'monthly',cashRate:3,budgetMode:'fixed',monthly:1000000,flush:true,
+ alpha:40/70*100,semiconductor:30,minSafe:30,safeTdf:100,tdfStock:80,policy:'cashFirst',frequency:1,funding:'monthly',extraFee:0,
+ commission:0,slippage:0,fxMode:'actual',equityData:'domestic'};
+function dateMs(d){return Date.parse(d+'T00:00:00Z');}
+function years(a,b){return (dateMs(b)-dateMs(a))/DAY/YEAR;}
+function sum(a){return a.reduce((s,x)=>s+x,0);}
+function dot(a,b){return sum(a.map((x,i)=>x*b[i]));}
+function assert(ok,message){if(!ok)throw Error(message);}
+function validateData(d){
+ assert(d&&Array.isArray(d.dates)&&d.dates.length>1,'데이터 기간이 부족합니다.');
+ for(let i=0;i<d.dates.length;i++){
+  assert(Number.isFinite(dateMs(d.dates[i])),'잘못된 날짜가 있습니다.');
+  if(i){assert(d.dates[i]>d.dates[i-1],'날짜 중복 또는 정렬 오류입니다.');
+   const p=new Date(dateMs(d.dates[i-1])),q=new Date(dateMs(d.dates[i]));
+   assert((q.getUTCFullYear()-p.getUTCFullYear())*12+q.getUTCMonth()-p.getUTCMonth()===1,'월별 데이터에 빈 구간이 있습니다.');}
+  for(const k of ['nasdaq','tech','world','bond','mix'])assert(Number.isFinite(d.price[k]?.[i])&&d.price[k][i]>0,'가격 데이터가 비어 있거나 양수가 아닙니다.');
+  assert(Number.isFinite(d.fx[i])&&d.fx[i]>0,'환율 데이터가 올바르지 않습니다.');
+ }
+}
+function config(input,data){
+ const c={...defaults,...input};
+ const bounds={initial:[1,1e13],bonus:[0,1e12],base:[0,1e12],growth:[-90,100],cashRate:[-20,100],monthly:[0,1e12],
+  alpha:[0,100],semiconductor:[0,100],minSafe:[30,100],safeTdf:[0,100],tdfStock:[0,80],extraFee:[0,20],commission:[0,100],slippage:[0,100],bonusMonth:[1,12],
+  monthlyGross:[0,1e11],annualEligibleBonus:[0,1e12],serviceYears:[.01,60],wageGrowth:[-90,100]};
+ for(const [k,[lo,hi]] of Object.entries(bounds)){c[k]=Number(c[k]);assert(Number.isFinite(c[k])&&c[k]>=lo&&c[k]<=hi,k+' 입력값 범위를 확인해 주세요.');}
+ for(const [k,choices] of Object.entries({budgetMode:['auto','smooth','fixed'],policy:['cashFirst','etfFixed'],funding:['monthly','lump'],
+   bonusTiming:['cycle12','cycle1','calendar'],baseTiming:['monthly','cycle12'],fxMode:['actual','fixed'],equityData:['domestic','proxy'],baseMode:['manual','salary']}))assert(choices.includes(c[k]),k+' 설정값이 올바르지 않습니다.');
+ for(const k of ['baseGrowth','bonusGrowth']){if(c[k]===null||c[k]==='')c[k]=null;else{c[k]=Number(c[k]);assert(Number.isFinite(c[k])&&c[k]>-100&&c[k]<=100,'증가율을 확인해 주세요.');}}
+ c.frequency=Number(c.frequency);assert([1,3,12,0].includes(c.frequency),'리밸런싱 주기를 확인해 주세요.');
+ assert(data.dates.includes(c.start)&&data.dates.includes(c.end)&&c.start<c.end,'시작일은 종료일보다 앞서야 합니다.');
+ if(c.semiconductor>0){
+  assert(data.semiconductor,'먼저 반도체 월별 가격표를 불러오세요.');
+  const start=data.dates.indexOf(c.start),end=data.dates.indexOf(c.end);
+  assert(data.semiconductor.prices.slice(start,end+1).every(x=>Number.isFinite(x)&&x>0),
+   '선택한 기간에 반도체 가격이 없습니다. 가격표가 있는 기간으로 맞춰 주세요.');
+ }
+ c.flush=c.budgetMode==='fixed'?Boolean(c.flush):true;
+ return c;
+}
+function localPrices(data,c,key){
+ if(c.equityData!=='domestic'||(key==='semiconductor'&&!data.semiconductor?.embedded))return null;
+ return data.localEtf?.[key]?.records;
+}
+function series(data,c){
+ const all=[];let tdf=10000;
+ for(let i=0;i<data.dates.length;i++){
+  if(i)tdf*=1+(c.tdfStock/100)*(data.price.world[i]/data.price.world[i-1]-1)+(1-c.tdfStock/100)*(data.price.bond[i]/data.price.bond[i-1]-1);
+  const fx=c.fxMode==='actual'?data.fx[i]/data.fx[0]:1;
+  const chip=data.semiconductor?.prices[i];
+  const chipPrice=c.semiconductor>0&&chip>0?chip*(data.semiconductor.source==='sox'&&c.fxMode==='actual'?data.fx[i]:1):1;
+  all.push([data.price.nasdaq[i]/data.price.nasdaq[0]*10000*fx,data.price.tech[i]/data.price.tech[0]*10000*fx,tdf*fx,data.price.mix[i]/data.price.mix[0]*10000*fx,chipPrice]);
+ }
+ const assets=[['nasdaq',0],['tech',1],['semiconductor',4]];
+ for(const [key,index] of assets){
+  const prices=localPrices(data,c,key);
+  if(!prices)continue;
+  let base=all[0][index], previous=base;
+  for(let i=1;i<all.length;i++){
+   const proxy=all[i][index];
+   const ratio=prices[i-1]&&prices[i]?prices[i][1]/prices[i-1][1]:proxy/previous;
+   base*=ratio;
+   previous=proxy;
+   all[i][index]=base;
+  }
+ }
+ const s=data.dates.indexOf(c.start),e=data.dates.indexOf(c.end);
+ return {dates:data.dates.slice(s,e+1),prices:all.slice(s,e+1)};
+}
+function contribution(c,n,date){
+ if(!n)return 0;
+ const year=Math.floor((n-1)/12),baseA=c.baseMode==='salary'?(c.monthlyGross||c.initial/c.serviceYears)+c.annualEligibleBonus/12:c.base;
+ const bonusScale=(1+(c.bonusGrowth??c.growth)/100)**year;
+ const baseScale=(1+(c.baseMode==='salary'?c.wageGrowth:(c.baseGrowth??c.growth))/100)**year;
+ const isBonus=c.bonusTiming==='cycle12'?n%12===0:c.bonusTiming==='cycle1'?(n-1)%12===0:new Date(dateMs(date)).getUTCMonth()+1===c.bonusMonth;
+ return (isBonus?c.bonus*bonusScale:0)+(c.baseTiming==='monthly'?baseA*baseScale/12:(n%12===0?baseA*baseScale:0));
+}
+function budget(c,dates,offset=0,customFlows=null){
+ let pv=c.initial,annuity=0,theory=0,prefix=Infinity;
+ const flows=[0];
+ for(let n=1;n<dates.length;n++){
+  const flow=customFlows?customFlows[n]:contribution(c,n+offset,dates[n]);
+  assert(Number.isFinite(flow)&&flow>=0,'추가 납입 일정이 올바르지 않습니다.');flows.push(flow);
+  const discount=(1+c.cashRate/100)**(-years(dates[0],dates[n]));
+  pv+=flow*discount;annuity+=discount;
+  if(n<dates.length-1)prefix=Math.min(prefix,pv/annuity);
+ }
+ theory=pv/annuity;
+ return {theory,smooth:Number.isFinite(prefix)?prefix:theory,flows};
+}
+function irr(flows){
+ const base=flows[0][0];const npv=r=>sum(flows.map(([date,value])=>value/(1+r)**years(base,date)));
+ let lo=-.999999,hi=1;const fLo=npv(lo);let fHi=npv(hi);
+ while(Math.sign(fLo)===Math.sign(fHi)&&hi<1e6){hi=hi*2+1;fHi=npv(hi);}
+ if(!Number.isFinite(fLo)||!Number.isFinite(fHi)||Math.sign(fLo)===Math.sign(fHi))return null;
+ for(let i=0;i<100;i++){const mid=(lo+hi)/2,f=npv(mid);if(Math.sign(f)===Math.sign(fLo))lo=mid;else hi=mid;}
+ return (lo+hi)/2;
+}
+function run(data,input={},detail=true,options={}){
+ const carry=options.carry||null;
+ if(carry){const gross=input.monthlyGross||input.initial/input.serviceYears;input={...input,monthlyGross:input.baseMode==='salary'?gross:input.monthlyGross,initial:carry.cash+sum(carry.values),budgetMode:'fixed',monthly:carry.monthly};}
+ const c=config(input,data),s=series(data,c),dates=s.dates,prices=s.prices,N=dates.length-1,b=budget(c,dates,carry?.offset||0,options.flows||null);
+ const monthly=c.budgetMode==='fixed'?c.monthly:c.budgetMode==='smooth'?b.smooth:b.theory;
+ const names=['nasdaq','tech','tdf','mix','semiconductor'],chip=c.semiconductor/100,a=c.alpha/100,safeMin=c.minSafe/100,w=c.safeTdf/100,friction=(c.commission+c.slippage)/10000;
+ let cash=carry?carry.cash:c.initial,units=carry?carry.values.map((v,j)=>v/prices[0][j]):names.map(()=>0),basis=carry?[...carry.values]:names.map(()=>0),nav=1,prev=c.initial,interest=0,external=c.initial,txCost=0,annualCost=0;
+ const initialReserve=cash,initialUnits=[...units];
+ let realized=0,grossBuy=0,grossSell=0,firstSafe=null,minSafe=1,peak=1,mdd=0,internal=0,shortfalls=0,buys=0,sells=0;
+ let cashResidual=0,unitResidual=0,ledger=[],marks=[],flows=[[dates[0],-c.initial]];
+ const events=[];
+ function fullTargets(I,C){const R=c.policy==='cashFirst'?Math.min(I,(1-safeMin)*(C+I)):(1-safeMin)*I;const S=Math.max(0,I-R);return [R*(1-chip)*a,R*(1-chip)*(1-a),S*w,S*(1-w),R*chip];}
+ function trade(n,spent,force){
+  const p=prices[n],old=units.map((u,j)=>u*p[j]),oldI=sum(old),avail=oldI+spent;
+  const cap=(1-safeMin)*(cash+avail);
+  const periodic=c.frequency>0&&(n+(carry?.offset||0))%c.frequency===0;
+  const needsCap=old[0]+old[1]+old[4]>cap+1e-6;
+  function target(I){
+   if(force||periodic||needsCap)return fullTargets(I,cash);
+   const extra=I-oldI;
+   if(extra< -EPS)return fullTargets(I,cash);
+   const desiredSafe=c.policy==='cashFirst'?Math.max(0,safeMin*(cash+I)-cash):safeMin*I;
+   const buySafe=Math.max(0,Math.min(extra,desiredSafe-old[2]-old[3]));
+   const buyRisk=extra-buySafe;
+   const out=[old[0]+buyRisk*(1-chip)*a,old[1]+buyRisk*(1-chip)*(1-a),old[2]+buySafe*w,old[3]+buySafe*(1-w),old[4]+buyRisk*chip];
+   if(out[0]+out[1]+out[4]>(1-safeMin)*(cash+I)+1e-6)return fullTargets(I,cash);
+   return out;
+  }
+  let I=avail,fee=0,targets=target(I);
+  if(friction&&avail>0){
+   let lo=0,hi=avail;
+   for(let it=0;it<65;it++){const mid=(lo+hi)/2,t=target(mid);const f=mid+friction*sum(t.map((x,j)=>Math.abs(x-old[j])))-avail;if(f>0)hi=mid;else lo=mid;}
+   I=(lo+hi)/2;targets=target(I);fee=friction*sum(targets.map((x,j)=>Math.abs(x-old[j])));
+  }
+  const turnover=sum(targets.map((x,j)=>Math.abs(x-old[j])));
+  const deltas=targets.map((x,j)=>x-old[j]);
+  // Treat a month-end rebalance as a self-financed batch: sales precede purchases.
+  for(const j of names.map((_,index)=>index).sort((x,y)=>deltas[x]-deltas[y])){
+   const v=deltas[j],q=v/p[j],feeJ=turnover>EPS?fee*Math.abs(v)/turnover:0;
+   if(v>EPS){basis[j]+=v+feeJ;grossBuy+=v;buys++;}
+   else if(v< -EPS){const soldBasis=units[j]>0?(-q/units[j])*basis[j]:0;basis[j]-=soldBasis;realized+=-v-feeJ-soldBasis;grossSell-=v;sells++;}
+   units[j]=targets[j]/p[j];
+   if(detail&&Math.abs(v)>EPS)ledger.push({date:dates[n],action:n===0?'초기투자':'매수·비중조정',asset:names[j],units:q,price:p[j],amount:v,fee:feeJ});
+  }
+  const residual=spent-sum(deltas)-fee;cashResidual=Math.max(cashResidual,Math.abs(residual));
+  assert(Math.abs(residual)<.05,'거래 자금 검산에 실패했습니다.');
+  txCost+=fee;return fee;
+ }
+ for(let n=0;n<=N;n++){
+  const p=prices[n],dt=n?years(dates[n-1],dates[n]):0;
+  const earned=cash*((1+c.cashRate/100)**dt-1);cash+=earned;interest+=earned;
+  let annualThis=0;
+  if(c.extraFee&&n){
+   const factor=Math.exp(-c.extraFee/100*dt);
+   for(let j=0;j<names.length;j++){
+    const removed=units[j]*(1-factor),costBasis=basis[j]*(1-factor);annualThis+=removed*p[j];units[j]*=factor;basis[j]-=costBasis;realized-=costBasis;
+    if(detail&&removed>EPS)ledger.push({date:dates[n],action:'추가보수차감',asset:names[j],units:-removed,price:p[j],amount:0,fee:removed*p[j]});
+   }
+   annualCost+=annualThis;
+  }
+  const beforeFlow=cash+dot(units,p);nav*=beforeFlow/prev;
+  const added=b.flows[n];if(added){cash+=added;external+=added;flows.push([dates[n],-added]);}
+  let spent=0,fee=0;
+  if(n===0&&carry?.reallocate)fee=trade(n,0,true);
+  if(n===0&&c.funding==='lump'&&!carry){spent=cash;cash=0;internal+=spent;fee=trade(n,spent,true);}
+  if(n>0){
+   spent=c.funding==='lump'?cash:n===N&&c.flush?cash:Math.min(monthly,cash);
+   if(c.funding==='monthly'&&n!==N&&spent<monthly-.01)shortfalls++;
+   cash-=spent;if(Math.abs(cash)<1e-6)cash=0;internal+=spent;
+   fee=trade(n,spent,false);
+  }
+  const value=cash+dot(units,p),afterFlow=beforeFlow+added;
+  if(afterFlow>0)nav*=value/afterFlow;
+  const semiconductor=units[4]*p[4],risk=units[0]*p[0]+units[1]*p[1]+semiconductor,safeTdf=units[2]*p[2],safeMix=units[3]*p[3],ratio=(cash+safeTdf+safeMix)/value;
+  if(!firstSafe&&safeTdf+safeMix>.01)firstSafe=dates[n];
+  minSafe=Math.min(minSafe,ratio);peak=Math.max(peak,nav);mdd=Math.min(mdd,nav/peak-1);
+  assert(cash>=-1e-5&&units.every(x=>x>=-1e-8),'차입 또는 음수 보유가 발생했습니다.');
+  assert(ratio>=safeMin-1e-8,'월말 안전자산 비중 검산에 실패했습니다.');
+  const grossExposure=(risk+safeTdf*c.tdfStock/100+safeMix*.5)/value;
+  marks.push({date:dates[n],month:n,value,cash,risk,semiconductor,tdf:safeTdf,mix:safeMix,safeRatio:ratio,stockExposure:grossExposure,
+    external,interest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
+  events.push({date:dates[n],month:n,contribution:added,spent,cash,value});prev=value;
+ }
+ const last=marks.at(-1),netFunding=initialReserve+sum(b.flows)+interest-internal-last.cash;
+ assert(Math.abs(netFunding)<.05,'대기자금 합계 검산에 실패했습니다.');
+ const unrealized=dot(units,prices.at(-1))-sum(basis),profit=last.value-external;
+ assert(Math.abs(realized+unrealized+interest-profit)<.5,'손익 합계 검산에 실패했습니다.');
+ if(detail){
+  for(let j=0;j<names.length;j++){const total=initialUnits[j]+sum(ledger.filter(x=>x.asset===names[j]).map(x=>x.units));unitResidual=Math.max(unitResidual,Math.abs(total-units[j]));}
+  assert(unitResidual<1e-5,'보유 단위 합계 검산에 실패했습니다.');
+ }
+ const moneyRate=options.skipIrr?null:irr([...flows,[dates.at(-1),last.value]]),duration=years(dates[0],dates.at(-1));
+ return {config:c,monthly,theoretical:b.theory,smooth:b.smooth,months:N,final:last.value,finalCash:last.cash,external,profit,
+  xirr:moneyRate,twr:nav**(1/duration)-1,mdd,interest,internal,txCost,annualCost,grossBuy,grossSell,buys,sells,realized,unrealized,
+  firstSafe,minSafe,shortfalls,endUnits:units,endValues:units.map((u,j)=>u*prices.at(-1)[j]),marks,ledger:detail?ledger:[],events,flowsApplied:b.flows,
+  audit:{cashResidual:Math.abs(netFunding),tradeResidual:cashResidual,unitResidual,safeRatio:minSafe}};
+}
+function compare(data,c){
+ const specs=[['현재 설정',c],['현금 우선 → TDF',{...c,policy:'cashFirst',safeTdf:100,funding:'monthly'}],
+  ['현금 우선 → 나스닥·국채혼합',{...c,policy:'cashFirst',safeTdf:0,funding:'monthly'}],
+  ['처음부터 ETF 안전자산 배분',{...c,policy:'etfFixed',funding:'monthly'}],['초기 일시투자',{...c,funding:'lump'}]];
+ return specs.map(([name,cfg])=>({name,...run(data,cfg,false)}));
+}
+function grid(data,c,step=5){const rows=[];for(let alpha=0;alpha<=100;alpha+=step){const r=run(data,{...c,alpha},false);rows.push({alpha,final:r.final,xirr:r.xirr,mdd:r.mdd});}return rows;}
+function rolling(data,c,windowYears=10){
+ const begin=data.dates.indexOf(c.start),end=data.dates.indexOf(c.end),months=windowYears*12,rows=[];
+ for(let s=begin;s+months<=end;s+=12){const r=run(data,{...c,start:data.dates[s],end:data.dates[s+months]},false);rows.push({start:data.dates[s],end:data.dates[s+months],final:r.final,xirr:r.xirr,mdd:r.mdd,monthly:r.monthly});}
+ return rows;
+}
+async function optimize(data,input,search={},onProgress=()=>{},isCancelled=()=>false){
+ const c=config(input,data),riskStep=Number(search.riskStep||10),safeStep=Number(search.safeStep||25);
+ assert([5,10,20,25,50].includes(riskStep)&&[5,10,20,25,50,100].includes(safeStep),'탐색 간격을 확인해 주세요.');
+ const freqs=search.frequency?[1,3,12]:[c.frequency],combos=[];
+ for(let alpha=0;alpha<=100;alpha+=riskStep)for(let safeTdf=0;safeTdf<=100;safeTdf+=safeStep)for(const frequency of freqs)combos.push({alpha,safeTdf,frequency});
+ assert(combos.length<=1500,'탐색 조합이 너무 많습니다. 간격을 넓혀 주세요.');
+ const main=run(data,c,false),n=main.months;
+ assert(n>=4,'기간 분리 검증은 최소 4개월 이상의 구간을 선택해 주세요.');
+ assert(['final','limited'].includes(search.objective||'final'),'탐색 목표를 확인해 주세요.');
+ const split=Math.max(1,Math.min(n-1,Math.floor(n*Number(search.trainPercent||70)/100)));
+ const splitDate=main.marks[split].date;
+ const trainCfg={...c,end:splitDate,budgetMode:'fixed',monthly:main.monthly,flush:false};
+ const common=run(data,trainCfg,false),rows=[];let trainBest=null;
+ const bound=Number(search.maxMdd??25);assert(Number.isFinite(bound)&&bound>=0&&bound<=100,'허용 낙폭은 0~100%로 입력해 주세요.');
+ const eligible=r=>search.objective!=='limited'||r.mdd>=-bound/100-1e-12;
+ for(let i=0;i<combos.length;i++){
+  if(isCancelled())throw Error('탐색을 중단했습니다.');
+  const params=combos[i],full=run(data,{...c,...params},false),train=run(data,{...trainCfg,...params},false);
+  if(eligible(full))rows.push({...params,final:full.final,xirr:full.xirr,mdd:full.mdd,txCost:full.txCost});
+  if(eligible(train)&&(!trainBest||train.final>trainBest.final))trainBest={...params,final:train.final,xirr:train.xirr,mdd:train.mdd};
+  if(i%8===0){onProgress(i+1,combos.length);await new Promise(r=>setTimeout(r,0));}
+ }
+ rows.sort((a,b)=>b.final-a.final);
+ let validation=null;
+ if(trainBest){
+  const carry={cash:common.finalCash,values:common.endValues,monthly:main.monthly,offset:split};
+  const testCfg={...c,start:splitDate,budgetMode:'fixed',monthly:main.monthly};
+  const changed=trainBest.alpha!==c.alpha||trainBest.safeTdf!==c.safeTdf||trainBest.frequency!==c.frequency;
+  const chosen=run(data,{...testCfg,alpha:trainBest.alpha,safeTdf:trainBest.safeTdf,frequency:trainBest.frequency},false,{carry:{...carry,reallocate:changed}});
+  const baseline=run(data,testCfg,false,{carry:{...carry,reallocate:false}});
+  validation={splitDate,trainMonths:split,testMonths:n-split,trainBest,chosen:{final:chosen.final,xirr:chosen.xirr,mdd:chosen.mdd},
+   baseline:{final:baseline.final,xirr:baseline.xirr,mdd:baseline.mdd},commonStartValue:common.final,commonStartCash:common.finalCash};
+ }
+ onProgress(combos.length,combos.length);
+ return {config:c,search:{...search},tested:combos.length,feasible:rows.length,best:rows[0]||null,top:rows.slice(0,20),validation};
+}
+function plans(data,input,assumptions={},runOptions={}){
+ const c=config(input,data),s=series(data,c),dates=s.dates,N=dates.length-1;
+ const p={tenure:c.serviceYears,monthlyGross:c.monthlyGross,eligibleBonus:c.annualEligibleBonus,salaryGrowth:c.wageGrowth,bonusGrowth:c.bonusGrowth??c.growth,dbMode:'calibrated',dbMonthly:9886209,
+  dcMode:'salary',dcAnnual:9886209,dcTiming:'cycle12',outsideBonus:'cash',dcSpeed:'same',dcGrowthMode:'flat',...assumptions};
+ for(const k of ['tenure','monthlyGross','eligibleBonus','salaryGrowth','bonusGrowth','dbMonthly','dcAnnual']){p[k]=Number(p[k]);assert(Number.isFinite(p[k]),'제도 비교 입력값을 확인해 주세요.');}
+ assert(p.tenure>0&&p.tenure<=60&&p.monthlyGross>=0&&p.eligibleBonus>=0&&p.dbMonthly>=0&&p.dcAnnual>=0&&p.salaryGrowth>-100&&p.bonusGrowth>-100,'급여·근속·증가율 입력값을 확인해 주세요.');
+ assert(['wage','flat'].includes(p.dcGrowthMode),'기본 DC 부담금 증가율 설정을 확인해 주세요.');
+ const dcGrowth=p.dcGrowthMode==='flat'?0:p.salaryGrowth;
+ const gross=p.monthlyGross>0?p.monthlyGross:c.initial/p.tenure;
+ const dbA=p.dbMode==='calibrated'?c.initial/p.tenure:p.dbMode==='salary'?gross+p.eligibleBonus/12:p.dbMonthly;
+ const dcA=p.dcMode==='salary'?gross+p.eligibleBonus/12:p.dcAnnual;
+ const bonusFlows=[0],basicFlows=[0];
+ for(let n=1;n<=N;n++){
+  const y=Math.floor((n-1)/12),date=dates[n];
+  const bonusDue=c.bonusTiming==='cycle12'?n%12===0:c.bonusTiming==='cycle1'?(n-1)%12===0:new Date(dateMs(date)).getUTCMonth()+1===c.bonusMonth;
+  bonusFlows.push(bonusDue?c.bonus*(1+p.bonusGrowth/100)**y:0);
+  basicFlows.push(dcA*(1+dcGrowth/100)**y*(p.dcTiming==='monthly'?1/12:n%12===0?1:0));
+ }
+ const dcCfg={...c,baseMode:'manual',base:dcA,baseTiming:p.dcTiming,
+  baseGrowth:dcGrowth,bonusGrowth:p.bonusGrowth,
+  budgetMode:p.dcSpeed==='auto'?(c.budgetMode==='smooth'?'smooth':'auto'):'fixed'};
+ if(dcCfg.budgetMode==='fixed')dcCfg.monthly=c.budgetMode==='fixed'?c.monthly:run(data,c,false,runOptions).monthly;
+ const full=run(data,dcCfg,false,runOptions);
+ const mixed=run(data,{...dcCfg,initial:c.initial*.01,base:dcA*.01},false,runOptions);
+ let outside=0;const marks=[];
+ for(let n=0;n<=N;n++){
+  const dt=n?years(dates[n-1],dates[n]):0;
+  outside=outside*(1+c.cashRate/100)**dt+(p.outsideBonus==='cash'?bonusFlows[n]:0);
+  const t=n/12,db=dbA*(1+p.salaryGrowth/100)**t*(p.tenure+t);
+  marks.push({date:dates[n],month:n,dbPension:db,dbOutsideBonus:outside,dbTotal:db+outside,
+    dc:full.marks[n].value,mixedDb:.99*db,mixedDc:mixed.marks[n].value,mixedTotal:.99*db+mixed.marks[n].value});
+ }
+ const last=marks.at(-1);
+ return {assumptions:p,dcGrowth,monthlyGrossUsed:gross,salaryEstimated:p.monthlyGross<=0,dbMonthlyUsed:dbA,dcAnnualUsed:dcA,
+  dbInitialImplied:dbA*p.tenure,enteredCurrentPension:c.initial,bonusFlows,basicFlows,marks,
+  rows:[{name:'DB 유지',db:last.dbPension,dc:0,outside:last.dbOutsideBonus,total:last.dbTotal,monthly:0,xirr:null},
+   {name:'DC 전환 + 성과금',db:0,dc:last.dc,outside:0,total:last.dc,monthly:full.monthly,xirr:full.xirr},
+   {name:'DB 99% / DC 1% 혼합',db:last.mixedDb,dc:last.mixedDc,outside:0,total:last.mixedTotal,monthly:mixed.monthly,xirr:mixed.xirr}],
+  dcResult:full,mixedResult:mixed};
+}
+const API={defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.RetirementEngine=API;
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(function(){
+'use strict';
+const E=window.RetirementEngine,DATA=JSON.parse(document.getElementById('marketData').textContent),$=id=>document.getElementById(id);
+E.validateData(DATA);
+let current=null,comparison=[],gridRows=[],rollingRows=[],page=0,dirty=false,planResult=null,optimization=null,optCancelled=false;
+const colors=['#175ed4','#2b957d','#c48b35','#8b74be','#788aa0'];
+const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+const won=v=>number.format(v)+'원';
+const decimal=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
+function preciseMonthly(value){
+ const wonValue=Math.round(value);
+ return wonValue%10000===0?compact(wonValue):won(wonValue);
+}
+function compact(value){
+ const absolute=Math.abs(value);
+ if(absolute<1e4)return won(value);
+ const sign=value<0?'−':'';
+ if(absolute<1e6)return sign+decimal.format(absolute/1e4)+'만원';
+ const tenThousands=Math.round(absolute/1e4);
+ const hundredMillions=Math.floor(tenThousands/10000), remainder=tenThousands%10000;
+ if(!hundredMillions)return sign+number.format(tenThousands)+'만원';
+ return sign+number.format(hundredMillions)+(remainder?'억 '+number.format(remainder)+'만원':'억원');
+}
+function updateAmountPreviews(){
+ for(const id of ['planInitial','planSalary','planBonus']){
+  const value=$(id).value;
+  $(id+'Readable').textContent=value===''?'':compact(Number(value));
+ }
+}
+const percent=v=>v===null||!Number.isFinite(v)?'—':(v*100).toFixed(2)+'%';
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'');}
+const weightInputs=['weightQqq','weightXlk','weightSox'];
+const otherSettings=Object.keys(E.defaults).filter(key=>key!=='alpha'&&key!=='semiconductor');
+function read(overrides={}){
+ const fields=weightInputs.map(id=>$(id));
+ const [qqq,xlk,sox]=fields.map(field=>field.valueAsNumber);
+ if(fields.some(field=>!Number.isFinite(field.valueAsNumber)||!field.validity.valid)||
+    Math.abs(qqq+xlk+sox-100)>1e-8)
+  throw Error('QQQ·XLK·SOX 비율을 각각 0~100%로 입력하고 합계를 100%로 맞춰 주세요.');
+ const c={};
+ for(const key of otherSettings){const field=$(key);c[key]=field.type==='checkbox'?field.checked:field.value;}
+ // Keep the earlier settings format: alpha divides the equity left after SOX.
+ c.alpha=qqq+xlk>0?100*(qqq/(qqq+xlk)):E.defaults.alpha;
+ c.semiconductor=sox;
+ return E.config({...c,...overrides},DATA);
+}
+function set(c){
+ for(const key of otherSettings){const field=$(key);if(field.type==='checkbox')field.checked=Boolean(c[key]);else field.value=c[key];}
+ const qqq=(100-c.semiconductor)*c.alpha/100;
+ const xlk=100-c.semiconductor-qqq;
+ for(const [index,value] of [qqq,xlk,c.semiconductor].entries())$(weightInputs[index]).value=Number(value.toFixed(10));
+ labels();
+}
+function stockWeights(alpha,chip){
+ const qqq=(100-chip)*alpha/100;
+ return {qqqPercent:qqq,xlkPercent:100-chip-qqq,semiconductorPercent:chip};
+}
+function stockMix(alpha,chip){
+ const {qqqPercent:nasdaq,xlkPercent:tech}=stockWeights(alpha,chip);
+ const ticker=DATA.semiconductor?.source==='tiger'?'TIGER 381180':'반도체';
+ return `QQQ ${decimal.format(nasdaq)}% · XLK ${decimal.format(tech)}% · ${ticker} ${decimal.format(chip)}%`;
+}
+function labels(){
+ updateAmountPreviews();
+ $('safeTdfValue').textContent=$('safeTdf').value+'%';
+ const weights=weightInputs.map(id=>$(id));
+ const total=weights.reduce((sum,field)=>sum+(Number(field.value)||0),0);
+ const ready=weights.every(field=>field.value!==''&&field.validity.valid)&&Math.abs(total-100)<=1e-8;
+ $('weightTotal').textContent=ready?'합계 100%':`합계 ${decimal.format(total)}% · 각 비율을 입력하고 합계를 100%로 맞춰 주세요.`;
+ $('weightTotal').classList.toggle('weight-warning',!ready);
+ const actualTiger=DATA.semiconductor?.source==='tiger';
+ $('chipWeightLabel').textContent=actualTiger?'TIGER 381180':'SOX';
+ $('chipProductLabel').textContent=actualTiger?'불러온 TIGER 가격':'TIGER 미국필라델피아반도체나스닥 대용 (381180)';
+ $('bonusMonth').disabled=$('bonusTiming').value!=='calendar';
+ $('monthly').disabled=$('budgetMode').value!=='fixed'||$('funding').value==='lump';
+ $('monthly').closest('.field').hidden=$('monthly').disabled;
+ const monthly=Number($('monthly').value);
+ const chunks=[[1e8,'억'],[1e6,'백만'],[1e5,'십만'],[1e4,'만']];
+ let remaining=Math.round(monthly);
+ const amount=[];
+ for(const [unit,label] of chunks){
+  const count=Math.floor(remaining/unit);
+  if(count>0){amount.push(number.format(count)+label);remaining-=count*unit;}
+ }
+ if(remaining>0||!amount.length)amount.push(number.format(remaining));
+ $('monthlyReadable').textContent=$('monthly').value===''?'':amount.join(' ')+' 원';
+ $('budgetMode').disabled=$('funding').value==='lump';
+ $('flush').disabled=$('budgetMode').value!=='fixed'||$('funding').value==='lump';
+ if($('budgetMode').value!=='fixed')$('flush').checked=true;
+ const salaryMode=$('baseMode').value==='salary';$('base').disabled=salaryMode;
+ if(salaryMode){const gross=Number($('monthlyGross').value)||Number($('initial').value)/Number($('serviceYears').value);$('base').value=Math.round(gross+Number($('annualEligibleBonus').value)/12);}
+ $('contributionHint').textContent=salaryMode?'입력 급여로 연간 DC 기본부담금을 근사합니다. 실제 산정대상 임금총액과 다를 수 있어 확인된 연액이 있으면 직접 입력하세요.':Number($('base').value)===0?'투자 실험의 기본 DC 부담금은 0원입니다. 급여 기준 산정을 선택하면 성과금 외 기본부담금도 반영됩니다.':'확인된 DC 연부담금과 성과금을 별도 현금흐름으로 반영합니다.';
+ $('planDbMonthly').disabled=$('planDbMode').value!=='manual';$('planDcAnnual').disabled=$('planDcMode').value!=='manual';
+}
+function markDirty(){invalidateFuture();dirty=true;$('planPending').hidden=false;optCancelled=true;labels();status('설정을 바꾸셨습니다. 다시 계산을 눌러 적용해 주세요.');$('runSummary').classList.add('pending');}
+function run(){
+ invalidateFuture();
+ try{
+  status('계산 중입니다…');const cfg=read();current=E.run(DATA,cfg);dirty=false;page=0;comparison=[];gridRows=[];rollingRows=[];
+  render();syncPlanInputs();calculatePlans();$('planPending').hidden=true;$('runSummary').classList.remove('pending');status('완료 · 현금·거래·보유단위·손익·안전자산 비중 계산 확인 완료');
+  $('compareBody').innerHTML='<tr><td colspan="5" class="empty">변경한 조건으로 비교 실행을 눌러 주세요.</td></tr>';
+  $('gridBody').innerHTML='';$('rollingBody').innerHTML='';$('compareLegend').innerHTML='';$('rollingSummary').textContent='';
+  $('gridSummary').textContent='기간을 나누어 확인하면 우세한 비중이 달라질 수 있습니다.';
+  optimization=null;$('optBody').innerHTML='';$('validationBody').innerHTML='';$('validationSummary').textContent='';$('optApply').disabled=true;
+  $('optSummary').textContent='선택한 조건으로 다시 탐색해 주세요.';$('planSensitivityBody').innerHTML='';
+  drawAll();return true;
+ }catch(error){status(error.message,true);return false;}
+}
+function ensure(){return (!current||dirty)?run():true;}
+function card(label,value,sub,extra=''){return `<div class="card metric ${extra}"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;}
+function equitySourceSummary(r){
+ const {config:c,months}=r;
+ const start=DATA.dates.indexOf(c.start),end=DATA.dates.indexOf(c.end);
+ const {qqqPercent,xlkPercent,semiconductorPercent}=stockWeights(c.alpha,c.semiconductor);
+ const assets=[['nasdaq','QQQ',qqqPercent],['tech','XLK',xlkPercent],['semiconductor','SOX',semiconductorPercent]];
+ const details=assets.filter(([, ,weight])=>weight>0).map(([key,proxy])=>{
+  if(key==='semiconductor'&&!DATA.semiconductor.embedded){
+   return DATA.semiconductor.source==='tiger'?'반도체: 가져온 TIGER 파일':'반도체: 가져온 SOX 파일';
+  }
+  const records=E.localPrices(DATA,c,key);
+  const first=records?records.findIndex((row,index)=>index>start&&index<=end&&row&&records[index-1]):-1;
+  if(first<0)return proxy+' 전 기간';
+  const domestic=DATA.localEtf[key].name;
+  return first===start+1?domestic+' 전 기간':`${proxy} ${first-start-1}개월 → ${domestic} ${months-(first-start-1)}개월 (첫 적용 ${DATA.dates[first].slice(0,7)})`;
+ });
+ return '사용한 주식 가격 · '+details.join(' / ')+(c.equityData==='domestic'?' · 국내 ETF 원화 종가에는 환율을 다시 곱하지 않습니다. 환율 고정은 해외 대용 자료에만 적용됩니다.':'');
+}
+function durationLabel(months){
+ const years=Math.floor(months/12), remainder=months%12;
+ return [years?years+'년':'',remainder?remainder+'개월':''].filter(Boolean).join(' ');
+}
+function render(){
+ const r=current,c=r.config,last=r.marks.at(-1);
+ $('backtestPeriod').textContent=`투자 기간 ${durationLabel(r.months)} · ${c.start} ~ ${c.end}`;
+ $('metrics').innerHTML=card('마지막에 계좌에 남은 돈',compact(r.final),'계좌에 넣은 원금 '+compact(r.external),'big')+
+  card('1년 기준 수익률 (XIRR)',percent(r.xirr),'돈을 넣은 날짜까지 반영')+
+  card('가장 크게 떨어진 폭',percent(r.mdd),'추가 입금의 영향을 빼고 월말마다 비교')+
+  card(c.funding==='lump'?'초기 투자액':'매달 사기로 한 금액',compact(c.funding==='lump'?c.initial:r.monthly),c.funding==='lump'?'추가 적립금도 즉시 투자':'부족한 달은 가용 현금 이내 매수','buy-metric');
+ $('secondaryMetrics').innerHTML=card('마지막에 남은 현금',compact(r.finalCash),'대기자금 누적 이자 '+compact(r.interest))+
+  card('월말에 가장 낮았던 안전자산 비율',percent(r.minSafe),'대기자금 + 안전자산 ETF');
+ const safeMix = c.safeTdf===100 ? 'TDF 모형' :
+  c.safeTdf===0 ? '나스닥100·미국 초단기 국채 혼합' :
+  `TDF 모형 ${c.safeTdf}% · 나스닥100·미국 초단기 국채 혼합 ${100-c.safeTdf}%`;
+ const semiconductorName=DATA.semiconductor?.source==='tiger'?'TIGER 381180':'SOX';
+ $('resultChipLabel').textContent=semiconductorName;
+ $('allocationChipLabel').textContent=semiconductorName;
+ $('allocationChipLegend').hidden=c.semiconductor===0;
+ const [qqqValue,xlkValue,,,chipValue]=r.endValues;
+ $('resultEquitySources').textContent=equitySourceSummary(r);
+ $('resultEndWeights').textContent=`종료 시 계좌 전체에서 차지한 비율 · QQQ ${percent(qqqValue/r.final)} · XLK ${percent(xlkValue/r.final)} · ${semiconductorName} ${percent(chipValue/r.final)}`;
+ $('resultAssetMix').textContent=`일반 주식 배분은 ${stockMix(c.alpha,c.semiconductor)}입니다. 안전자산 ETF 배분은 ${safeMix}입니다. 종료 시 계좌 전체의 주식 비중은 ${percent(last.stockExposure)}입니다.`;
+ const schedule=c.bonusTiming==='cycle12'?'매 12회차 입금':c.bonusTiming==='cycle1'?'첫 회차부터 12개월마다':`매년 ${c.bonusMonth}월 입금`;
+ const basic=c.baseMode==='salary'?(c.monthlyGross||c.initial/c.serviceYears)+c.annualEligibleBonus/12:c.base;
+ $('runSummary').textContent=`${c.start} → ${c.end} · ${r.months}회 · 성과금 ${compact(c.bonus)} / 연, ${schedule} · 기본 DC ${compact(basic)} / 연 · 대기 금리 ${c.cashRate}%`;
+ $('periodPill').textContent=(r.months/12).toFixed(r.months%12?1:0)+'년 · '+r.months+'회';
+ $('auditPill').textContent='계산 확인 완료';
+ $('firstSafePill').textContent=r.firstSafe?'안전자산 ETF 첫 편입 '+r.firstSafe:'안전자산 ETF 편입 없음';
+ $('exposureNote').textContent=`최종 기초자산 기준 주식 비중은 모형상 ${percent(last.stockExposure)}입니다. 분류상 안전자산 비중과 실제 주식·채권 비중은 다릅니다. ${r.shortfalls?`중간 ${r.shortfalls}개 월은 계획액보다 현금이 적어 매수액을 줄였습니다.`:''}`;
+ const yearly=r.marks.filter(x=>x.month>0&&(x.month%12===0||x.month===r.months));
+ $('yearlyBody').innerHTML=yearly.map(x=>`<tr><td>${(x.month/12).toFixed(x.month%12?1:0)}년 · ${x.date}</td><td><b>${compact(x.value)}</b></td><td>${compact(x.cash)}</td><td>${compact(x.tdf+x.mix)}</td><td>${percent(x.safeRatio)}</td><td>${compact(x.external)}</td></tr>`).join('');
+ monthlyTable();
+ const reference={...E.defaults,alpha:70,semiconductor:0,equityData:'proxy',initial:176265688,monthlyGross:0,baseMode:'manual',base:0,budgetMode:'auto',monthly:c.monthly};
+ const matchesReference=Object.entries(reference).every(([key,value])=>c[key]===value);
+ $('baselineNote').textContent=matchesReference?`이론 월액 기준: JavaScript ${won(r.final)} / 독립 Python 기준 2,320,282,921원.`:'기본 월 매수액은 직접 입력 1백만 원입니다. 기존 독립 Python 기준인 23억 2,028만원은 이론 월액 모드의 결과입니다.';
+}
+function monthlyTable(){
+ if(!current)return;const rows=current.marks.slice(1),max=Math.ceil(rows.length/12);page=Math.max(0,Math.min(page,max-1));
+ $('monthlyBody').innerHTML=rows.slice(page*12,(page+1)*12).map(x=>{const prev=current.marks[x.month-1];return `<tr><td>${x.month}회 · ${x.date}</td><td>${compact(x.contribution)}</td><td>${compact(x.spent)}</td><td>${compact(x.interest-prev.interest)}</td><td>${compact(x.cash)}</td><td>${percent(x.safeRatio)}</td></tr>`;}).join('');
+ $('pageLabel').textContent=(page+1)+' / '+max;$('prevPage').disabled=page===0;$('nextPage').disabled=page===max-1;
+}
+function canvas(id){
+ const el=$(id),rect=el.getBoundingClientRect();if(rect.width<5||rect.height<5)return null;
+ const ratio=Math.min(window.devicePixelRatio||1,2);el.width=Math.round(rect.width*ratio);el.height=Math.round(rect.height*ratio);
+ const ctx=el.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);ctx.font='11px sans-serif';
+ return {ctx,w:rect.width,h:rect.height,el};
+}
+function lines(id,list,dates){
+ const cv=canvas(id);if(!cv)return;const {ctx,w,h}=cv,L=65,R=15,T=16,B=35,pw=w-L-R,ph=h-T-B;
+ if(!list.length){ctx.fillStyle='#7e8fa2';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
+ const max=Math.max(...list.flatMap(l=>l.values))*1.08||1;
+ const axis=max>=1e8?1e8:1e4,unit=max>=1e8?'억원':'만원';
+ ctx.textAlign='right';ctx.fillStyle='#75879c';
+ for(let k=0;k<=5;k++){const y=T+ph-k/5*ph;ctx.strokeStyle='#e7edf4';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText((max*k/5/axis).toFixed(1),L-9,y+4);}
+ ctx.textAlign='left';ctx.fillText(unit,5,12);
+ const x=i=>L+i/Math.max(1,dates.length-1)*pw;
+ const ticks=w<500?3:5;
+ for(let k=0;k<=ticks;k++){const i=Math.round((dates.length-1)*k/ticks);ctx.textAlign=k===0?'left':k===ticks?'right':'center';ctx.fillText(dates[i].slice(0,7),x(i),h-11);}
+ for(const l of list){ctx.strokeStyle=l.color;ctx.lineWidth=l.width||2;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const y=T+ph-v/max*ph;if(i)ctx.lineTo(x(i),y);else ctx.moveTo(x(i),y);});ctx.stroke();}
+ ctx.setLineDash([]);
+}
+function allocation(){
+ const cv=canvas('allocationChart');if(!cv||!current)return;const {ctx,w,h}=cv,L=48,R=15,T=10,B=28,pw=w-L-R,ph=h-T-B,rows=current.marks;
+ const x=i=>L+i/(rows.length-1)*pw,y=v=>T+ph-v*ph,series=[['cash','#b9ccdf'],['tdf','#58a68d'],['mix','#dfaa62'],['risk','#286bc4'],['semiconductor','#7848ab']];let lower=rows.map(()=>0);
+ for(const [key,color] of series){const upper=lower.map((v,i)=>v+(key==='risk'?rows[i].risk-rows[i].semiconductor:rows[i][key])/rows[i].value);ctx.fillStyle=color;ctx.beginPath();upper.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));for(let i=lower.length-1;i>=0;i--)ctx.lineTo(x(i),y(lower[i]));ctx.closePath();ctx.fill();lower=upper;}
+ ctx.strokeStyle='#33465a';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,y(current.config.minSafe/100));ctx.lineTo(w-R,y(current.config.minSafe/100));ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#72869a';ctx.textAlign='right';for(let k=0;k<=5;k++){ctx.fillText(k*20+'%',L-8,y(k/5)+4);}
+ for(let k=0;k<=4;k++){const i=Math.round((rows.length-1)*k/4);ctx.textAlign=k===0?'left':k===4?'right':'center';ctx.fillText(rows[i].date.slice(0,7),x(i),h-9);}
+}
+function drawAll(){
+ if(current){lines('equityChart',[{values:current.marks.map(x=>x.value),color:'#175ed4'},{values:current.marks.map(x=>x.external),color:'#9aa9bb',dash:[5,4],width:1.5}],current.marks.map(x=>x.date));allocation();}
+ if(comparison.length)lines('compareChart',comparison.map((r,i)=>({values:r.marks.map(x=>x.value),color:colors[i]})),comparison[0].marks.map(x=>x.date));
+ else lines('compareChart',[],DATA.dates);
+ if(planResult)lines('planChart',[{values:planResult.marks.map(x=>x.dbTotal),color:'#788aa0'},{values:planResult.marks.map(x=>x.dc),color:'#175ed4'},{values:planResult.marks.map(x=>x.mixedTotal),color:'#26967c'}],planResult.marks.map(x=>x.date));
+}
+function download(name,text,type='text/plain;charset=utf-8'){
+ const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csv(name,rows,keys){
+ if(!rows?.length){status('먼저 해당 비교를 실행해 주세요.',true);return;}
+ const cols=keys||Object.keys(rows[0]);const quote=x=>'"'+String(x===null||x===undefined?'':x).replace(/"/g,'""')+'"';
+ download(name,'\ufeff'+[cols,...rows.map(r=>cols.map(k=>r[k]))].map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function switchPanel(id){
+ document.querySelectorAll('.tab').forEach(el=>{const on=el.dataset.panel===id;el.classList.toggle('active',on);el.setAttribute('aria-pressed',String(on));});
+ document.querySelectorAll('.tab-panel').forEach(el=>el.hidden=el.id!==id);requestAnimationFrame(drawAll);
+}
+function job(button,fn){
+ if(!ensure())return;const el=$(button);el.disabled=true;status('비교를 계산하고 있습니다…');
+ setTimeout(async()=>{try{await fn();status('비교 완료 · 입력한 조건을 적용했습니다.');}catch(error){status(error.message,true);}finally{el.disabled=false;}},10);
+}
+function planAssumptions(){return {dbMode:$('planDbMode').value,dbMonthly:Number($('planDbMonthly').value),dcMode:$('planDcMode').value,dcAnnual:Number($('planDcAnnual').value),
+ dcTiming:$('planDcTiming').value,bonusGrowth:Number($('planBonusGrowth').value),outsideBonus:$('planOutside').value,dcSpeed:$('planDcSpeed').value,dcGrowthMode:$('planDcGrowthMode').value};}
+function syncPlanInputs(){
+ const c=current.config;
+ for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).value=key==='monthlyGross'&&c[key]===0?'':c[key];
+ updateAmountPreviews();
+}
+function renderMonthlyBreakdown(p,result,share){
+  const c=result.config;
+  let calculation;
+  if(c.funding==='lump'){
+   calculation='<p>일시투자 방식으로 가용 현금 전액을 투자합니다.</p>';
+  }else if(c.budgetMode==='fixed'){
+   const origin=current.config.budgetMode==='fixed'?'직접 입력한 공통 월액':'공통 투자 설정에서 산정한 월액';
+   calculation=`<p>${origin} = <strong>${won(result.monthly)}</strong></p>`;
+  }else{
+   const dates=result.marks.map(mark=>mark.date);
+   const empty=dates.map(()=>0);
+   const monthlyShare=flows=>E.budget({...c,initial:0},dates,0,flows).theory;
+   const initial=E.budget(c,dates,0,empty).theory;
+   const basicFlows=p.basicFlows.map(value=>value*share);
+   const firstAnnual=p.dcAnnualUsed*share;
+   const basic=monthlyShare(basicFlows);
+   const totalBasic=basicFlows.reduce((total,flow)=>total+flow,0);
+   const rate=p.dcGrowth;
+   const finalYear=Math.ceil(result.months/12);
+   const finalAnnual=firstAnnual*(1+rate/100)**(finalYear-1);
+   const timing=c.baseTiming==='monthly'?'매월 연액의 1/12 납입':'12개월마다 해당 연액 납입';
+   const bonus=monthlyShare(p.bonusFlows);
+   const cut=result.theoretical-result.monthly;
+   calculation=`<div class="basic-monthly-note">
+    <h4>기본 DC 부담금의 월 환산 근거</h4>
+    <p>첫해 연 부담금 ${won(firstAnnual)} ÷ 12 = <strong>월평균 ${won(firstAnnual/12)}</strong></p>
+    <p>전체 ${result.months}개월 월 환산 = <strong>${won(basic)}</strong></p>
+    <p class="hint">연 부담금은 ${p.assumptions.dcGrowthMode==='wage'?'임금상승률 반영':'첫해 부담금 유지'} (연 ${decimal.format(rate)}%) 설정에 따라 첫해 ${compact(firstAnnual)}에서 ${finalYear}년 차 ${compact(finalAnnual)} 수준으로 계산합니다. 기간 내 기본 부담금 입금 합계는 ${compact(totalBasic)}입니다.</p>
+    <p class="hint">${timing} · 대기금리 연 ${decimal.format(c.cashRate)}%. 전체 기간 월 환산에는 각 입금 시점과 대기금리를 반영합니다.</p>
+   </div>
+   <dl class="monthly-formula">
+    <dt>이전 퇴직금 ${compact(c.initial)}의 월 환산</dt><dd>${won(initial)}</dd>
+    <dt>기본 DC 부담금 · 전체 기간 월 환산</dt><dd>+ ${won(basic)}</dd>
+    <dt>성과금 DC 적립의 월 환산</dt><dd>+ ${won(bonus)}</dd>
+    ${cut>.005?`<dt>중간 현금 부족 방지 조정</dt><dd>− ${won(cut)}</dd>`:''}
+    <dt>매달 사기로 한 금액</dt><dd><strong>= ${won(result.monthly)}</strong></dd>
+   </dl>
+   <p class="hint">${result.months}개월 · 대기금리 연 ${c.cashRate}%. 각 입금 날짜를 반영해 월액으로 환산했습니다. 반올림으로 표시 합계에 차이가 날 수 있습니다.</p>`;
+  }
+  return calculation;
+}
+function calculatePlans(){
+ if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
+ $('planPeriod').textContent=`비교 기간 ${durationLabel(current.months)}`;
+ $('planEquitySources').textContent=equitySourceSummary(current);
+ $('planDates').textContent=`사용한 과거 시장 기록 ${current.config.start} ~ ${current.config.end}`;
+ const sharedMonthly=preciseMonthly(current.monthly);
+ $('planSameMonthlyOption').textContent=current.config.funding==='lump'
+  ?'두 계좌 모두 일시투자'
+  :`두 계좌 모두 월 ${sharedMonthly}`;
+ $('planMonthlyRule').textContent=current.config.funding==='lump'
+  ?'일시투자 설정입니다. 각 DC 계좌에서 가용 현금 전액을 투자합니다.'
+  :p.assumptions.dcSpeed==='same'
+   ?`DC와 혼합형 모두 월 ${sharedMonthly}씩 매수하도록 계산했습니다. 현금이 부족한 달에는 남은 현금만 매수합니다.`
+   :`자동 계산 결과 · DC 월 ${preciseMonthly(p.dcResult.monthly)} · 혼합형 월 ${preciseMonthly(p.mixedResult.monthly)}`;
+ const showAuto=current.config.funding!=='lump'&&p.assumptions.dcSpeed==='auto';
+ $('planAutoExplanation').hidden=!showAuto;
+ if(showAuto){
+  const smooth=p.dcResult.config.budgetMode==='smooth';
+  const timing=p.assumptions.dcTiming==='monthly'?'매달 기본 부담금의 1/12 입금':'12개월마다 기본 부담금 입금';
+  $('planAutoBasis').textContent=`${current.months}개월 동안 시작 퇴직금 + 기본 부담금 + 성과금을 씁니다. ${timing}과 남은 현금에 붙는 이자(연 ${decimal.format(current.config.cashRate)}%)를 반영합니다. ${smooth?'중간에 돈이 모자라지 않도록 월 금액을 낮추고 마지막 달에 남은 현금을 씁니다.':'마지막 달까지 현금을 쓰도록 월 금액을 계산합니다.'}`;
+  $('planAutoInputs').innerHTML=[['DC 전환',p.dcResult,1],['혼합형 DC',p.mixedResult,.01]].map(([name,result,share])=>
+   `<li><strong>${name}</strong> · 시작 퇴직금 ${compact(result.config.initial)} + 첫해 기본 부담금 ${compact(p.dcAnnualUsed*share)} + 첫해 성과금 ${compact(current.config.bonus)}</li>`).join('');
+ }
+ const source=p.assumptions.dcMode==='manual'?'직접 입력한 연 부담금':
+  p.salaryEstimated?`월급 미입력 · 예상퇴직금 ÷ 근속연수로 임시 월급 ${compact(p.monthlyGrossUsed)} 추정`:
+  `입력 세전 월급 ${compact(p.monthlyGrossUsed)} 기준 추정`;
+ const eligible=p.assumptions.dcMode==='salary'&&p.assumptions.eligibleBonus>0
+  ?` · 산정대상 연상여 ${compact(p.assumptions.eligibleBonus)} 반영`:'';
+ $('dcFundingSource').textContent=`기본 DC 부담금 산정 근거 · ${source}${eligible}`;
+ $('planDcGrowthApplied').textContent=p.assumptions.dcGrowthMode==='wage'
+  ?`이번 계산의 기본 DC 부담금 연 증가율에 임금상승률 ${decimal.format(p.dcGrowth)}%를 반영했습니다.`
+  :'기본 DC 부담금에 임금상승률을 반영하지 않았습니다. 매년 첫해 금액을 유지합니다 (연 0%).';
+ $('planTotals').innerHTML=p.rows.map((x,i)=>{
+  const buy=i===0?'월 매수 해당 없음':current.config.funding==='lump'?'일시투자 · 가용 현금 전액':`매달 사기로 한 금액 <strong>${compact(x.monthly)}</strong>`;
+  const base=p.dcAnnualUsed*(i===2?.01:1);
+  const funding=i===0?'':`<p class="plan-funding">첫해 기본 DC 부담금 <strong title="${won(base)}">${compact(base)}</strong><br>첫해 성과금 DC 적립 <strong>${compact(current.config.bonus)}</strong></p>`;
+  const breakdownId=i===1?'dcMonthlyDetails':'mixedMonthlyDetails';
+  const isOpen=$(breakdownId)?.open;
+  const breakdown=i===0?'':`<details class="disclosure monthly-breakdown" id="${breakdownId}"${isOpen?' open':''}>
+   <summary>매달 살 금액은 어떻게 나왔나요?</summary>
+   ${renderMonthlyBreakdown(p,i===1?p.dcResult:p.mixedResult,i===1?1:.01)}
+  </details>`;
+  return `<div class="plan-total"><span>${escape(x.name)}</span><b title="${won(x.total)}">${compact(x.total)}</b><p class="plan-buy">${buy}</p>${funding}${breakdown}</div>`;
+ }).join('');
+ $('planBody').innerHTML=p.rows.map(x=>`<tr><td><b>${escape(x.name)}</b></td><td>${compact(x.db)}</td><td>${compact(x.dc)}</td><td>${compact(x.outside)}</td><td><b>${compact(x.total)}</b></td><td>${x.monthly?compact(x.monthly):'—'}</td></tr>`).join('');
+ const impliedGap=Math.abs(p.dbInitialImplied-p.enteredCurrentPension)/p.enteredCurrentPension;
+ $('planSummary').textContent=`현재 퇴직금 ${compact(current.config.initial)} · ${p.salaryEstimated?'월급 미입력: 계산용 임시 근사 ': '입력 세전 월급 '}${compact(p.monthlyGrossUsed)} · DB 기준 월평균 ${compact(p.dbMonthlyUsed)} · 기본 DC 연액 ${compact(p.dcAnnualUsed)}.${impliedGap>.05?' DB 평균임금으로 환산한 현재 급여가 입력 퇴직금과 5% 넘게 다릅니다. 보정 기준을 확인해 주세요.':''}`;
+ drawAll();
+}
+let futureWorker=null;
+function finishFuture(){
+ futureWorker?.terminate();
+ futureWorker=null;
+ $('futureRun').disabled=false;
+ $('futureStop').hidden=true;
+ $('futureProgress').hidden=true;
+}
+function invalidateFuture(){
+ const running=Boolean(futureWorker);
+ finishFuture();
+ $('futureResults').hidden=true;
+ $('futureCalibration').hidden=true;
+ $('futureStatus').textContent=running?'설정이 바뀌어 계산을 멈췄습니다. 다시 계산해 주세요.':'';
+}
+function futureWorkerMain(){
+ const engine=self.RetirementEngine;
+ function percentile(sorted,fraction){
+  const position=(sorted.length-1)*fraction, low=Math.floor(position);
+  return sorted[low]+(sorted[Math.ceil(position)]-sorted[low])*(position-low);
+ }
+ self.onmessage=({data})=>{
+  try{
+   const {dates,changes,block,count,config,assumptions,chipSource,model,parameters}=data;
+   const columns=changes[0].map(()=>new Float64Array(dates.length));
+   columns.forEach(column=>column[0]=100);
+   const [nasdaq,tech,world,bond,mix,fx,semiconductor]=columns;
+   const simulated={dates,price:{nasdaq,tech,world,bond,mix},fx};
+   if(semiconductor)simulated.semiconductor={source:chipSource,prices:semiconductor};
+   const argumentsConfig={...config,start:dates[0],end:dates.at(-1)};
+   const picks=[new Float64Array(count),new Float64Array(count)],below=[0,0];
+   const runOptions={skipIrr:true};
+   let example, seed=2026, lastProgress=0;
+   const random=()=>{
+    seed=(seed+0x6D2B79F5)>>>0;
+    let value=Math.imul(seed^(seed>>>15),seed|1);
+    value^=value+Math.imul(value^(value>>>7),value|61);
+    return ((value^(value>>>14))>>>0)/4294967296;
+   };
+   const normals=new Float64Array(columns.length);
+   for(let path=0;path<count;path++){
+    if(model==='gbm'){
+     for(let month=1;month<dates.length;month++){
+      for(let j=0;j<normals.length;j+=2){
+       const radius=Math.sqrt(-2*Math.log(1-random())),angle=2*Math.PI*random();
+       normals[j]=radius*Math.cos(angle);
+       if(j+1<normals.length)normals[j+1]=radius*Math.sin(angle);
+      }
+      for(let j=0;j<columns.length;j++){
+       let logReturn=parameters.means[j];
+       for(let k=0;k<=j;k++)logReturn+=parameters.factor[j][k]*normals[k];
+       columns[j][month]=columns[j][month-1]*Math.exp(logReturn);
+      }
+     }
+    }else{
+     for(let month=1;month<dates.length;){
+      const start=Math.floor(random()*(changes.length-block+1));
+      for(let offset=0;offset<block&&month<dates.length;offset++,month++){
+       const ratios=changes[start+offset];
+       for(let j=0;j<columns.length;j++)columns[j][month]=columns[j][month-1]*ratios[j];
+      }
+     }
+    }
+    const result=engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+    if(!example)example={names:result.rows.map(row=>row.name),db:result.rows[0].total,
+     salaryGrowth:result.assumptions.salaryGrowth,dcGrowth:result.dcGrowth,dcAnnual:result.dcAnnualUsed,
+     dcMonthly:result.dcResult.monthly,mixedMonthly:result.mixedResult.monthly};
+    for(let i=0;i<picks.length;i++){
+     const total=result.rows[i+1].total;
+     picks[i][path]=total;
+     if(total<example.db)below[i]++;
+    }
+    if(path%64===0&&performance.now()-lastProgress>=150){
+     self.postMessage({done:path+1});lastProgress=performance.now();
+    }
+   }
+   self.postMessage({done:count,sorting:true});
+   const ranges=[[example.db,example.db,example.db],...picks.map(values=>{
+    values.sort();
+    return [.1,.5,.9].map(fraction=>percentile(values,fraction));
+   })];
+   self.postMessage({example,ranges,below});
+  }catch(error){self.postMessage({error:error.message});}
+ };
+}
+function estimateFutureParameters(changes){
+ const logs=changes.map(row=>row.map(Math.log));
+ const n=logs.length;
+ const means=logs[0].map((_,j)=>logs.reduce((sum,row)=>sum+row[j],0)/n);
+ const covariance=means.map((mean,i)=>means.map((other,j)=>
+  logs.reduce((sum,row)=>sum+(row[i]-mean)*(row[j]-other),0)/(n-1)));
+ const deviation=means.map((_,i)=>Math.sqrt(covariance[i][i]));
+ const correlations=covariance.map((row,i)=>row.map((value,j)=>{
+  const divisor=deviation[i]*deviation[j];
+  return divisor?Math.max(-1,Math.min(1,value/divisor)):null;
+ }));
+ const factor=means.map(()=>means.map(()=>0));
+ for(let i=0;i<means.length;i++){
+  for(let j=0;j<=i;j++){
+   let value=covariance[i][j];
+   for(let k=0;k<j;k++)value-=factor[i][k]*factor[j][k];
+   factor[i][j]=i===j?Math.sqrt(Math.max(0,value)):factor[j][j]>1e-12?value/factor[j][j]:0;
+  }
+ }
+ return {means,deviation,correlations,factor};
+}
+function readFutureSetup(){
+ const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
+ const first=chip?.first??0,last=chip?.last??DATA.dates.length-1,block=3;
+ const model=$('futureModel').value;
+ const requiredMonths=model==='gbm'?12:block;
+ if(last-first<requiredMonths)throw Error(`선택한 방식에는 서로 겹치는 가격 기록이 최소 ${requiredMonths+1}개월 필요합니다.`);
+ const config=read({start:DATA.dates[first],end:DATA.dates[last]});
+ const keys=['nasdaq','tech','world','bond','mix','fx',...(config.semiconductor?['semiconductor']:[])];
+ const history={...DATA.price,fx:DATA.fx,semiconductor:chip?.prices};
+ const changes=Array.from({length:last-first},(_,i)=>keys.map(key=>history[key][first+i+1]/history[key][first+i]));
+ const parameters=estimateFutureParameters(changes);
+ return {config,changes,block,model,parameters,first,last,keys,chipSource:chip?.source};
+}
+function renderFutureCalibration(setup){
+ const {first,last,keys,parameters,model,chipSource}=setup;
+ const names={nasdaq:'QQQ',tech:'XLK',world:'IOO',bond:'AGG',mix:'나스닥100·미국 초단기 국채 혼합',
+  fx:'원·달러 환율',semiconductor:chipSource==='tiger'?'TIGER 381180':'SOX'};
+ $('futureCalibrationDates').textContent=`${DATA.dates[first]} ~ ${DATA.dates[last]} · 월 수익률 ${last-first}개 · ${model==='gbm'?'아래 통계값으로 미래 수익률을 뽑습니다.':'이 방식에서는 아래 값은 참고용이며, 실제 과거 3개월 수익률을 뽑습니다.'}`;
+ $('futureCalibrationBody').innerHTML=keys.map((key,i)=>`<tr><td>${names[key]}</td><td>${percent(Math.expm1(parameters.means[i]*12))}</td><td>${percent(parameters.deviation[i]*Math.sqrt(12))}</td></tr>`).join('');
+ $('futureCorrelations').innerHTML=keys.flatMap((key,i)=>keys.slice(i+1).map((other,j)=>{
+  const value=parameters.correlations[i][i+j+1];
+  return `<li>${names[key]} × ${names[other]} · ${value===null?'계산할 변동 없음':value.toFixed(2)}</li>`;
+ })).join('');
+ $('futureCalibration').hidden=false;
+}
+function runFuture(){
+ if(futureWorker)return;
+ const message=$('futureStatus'),years=$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
+ $('futureResults').hidden=true;
+ try{
+  if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
+  if(![1000,10000,100000].includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
+  const setup=readFutureSetup();
+  renderFutureCalibration(setup);
+  const {config:c,first,last,model}=setup;
+  const baseDate=DATA.dates.at(-1),anchor=new Date(baseDate+'T00:00:00Z');
+  const dates=[baseDate,...Array.from({length:years*12},(_,i)=>new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i+2,0)).toISOString().slice(0,10))];
+  const assumptions=planAssumptions();
+  const script=new Blob([$('retirementEngine').textContent,';(',futureWorkerMain.toString(),')();'],{type:'text/javascript'});
+  const url=URL.createObjectURL(script);
+  let worker;
+  try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+  futureWorker=worker;
+  const progress=$('futureProgress');
+  progress.max=count;progress.value=0;progress.hidden=false;
+  $('futureRun').disabled=true;$('futureStop').hidden=false;
+  message.textContent=`${number.format(count)}개 경로 계산을 시작합니다.`;
+  worker.onerror=()=>{
+   if(futureWorker!==worker)return;
+   finishFuture();
+   message.textContent='백그라운드 계산을 시작하거나 계속할 수 없습니다. 브라우저를 다시 열거나 경로 수를 줄여 시도해 주세요.';
+  };
+  worker.onmessage=({data})=>{
+   if(futureWorker!==worker)return;
+   if(data.error){finishFuture();message.textContent=data.error;return;}
+   if(data.done!==undefined){
+    progress.value=data.done;
+    message.textContent=data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`;
+    return;
+   }
+   const {example,ranges,below}=data;
+   $('futurePeriod').textContent=`앞으로 ${years}년 · ${dates[0]} ~ ${dates.at(-1)} · ${number.format(count)}개 모의 경로`;
+   $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
+   const schedule=c.funding==='lump'?'가용 현금 전액을 일시투자':`월 매수 계획 DC ${preciseMonthly(example.dcMonthly)} · 혼합형 ${preciseMonthly(example.mixedMonthly)}`;
+   $('futurePayments').textContent=`시작 퇴직금 ${compact(c.initial)} · 첫해 기본 DC 부담금 ${compact(example.dcAnnual)} · 연 성과금 ${compact(c.bonus)} · ${schedule}`;
+   $('futureBody').innerHTML=example.names.map((name,i)=>{
+    const [low,median,high]=ranges[i];
+    return `<tr><td>${escape(name)}</td><td>${compact(low)}</td><td><strong>${compact(median)}</strong></td><td>${compact(high)}</td><td>${i?percent(below[i-1]/count):'—'}</td></tr>`;
+   }).join('');
+   $('futureResults').hidden=false;finishFuture();
+   message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
+  };
+  worker.postMessage({...setup,dates,count,assumptions});
+ }catch(error){finishFuture();message.textContent=error.message;}
+}
+function optSearch(){return {target:$('optTarget').value,objective:$('optObjective').value,maxMdd:Number($('optMaxMdd').value),riskStep:Number($('optRiskStep').value),safeStep:Number($('optSafeStep').value),
+ frequency:$('optFrequency').checked,trainPercent:Number($('optTrain').value)};}
+function renderOptimization(){
+ const x=optimization,ctx=x.retirementContext;const extra=ctx?.target==='mixed'?` 별도 DB 급여 ${compact(ctx.dbRetained)}를 더한 합계는 ${x.best?compact(x.best.final+ctx.dbRetained):'—'}입니다.`:'';
+ $('optSummary').textContent=x.best?`${ctx?.name||'공통 투자 실험'} · ${x.tested}개 조합 중 ${x.feasible}개가 조건에 부합했습니다. 과거 전체를 보고 찾은 가장 큰 계좌 금액 ${compact(x.best.final)} · ${stockMix(x.best.alpha,x.config.semiconductor)} · 안전자산 안의 TDF ${x.best.safeTdf}%.${extra}`:`${x.tested}개 조합 중 지정한 낙폭 조건에 부합한 조합이 없습니다.`;
+ const freq=n=>n===0?'한도 조정':n+'개월';
+ $('optBody').innerHTML=x.top.map((r,i)=>`<tr><td>${i+1}</td><td>${stockMix(r.alpha,x.config.semiconductor)}</td><td>${r.safeTdf} : ${100-r.safeTdf}</td><td>${freq(r.frequency)}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');
+ $('optApply').disabled=!x.best;
+ if(x.validation){const v=x.validation;$('validationSummary').textContent=`전반 ${v.trainMonths}개월로 선정, ${v.splitDate}부터 후반 ${v.testMonths}개월 검증. 뒷부분 시작 시 계좌 금액 ${compact(v.commonStartValue)}. 전반 선정 조건: ${stockMix(v.trainBest.alpha,x.config.semiconductor)} / 안전자산 내 TDF ${v.trainBest.safeTdf}% / ${freq(v.trainBest.frequency)} 복원.`;
+  $('validationBody').innerHTML=[['앞부분에서 고른 투자 비율',v.chosen],['기존 설정을 유지',v.baseline]].map(([name,r])=>`<tr><td>${name}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');
+ }else{$('validationSummary').textContent='전반 구간에서 조건을 만족하는 조합이 없어 후반 검증을 하지 않았습니다.';$('validationBody').innerHTML='';}
+}
+function init(){
+ $('analysisMode').value='historical';
+ $('analysisMode').onchange=()=>{
+  const future=$('analysisMode').value==='future';
+  $('historicalTabs').hidden=future;
+  switchPanel(future?'futurePanel':'planPanel');
+ };
+ $('futureYears').oninput=invalidateFuture;
+ $('futurePaths').onchange=invalidateFuture;
+ $('futureModel').onchange=invalidateFuture;
+ $('futureCalibrate').onclick=()=>{
+  try{renderFutureCalibration(readFutureSetup());}
+  catch(error){$('futureCalibration').hidden=true;$('futureStatus').textContent=error.message;}
+ };
+ $('futureRun').onclick=runFuture;
+ $('futureStop').onclick=()=>{
+  finishFuture();
+  $('futureStatus').textContent='계산을 중단했습니다.';
+ };
+ const chipStatus=$('chipDataStatus');
+ const embeddedChip=DATA.semiconductor;
+ const restoreChip=()=>{
+  DATA.semiconductor=embeddedChip;
+  $('chipFile').value='';
+  $('activeChipData').textContent='기본 SOX 가격 지수 · 배당 제외';
+  $('chipUsePeriod').disabled=true;
+  $('chipRestore').hidden=true;
+  chipStatus.textContent='내장 SOX 월말 자료를 사용하고 있습니다.';
+ };
+ $('chipRestore').onclick=()=>{restoreChip();markDirty();run();};
+ $('chipSource').addEventListener('change',()=>{$('chipFile').value='';});
+ $('chipFile').addEventListener('change',async event=>{
+  const file=event.target.files[0],source=$('chipSource').value;
+  if(!file)return;
+  try{
+   assertFile(file.size<1000000);
+   const raw=await file.text();
+   if(event.target.files[0]!==file||$('chipSource').value!==source)return;
+   const [header,...lines]=raw.trim().split(/\r?\n/);
+   if(!/^date,price$/i.test(header.trim()))throw Error('CSV 첫 줄은 date,price여야 합니다.');
+   const months=new Map();
+   for(const line of lines){
+    if(!line.trim())continue;
+    const [date,price,...extra]=line.split(',').map(value=>value.trim());
+    const value=Number(price), month=date.slice(0,7), parsed=new Date(date+'T00:00:00Z');
+    if(extra.length||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(+parsed)||
+       parsed.toISOString().slice(0,10)!==date||!Number.isFinite(value)||value<=0)
+     throw Error('날짜와 양수 가격을 확인해 주세요.');
+    if(months.has(month))throw Error('같은 달의 값은 한 줄만 넣어 주세요.');
+    months.set(month,value);
+   }
+   const prices=DATA.dates.map(date=>months.get(date.slice(0,7))??null);
+   const first=prices.findIndex(price=>price!==null), last=prices.findLastIndex(price=>price!==null);
+   if(first<0||last<=first||prices.slice(first,last+1).includes(null))
+    throw Error('기존 자료와 겹치는 연속된 두 달 이상의 가격이 필요합니다.');
+   DATA.semiconductor={source,prices,first,last};
+   $('chipUsePeriod').disabled=false;
+   $('chipRestore').hidden=false;
+   $('activeChipData').textContent=source==='tiger'?'가져온 TIGER 381180 (원화)':'가져온 SOX 가격 지수 · 배당 제외';
+   chipStatus.textContent=`${source==='tiger'?'TIGER 381180 (원화)':'SOX (달러 지수)'} · 사용 가능한 기간 ${DATA.dates[first]} ~ ${DATA.dates[last]}`;
+   markDirty();
+  }catch(error){
+   event.target.value='';chipStatus.textContent='파일을 불러오지 못했습니다. '+error.message;
+  }
+ });
+ $('chipUsePeriod').onclick=()=>{
+  const {first,last}=DATA.semiconductor;
+  $('start').value=DATA.dates[first];$('end').value=DATA.dates[last];
+  markDirty();run();
+ };
+ for(const table of document.querySelectorAll('.scroll table')){
+  const labels=Array.from(table.tHead.rows[0].cells,cell=>cell.textContent.trim());
+  const body=table.tBodies[0];
+  const labelRows=()=>{
+   for(const row of body.rows){
+    if(row.cells.length!==labels.length)continue;
+    for(const [index,cell] of Array.from(row.cells).entries()){
+     if(cell.firstElementChild?.classList.contains('mobile-cell-label'))continue;
+     const label=document.createElement('span');
+     label.className='mobile-cell-label';
+     label.setAttribute('aria-hidden','true');
+     label.textContent=labels[index];
+     cell.prepend(label);
+    }
+   }
+  };
+  table.classList.add('responsive-table');
+  new MutationObserver(labelRows).observe(body,{childList:true});
+  labelRows();
+ }
+ const guide=$('assetGuide').content, dcHelp=$('dcFundingHelp').content, dialog=$('tickerDialog');
+ for(const button of document.querySelectorAll('.help-button')){
+  button.addEventListener('click',()=>{
+   const selector=`[data-ticker-definition="${button.dataset.ticker}"]`;
+   const term=dcHelp.querySelector(selector)??guide.querySelector(selector);
+   $('tickerTitle').textContent=term.textContent;
+   $('tickerDescription').replaceChildren(...Array.from(term.nextElementSibling.childNodes,node=>node.cloneNode(true)));
+   dialog.showModal();
+  });
+ }
+ for(const slot of document.querySelectorAll('[data-asset-guide]')){
+  slot.append($('assetGuide').content.cloneNode(true));
+ }
+ for(const id of ['start','end'])for(const d of DATA.dates){const o=document.createElement('option');o.value=d;o.textContent=d;$(id).append(o);}
+ for(let m=1;m<=12;m++){const o=document.createElement('option');o.value=m;o.textContent=m+'월';$('bonusMonth').append(o);}
+ set(E.defaults);
+ $('settingsForm').addEventListener('submit',e=>{e.preventDefault();run();});
+ $('settingsForm').addEventListener('input',e=>{if(e.target.id==='monthlyGross'&&Number(e.target.value)>0&&Number($('base').value)===0)$('baseMode').value='salary';if(e.target.id!=='configFile')markDirty();});
+ $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
+ $('reset').onclick=()=>{
+  restoreChip();
+  const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'same',planDcGrowthMode:'flat',
+   optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
+  set(E.defaults);run();
+ };
+ document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
+ document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
+ $('prevPage').onclick=()=>{page--;monthlyTable();};$('nextPage').onclick=()=>{page++;monthlyTable();};
+ $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:1,config:cfg,plan:planAssumptions(),search:optSearch(),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');}catch(e){status(e.message,true);}};
+ $('loadConfig').onclick=()=>$('configFile').click();
+ $('configFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertFile(file.size<1000000);const parsed=JSON.parse(await file.text());const cfg=E.config({semiconductor:0,equityData:'proxy',...(parsed.config||parsed)},DATA);
+  if(cfg.semiconductor&&parsed.semiconductorSource&&parsed.semiconductorSource!==DATA.semiconductor.source)throw Error('저장한 설정과 같은 종류의 반도체 가격표를 불러오세요.');
+  $('planDcGrowthMode').value='wage';
+  if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=parsed.plan[key];}
+  if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
+  set(cfg);run();}catch(error){status('설정 파일을 확인해 주세요: '+error.message,true);}finally{e.target.value='';}};
+ $('exportMonthly').onclick=()=>{if(ensure())csv('retirement_monthly.csv',current.marks);};
+ $('exportLedger').onclick=()=>{if(ensure())csv('retirement_trade_ledger.csv',current.ledger);};
+ $('exportYearly').onclick=()=>{if(ensure())csv('retirement_yearly.csv',current.marks.filter(x=>x.month>0&&(x.month%12===0||x.month===current.months)));};
+ $('exportResult').onclick=()=>{if(ensure())download('retirement_result.json',JSON.stringify({...current,planComparison:planResult,optimization,metadata:{...DATA.metadata,semiconductorSource:current.config.semiconductor?DATA.semiconductor.source:null}},null,2),'application/json');};
+ $('exportData').onclick=()=>download('retirement_market_data.json',JSON.stringify(DATA),'application/json');
+ $('compareRun').onclick=()=>job('compareRun',()=>{comparison=E.compare(DATA,current.config);$('compareBody').innerHTML=comparison.map(r=>`<tr><td>${escape(r.name)}</td><td><b>${compact(r.final)}</b></td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td><td>${compact(r.finalCash)}</td></tr>`).join('');$('compareLegend').innerHTML=comparison.map((r,i)=>`<span><i class="dot" style="background:${colors[i]}"></i>${escape(r.name)}</span>`).join('');drawAll();});
+ $('gridRun').onclick=()=>job('gridRun',()=>{gridRows=E.grid(DATA,current.config).map(row=>({...row,...stockWeights(row.alpha,current.config.semiconductor)}));const best=gridRows.reduce((a,b)=>a.final>b.final?a:b);$('gridSummary').textContent=`이 과거 기간에서 가장 좋았던 비율은 ${stockMix(best.alpha,current.config.semiconductor)} / ${compact(best.final)}. 과거 자료로 비교한 결과입니다.`;$('gridBody').innerHTML=gridRows.map(r=>`<tr><td>${stockMix(r.alpha,r.semiconductorPercent)}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');});
+ $('exportGrid').onclick=()=>{
+  if(dirty||!gridRows.length){status('먼저 현재 설정으로 비율 비교를 실행해 주세요.',true);return;}
+  csv('retirement_weight_grid.csv',gridRows);
+ };
+ $('rollingRun').onclick=()=>job('rollingRun',()=>{rollingRows=E.rolling(DATA,current.config,Number($('rollingYears').value));const valid=rollingRows.map(x=>x.xirr).filter(x=>x!==null).sort((a,b)=>a-b),len=valid.length,median=len?len%2?valid[Math.floor(len/2)]:(valid[len/2-1]+valid[len/2])/2:null;
+  $('rollingSummary').innerHTML=rollingRows.length?`<span>구간 수 <b>${rollingRows.length}</b></span><span>최저 XIRR <b>${percent(valid[0])}</b></span><span>중앙 <b>${percent(median)}</b></span><span>최고 <b>${percent(valid.at(-1))}</b></span>`:'선택한 기간이 분석 구간 길이보다 짧습니다.';
+  $('rollingBody').innerHTML=rollingRows.map(r=>`<tr><td>${r.start} ~ ${r.end}</td><td>${compact(r.monthly)}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');});
+ for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).addEventListener('input',()=>{
+  $(key).value=$(plan).value||'0';if(key==='monthlyGross'&&Number($(key).value)>0&&Number($('base').value)===0)$('baseMode').value='salary';markDirty();
+ });
+ for(const id of ['planDcGrowthMode','planDcSpeed'])$(id).addEventListener('change',()=>{markDirty();run();});
+ for(const id of ['planDbMode','planDbMonthly','planDcMode','planDcAnnual','planDcTiming','planBonusGrowth','planOutside']){
+  $(id).addEventListener('change',markDirty);
+ }
+ $('profileForm').addEventListener('submit',event=>{event.preventDefault();run();});
+ $('planApplyDc').onclick=()=>{
+  if(!ensure())return;
+  calculatePlans();
+  set(planResult.dcResult.config);
+  if(run())switchPanel('resultPanel');
+ };
+ $('plan16Years').onclick=()=>{const end=DATA.dates.indexOf($('end').value);$('start').value=DATA.dates[Math.max(0,end-192)];run();};
+ $('exportPlans').onclick=()=>{if(ensure()){calculatePlans();csv('retirement_plan_comparison.csv',planResult.rows);}};
+ $('planSensitivity').onclick=()=>job('planSensitivity',()=>{const assumptions=planAssumptions(),rows=[];for(let growth=0;growth<=8;growth++){
+  const p=E.plans(DATA,current.config,{...assumptions,salaryGrowth:growth});rows.push({growth,db:p.rows[0].total,dc:p.rows[1].total,mixed:p.rows[2].total});}
+  $('planSensitivityBody').innerHTML=rows.map(x=>`<tr><td>${x.growth}%</td><td>${compact(x.db)}</td><td>${compact(x.dc)}</td><td>${compact(x.mixed)}</td></tr>`).join('');
+ });
+ $('optRun').onclick=()=>job('optRun',async()=>{optCancelled=false;$('optCancel').disabled=false;try{
+  const search=optSearch(),master={...current.config};let cfg=master,context={target:'investment',name:'공통 투자 실험',dbRetained:0};
+  if(search.target==='dc'||search.target==='mixed'){
+   calculatePlans();const p=planResult,mixed=search.target==='mixed';
+   cfg=(mixed?p.mixedResult:p.dcResult).config;
+   context={target:search.target,name:mixed?'혼합형 DC 부분':'급여 반영 DC + 성과금',dbRetained:mixed?p.rows[2].db:0};
+  }
+  optimization=await E.optimize(DATA,cfg,search,(done,total)=>{$('optStatus').textContent=`${done} / ${total}개 조합 계산 중`},()=>optCancelled);
+  optimization.retirementContext=context;optimization.masterConfig=master;
+  renderOptimization();$('optStatus').textContent='계산 완료 · 전체 기간 결과와 뒷부분 시험을 따로 확인할 수 있습니다.';
+ }finally{$('optCancel').disabled=true;}});
+ $('optCancel').onclick=()=>{optCancelled=true;};
+ $('optApply').onclick=()=>{if(dirty||!optimization?.best){status('먼저 현재 설정으로 투자 비율 비교를 실행해 주세요.',true);return;}const b=optimization.best,mixed=optimization.retirementContext?.target==='mixed',cfg=mixed?optimization.masterConfig:optimization.config;set({...cfg,alpha:b.alpha,safeTdf:b.safeTdf,frequency:b.frequency});run();switchPanel(mixed?'planPanel':'resultPanel');};
+ $('optExport').onclick=()=>{if(optimization&&!dirty)download('retirement_optimization.json',JSON.stringify({...optimization,semiconductorSource:optimization.config.semiconductor?DATA.semiconductor.source:null,top:optimization.top.map(row=>({...row,...stockWeights(row.alpha,optimization.config.semiconductor)}))},null,2),'application/json');else status('먼저 현재 설정으로 투자 비율 비교를 실행해 주세요.',true);};
+ const info=[['내장 기간',DATA.dates[0]+' ~ '+DATA.dates.at(-1)],['관측 수',DATA.dates.length+'개 월말 · 최대 '+(DATA.dates.length-1)+'회 매수'],['원자료 조회일',DATA.metadata.retrieved],['가격 출처',DATA.metadata.source],['금액 표시','원화. 기본 환율은 KRW=X의 해당 월말 값'],['나스닥100 대용','QQQ'],['테크 대용','XLK · 실제 TOP10과 구성 다름'],['TDF 대용','IOO 글로벌 대형주 / AGG 미국 종합채권'],['국채혼합 대용','QQQ 50% + BIL 50%, 일별 복원. 초기 SHY 연결']];
+ $('dataInfo').innerHTML=info.map(([k,v])=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('');
+ document.addEventListener('toggle',event=>{if(event.target.open)requestAnimationFrame(drawAll);},true);
+ window.addEventListener('resize',()=>requestAnimationFrame(drawAll));
+ $('equityChart').addEventListener('pointermove',e=>{
+  if(!current)return;const rect=e.currentTarget.getBoundingClientRect(),L=65,R=15,x=e.clientX-rect.left;
+  const i=Math.max(0,Math.min(current.marks.length-1,Math.round((x-L)/(rect.width-L-R)*(current.marks.length-1)))),m=current.marks[i],tip=$('equityTip');
+  tip.innerHTML=`<b>${m.date}</b><br>계좌 ${compact(m.value)}<br>대기자금 ${compact(m.cash)}<br>안전자산 ${percent(m.safeRatio)}`;tip.style.display='block';tip.style.left=Math.max(0,Math.min(x+12,rect.width-190))+'px';tip.style.top='16px';
+ });
+ $('equityChart').addEventListener('pointerleave',()=>$('equityTip').style.display='none');
+ run();
+}
+function assertFile(ok){if(!ok)throw Error('설정 파일 크기가 너무 큽니다.');}
+init();
+window.RetirementLab={getResult:()=>current,getPlans:()=>planResult,getOptimization:()=>optimization,getConfig:()=>read(),setConfig:c=>{set(E.config(c,DATA));return run();},data:DATA};
+})();
+</script></body></html>
