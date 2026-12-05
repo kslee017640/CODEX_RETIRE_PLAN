@@ -182,12 +182,16 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .future-range-track .range-inner { height:12px; }
 .future-range-track .range-median { width:10px; height:10px; transform:translate(-50%,-50%); border:1px solid white; }
 .future-range-axis { position:relative; min-height:2em; margin:0 5px; color:var(--muted); font-size:11px; }
-.future-range-axis span { position:absolute; transform:translateX(-50%); text-align:center; max-width:25%; overflow-wrap:anywhere; }
+.future-range-axis span { position:absolute; width:max-content; white-space:nowrap; transform:translateX(-50%); text-align:center; }
 .future-range-axis span:first-child { transform:none; text-align:left; }
 .future-range-axis span:last-child { transform:translateX(-100%); text-align:right; }
 @media(max-width:480px) { .future-range-axis span:nth-child(even) { visibility:hidden; } }
+
+#futureCalibration { scroll-margin-top:12px; }
+.calibration-status { color:#813e21; }
+.calibration-status:empty { display:none; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V4.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V4.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -264,10 +268,11 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   </div>
   <p class="hint">기본 방식은 과거 시장 기록에서 자산별 통계값을 구해 미래 경로를 만듭니다. 만든 경로에 지금 입력한 퇴직금·월급·성과금과 계좌별 월 매수 계획을 적용합니다.</p>
   <p class="hint">경로 수가 많거나 기간이 길면 시간이 더 걸립니다. 진행률을 보면서 언제든 중단할 수 있습니다.</p>
-  <div class="buttons"><button id="futureCalibrate" class="btn" type="button">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
+  <div class="buttons"><button id="futureCalibrate" class="btn" type="button" aria-controls="futureCalibration" aria-expanded="false" aria-describedby="futureCalibrationStatus">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
+  <p id="futureCalibrationStatus" class="hint calibration-status" role="status"></p>
   <p id="futureStatus" class="status" role="status"></p><progress id="futureProgress" max="1" value="0" aria-label="미래 경로 계산 진행률" hidden></progress>
   <div id="futureCalibration" class="basic-monthly-note" hidden>
-   <h4>과거 시장에서 구한 값</h4>
+   <h4 id="futureCalibrationHeading" tabindex="-1">과거 시장에서 구한 값</h4>
    <p id="futureCalibrationDates" class="hint"></p>
    <div class="scroll"><table><thead><tr><th>자료</th><th>연평균 성장률 (CAGR)</th><th>연 변동성</th></tr></thead><tbody id="futureCalibrationBody"></tbody></table></div>
    <details><summary>자산 간 상관관계 보기</summary>
@@ -1042,11 +1047,17 @@ function finishFuture(){
  $('futureStop').hidden=true;
  $('futureProgress').hidden=true;
 }
+function setFutureCalibrationVisible(visible){
+ $('futureCalibration').hidden=!visible;
+ $('futureCalibrate').setAttribute('aria-expanded',String(visible));
+ $('futureCalibrate').textContent=visible?'과거 통계값 접기':'과거 통계값 확인';
+}
 function invalidateFuture(){
  const running=Boolean(futureWorker);
  finishFuture();
  $('futureResults').hidden=true;
- $('futureCalibration').hidden=true;
+ setFutureCalibrationVisible(false);
+ $('futureCalibrationStatus').textContent='';
  $('futureStatus').textContent=running?'설정이 바뀌어 계산을 멈췄습니다. 다시 계산해 주세요.':'';
 }
 function futureWorkerMain(){
@@ -1163,7 +1174,8 @@ function renderFutureCalibration(setup){
   const value=parameters.correlations[i][i+j+1];
   return `<li>${names[key]} × ${names[other]} · ${value===null?'계산할 변동 없음':value.toFixed(2)}</li>`;
  })).join('');
- $('futureCalibration').hidden=false;
+ setFutureCalibrationVisible(true);
+ $('futureCalibrationStatus').textContent='';
 }
 function renderFutureRangeChart(names,ranges){
  const peak=Math.max(...ranges.map(range=>range[4]));
@@ -1259,8 +1271,18 @@ function init(){
  $('futurePaths').onchange=invalidateFuture;
  $('futureModel').onchange=invalidateFuture;
  $('futureCalibrate').onclick=()=>{
-  try{renderFutureCalibration(readFutureSetup());}
-  catch(error){$('futureCalibration').hidden=true;$('futureStatus').textContent=error.message;}
+  const feedback=$('futureCalibrationStatus');
+  feedback.textContent='';
+  if(!$('futureCalibration').hidden){setFutureCalibrationVisible(false);return;}
+  try{
+   renderFutureCalibration(readFutureSetup());
+   $('futureCalibrationHeading').focus({preventScroll:true});
+   $('futureCalibration').scrollIntoView({block:'start'});
+  }catch(error){
+   setFutureCalibrationVisible(false);
+   feedback.textContent=error.message;
+   feedback.scrollIntoView({block:'nearest'});
+  }
  };
  $('futureRun').onclick=runFuture;
  $('futureStop').onclick=()=>{
