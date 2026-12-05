@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V1.6 인수인계
+# 퇴직연금 투자 실험실 V1.7 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V1.6.html](versions/retirement_backtest_lab_V1.6.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V1.7, V1.8 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V1.7.html](versions/retirement_backtest_lab_V1.7.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V1.8, V1.9 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 올릴 때 저장소 루트의 소문자 `index.html`에 있는 자동 이동 주소와 수동 링크를 모두 최신 버전 파일로 갱신합니다. 새 버전 HTML, `index.html`, `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. 배포가 활성화된 경우 Pages의 기본 주소에서 최신 버전이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V1.7 변경
+
+- 제도 비교 결과 카드 안에 이번 계산에 적용된 월 계획 매수액을 표시합니다. DB 유지에는 해당 없음, 일시투자에는 가용 현금 전액을 표시합니다.
+- 투자 백테스트의 월 계획 매수액 카드도 색으로 강조했습니다. 계산 방식과 기본값은 V1.6과 같습니다.
+
+- Chromium 데스크톱·모바일에서 100만원과 200만원, 제도별 자동 산정, 일시투자, 백테스트의 월액 표시를 확인했습니다.
 
 ## V1.6 변경
 
