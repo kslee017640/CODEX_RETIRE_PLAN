@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V3.5 인수인계
+# 퇴직연금 투자 실험실 V3.6 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V3.5.html](versions/retirement_backtest_lab_V3.5.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.6, V3.7 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V3.6.html](versions/retirement_backtest_lab_V3.6.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.7, V3.8 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V3.6 변경
+
+- 제도 비교 탭과 결과 제목을 ‘퇴직연금 비교(백테스트)’로 표시합니다. 과거 투자 탭에서 제도 비교를 가리키는 문구에도 같은 이름을 사용합니다.
+- V3.5의 상단 설정 위치와 기본 DC 부담금 증가율 연 0%를 반영합니다.
+
+- 데스크톱 및 384·412px 모바일에서 탭·결과 제목·탭 안내의 일관된 표기, 상단 설정, 연 0% 적용을 확인했습니다.
 
 ## V3.5 변경
 
