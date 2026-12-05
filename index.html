@@ -157,8 +157,10 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .result-context p { margin:4px 0; }
 .result-context h2 { margin:0 0 6px; }
 .context-tag { display:inline-block; padding:2px 7px; border-radius:6px; color:#36447c; background:#e3e8fd; font-size:12px; font-weight:700; }
+.plan-primary-settings { margin:0 0 14px; }
+.plan-primary-settings .summary-strip { margin-bottom:8px; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V3.4</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V3.5</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -211,11 +213,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  <p><strong>DB</strong>는 선택한 기간 동안 월급이 얼마나 오를지 설정한 값으로 계산합니다. <strong>DC</strong>는 지금의 시작자금과 입금 조건을 그때의 시장에 적용합니다. <strong>혼합형</strong>은 DB 계산액과 DC 모의 투자 결과를 더합니다.</p>
  <p class="hint">옆의 ‘과거로 투자해 보기’는 DB·혼합형과 비교하지 않고 투자 계좌 하나의 결과를 자세히 보여 줍니다.</p>
 </div>
-<div id="planTotals" class="plan-totals"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
-<p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
-<p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
-<p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
-</details>
+<div class="plan-primary-settings">
 <div class="fields plan-fields"><div class="field">
 <div class="comparison-buy-label">
   <label for="planDcSpeed">DC와 혼합형에서 매달 얼마를 살까요?</label>
@@ -229,8 +227,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </div><div class="field">
 <label for="planDcGrowthMode">기본 DC 부담금 증가율</label>
 <select id="planDcGrowthMode" aria-describedby="planDcGrowthApplied">
+  <option value="flat" selected>임금상승률 미반영 (연 0%)</option>
   <option value="wage">임금상승률 반영</option>
-  <option value="flat">첫해 부담금 유지 (연 0%)</option>
 </select>
 </div></div>
 <p id="planDcGrowthApplied" class="summary-strip" aria-live="polite"></p>
@@ -241,6 +239,12 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  <p class="hint">항목별로 월 매수액에 얼마씩 더해졌는지는 각 결과 카드의 ‘매달 살 금액은 어떻게 나왔나요?’에서 확인할 수 있습니다.</p>
 </div>
 <p id="dcFundingSource" class="hint"></p>
+</div>
+<div id="planTotals" class="plan-totals"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
+<p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
+<p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
+<p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
+</details>
 <p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>금액을 나눠 보고 그래프로 확인하기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p><div class="chart-wrap"><canvas id="planChart" aria-label="DB DC 혼합형 비교"></canvas></div><div class="legend"><span><i class="dot" style="background:#788aa0"></i>DB + 따로 모은 성과금</span><span><i class="dot" style="background:#175ed4"></i>DC + 성과금</span><span><i class="dot" style="background:#26967c"></i>혼합형</span></div></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
 <details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
 <details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan16Years">최근 16년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
@@ -552,7 +556,7 @@ async function optimize(data,input,search={},onProgress=()=>{},isCancelled=()=>f
 function plans(data,input,assumptions={}){
  const c=config(input,data),s=series(data,c),dates=s.dates,N=dates.length-1;
  const p={tenure:c.serviceYears,monthlyGross:c.monthlyGross,eligibleBonus:c.annualEligibleBonus,salaryGrowth:c.wageGrowth,bonusGrowth:c.bonusGrowth??c.growth,dbMode:'calibrated',dbMonthly:9886209,
-  dcMode:'salary',dcAnnual:9886209,dcTiming:'cycle12',outsideBonus:'cash',dcSpeed:'same',dcGrowthMode:'wage',...assumptions};
+  dcMode:'salary',dcAnnual:9886209,dcTiming:'cycle12',outsideBonus:'cash',dcSpeed:'same',dcGrowthMode:'flat',...assumptions};
  for(const k of ['tenure','monthlyGross','eligibleBonus','salaryGrowth','bonusGrowth','dbMonthly','dcAnnual']){p[k]=Number(p[k]);assert(Number.isFinite(p[k]),'제도 비교 입력값을 확인해 주세요.');}
  assert(p.tenure>0&&p.tenure<=60&&p.monthlyGross>=0&&p.eligibleBonus>=0&&p.dbMonthly>=0&&p.dcAnnual>=0&&p.salaryGrowth>-100&&p.bonusGrowth>-100,'급여·근속·증가율 입력값을 확인해 주세요.');
  assert(['wage','flat'].includes(p.dcGrowthMode),'기본 DC 부담금 증가율 설정을 확인해 주세요.');
@@ -870,7 +874,7 @@ function calculatePlans(){
  $('dcFundingSource').textContent=`기본 DC 부담금 산정 근거 · ${source}${eligible}`;
  $('planDcGrowthApplied').textContent=p.assumptions.dcGrowthMode==='wage'
   ?`이번 계산의 기본 DC 부담금 연 증가율에 임금상승률 ${decimal.format(p.dcGrowth)}%를 반영했습니다.`
-  :'이번 계산은 기본 DC 부담금을 첫해 금액으로 유지했습니다 (연 0%).';
+  :'기본 DC 부담금에 임금상승률을 반영하지 않았습니다. 매년 첫해 금액을 유지합니다 (연 0%).';
  $('planTotals').innerHTML=p.rows.map((x,i)=>{
   const buy=i===0?'월 매수 해당 없음':current.config.funding==='lump'?'일시투자 · 가용 현금 전액':`매달 사기로 한 금액 <strong>${compact(x.monthly)}</strong>`;
   const base=p.dcAnnualUsed*(i===2?.01:1);
@@ -993,7 +997,7 @@ function init(){
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
  $('reset').onclick=()=>{
   restoreChip();
-  const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'same',planDcGrowthMode:'wage',
+  const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'same',planDcGrowthMode:'flat',
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
   set(E.defaults);run();
  };

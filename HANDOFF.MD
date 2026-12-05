@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V3.4 인수인계
+# 퇴직연금 투자 실험실 V3.5 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V3.4.html](versions/retirement_backtest_lab_V3.4.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.5, V3.6 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V3.5.html](versions/retirement_backtest_lab_V3.5.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.6, V3.7 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V3.5 변경
+
+- 제도별 결과 카드 위로 월 매수액과 기본 DC 부담금 증가율을 옮겼습니다. 적용한 월액과 증가율도 해당 설정 아래에서 확인할 수 있습니다.
+- 새로 열거나 처음 설정으로 돌아갈 때 DC·혼합형 기본 부담금에 임금상승률을 반영하지 않습니다(연 0%). DB 임금상승률은 별도 설정을 사용합니다. 이전에 저장한 부담금 증가 방식도 그대로 읽습니다.
+
+- 데스크톱 및 384·412px 모바일에서 결과 위 설정 배치, 신규·초기화의 연 0% 기본값, 3% 전환, DB 계산 유지, 기존 설정 불러오기를 확인했습니다.
 
 ## V3.4 변경
 
