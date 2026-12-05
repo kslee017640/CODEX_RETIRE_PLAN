@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V2.8 인수인계
+# 퇴직연금 투자 실험실 V2.9 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V2.8.html](versions/retirement_backtest_lab_V2.8.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V2.9, V3.0 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
-- 새 버전을 올릴 때 저장소 루트의 소문자 `index.html`에 있는 자동 이동 주소와 수동 링크를 모두 최신 버전 파일로 갱신합니다. 새 버전 HTML, `index.html`, `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. 배포가 활성화된 경우 Pages의 기본 주소에서 최신 버전이 열리는지 확인합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V2.9.html](versions/retirement_backtest_lab_V2.9.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.0, V3.1 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V2.9 변경
+
+- 과거 투자 결과의 일반 주식 배분에 SOX 비율이 0%인 경우도 표시합니다. SOX 설명 버튼을 QQQ·XLK 옆에 추가하고 전체 종목 설명에서도 세 항목을 이어서 배치했습니다.
+- `index.html`에서 최신 앱을 직접 실행합니다. 이후에는 공개 사이트 기본 주소를 계속 사용하면 됩니다. 이전에 열린 `versions/` 주소는 각 버전의 보관본 주소입니다.
+
+- Chromium 데스크톱·모바일에서 루트 주소 유지와 새로고침, SOX 0% 및 20% 결과 표시, 도움말과 종목 순서를 확인했습니다.
 
 ## V2.8 변경
 
