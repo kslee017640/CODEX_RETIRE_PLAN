@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V3.0 인수인계
+# 퇴직연금 투자 실험실 V3.1 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V3.0.html](versions/retirement_backtest_lab_V3.0.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.1, V3.2 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V3.1.html](versions/retirement_backtest_lab_V3.1.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V3.2, V3.3 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V3.1 변경
+
+- 월 매수액 선택지에 ‘두 계좌 모두 월 100만원’처럼 실제 계산에서 공통으로 사용하는 금액을 표시합니다. 만원 단위로 딱 떨어지지 않는 금액은 원 단위까지 보여 줍니다.
+- 다시 계산할 때 선택지와 안내 문구가 함께 바뀝니다. 일시투자일 때는 월 금액 대신 일시투자로 표시합니다. 계산 방식은 같습니다.
+
+- 데스크톱·모바일 Chromium에서 기본 100만원, 1,234,567원 직접 입력, 자동 계산, 일시투자, 도움말 문구를 확인했습니다.
 
 ## V3.0 변경
 
