@@ -152,8 +152,13 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 #planAutoExplanation { margin:10px 0; }
 #planAutoInputs { margin:6px 0; padding-inline-start:20px; }
 #planAutoInputs li { margin:4px 0; }
+
+.result-context { background:#eef4fa; border-radius:12px; padding:12px; margin-bottom:12px; color:var(--ink); }
+.result-context p { margin:4px 0; }
+.result-context h2 { margin:0 0 6px; }
+.context-tag { display:inline-block; padding:2px 7px; border-radius:6px; color:#36447c; background:#e3e8fd; font-size:12px; font-weight:700; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V3.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V3.4</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -200,7 +205,13 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </details><details><summary>회사 돈과 성과금이 해마다 얼마나 변하나요?</summary><div class="fields" style="margin-top:12px"><div class="field"><label for="baseGrowth">기본 DC 증가율 (연 %)</label><input id="baseGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div><div class="field"><label for="bonusGrowth">성과금 증가율 (연 %)</label><input id="bonusGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div></div><p class="hint">빈칸이면 공통 증가율을 사용합니다. 급여 기준 DC는 임금상승률을 적용합니다.</p></details><details><summary>비용 설정</summary><div class="fields" style="margin-top:12px"><div class="field full"><label for="extraFee">해마다 추가로 드는 비용 (%)</label><input id="extraFee" type="number" min="0" max="20" step="0.05" value="0"></div><div class="field"><label for="commission">사거나 팔 때 내는 수수료 (1bp = 0.01%)</label><input id="commission" type="number" min="0" max="100" step="0.1" value="0"></div><div class="field"><label for="slippage">거래 가격 차이로 생기는 추가 비용 (1bp = 0.01%)</label><input id="slippage" type="number" min="0" max="100" step="0.1" value="0"></div></div><p class="hint">미국 ETF의 기존 운용 비용은 과거 가격에 들어 있습니다. 여기에는 더 내는 비용이 있을 때만 입력하세요.</p></details>
 <details class="disclosure "><summary>설정 파일</summary><div class="buttons"><button class="btn" type="button" id="saveConfig">설정 저장</button><button class="btn" type="button" id="loadConfig">설정 불러오기</button><input id="configFile" type="file" accept=".json,application/json" hidden></div></details></details><div class="sticky-actions"><button class="btn primary wide" type="submit" id="run">설정으로 다시 계산</button></div></form></aside>
 <section><nav class="tabs" aria-label="분석 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav><div id="status" class="status" role="status" aria-live="polite"></div>
-<div id="planPanel" class="tab-panel"><div class="card section"><div class="title-row"><h2>방식별로 얼마나 모일까요? <button type="button" class="help-button" data-ticker="DC" aria-label="DC 부담금과 월 매수액 설명" aria-haspopup="dialog">?</button></h2><div class="pills"><span id="planPending" class="pill amount-pending" hidden>이전 계산 결과</span><span id="planPeriod" class="pill"></span></div></div><div id="planTotals" class="plan-totals"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
+<div id="planPanel" class="tab-panel"><div class="card section"><div class="title-row"><h2>같은 기간으로 퇴직연금 방식 비교하기 <button type="button" class="help-button" data-ticker="DC" aria-label="DC 부담금과 월 매수액 설명" aria-haspopup="dialog">?</button></h2><div class="pills"><span id="planPending" class="pill amount-pending" hidden>이전 계산 결과</span><span id="planPeriod" class="pill"></span></div></div>
+<div class="result-context" aria-label="제도 비교 기간과 계산 기준">
+ <p><strong id="planDates"></strong> <span class="context-tag">미래 예측 아님</span></p>
+ <p><strong>DB</strong>는 선택한 기간 동안 월급이 얼마나 오를지 설정한 값으로 계산합니다. <strong>DC</strong>는 지금의 시작자금과 입금 조건을 그때의 시장에 적용합니다. <strong>혼합형</strong>은 DB 계산액과 DC 모의 투자 결과를 더합니다.</p>
+ <p class="hint">옆의 ‘과거로 투자해 보기’는 DB·혼합형과 비교하지 않고 투자 계좌 하나의 결과를 자세히 보여 줍니다.</p>
+</div>
+<div id="planTotals" class="plan-totals"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
 <p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
 <p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
 <p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
@@ -230,7 +241,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  <p class="hint">항목별로 월 매수액에 얼마씩 더해졌는지는 각 결과 카드의 ‘매달 살 금액은 어떻게 나왔나요?’에서 확인할 수 있습니다.</p>
 </div>
 <p id="dcFundingSource" class="hint"></p>
-<p class="hint">과거 구간을 적용한 세전 비교입니다. 금액은 반올림해 표시합니다.</p><details class="disclosure "><summary>금액을 나눠 보고 그래프로 확인하기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p><div class="chart-wrap"><canvas id="planChart" aria-label="DB DC 혼합형 비교"></canvas></div><div class="legend"><span><i class="dot" style="background:#788aa0"></i>DB + 따로 모은 성과금</span><span><i class="dot" style="background:#175ed4"></i>DC + 성과금</span><span><i class="dot" style="background:#26967c"></i>혼합형</span></div></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
+<p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>금액을 나눠 보고 그래프로 확인하기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p><div class="chart-wrap"><canvas id="planChart" aria-label="DB DC 혼합형 비교"></canvas></div><div class="legend"><span><i class="dot" style="background:#788aa0"></i>DB + 따로 모은 성과금</span><span><i class="dot" style="background:#175ed4"></i>DC + 성과금</span><span><i class="dot" style="background:#26967c"></i>혼합형</span></div></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
 <details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
 <details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan16Years">최근 16년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
 <div id="planSummary" class="summary-strip" aria-live="polite"></div>
@@ -240,7 +251,13 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <div id="optSummary" class="summary-strip">과거 전체를 보고 고른 비율과, 앞부분만 보고 고른 비율의 뒷부분 성적을 따로 보여 줍니다.</div><div class="card section"><h2>과거 전체 기간에서 결과가 좋았던 비율</h2><div class="scroll"><table><thead><tr><th>순위</th><th>QQQ·XLK·반도체 실제 배분</th><th>안전자산 TDF : 국채혼합</th><th>복원 주기</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="optBody"></tbody></table></div></div>
 <div class="card section"><h2>앞부분에서 고른 비율을 뒷부분에서 시험</h2><p class="subtitle">앞부분의 기록만 보고 투자 비율을 고릅니다. 뒷부분을 시작할 때 현재 방법으로 모은 현금과 투자금은 그대로 두고, 투자 비율만 바꿔 성적을 비교합니다.</p><div id="validationSummary" class="summary-strip"></div><div class="scroll"><table><thead><tr><th>뒷부분 투자 방법</th><th>마지막 계좌 금액</th><th>뒷부분 연 수익률 (XIRR)</th><th>뒷부분 최대 하락 폭 (월말)</th></tr></thead><tbody id="validationBody"></tbody></table></div><p class="table-note">후반 XIRR는 이월 평가액을 시작 원금으로 계산합니다. 원래 월 매수액과 성과금·기본부담금 일정을 유지합니다. 한 번의 기간 분리 검증도 미래 성과를 보장하지 않습니다.</p></div></div>
 
-<div id="resultPanel" class="tab-panel" hidden><div class="metrics" id="metrics"></div><div id="runSummary" class="summary-strip"></div>
+<div id="resultPanel" class="tab-panel" hidden>
+<div class="card section result-context">
+ <h2>투자 계좌 하나의 과거 성적 <span class="context-tag">과거 백테스트</span></h2>
+ <p><strong id="backtestPeriod"></strong></p>
+ <p>현재 입력한 조건으로 이 기간에 투자했다고 가정한 결과입니다. DB·혼합형까지 비교하려면 ‘퇴직연금 비교’를 보세요.</p>
+</div>
+<div class="metrics" id="metrics"></div><div id="runSummary" class="summary-strip"></div>
 <details class="disclosure section"><summary>남은 현금과 안전자산 자세히 보기</summary><div id="secondaryMetrics" class="metrics"></div></details>
 <div class="card section"><h2>무엇에 투자했나요?</h2><p id="resultAssetMix"></p>
 <p id="resultEndWeights" class="hint"></p><div class="ticker-help">
@@ -683,8 +700,13 @@ function run(){
 }
 function ensure(){return (!current||dirty)?run():true;}
 function card(label,value,sub,extra=''){return `<div class="card metric ${extra}"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;}
+function durationLabel(months){
+ const years=Math.floor(months/12), remainder=months%12;
+ return [years?years+'년':'',remainder?remainder+'개월':''].filter(Boolean).join(' ');
+}
 function render(){
  const r=current,c=r.config,last=r.marks.at(-1);
+ $('backtestPeriod').textContent=`투자 기간 ${durationLabel(r.months)} · ${c.start} ~ ${c.end}`;
  $('metrics').innerHTML=card('마지막에 계좌에 남은 돈',compact(r.final),'계좌에 넣은 원금 '+compact(r.external),'big')+
   card('1년 기준 수익률 (XIRR)',percent(r.xirr),'돈을 넣은 날짜까지 반영')+
   card('가장 크게 떨어진 폭',percent(r.mdd),'추가 입금의 영향을 빼고 월말마다 비교')+
@@ -820,7 +842,8 @@ function renderMonthlyBreakdown(p,result,share){
 }
 function calculatePlans(){
  if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
- $('planPeriod').textContent=`선택 기간 ${decimal.format(current.months/12)}년`;
+ $('planPeriod').textContent=`비교 기간 ${durationLabel(current.months)}`;
+ $('planDates').textContent=`사용한 과거 시장 기록 ${current.config.start} ~ ${current.config.end}`;
  const sharedMonthly=preciseMonthly(current.monthly);
  $('planSameMonthlyOption').textContent=current.config.funding==='lump'
   ?'두 계좌 모두 일시투자'
@@ -862,7 +885,7 @@ function calculatePlans(){
  }).join('');
  $('planBody').innerHTML=p.rows.map(x=>`<tr><td><b>${escape(x.name)}</b></td><td>${compact(x.db)}</td><td>${compact(x.dc)}</td><td>${compact(x.outside)}</td><td><b>${compact(x.total)}</b></td><td>${x.monthly?compact(x.monthly):'—'}</td></tr>`).join('');
  const impliedGap=Math.abs(p.dbInitialImplied-p.enteredCurrentPension)/p.enteredCurrentPension;
- $('planSummary').textContent=`선택 구간 ${(current.months/12).toFixed(1)}년 · 현재 퇴직금 ${compact(current.config.initial)} · ${p.salaryEstimated?'월급 미입력: 계산용 임시 근사 ': '입력 세전 월급 '}${compact(p.monthlyGrossUsed)} · DB 기준 월평균 ${compact(p.dbMonthlyUsed)} · 기본 DC 연액 ${compact(p.dcAnnualUsed)}.${impliedGap>.05?' DB 평균임금으로 환산한 현재 급여가 입력 퇴직금과 5% 넘게 다릅니다. 보정 기준을 확인해 주세요.':''}`;
+ $('planSummary').textContent=`현재 퇴직금 ${compact(current.config.initial)} · ${p.salaryEstimated?'월급 미입력: 계산용 임시 근사 ': '입력 세전 월급 '}${compact(p.monthlyGrossUsed)} · DB 기준 월평균 ${compact(p.dbMonthlyUsed)} · 기본 DC 연액 ${compact(p.dcAnnualUsed)}.${impliedGap>.05?' DB 평균임금으로 환산한 현재 급여가 입력 퇴직금과 5% 넘게 다릅니다. 보정 기준을 확인해 주세요.':''}`;
  drawAll();
 }
 function optSearch(){return {target:$('optTarget').value,objective:$('optObjective').value,maxMdd:Number($('optMaxMdd').value),riskStep:Number($('optRiskStep').value),safeStep:Number($('optSafeStep').value),
