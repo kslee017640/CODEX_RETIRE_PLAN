@@ -42,7 +42,7 @@
 
 ## 3. 현재 개발 묶음과 실행 방법
 
-- `retirement_backtest_lab.html`: 데이터·스타일·JavaScript를 모두 내장한 실행 파일입니다. 다운로드한 뒤 Chrome/Edge에서 열 수 있습니다. 실행 중 외부 통신이나 금융계좌 접근은 하지 않습니다.
+- `versions/retirement_backtest_lab.html`: 데이터·스타일·JavaScript를 모두 내장한 실행 파일입니다. 다운로드한 뒤 Chrome/Edge에서 열 수 있습니다. 실행 중 외부 통신이나 금융계좌 접근은 하지 않습니다.
 - `engine.js`: 계산 엔진입니다. 브라우저와 Node에서 사용할 수 있습니다.
 - `app.js`: 입력·화면·CSV/JSON 내보내기·최적화 연결입니다.
 - `style.css`, `template.html`: 화면 소스입니다.
