@@ -148,8 +148,12 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .weight-row label { margin:0; }
 .weight-row small { display:block; color:var(--muted); overflow-wrap:anywhere; }
 .weight-warning { color:#813e21; font-weight:700; }
+
+#planAutoExplanation { margin:10px 0; }
+#planAutoInputs { margin:6px 0; padding-inline-start:20px; }
+#planAutoInputs li { margin:4px 0; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V3.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V3.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -208,9 +212,9 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </div>
 <select id="planDcSpeed" aria-describedby="planMonthlyRule">
   <option value="same" id="planSameMonthlyOption" selected>두 계좌에 같은 월 매수액 적용</option>
-  <option value="auto">DC와 혼합형 월액을 따로 계산</option>
+  <option value="auto">마지막 달까지 현금을 쓰도록 계산</option>
 </select>
-<p class="hint">같은 월액으로 비교하거나, 각 계좌의 잔액과 입금 일정에 맞는 월액을 구할 수 있습니다.</p>
+<p id="planMonthlyRule" class="hint" aria-live="polite"></p>
 </div><div class="field">
 <label for="planDcGrowthMode">기본 DC 부담금 증가율</label>
 <select id="planDcGrowthMode" aria-describedby="planDcGrowthApplied">
@@ -219,7 +223,13 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </select>
 </div></div>
 <p id="planDcGrowthApplied" class="summary-strip" aria-live="polite"></p>
-<p id="dcFundingSource" class="hint"></p><p id="planMonthlyRule" class="hint" aria-live="polite"></p>
+<div id="planAutoExplanation" class="basic-monthly-note" hidden>
+ <h4>자동으로 정한 월 매수액은 어떻게 나왔나요?</h4>
+ <p id="planAutoBasis"></p>
+ <ul id="planAutoInputs"></ul>
+ <p class="hint">항목별로 월 매수액에 얼마씩 더해졌는지는 각 결과 카드의 ‘매달 살 금액은 어떻게 나왔나요?’에서 확인할 수 있습니다.</p>
+</div>
+<p id="dcFundingSource" class="hint"></p>
 <p class="hint">과거 구간을 적용한 세전 비교입니다. 금액은 반올림해 표시합니다.</p><details class="disclosure "><summary>금액을 나눠 보고 그래프로 확인하기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p><div class="chart-wrap"><canvas id="planChart" aria-label="DB DC 혼합형 비교"></canvas></div><div class="legend"><span><i class="dot" style="background:#788aa0"></i>DB + 따로 모은 성과금</span><span><i class="dot" style="background:#175ed4"></i>DC + 성과금</span><span><i class="dot" style="background:#26967c"></i>혼합형</span></div></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
 <details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
 <details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan16Years">최근 16년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
@@ -267,8 +277,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <dd>
     <strong>두 계좌에 같은 월 매수액 적용</strong><br>
     투자 기본 설정의 월 매수액이 100만원이면 선택지에 ‘두 계좌 모두 월 100만원’이 표시됩니다. 투자 기본 설정에서 월 매수액을 자동으로 계산하면, 그 금액을 두 계좌에 똑같이 적용합니다.<br><br>
-    <strong>DC와 혼합형 월액을 따로 계산</strong><br>
-    각 계좌의 이전 퇴직금, 앞으로 들어올 부담금과 성과금, 대기금리를 기준으로 월액을 각각 계산합니다. 혼합형의 DC 계좌에는 퇴직금과 기본 부담금의 1%만 들어가므로 월액이 다를 수 있습니다.<br><br>
+    <strong>마지막 달까지 현금을 쓰도록 계산</strong><br>
+    계좌마다 시작 퇴직금에 앞으로 들어올 회사 부담금과 성과금을 더합니다. 돈이 들어오는 날짜와 남은 현금에 붙는 이자를 반영해, 마지막 달까지 쓸 수 있는 월 매수액을 구합니다. 혼합형 DC에 들어가는 시작 퇴직금과 기본 부담금은 일반 DC의 1%입니다. 따라서 두 계좌의 월 매수액이 달라질 수 있습니다.<br><br>
     월 매수액은 계좌 안에서 ETF를 사는 데 옮기는 돈입니다. 두 방식 모두 해당 달에 가용 현금이 적으면 남은 현금까지만 매수합니다.
   </dd>
 </template>
@@ -819,7 +829,16 @@ function calculatePlans(){
   ?'일시투자 설정입니다. 각 DC 계좌에서 가용 현금 전액을 투자합니다.'
   :p.assumptions.dcSpeed==='same'
    ?`DC와 혼합형 모두 월 ${sharedMonthly}씩 매수하도록 계산했습니다. 현금이 부족한 달에는 남은 현금만 매수합니다.`
-   :`각 계좌에 맞춰 계산한 월액은 DC ${preciseMonthly(p.dcResult.monthly)}, 혼합형 ${preciseMonthly(p.mixedResult.monthly)}입니다.`;
+   :`자동 계산 결과 · DC 월 ${preciseMonthly(p.dcResult.monthly)} · 혼합형 월 ${preciseMonthly(p.mixedResult.monthly)}`;
+ const showAuto=current.config.funding!=='lump'&&p.assumptions.dcSpeed==='auto';
+ $('planAutoExplanation').hidden=!showAuto;
+ if(showAuto){
+  const smooth=p.dcResult.config.budgetMode==='smooth';
+  const timing=p.assumptions.dcTiming==='monthly'?'매달 기본 부담금의 1/12 입금':'12개월마다 기본 부담금 입금';
+  $('planAutoBasis').textContent=`${current.months}개월 동안 시작 퇴직금 + 기본 부담금 + 성과금을 씁니다. ${timing}과 남은 현금에 붙는 이자(연 ${decimal.format(current.config.cashRate)}%)를 반영합니다. ${smooth?'중간에 돈이 모자라지 않도록 월 금액을 낮추고 마지막 달에 남은 현금을 씁니다.':'마지막 달까지 현금을 쓰도록 월 금액을 계산합니다.'}`;
+  $('planAutoInputs').innerHTML=[['DC 전환',p.dcResult,1],['혼합형 DC',p.mixedResult,.01]].map(([name,result,share])=>
+   `<li><strong>${name}</strong> · 시작 퇴직금 ${compact(result.config.initial)} + 첫해 기본 부담금 ${compact(p.dcAnnualUsed*share)} + 첫해 성과금 ${compact(current.config.bonus)}</li>`).join('');
+ }
  const source=p.assumptions.dcMode==='manual'?'직접 입력한 연 부담금':
   p.salaryEstimated?`월급 미입력 · 예상퇴직금 ÷ 근속연수로 임시 월급 ${compact(p.monthlyGrossUsed)} 추정`:
   `입력 세전 월급 ${compact(p.monthlyGrossUsed)} 기준 추정`;
