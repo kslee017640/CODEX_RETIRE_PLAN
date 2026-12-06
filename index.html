@@ -276,7 +276,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .elb-quote-editor { align-items:end; }
 .elb-quote-editor .btn { min-height:42px; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V5.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -345,7 +345,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <option value="future">앞으로의 결과 범위 보기 (몬테카를로)</option>
  </select>
 <div class="fields plan-fields">
- <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option></select></div>
+ <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb">ELB에 보관</option></select></div>
  <div class="field"><label for="planElbRate">ELB 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
 </div>
 <p id="elbProjection" class="hint" aria-live="polite"></p>
@@ -900,6 +900,7 @@ const elbBrokers={
  samsung:{name:'삼성증권'},
  mirae:{name:'미래에셋증권'}
 };
+function normalizeElb(value){return Object.hasOwn(elbBrokers,value)?'elb':value;}
 function plans(data,input,assumptions={},runOptions={}){
  const c=config(input,data),s=series(data,c),dates=s.dates,N=dates.length-1;
  const p={tenure:c.serviceYears,monthlyGross:c.monthlyGross,eligibleBonus:c.annualEligibleBonus,salaryGrowth:c.wageGrowth,bonusGrowth:c.bonusGrowth??c.growth,dbMode:'calibrated',dbMonthly:9886209,
@@ -907,7 +908,8 @@ function plans(data,input,assumptions={},runOptions={}){
  for(const k of ['tenure','monthlyGross','eligibleBonus','salaryGrowth','bonusGrowth','dbMonthly','dcAnnual']){p[k]=Number(p[k]);assert(Number.isFinite(p[k]),'제도 비교 입력값을 확인해 주세요.');}
  assert(p.tenure>0&&p.tenure<=60&&p.monthlyGross>=0&&p.eligibleBonus>=0&&p.dbMonthly>=0&&p.dcAnnual>=0&&p.salaryGrowth>-100&&p.bonusGrowth>-100,'급여·근속·증가율 입력값을 확인해 주세요.');
  assert(['wage','flat'].includes(p.dcGrowthMode),'기본 DC 부담금 증가율 설정을 확인해 주세요.');
- assert(p.elb==='none'||Object.hasOwn(elbBrokers,p.elb),'ELB 설정을 확인해 주세요.');
+ p.elb=normalizeElb(p.elb);
+ assert(p.elb==='none'||p.elb==='elb','ELB 설정을 확인해 주세요.');
  if(p.elb!=='none')assert(Number.isFinite(p.elbRate)&&p.elbRate>=0&&p.elbRate<=100,'ELB 금리는 연 0~100%로 입력해 주세요.');
  const dcGrowth=p.dcGrowthMode==='flat'?0:p.salaryGrowth;
  const gross=p.monthlyGross>0?p.monthlyGross:c.initial/p.tenure;
@@ -961,7 +963,7 @@ function assetFlow(result){
    cash:row.cash,elb:row.elb,risk:row.risk,safe:row.tdf+row.mix,value:row.value,stockExposure:row.stockExposure};
  })};
 }
-const API={assetFlow,elbBrokers,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
+const API={assetFlow,elbBrokers,normalizeElb,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.RetirementEngine=API;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>(function(){
@@ -1317,8 +1319,7 @@ function calculatePlans(){
  if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
  renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult),E.assetFlow(p.mixedResult)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 시작 퇴직금은 별도 예치하고 부담금과 성과금으로 ETF를 매수합니다.');
  $('planElbRate').disabled=p.assumptions.elb==='none';
- const elbLabel=E.elbBrokers[p.assumptions.elb]?.name;
- const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`${elbLabel} ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · DC ${compact(p.dcResult.elbPrincipal)} / 혼합형 DC ${compact(p.mixedResult.elbPrincipal)}를 ELB에 보관합니다.`;
+ const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · DC ${compact(p.dcResult.elbPrincipal)} / 혼합형 DC ${compact(p.mixedResult.elbPrincipal)}를 ELB에 보관합니다.`;
  $('elbProjection').textContent=elbSummary;
  $('futureElbSettings').textContent=elbSummary;
  $('planPeriod').textContent=`비교 기간 ${durationLabel(current.months)}`;
@@ -1650,10 +1651,7 @@ function initElbQuotes(){
  const brokers=Object.entries(E.elbBrokers);
  let quotes={};
  try{quotes=JSON.parse(localStorage.getItem(storageKey))??{};}catch{}
- for(const [key,{name}] of brokers){
-  $('planElb').add(new Option(name+' ELB에 보관',key));
-  $('elbQuoteBroker').add(new Option(name,key));
- }
+ for(const [key,{name}] of brokers)$('elbQuoteBroker').add(new Option(name,key));
  const cards=$('elbQuoteCards'),status=$('elbQuoteStatus');
  const recordedDate=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium'});
  function renderQuotes(){
@@ -1676,7 +1674,7 @@ function initElbQuotes(){
   const button=event.target.closest('button');
   if(!button)return;
   const key=button.value,quote=quotes[key];
-  $('planElb').value=key;
+  $('planElb').value='elb';
   $('planElbRate').disabled=false;
   $('planElbRate').value=quote.rate;
   markDirty();
@@ -1830,7 +1828,7 @@ function init(){
  $('configFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertFile(file.size<1000000);const parsed=JSON.parse(await file.text());const cfg=E.config({semiconductor:0,equityData:'proxy',...(parsed.config||parsed)},DATA);
   if(cfg.semiconductor&&parsed.semiconductorSource&&parsed.semiconductorSource!==DATA.semiconductor.source)throw Error('저장한 설정과 같은 종류의 반도체 가격표를 불러오세요.');
   $('planDcGrowthMode').value='wage';
-  if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode',elb:'planElb',elbRate:'planElbRate'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=parsed.plan[key];}
+  if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode',elb:'planElb',elbRate:'planElbRate'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=key==='elb'?E.normalizeElb(parsed.plan[key]):parsed.plan[key];}
   if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
   set(cfg);run();}catch(error){status('설정 파일을 확인해 주세요: '+error.message,true);}finally{e.target.value='';}};
  $('exportMonthly').onclick=()=>{if(ensure())csv('retirement_monthly.csv',current.marks);};
