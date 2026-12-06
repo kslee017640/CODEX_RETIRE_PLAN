@@ -339,7 +339,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 @media (max-width:420px) { .monthly-buy-card { padding:9px; } }
 
 .profile-title { font:inherit; color:inherit; letter-spacing:inherit; text-align:left; background:none; padding:0; border:0; cursor:default; }
-.awaiting-profile .output-zone,.awaiting-profile .zone-data { display:none; }
+.awaiting-profile #historicalModePanel .output-zone,.awaiting-profile .zone-data { display:none; }
 .monthly-buy-in-result { margin:10px 0; }
 .plan-total .monthly-buy-in-result .monthly-buy-amount { font-size:clamp(21px,2.5vw,33px); }
 
@@ -349,7 +349,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V6.5</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V6.6</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -525,6 +525,19 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <div id="futureAssetFlow"></div>
    <div class="scroll"><table><thead><tr><th>제도</th><th>하위 10% 경계</th><th>하위 30% 경계</th><th>중앙값</th><th>상위 30% 경계</th><th>상위 10% 경계</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
    <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
+ </section>
+ <section class="card section output-zone" aria-labelledby="validation20Title">
+  <h2 id="validation20Title" class="zone-title">과거 20년 몬테카를로 검증</h2>
+  <p class="hint">과거 20년의 수익률에서 성장률·변동성·상관관계를 추출한 뒤, 같은 20년의 실제 시장 경로와 GBM 모의 경로를 비교합니다.</p>
+  <div class="buttons"><button class="btn primary" id="validation20Run" type="button">과거 20년 검증 실행</button><button class="btn" id="validation20Stop" type="button" hidden>검증 중단</button></div>
+  <p class="status" id="validation20Status" role="status"></p>
+  <progress id="validation20Progress" max="1" value="0" aria-label="과거 20년 검증 진행률" hidden></progress>
+  <div id="validation20Results" hidden>
+   <p class="summary-strip" id="validation20Period"></p>
+   <div class="scroll"><table><thead><tr><th>제도</th><th>과거 백테스트</th><th>모의 중앙값</th><th>중앙값 차이</th><th>차이율</th><th>모의 가운데 80%</th><th>과거 결과의 위치</th></tr></thead><tbody id="validation20Body"></tbody></table></div>
+   <p class="hint">차이율은 (모의 중앙값 − 과거 백테스트) ÷ 과거 백테스트입니다. 순위는 과거 금액보다 낮은 모의 경로의 비율이며, 같은 금액은 절반만 셉니다.</p>
+  </div>
+  <p class="hint">두 계산은 같은 과거 대용 가격, 환율 설정, 시작금, 입금 일정, 월 매수 방식과 비용을 사용합니다. 통계를 추출한 기간과 검증 기간이 같으므로 미래 예측력을 확인하려면 별도 기간이 필요합니다. 실제 시장 수익률이 어떤 순서로 나타났는지에 따라 백테스트 금액은 모의 중앙값과 달라질 수 있습니다.</p>
  </section>
   <details class="card section disclosure reference-zone"><summary>미래 경로는 어떻게 만드나요?</summary>
    <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·XLK·SOX 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
@@ -1651,6 +1664,9 @@ function finishFuture(){
  $('futureRun').disabled=false;
  $('futureStop').hidden=true;
  $('futureProgress').hidden=true;
+ $('validation20Run').disabled=false;
+ $('validation20Stop').hidden=true;
+ $('validation20Progress').hidden=true;
 }
 function setFutureCalibrationVisible(visible){
  $('futureCalibration').hidden=!visible;
@@ -1661,6 +1677,8 @@ function invalidateFuture(){
  const running=Boolean(futureWorker);
  finishFuture();
  $('futureResults').hidden=true;
+ $('validation20Results').hidden=true;
+ $('validation20Status').textContent='';
  setFutureCalibrationVisible(false);
  $('futureCalibrationStatus').textContent='';
  $('futureStatus').textContent=running?'설정이 바뀌어 계산을 멈췄습니다. 다시 계산해 주세요.':'';
@@ -1680,9 +1698,8 @@ function futureWorkerMain(){
    const simulated={dates,price,fx};
    if(semiconductor)simulated.semiconductor={source:chipSource,prices:semiconductor};
    const argumentsConfig={...config,start:dates[0],end:dates.at(-1)};
-   const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
-   const finalCash=[new Float64Array(count),new Float64Array(count)],below=[0,0];
-   let dbAnnual;
+
+
    const runOptions={skipIrr:true,elbBudgetCache:new Map()};
    let example, seed=2026, lastProgress=0;
    const random=()=>{
@@ -1717,6 +1734,34 @@ function futureWorkerMain(){
     }
     return engine.plans(simulated,argumentsConfig,assumptions,runOptions);
    }
+   if(data.benchmark){
+    const actual=data.benchmark;
+    const samples=actual.map(()=>new Float64Array(count));
+    for(let path=0;path<count;path++){
+     const result=simulate();
+     result.rows.forEach((row,i)=>{samples[i][path]=row.total;});
+     if(path%64===0&&performance.now()-lastProgress>=150){
+      self.postMessage({done:path+1});
+      lastProgress=performance.now();
+     }
+    }
+    self.postMessage({done:count,sorting:true});
+    const checks=samples.map((values,i)=>{
+     values.sort();
+     const target=actual[i].total;
+     let rank=0;
+     for(const value of values){
+      if(value>target)break;
+      rank+=value===target ? .5 : 1;
+     }
+     return {...actual[i],median:percentile(values,.5),low:percentile(values,.1),high:percentile(values,.9),rank:rank/count};
+    });
+    self.postMessage({checks});
+    return;
+   }
+   const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
+   const finalCash=[new Float64Array(count),new Float64Array(count)],below=[0,0];
+   let dbAnnual;
    const initialSeeds=new Uint32Array(count);
    const purchaseMonths=[new Uint32Array(dates.length),new Uint32Array(dates.length)];
    for(let path=0;path<count;path++){
@@ -1786,10 +1831,14 @@ function estimateFutureParameters(changes){
  }
  return {means,deviation,correlations,factor};
 }
-function readFutureSetup(){
+function readFutureSetup(validation=false){
  const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
- const first=chip?.first??0,last=chip?.last??DATA.dates.length-1,block=3;
- const model=$('futureModel').value;
+ const last=validation?DATA.dates.length-1:(chip?.last??DATA.dates.length-1);
+ const first=validation?last-240:(chip?.first??0),block=3;
+ if(validation&&(first<0||(chip&&(chip.first>first||chip.last<last)))){
+  throw Error('과거 20년 검증에는 최신 시장 기록까지 241개의 월말 가격이 필요합니다. 반도체 자료의 기간을 확인해 주세요.');
+ }
+ const model=validation?'gbm':$('futureModel').value;
  const requiredMonths=model==='gbm'?12:block;
  if(last-first<requiredMonths)throw Error(`선택한 방식에는 서로 겹치는 가격 기록이 최소 ${requiredMonths+1}개월 필요합니다.`);
  const config=read({start:DATA.dates[first],end:DATA.dates[last]});
@@ -1849,14 +1898,14 @@ function updateFutureCashSettings(){
   ?'입력한 임금상승률을 DB 퇴직금과 DC·혼합형의 기본 부담금에 적용합니다.'
   :'입력한 임금상승률은 DB를 계산할 때 적용하고, DC·혼합형의 기본 부담금은 첫해 금액으로 유지합니다.';
 }
-function runFuture(){
+function runFuture(validation=false){
  if(futureWorker)return;
- const message=$('futureStatus'),years=$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
- $('futureResults').hidden=true;
+ const message=$(validation?'validation20Status':'futureStatus'),years=validation?20:$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
+ $(validation?'validation20Results':'futureResults').hidden=true;
  try{
   if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
   if(!Array.from($('futurePaths').options,option=>Number(option.value)).includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
-  const setup=readFutureSetup();
+  const setup=readFutureSetup(validation);
   const budgetMode=$('futureBuyMode').value;
   const monthly=$('futureMonthly').valueAsNumber;
   const salaryGrowth=$('futureWageGrowth').valueAsNumber;
@@ -1864,21 +1913,24 @@ function runFuture(){
    throw Error('매달 살 금액을 0원 이상으로 입력해 주세요.');
   if(!Number.isFinite(salaryGrowth)||!$('futureWageGrowth').validity.valid)
    throw Error('임금상승률을 −90%~100% 사이로 입력해 주세요.');
-  renderFutureCalibration(setup);
+  if(!validation)renderFutureCalibration(setup);
   const {first,last,model}=setup;
-  const c={...setup.config,funding:'monthly',budgetMode,monthly:budgetMode==='fixed'?monthly:0,flush:budgetMode!=='fixed'};
+  const c={...setup.config,equityData:'proxy',funding:'monthly',budgetMode,monthly:budgetMode==='fixed'?monthly:0,flush:budgetMode!=='fixed'};
   const assumptions={...planAssumptions(),salaryGrowth,dcGrowthMode:$('futureDcGrowth').value,
    dcSpeed:budgetMode==='fixed'?'same':'auto'};
   const baseDate=DATA.dates.at(-1),anchor=new Date(baseDate+'T00:00:00Z');
-  const dates=[baseDate,...Array.from({length:years*12},(_,i)=>new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i+2,0)).toISOString().slice(0,10))];
+  const dates=validation?DATA.dates.slice(first,last+1):
+   [baseDate,...Array.from({length:years*12},(_,i)=>new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i+2,0)).toISOString().slice(0,10))];
+  const benchmark=validation?E.plans(DATA,c,assumptions,{skipIrr:true}).rows.map(({name,total})=>({name,total})):null;
   const script=new Blob([$('retirementEngine').textContent,';(',futureWorkerMain.toString(),')();'],{type:'text/javascript'});
   const url=URL.createObjectURL(script);
   let worker;
   try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
   futureWorker=worker;
-  const progress=$('futureProgress');
+  const progress=$(validation?'validation20Progress':'futureProgress');
   progress.max=count;progress.value=0;progress.hidden=false;
-  $('futureRun').disabled=true;$('futureStop').hidden=false;
+  $('futureRun').disabled=true;$('validation20Run').disabled=true;
+  $(validation?'validation20Stop':'futureStop').hidden=false;
   message.textContent=`${number.format(count)}개 경로 계산을 시작합니다.`;
   worker.onerror=()=>{
    if(futureWorker!==worker)return;
@@ -1891,6 +1943,22 @@ function runFuture(){
    if(data.done!==undefined){
     progress.value=data.done;
     message.textContent=data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`;
+    return;
+   }
+   if(validation){
+    $('validation20Period').textContent=`과거 20년 · ${dates[0]} ~ ${dates.at(-1)} · GBM ${number.format(count)}개 경로`;
+    $('validation20Body').innerHTML=data.checks.map(({name,total,median,low,high,rank},i)=>{
+     const difference=median-total;
+     const sign=difference>0?'+':'';
+     const position=total<low?'하위 10% 미만':total>high?'상위 10% 초과':'가운데 80% 안';
+     return `<tr><td>${escape(name)}</td><td title="${won(total)}">${compact(total)}</td><td title="${won(median)}">${compact(median)}</td>
+      <td>${sign}${compact(difference)}</td><td>${total>0?sign+percent(difference/total):'—'}</td>
+      <td>${i?compact(low)+' ~ '+compact(high):'모든 경로 동일'}</td>
+      <td>${i?position+' · '+percent(rank)+' 순위':'—'}</td></tr>`;
+    }).join('');
+    $('validation20Results').hidden=false;
+    finishFuture();
+    message.textContent='과거 20년 검증 완료';
     return;
    }
    const {example,years:yearRanges,below,cashMedians,representative,pathTiming}=data;
@@ -1929,7 +1997,7 @@ function runFuture(){
    finishFuture();
    message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
   };
-  worker.postMessage({...setup,config:c,dates,count,assumptions});
+  worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark});
  }catch(error){finishFuture();message.textContent=error.message;}
 }
 function optSearch(){return {target:$('optTarget').value,objective:$('optObjective').value,maxMdd:Number($('optMaxMdd').value),riskStep:Number($('optRiskStep').value),safeStep:Number($('optSafeStep').value),
@@ -2003,7 +2071,12 @@ function init(){
    feedback.scrollIntoView({block:'nearest'});
   }
  };
- $('futureRun').onclick=runFuture;
+ $('futureRun').onclick=()=>runFuture();
+ $('validation20Run').onclick=()=>runFuture(true);
+ $('validation20Stop').onclick=()=>{
+  finishFuture();
+  $('validation20Status').textContent='검증을 중단했습니다.';
+ };
  $('futureStop').onclick=()=>{
   finishFuture();
   $('futureStatus').textContent='계산을 중단했습니다.';
