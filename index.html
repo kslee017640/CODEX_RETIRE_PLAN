@@ -292,7 +292,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .elb-quote-editor { align-items:end; }
 .elb-quote-editor .btn { min-height:42px; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V5.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -607,8 +607,14 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    </div>
   </div>
   <p class="hint" data-flow-limit></p>
+  <p class="hint" data-flow-period></p>
   <dl class="asset-flow-facts" data-flow-facts aria-live="polite"></dl>
-  <p class="hint">주식 노출은 혼합 ETF 속 주식까지 포함한 추정치입니다. ACE는 비교지수의 주식 비중 30%로 계산합니다. 막대 아래 붉은 표시는 기간 중 월말 위험자산 비중이 70%를 넘었다는 뜻입니다. 이 모델은 70% 한도를 새 매수에 적용합니다.</p>
+  <p class="summary-strip" data-flow-cap></p>
+  <details class="disclosure">
+   <summary>월별 실제 매수액 보기</summary>
+   <dl class="asset-flow-facts" data-flow-monthly></dl>
+  </details>
+  <p class="hint">주식 노출은 혼합 ETF 속 주식까지 포함한 추정치입니다. ACE는 비교지수의 주식 비중 30%로 계산합니다. 막대 아래 붉은 표시는 기간 중 월말 위험자산 비중이 70%를 넘었다는 뜻입니다. 매수 집행액은 거래비용을 포함합니다. 위험자산 매수 원가와 평가손익은 기말에 보유한 물량 기준입니다.</p>
  </figure>
 </template>
 <template id="assetGuide">
@@ -843,7 +849,8 @@ function run(data,input={},detail=true,options={}){
   assert(cash>=-1e-5&&units.every(x=>x>=-1e-8),'차입 또는 음수 보유가 발생했습니다.');
   if(!c.aceRule)assert(ratio>=safeMin-1e-8,'월말 안전자산 비중 검산에 실패했습니다.');
   const grossExposure=(risk+safeTdf*c.tdfStock/100+safeMix*(c.aceRule?.3:.5))/value;
-  marks.push({date:dates[n],month:n,value,cash,elb,risk,semiconductor,sp500:sp500Value,tdf:safeTdf,mix:safeMix,safeRatio:ratio,stockExposure:grossExposure,
+  const riskBasis=basis[0]+basis[1]+basis[4]+basis[5];
+  marks.push({date:dates[n],month:n,value,cash,elb,risk,riskBasis,semiconductor,sp500:sp500Value,tdf:safeTdf,mix:safeMix,safeRatio:ratio,stockExposure:grossExposure,
     external,interest,elbInterest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
   events.push({date:dates[n],month:n,contribution:added,spent,cash,value});prev=value;
  }
@@ -968,16 +975,22 @@ function plans(data,input,assumptions={},runOptions={}){
    {name:'DB 99% / DC 1% 혼합',db:last.mixedDb,dc:last.mixedDc,outside:0,total:last.mixedTotal,monthly:mixed.monthly,xirr:mixed.xirr,elbPrincipal:mixed.elbPrincipal,elbInterest:mixed.elbInterest,elbBalance:mixed.elbBalance}],
   dcResult:full,mixedResult:mixed};
 }
-function assetFlow(result){
- const {marks}=result;
- return {firstAceMonth:result.firstAceMonth,rows:marks.filter((row,i)=>i>0&&(i%12===0||i===marks.length-1)).map(row=>{
+function assetFlow(result,basicFlows=[],bonusFlows=[],dcShare=1){
+ const {marks,config}=result;
+ return {firstAceMonth:result.firstAceMonth,monthlyPlan:config.funding==='lump'?null:result.monthly,
+  initialPurchase:marks[0].spent,aceRule:config.aceRule,riskCap:1-config.minSafe/100,rows:marks.filter((row,i)=>i>0&&(i%12===0||i===marks.length-1)).map(row=>{
   const start=Math.floor((row.month-1)/12)*12;
   const previous=marks[start];
   const interval=marks.slice(start+1,row.month+1);
   const exceeded=interval.some(mark=>mark.risk/mark.value>.70000001);
   const spent=sum(interval.map(mark=>mark.spent));
-  return {date:row.date,month:row.month,exceeded,spent,contributions:row.external-previous.external,opening:previous.cash+previous.elb,elbInterest:row.elbInterest-previous.elbInterest,
-   cash:row.cash,elb:row.elb,risk:row.risk,safe:row.tdf+row.mix,value:row.value,stockExposure:row.stockExposure};
+  const basic=sum(basicFlows.slice(start+1,row.month+1))*dcShare;
+  const bonus=sum(bonusFlows.slice(start+1,row.month+1));
+  return {date:row.date,month:row.month,months:interval.length,firstDate:interval[0].date,
+   purchases:interval.map(mark=>({date:mark.date,spent:mark.spent})),exceeded,spent,basic,bonus,
+   contributions:row.external-previous.external,opening:previous.cash+previous.elb,elbInterest:row.elbInterest-previous.elbInterest,
+   cash:row.cash,elb:row.elb,risk:row.risk,riskBasis:row.riskBasis,riskGain:row.risk-row.riskBasis,
+   safe:row.tdf+row.mix,value:row.value,stockExposure:row.stockExposure};
  })};
 }
 const API={assetFlow,elbBrokers,normalizeElb,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
@@ -1235,17 +1248,31 @@ function renderAssetFlow(id,accounts,note){
  find('note').textContent=note;
  account.value=previous;
  function selectYear(){
-  const row=accounts[Number(account.value)].rows[Number(year.value)];
+  const selected=accounts[Number(account.value)];
+  const row=selected.rows[Number(year.value)];
   const risky=share(row.risk,row.value);
   find('selection').innerHTML=`<strong>합계 ${compact(row.value)}</strong><span>위험자산 비중 <strong>${percent(risky)}</strong></span>`;
   for(const button of bars.children)button.setAttribute('aria-pressed',String(button.value===year.value));
+  const period=row.months===12?'연간':`${row.months}개월`;
+  find('period').textContent=`선택 구간 ${row.firstDate.slice(0,7)} ~ ${row.date.slice(0,7)} · ${row.months}개월${selected.initialPurchase?' · 시작 즉시 매수 '+compact(selected.initialPurchase)+' 별도':''}`;
+  const gain=(row.riskGain>0?'+':'')+compact(row.riskGain);
+  const monthlyPlan=selected.monthlyPlan===null?'가용 현금 즉시 매수':preciseMonthly(selected.monthlyPlan);
   const facts=[
-   ['연초 ELB·대기현금',compact(row.opening)],['이 기간 ELB 이자',compact(row.elbInterest)],
-   ['이 기간 들어온 부담금·성과금',compact(row.contributions)],['이 기간 매수에 쓴 돈',compact(row.spent)],['기말 ELB',compact(row.elb)],['기말 대기현금',compact(row.cash)],['위험자산 ETF',compact(row.risk)],
-   ['안전자산 ETF',compact(row.safe)],['DC 계좌 합계',compact(row.value)],
-   ['기말 위험자산 비중 (한도 기준)',percent(risky),risky>.70000001],['주식 노출 추정',percent(row.stockExposure)],['기간 중 월말 70% 초과',row.exceeded?'있음':'없음',row.exceeded]
+   ['구간 시작 ELB·대기현금',compact(row.opening)],[period+' ELB 이자',compact(row.elbInterest)],
+   [period+' DC 부담금',compact(row.basic)],[period+' 성과금',compact(row.bonus)],[period+' 입금 합계',compact(row.contributions)],
+   ['월 매수 계획액',monthlyPlan],[period+' 실제 매수 집행액',compact(row.spent)],
+   ['월평균 실제 매수 집행액',compact(row.spent/row.months)],
+   ['기말 ELB',compact(row.elb)],['기말 대기현금',compact(row.cash)],
+   ['보유 위험자산 매수 원가',compact(row.riskBasis)],['보유 위험자산 평가손익',gain],['위험자산 ETF 평가액',compact(row.risk)],
+   ['안전자산 ETF 평가액',compact(row.safe)],['DC 계좌 합계',compact(row.value)],
+   ['기말 위험자산 비중 (한도 기준)',percent(risky),risky>.70000001],['주식 노출 추정',percent(row.stockExposure)],['구간 중 월말 70% 초과',row.exceeded?'있음':'없음',row.exceeded]
   ];
   find('facts').innerHTML=facts.map(([label,value,over])=>`<div${over?' class="is-over"':''}><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+  find('monthly').innerHTML=row.purchases.map(({date,spent})=>`<div><dt>${date.slice(0,7)} 실제 매수 집행액</dt><dd>${won(spent)}</dd></div>`).join('');
+  const cap=decimal.format(selected.riskCap*100)+'%';
+  const rule=selected.aceRule?`신규 주문으로 위험자산 평가액 비중이 ${cap}를 넘지 않도록 제한합니다. 이미 한도에 닿았으면 ACE만 매수합니다. 보유 ETF 가격이 오르면 평가액 비중은 한도를 넘을 수 있으며, 이 모드에서는 기존 보유분을 강제 매도하지 않습니다.`:`이 모드는 월말 위험자산 비중을 ${cap} 이내로 조정합니다.`;
+  find('cap').textContent=`기말 위험자산 평가액 ${compact(row.risk)} ÷ DC 계좌 합계 ${compact(row.value)} = ${percent(risky)}. ${rule}`;
+
  }
  function selectAccount(){
   const {rows,firstAceMonth}=accounts[Number(account.value)];
@@ -1352,7 +1379,7 @@ function renderMonthlyBreakdown(p,result,share){
 }
 function calculatePlans(){
  if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
- renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult),E.assetFlow(p.mixedResult)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 시작 퇴직금은 별도 예치하고 부담금과 성과금으로 ETF를 매수합니다.');
+ renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult,p.basicFlows,p.bonusFlows),E.assetFlow(p.mixedResult,p.basicFlows,p.bonusFlows,.01)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 시작 퇴직금은 별도 예치하고 부담금과 성과금으로 ETF를 매수합니다.');
  $('planElbRate').disabled=p.assumptions.elb==='none';
  const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · DC ${compact(p.dcResult.elbPrincipal)} / 혼합형 DC ${compact(p.mixedResult.elbPrincipal)}를 ELB에 보관합니다.`;
  $('elbProjection').textContent=elbSummary;
@@ -1507,7 +1534,7 @@ function futureWorkerMain(){
     for(let i=1;i<count;i++)if(Math.abs(totals[i]-median)<Math.abs(totals[closest]-median))closest=i;
     seed=initialSeeds[closest];
     const path=simulate();
-    return engine.assetFlow(account===0?path.dcResult:path.mixedResult);
+    return engine.assetFlow(account===0?path.dcResult:path.mixedResult,path.basicFlows,path.bonusFlows,account===0?1:.01);
    });
    const years=annual.map((accounts,i)=>[Array(5).fill(dbAnnual[i]),...accounts.map(values=>{
     values.sort();
