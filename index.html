@@ -282,15 +282,6 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  .responsive-table tr { padding:7px 10px; }
 }
 
-.elb-quotes { border:1px solid #d8e2f1; border-radius:12px; padding:9px 12px; background:#f5f8fe; }
-.elb-quotes summary { min-height:34px; color:#293a85; cursor:pointer; font-weight:700; }
-.elb-quote-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:8px; margin:8px 0 12px; }
-.elb-quote-card { border:1px solid #d8e2f1; border-radius:11px; padding:9px; background:#fff; }
-.elb-quote-card > strong { display:block; color:var(--ink); line-height:1.5; }
-.elb-quote-card p { margin:2px 0 6px; }
-.elb-quote-card .btn { min-height:38px; }
-.elb-quote-editor { align-items:end; }
-.elb-quote-editor .btn { min-height:42px; }
 
 .asset-flow-first { border-inline-start:2px dashed #795214; }
 .asset-flow-first::after { content:""; position:absolute; z-index:2; background:#976521; border:1px solid #fff; width:8px; height:8px; bottom:1px; left:50%; transform:translateX(-50%) rotate(45deg); }
@@ -335,9 +326,6 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  .reference-zone { background:#fff; border-color:#d7e1ee; }
 }
 
-.monthly-buy-section { margin:14px 0 18px; }
-.monthly-buy-section h4 { margin:0 0 8px; font-size:1rem; }
-.monthly-buy-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .monthly-buy-card { min-width:0; border-radius:12px; padding:12px 15px; border:1px solid #bfd6eb; background:#eff6ff; }
 .monthly-buy-card:nth-child(2) { border-color:#d7c8ed; background:#f6f0fc; }
 .monthly-buy-name { display:block; color:#243a5f; font-size:.86rem; font-weight:750; }
@@ -348,13 +336,19 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 #metrics .buy-metric { grid-column:1/-1; }
 #metrics .buy-metric .value { font-size:clamp(24px,3vw,38px); }
 @media (max-width:420px) { .monthly-buy-card { padding:9px; } }
+
+.profile-title { font:inherit; color:inherit; letter-spacing:inherit; text-align:left; background:none; padding:0; border:0; cursor:default; }
+.awaiting-profile .output-zone,.awaiting-profile .zone-data { display:none; }
+.monthly-buy-in-result { margin:10px 0; }
+.plan-total .monthly-buy-in-result .monthly-buy-amount { font-size:clamp(21px,2.5vw,33px); }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V6.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
-<main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
+<header><div class="headrow"><div><div class="eyebrow">V6.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
- <h2 class="zone-title">기본 정보 입력</h2>
- <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" value="170000000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" value="9500000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field"><label for="planBonus">매년 DC에 넣을 성과금 (원)</label><input id="planBonus" type="number" inputmode="numeric" min="0" step="100000" value="2000000" aria-describedby="planBonusReadable"><small class="amount-preview" id="planBonusReadable"></small></div></div>
+ <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
+ <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field"><label for="planBonus">매년 DC에 넣을 성과금 (원)</label><input id="planBonus" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planBonusReadable"><small class="amount-preview" id="planBonusReadable"></small></div></div>
 <p class="hint">위 금액은 퇴직연금 비교와 과거 투자 계산에 함께 씁니다. 월급을 비우면 예상퇴직금과 근무 기간으로 임시 월급을 계산합니다.</p>
+<p id="profileStatus" class="hint" role="status">예상퇴직금을 입력하고 계산하면 결과를 볼 수 있습니다.</p>
 <button class="btn primary" type="submit" id="planRun">입력한 금액으로 계산</button>
 </form>
 <a class="mobile-result-link btn" href="#analysisChoice">계산 방식과 결과로 이동 ↓</a>
@@ -418,23 +412,12 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <option value="future">앞으로의 결과 범위 보기 (몬테카를로)</option>
  </select>
 <div class="fields plan-fields">
- <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb">1년치 매수 현금을 남기고 ELB에 예치</option></select></div>
- <div class="field"><label for="planElbRate">ELB 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
+ <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb">1년치 매수 현금을 남기고 ELB나 예금에 예치</option></select></div>
+ <div class="field"><label for="planElbRate">ELB나 예금 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
 </div>
 <p id="elbProjection" class="hint" aria-live="polite"></p>
-<details class="elb-quotes">
- <summary>증권사별 ELB 금리 기록</summary>
- <p class="hint">확인한 세전 연 금리와 회차·만기를 기록해 계산에 적용할 수 있습니다. 기록은 이 브라우저에 저장됩니다.</p>
- <div id="elbQuoteCards" class="elb-quote-grid"></div>
- <div class="fields plan-fields elb-quote-editor">
-  <div class="field"><label for="elbQuoteBroker">기록할 증권사</label><select id="elbQuoteBroker"></select></div>
-  <div class="field"><label for="elbQuoteRate">확인한 세전 연 금리 (%)</label><input id="elbQuoteRate" type="number" min="0" max="100" step="0.01" inputmode="decimal"></div>
-  <div class="field"><label for="elbQuoteTerm">회차·만기 또는 모집 마감 (선택)</label><input id="elbQuoteTerm" type="text" maxlength="70"></div>
-  <button class="btn" id="elbQuoteSave" type="button">확인한 금리 기록</button>
- </div>
- <p class="hint" id="elbQuoteStatus" role="status"></p>
-</details>
-<p class="hint"><strong>1년치 매수 현금 = 월 매수 계획액 × 12개월.</strong> 예를 들어 시작금이 1억 7천만원이고 월 100만원을 매수하면, 첫해 1,200만원은 현금으로 남기고 1억 5,800만원을 ELB에 예치합니다. 12개월마다 만기 원리금과 남은 현금을 합쳐 다음 1년치 매수 현금을 먼저 남깁니다. 부담금과 성과금은 실제 입금 달부터 사용할 수 있습니다. 세전 금리는 매년 같다고 가정합니다. 마지막 달 전액 매수 설정도 만기 전 ELB에는 적용되지 않습니다. 일시투자는 가용 현금 전액을 즉시 매수합니다.</p>
+
+<p class="hint"><strong>1년치 매수 현금 = 월 매수 계획액 × 12개월.</strong> 예를 들어 시작금이 1억 7천만원이고 월 100만원을 매수하면, 첫해 1,200만원은 현금으로 남기고 1억 5,800만원을 ELB나 예금에 예치합니다. 12개월마다 만기 원리금과 남은 현금을 합쳐 다음 1년치 매수 현금을 먼저 남깁니다. 부담금과 성과금은 실제 입금 달부터 사용할 수 있습니다. 세전 금리는 매년 같다고 가정합니다. 마지막 달 전액 매수 설정도 만기 전 ELB나 예금에는 적용되지 않습니다. 일시투자는 가용 현금 전액을 즉시 매수합니다.</p>
 </div>
 <nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav><div id="status" class="status" role="status" aria-live="polite"></div>
 <div id="futurePanel" class="tab-panel" hidden>
@@ -477,7 +460,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <p><strong>전체 기간 기준</strong> · 시작금과 앞으로 들어올 돈을 전체 기간에 나눠 월액을 계산합니다. 입금 전에 현금이 부족하면 그달에는 가능한 만큼만 삽니다.</p>
    <p><strong>매달 현금 기준</strong> · 입금 날짜까지 확인해 마지막 달 전에도 매달 지킬 수 있는 월액을 계산합니다. 입금이 늦으면 앞의 방식보다 월액이 작아질 수 있습니다.</p>
    <p>두 자동 방식 모두 마지막 달에 쓸 수 있는 현금을 전액 매수합니다.</p>
-   <p id="futureElbBuyNote" hidden>1년 만기 ELB를 쓰면 두 자동 방식 모두 만기 전 예치금을 쓸 수 없는 조건으로 계산하므로 월액이 같습니다. 마지막 달에도 만기 전 ELB는 예치 상태로 남습니다.</p>
+   <p id="futureElbBuyNote" hidden>1년 만기 ELB나 예금을 쓰면 두 자동 방식 모두 만기 전 예치금을 쓸 수 없는 조건으로 계산하므로 월액이 같습니다. 마지막 달에도 만기 전 ELB나 예금은 예치 상태로 남습니다.</p>
   </div>
   <p id="futureBuyHint" class="hint" aria-live="polite"></p>
   <p id="futureGrowthHint" class="hint"></p>
@@ -505,7 +488,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     <p class="hint">세전 금액입니다. DC와 혼합형은 모의 경로의 중앙값과 결과 범위를 보여 줍니다.</p>
     <div id="futureSummaryCards" class="plan-totals"></div>
    </section>
-   <div id="futureMonthlyBuyCards"></div>
+
    <p id="futureAssumptions" class="hint"></p>
    <p id="futurePayments" class="hint"></p>
    <p id="futureCashRule" class="hint"></p>
@@ -522,7 +505,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <figure class="future-range-chart plan-trend-chart">
     <figcaption><strong>DB·DC·혼합형의 연도별 중앙값 비교</strong></figcaption>
     <div class="fields plan-fields">
-     <div class="field"><label for="futureTrendPlan">가운데 80% 범위를 표시할 방식</label><select id="futureTrendPlan"><option value="0" selected>범위 숨기기</option><option value="1">DC 전환 + 성과금</option><option value="2">DB 99% / DC 1% 혼합</option></select></div>
+     <div class="field"><label for="futureTrendPlan">가운데 80% 범위를 표시할 방식</label><select id="futureTrendPlan"><option value="0">범위 숨기기</option><option value="1" selected>DC 전환 + 성과금</option><option value="2">DB 99% / DC 1% 혼합</option></select></div>
      <div class="field"><label for="futureTrendYear">금액을 확인할 해</label><input id="futureTrendYear" type="range" min="1" max="20" step="1" value="20"></div>
     </div>
     <ul class="future-range-key">
@@ -562,7 +545,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <option value="flat" selected>임금상승률 미반영 (연 0%)</option>
   <option value="wage">임금상승률 반영</option>
 </select>
-</div></div>
+</div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="any" inputmode="decimal" value="3"></div>
+</div>
 <p id="planDcGrowthApplied" class="summary-strip" aria-live="polite"></p>
 <div id="planAutoExplanation" class="basic-monthly-note" hidden>
  <h4>자동으로 정한 월 매수액은 어떻게 나왔나요?</h4>
@@ -580,7 +564,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  <p class="hint">옆의 ‘과거로 투자해 보기’는 DB·혼합형과 비교하지 않고 투자 계좌 하나의 결과를 자세히 보여 줍니다.</p>
 </div>
 <div id="planTotals" class="plan-totals"></div>
-<div id="planMonthlyBuyCards"></div>
+
 <figure class="future-range-chart plan-trend-chart">
  <figcaption><strong>DB·DC·혼합형의 연도별 합계 비교</strong></figcaption>
  <p class="hint">혼합형은 DB와 DC를 합친 금액입니다.</p>
@@ -594,7 +578,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
 </details>
 <p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>제도별 계산 금액 내역 보기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p></details></section></div><div class="card section input-zone"><h2 class="zone-title">퇴직연금 상세 조건 입력</h2>
-<details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
+<details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
 <details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan15Years">최근 15년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
 <div id="planSummary" class="summary-strip" aria-live="polite"></div>
 <details class="disclosure section"><summary>월급이 오르는 비율별로 비교</summary><div class="card section"><div class="title-row"><h2>월급이 더 오르거나 덜 오르면?</h2><button class="btn" id="planSensitivity">연 0~8% 비교</button></div><p class="subtitle">급여상승률은 확정값이 아닙니다. DC 기본 부담금은 선택한 증가 방식, 성과금은 별도 증가율을 적용합니다.</p><div class="scroll"><table><thead><tr><th>임금상승률</th><th>DB 합계</th><th>DC + 성과금</th><th>혼합형</th></tr></thead><tbody id="planSensitivityBody"></tbody></table></div></div></details>
@@ -620,7 +604,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <span>S&amp;P 500 <button type="button" class="help-button" data-ticker="SPY" aria-label="S&amp;P 500 설명" aria-haspopup="dialog">?</button></span>
 </div><div data-asset-guide></div></div>
 <div class="card section"><div class="title-row"><h2>계좌 평가액</h2><div class="pills"><span class="pill" id="periodPill"></span><span class="pill ok" id="auditPill">검산 완료</span></div></div><div class="legend"><span><i class="dot" style="background:#175ed4"></i>전체 계좌</span><span><i class="dot" style="background:#9aa9bb"></i>계좌에 넣은 원금</span></div><div class="chart-wrap"><canvas id="equityChart" aria-label="계좌 평가액 시계열"></canvas><div class="tooltip" id="equityTip"></div></div></div>
-<details class="disclosure section"><summary>안전자산 구성</summary><div class="card section"><div class="title-row"><h2>안전자산에 무엇이 들어 있나요?</h2><span class="pill" id="firstSafePill"></span></div><p class="subtitle">대기자금이 줄어들면 안전자산 ETF로 부족분을 채웁니다. 안전자산 분류는 원금 보장을 의미하지 않습니다.</p><div class="legend"><span><i class="dot" style="background:#b9ccdf"></i>대기자금·ELB</span><span><i class="dot" style="background:#58a68d"></i>TDF 대용</span><span><i class="dot" style="background:#dfaa62"></i><span id="allocationMixLabel">국채혼합 대용</span></span><span><i class="dot" style="background:#286bc4"></i>QQQ·XLK</span><span id="allocationSp500Legend" hidden><i class="dot" style="background:#52669b"></i>S&amp;P 500</span><span id="allocationChipLegend" hidden><i class="dot" style="background:#7848ab"></i><span id="allocationChipLabel">SOX</span></span></div><div class="chart-wrap short"><canvas id="allocationChart" aria-label="계좌 자산 구성비"></canvas></div><p class="table-note" id="exposureNote"></p></div></details>
+<details class="disclosure section"><summary>안전자산 구성</summary><div class="card section"><div class="title-row"><h2>안전자산에 무엇이 들어 있나요?</h2><span class="pill" id="firstSafePill"></span></div><p class="subtitle">대기자금이 줄어들면 안전자산 ETF로 부족분을 채웁니다. 안전자산 분류는 원금 보장을 의미하지 않습니다.</p><div class="legend"><span><i class="dot" style="background:#b9ccdf"></i>대기자금·ELB나 예금</span><span><i class="dot" style="background:#58a68d"></i>TDF 대용</span><span><i class="dot" style="background:#dfaa62"></i><span id="allocationMixLabel">국채혼합 대용</span></span><span><i class="dot" style="background:#286bc4"></i>QQQ·XLK</span><span id="allocationSp500Legend" hidden><i class="dot" style="background:#52669b"></i>S&amp;P 500</span><span id="allocationChipLegend" hidden><i class="dot" style="background:#7848ab"></i><span id="allocationChipLabel">SOX</span></span></div><div class="chart-wrap short"><canvas id="allocationChart" aria-label="계좌 자산 구성비"></canvas></div><p class="table-note" id="exposureNote"></p></div></details>
 <details class="disclosure section"><summary>시간이 지나며 얼마나 모였나요?</summary><div class="card section"><div class="title-row"><h2>해마다 계좌에 남은 돈</h2><button class="btn" id="exportYearly">해마다의 금액 표 받기 (CSV)</button></div><div class="scroll"><table><thead><tr><th>지난 기간 / 확인 날짜</th><th>계좌 평가액</th><th>대기자금</th><th>안전자산 ETF</th><th>안전자산 비중</th><th>계좌에 넣은 원금</th></tr></thead><tbody id="yearlyBody"></tbody></table></div><p class="table-note">선택한 시작일에서 경과한 결과입니다. 해당 미래 연령의 예상 퇴직금을 뜻하지 않습니다.</p></div></details>
 <details class="disclosure section"><summary>달마다 들어오고 나간 돈</summary><div class="card section"><div class="title-row"><h2>월별 자금 흐름</h2><div class="buttons"><button class="btn" id="exportMonthly">월별 CSV</button><button class="btn" id="exportLedger">사고판 기록 받기 (CSV)</button></div></div><div class="scroll"><table><thead><tr><th>회차 / 날짜</th><th>계좌에 더 들어오는 돈</th><th>현금→ETF</th><th>월 현금이자</th><th>대기 잔액</th><th>안전자산 비중</th></tr></thead><tbody id="monthlyBody"></tbody></table></div><div class="pager"><button class="btn" id="prevPage">이전 12개월</button><span id="pageLabel"></span><button class="btn" id="nextPage">다음 12개월</button></div></div></details>
 </div>
@@ -674,7 +658,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <div class="field"><label>확인할 시점<select data-flow-year></select></label></div>
   </div>
   <ul class="future-range-key">
-   <li><i class="asset-flow-cash" aria-hidden="true"></i>ELB·대기현금</li>
+   <li><i class="asset-flow-cash" aria-hidden="true"></i>ELB나 예금·대기현금</li>
    <li><i class="asset-flow-risk" aria-hidden="true"></i>위험자산 ETF</li>
    <li><i class="asset-flow-safe" aria-hidden="true"></i>ACE 등 안전자산 ETF</li>
   </ul>
@@ -690,7 +674,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <p class="hint" data-flow-path-summary hidden></p>
   <details class="disclosure">
    <summary>다른 예시와 첫 매수 시점이 왜 다른가요?</summary>
-   <p class="hint">제미나이 예시는 DB 이전금 1억 5천만원과 연 1,100만원 입금을 바탕으로 ELB 자금을 월 매수에 활용합니다. 예시의 위험자산 수익률은 연 11% 고정입니다. 이 앱은 1년치 매수 현금을 먼저 남긴 뒤 잔액을 ELB에 넣고 만기마다 갱신합니다. ETF에는 백테스트 또는 몬테카를로의 월별 수익률을 적용합니다. 같은 시점을 비교하려면 ELB 자금 사용 방식, 시작금, 입금일, 월 매수액, 수익률과 첫 매수 판정 기준을 맞춰야 합니다.</p>
+   <p class="hint">제미나이 예시는 DB 이전금 1억 5천만원과 연 1,100만원 입금을 바탕으로 ELB나 예금 자금을 월 매수에 활용합니다. 예시의 위험자산 수익률은 연 11% 고정입니다. 이 앱은 1년치 매수 현금을 먼저 남긴 뒤 잔액을 ELB나 예금에 넣고 만기마다 갱신합니다. ETF에는 백테스트 또는 몬테카를로의 월별 수익률을 적용합니다. 같은 시점을 비교하려면 ELB나 예금 자금 사용 방식, 시작금, 입금일, 월 매수액, 수익률과 첫 매수 판정 기준을 맞춰야 합니다.</p>
   </details>
   <p class="hint" data-flow-period></p>
   <dl class="asset-flow-facts" data-flow-facts aria-live="polite"></dl>
@@ -1055,13 +1039,7 @@ async function optimize(data,input,search={},onProgress=()=>{},isCancelled=()=>f
  onProgress(combos.length,combos.length);
  return {config:c,search:{...search},tested:combos.length,feasible:rows.length,best:rows[0]||null,top:rows.slice(0,20),validation};
 }
-const elbBrokers={
- kb:{name:'KB증권'},
- nh:{name:'NH투자증권'},
- samsung:{name:'삼성증권'},
- mirae:{name:'미래에셋증권'}
-};
-function normalizeElb(value){return Object.hasOwn(elbBrokers,value)?'elb':value;}
+function normalizeElb(value){return ['kb','nh','samsung','mirae'].includes(value)?'elb':value;}
 function plans(data,input,assumptions={},runOptions={}){
  const c=config(input,data),s=series(data,c),dates=s.dates,N=dates.length-1;
  const p={tenure:c.serviceYears,monthlyGross:c.monthlyGross,eligibleBonus:c.annualEligibleBonus,salaryGrowth:c.wageGrowth,bonusGrowth:c.bonusGrowth??c.growth,dbMode:'calibrated',dbMonthly:9886209,
@@ -1070,8 +1048,8 @@ function plans(data,input,assumptions={},runOptions={}){
  assert(p.tenure>0&&p.tenure<=60&&p.monthlyGross>=0&&p.eligibleBonus>=0&&p.dbMonthly>=0&&p.dcAnnual>=0&&p.salaryGrowth>-100&&p.bonusGrowth>-100,'급여·근속·증가율 입력값을 확인해 주세요.');
  assert(['wage','flat'].includes(p.dcGrowthMode),'기본 DC 부담금 증가율 설정을 확인해 주세요.');
  p.elb=normalizeElb(p.elb);
- assert(p.elb==='none'||p.elb==='elb','ELB 설정을 확인해 주세요.');
- if(p.elb!=='none')assert(Number.isFinite(p.elbRate)&&p.elbRate>=0&&p.elbRate<=100,'ELB 금리는 연 0~100%로 입력해 주세요.');
+ assert(p.elb==='none'||p.elb==='elb','ELB나 예금 설정을 확인해 주세요.');
+ if(p.elb!=='none')assert(Number.isFinite(p.elbRate)&&p.elbRate>=0&&p.elbRate<=100,'ELB나 예금 금리는 연 0~100%로 입력해 주세요.');
  const dcGrowth=p.dcGrowthMode==='flat'?0:p.salaryGrowth;
  const gross=p.monthlyGross>0?p.monthlyGross:c.initial/p.tenure;
  const dbA=p.dbMode==='calibrated'?c.initial/p.tenure:p.dbMode==='salary'?gross+p.eligibleBonus/12:p.dbMonthly;
@@ -1130,13 +1108,14 @@ function assetFlow(result,basicFlows=[],bonusFlows=[],dcShare=1){
    safe:row.tdf+row.mix,value:row.value,stockExposure:row.stockExposure};
  })};
 }
-const API={assetFlow,elbBrokers,normalizeElb,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
+const API={assetFlow,normalizeElb,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.RetirementEngine=API;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>(function(){
 'use strict';
 const E=window.RetirementEngine,DATA=JSON.parse(document.getElementById('marketData').textContent),$=id=>document.getElementById(id);
 E.validateData(DATA);
+let futureWageEdited=false;
 let current=null,comparison=[],gridRows=[],rollingRows=[],page=0,dirty=false,planResult=null,optimization=null,optCancelled=false;
 const colors=['#175ed4','#2b957d','#c48b35','#8b74be','#788aa0'];
 const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
@@ -1169,6 +1148,11 @@ function status(s,error=false){$('status').textContent=s;$('status').className='
 const weightInputs=['weightQqq','weightXlk','weightSox','weightSp500'];
 const otherSettings=Object.keys(E.defaults).filter(key=>!['alpha','semiconductor','sp500'].includes(key));
 function read(overrides={}){
+ if(!Number.isFinite(Number($('initial').value))||Number($('initial').value)<=0){
+  $('profileStatus').textContent='예상퇴직금을 0원보다 큰 금액으로 입력해 주세요.';
+  throw Error('기본 정보에 예상퇴직금을 입력해 주세요.');
+ }
+ if($('wageGrowth').value==='')throw Error('임금상승률을 입력해 주세요.');
  const fields=weightInputs.map(id=>$(id));
  const [qqq,xlk,sox,sp500]=fields.map(field=>field.valueAsNumber);
  if(fields.some(field=>!Number.isFinite(field.valueAsNumber)||!field.validity.valid)||
@@ -1232,6 +1216,7 @@ function labels(){
  const salaryMode=$('baseMode').value==='salary';$('base').disabled=salaryMode;
  if(salaryMode){const gross=Number($('monthlyGross').value)||Number($('initial').value)/Number($('serviceYears').value);$('base').value=Math.round(gross+Number($('annualEligibleBonus').value)/12);}
  $('contributionHint').textContent=salaryMode?'입력 급여로 연간 DC 기본부담금을 근사합니다. 실제 산정대상 임금총액과 다를 수 있어 확인된 연액이 있으면 직접 입력하세요.':Number($('base').value)===0?'투자 실험의 기본 DC 부담금은 0원입니다. 급여 기준 산정을 선택하면 성과금 외 기본부담금도 반영됩니다.':'확인된 DC 연부담금과 성과금을 별도 현금흐름으로 반영합니다.';
+ $('planElbRate').disabled=$('planElb').value==='none';
  $('planDbMonthly').disabled=$('planDbMode').value!=='manual';$('planDcAnnual').disabled=$('planDcMode').value!=='manual';
 }
 function markDirty(){invalidateFuture();dirty=true;$('planPending').hidden=false;optCancelled=true;labels();status('설정을 바꾸셨습니다. 다시 계산을 눌러 적용해 주세요.');$('runSummary').classList.add('pending');}
@@ -1239,7 +1224,7 @@ function run(elbRate){
  invalidateFuture();
  try{
   status('계산 중입니다…');const cfg=read();current=E.run(DATA,cfg,true,{elbRate});dirty=false;page=0;comparison=[];gridRows=[];rollingRows=[];
-  render();syncPlanInputs();calculatePlans();$('planPending').hidden=true;$('runSummary').classList.remove('pending');status('완료 · 현금·거래·보유단위·손익 계산 확인');
+  render();syncPlanInputs();calculatePlans();$('profileForm').closest('main').classList.remove('awaiting-profile');$('profileStatus').textContent='';$('planPending').hidden=true;$('runSummary').classList.remove('pending');status('완료 · 현금·거래·보유단위·손익 계산 확인');
   $('compareBody').innerHTML='<tr><td colspan="5" class="empty">변경한 조건으로 비교 실행을 눌러 주세요.</td></tr>';
   $('gridBody').innerHTML='';$('rollingBody').innerHTML='';$('compareLegend').innerHTML='';$('rollingSummary').textContent='';
   $('gridSummary').textContent='기간을 나누어 확인하면 우세한 비중이 달라질 수 있습니다.';
@@ -1249,20 +1234,22 @@ function run(elbRate){
  }catch(error){status(error.message,true);return false;}
 }
 function ensure(){return (!current||dirty)?run():true;}
-function renderMonthlyBuyCards(id,results,lump=false){
+const profileFields=[['planInitial','initial'],['planSalary','monthlyGross'],['planBonus','bonus']];
+function clearProfile(){
+ for(const [visible,setting] of profileFields)$(visible).value=$(setting).value='';
+ current=null;planResult=null;comparison=[];gridRows=[];rollingRows=[];optimization=null;
+ $('planPending').hidden=true;
+ $('profileStatus').textContent='예상퇴직금을 입력하고 계산하면 결과를 볼 수 있습니다.';
+ $('profileForm').closest('main').classList.add('awaiting-profile');
+ updateAmountPreviews();
+}
+function monthlyBuyResult({monthly,shortfalls,unfilled,initial},lump=false){
+ const value=lump?initial:monthly;
  const heading=lump?'시작 즉시 매수액':'매달 사기로 한 금액';
- const cards=results.map(({name,monthly,shortfalls,unfilled,initial})=>{
-  const value=lump?initial:monthly;
-  const note=lump?'가용 현금으로 일시 매수':shortfalls
-   ?`계획액 미달 ${shortfalls}개월 · 총 ${compact(unfilled)} 적게 매수`
-   :'현금 부족으로 줄여 산 달 없음';
-  return `<div class="monthly-buy-card"><span class="monthly-buy-name">${name}</span>
-   <p class="monthly-buy-amount">${lump?'':'<small>월</small> '}<strong title="${won(value)}">${preciseMonthly(value)}</strong></p>
-   <p class="monthly-buy-status${shortfalls&&!lump?' is-short':''}">${note}</p></div>`;
- }).join('');
- $(id).innerHTML=`<section class="monthly-buy-section" aria-labelledby="${id}Title"><h4 id="${id}Title">${heading}</h4>
-  <div class="monthly-buy-cards">${cards}</div>
-  <p class="hint">${lump?'DB 유지는 직접 매수하지 않습니다.':'DB 유지는 직접 매수하지 않습니다. 실제 매수액은 현금 사정이나 마지막 달 현금 사용 설정에 따라 달라질 수 있습니다.'}</p></section>`;
+ const missed=shortfalls&&!lump?`<p class="monthly-buy-status is-short">계획액 미달 ${shortfalls}개월 · 총 ${compact(unfilled)} 적게 매수</p>`:'';
+ return `<div class="monthly-buy-card monthly-buy-in-result">
+  <span class="monthly-buy-name">${heading}</span>
+  <p class="monthly-buy-amount">${lump?'':'<small>월</small> '}<strong title="${won(value)}">${preciseMonthly(value)}</strong></p>${missed}</div>`;
 }
 function card(label,value,sub,extra=''){return `<div class="card metric ${extra}"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;}
 function equitySourceSummary(r){
@@ -1306,7 +1293,7 @@ function render(){
  $('allocationMixLabel').textContent=c.aceRule?'ACE 혼합 ETF':'나스닥100·미국 초단기 국채 혼합';
  $('allocationSp500Legend').hidden=c.sp500===0;
  const [qqqValue,xlkValue,,,chipValue,sp500Value]=r.endValues;
- $('resultEquitySources').textContent=equitySourceSummary(r)+(r.rollingElb?` · 첫 ELB 예치금 ${compact(r.elbPrincipal)} · 누적 ELB 이자 ${compact(r.elbInterest)}`:'');
+ $('resultEquitySources').textContent=equitySourceSummary(r)+(r.rollingElb?` · 첫 ELB나 예금 예치금 ${compact(r.elbPrincipal)} · 누적 ELB나 예금 이자 ${compact(r.elbInterest)}`:'');
  $('resultEndWeights').textContent=`종료 시 계좌 전체에서 차지한 비율 · QQQ ${percent(qqqValue/r.final)} · XLK ${percent(xlkValue/r.final)} · ${semiconductorName} ${percent(chipValue/r.final)} · S&P 500 ${percent(sp500Value/r.final)}`;
  $('resultAssetMix').textContent=`일반 주식 배분은 ${stockMix(c.alpha,c.semiconductor,c.sp500)}입니다. 안전자산 ETF 배분은 ${safeMix}입니다. 종료 시 계좌 전체의 주식 비중은 ${percent(last.stockExposure)}입니다.`;
  const schedule=c.bonusTiming==='cycle12'?'매 12회차 입금':c.bonusTiming==='cycle1'?'첫 회차부터 12개월마다':`매년 ${c.bonusMonth}월 입금`;
@@ -1438,11 +1425,11 @@ function renderAssetFlow(id,accounts,note,pathTiming=null,onYearChange=null){
   const gain=(row.riskGain>0?'+':'')+compact(row.riskGain);
   const monthlyPlan=selected.monthlyPlan===null?'가용 현금 즉시 매수':preciseMonthly(selected.monthlyPlan);
   const facts=[
-   ['구간 시작 ELB·대기현금',compact(row.opening)],[period+' ELB 이자',compact(row.elbInterest)],
+   ['구간 시작 ELB나 예금·대기현금',compact(row.opening)],[period+' ELB나 예금 이자',compact(row.elbInterest)],
    [period+' DC 부담금',compact(row.basic)],[period+' 성과금',compact(row.bonus)],[period+' 입금 합계',compact(row.contributions)],
    ['월 매수 계획액',monthlyPlan],[period+' 실제 매수 집행액',compact(row.spent)],
    ['월평균 실제 매수 집행액',compact(row.spent/row.months)],
-   ['기말 ELB',compact(row.elb)],['기말 대기현금',compact(row.cash)],
+   ['기말 ELB나 예금',compact(row.elb)],['기말 대기현금',compact(row.cash)],
    ['보유 위험자산 매수 원가',compact(row.riskBasis)],['보유 위험자산 평가손익',gain],['위험자산 ETF 평가액',compact(row.risk)],
    ['안전자산 ETF 평가액',compact(row.safe)],['DC 계좌 합계',compact(row.value)],
    ['기말 위험자산 비중 (한도 기준)',percent(risky),risky>.70000001],['주식 노출 추정',percent(row.stockExposure)],['구간 중 월말 70% 초과',row.exceeded?'있음':'없음',row.exceeded]
@@ -1527,7 +1514,7 @@ function planAssumptions(){return {dbMode:$('planDbMode').value,dbMonthly:Number
  dcTiming:$('planDcTiming').value,bonusGrowth:Number($('planBonusGrowth').value),outsideBonus:$('planOutside').value,dcSpeed:$('planDcSpeed').value,dcGrowthMode:$('planDcGrowthMode').value,elb:$('planElb').value,elbRate:$('planElbRate').valueAsNumber};}
 function syncPlanInputs(){
  const c=current.config;
- for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).value=key==='monthlyGross'&&c[key]===0?'':c[key];
+ for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).value=(['monthlyGross','bonus'].includes(key)&&c[key]===0&&$(plan).value==='')?'':c[key];
  updateAmountPreviews();
 }
 function renderMonthlyBreakdown(p,result,share){
@@ -1539,12 +1526,12 @@ function renderMonthlyBreakdown(p,result,share){
    const origin=current.config.budgetMode==='fixed'?'직접 입력한 공통 월액':'공통 투자 설정에서 산정한 월액';
    calculation=`<p>${origin} = <strong>${won(result.monthly)}</strong></p>`;
   }else if(result.rollingElb){
-   calculation=`<p>시작 퇴직금과 매달 들어오는 부담금·성과금, ELB 이자와 대기현금 이자를 반영해 월 매수액을 계산합니다. ELB 만기 전에는 예치금을 쓰지 않고, 만기에는 다음 1년치 매수 현금을 먼저 남깁니다.</p>
+   calculation=`<p>시작 퇴직금과 매달 들어오는 부담금·성과금, ELB나 예금 이자와 대기현금 이자를 반영해 월 매수액을 계산합니다. ELB나 예금 만기 전에는 예치금을 쓰지 않고, 만기에는 다음 1년치 매수 현금을 먼저 남깁니다.</p>
    <dl class="monthly-formula">
     <dt>계산된 월 매수 계획액</dt><dd>${won(result.monthly)}</dd>
     <dt>첫해 현금 확보 목표 (월 계획액 × 12)</dt><dd>${won(result.monthly*12)}</dd>
     <dt>첫해 매수용 현금</dt><dd>${won(c.initial-result.elbPrincipal)}</dd>
-    <dt>첫 ELB 예치금</dt><dd>${won(result.elbPrincipal)}</dd>
+    <dt>첫 ELB나 예금 예치금</dt><dd>${won(result.elbPrincipal)}</dd>
    </dl>`;
   }else{
    const dates=result.marks.map(mark=>mark.date);
@@ -1585,7 +1572,7 @@ function calculatePlans(){
  const trendYear=$('planTrendYear');
  trendYear.innerHTML=accounts[0].rows.map(row=>
   `<option data-month="${row.month}">${durationLabel(row.month)} 경과 · ${row.date.slice(0,7)}</option>`).join('');
- renderAssetFlow('planAssetFlow',accounts,'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 매년 1년치 매수 현금을 먼저 남기고 잔액을 예치합니다.',null,index=>{
+ renderAssetFlow('planAssetFlow',accounts,'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB나 예금 선택 시 매년 1년치 매수 현금을 먼저 남기고 잔액을 예치합니다.',null,index=>{
   trendYear.selectedIndex=index;
   drawPlanTrend();
  });
@@ -1596,7 +1583,7 @@ function calculatePlans(){
  };
  $('planElbRate').disabled=p.assumptions.elb==='none';
  updateFutureCashSettings();
- const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`1년 만기 ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · 매년 매수 현금을 먼저 남긴 뒤 나머지를 예치합니다.`;
+ const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`1년 만기 ELB나 예금 · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · 매년 매수 현금을 먼저 남긴 뒤 나머지를 예치합니다.`;
  $('elbProjection').textContent=elbSummary;
  $('futureElbSettings').textContent=elbSummary;
  $('planPeriod').textContent=`비교 기간 ${durationLabel(current.months)}`;
@@ -1616,7 +1603,7 @@ function calculatePlans(){
  if(showAuto){
   const smooth=p.dcResult.config.budgetMode==='smooth';
   const timing=p.assumptions.dcTiming==='monthly'?'매달 기본 부담금의 1/12 입금':'12개월마다 기본 부담금 입금';
-  $('planAutoBasis').textContent=`${current.months}개월 동안 시작 퇴직금 + 기본 부담금 + 성과금을 씁니다. ${timing}과 남은 현금에 붙는 이자(연 ${decimal.format(current.config.cashRate)}%)를 반영합니다. ${p.dcResult.rollingElb?'ELB 이자와 만기 일정도 반영합니다.':smooth?'중간에 돈이 모자라지 않도록 월 금액을 낮추고 마지막 달에 남은 현금을 씁니다.':'마지막 달까지 현금을 쓰도록 월 금액을 계산합니다.'}`;
+  $('planAutoBasis').textContent=`${current.months}개월 동안 시작 퇴직금 + 기본 부담금 + 성과금을 씁니다. ${timing}과 남은 현금에 붙는 이자(연 ${decimal.format(current.config.cashRate)}%)를 반영합니다. ${p.dcResult.rollingElb?'ELB나 예금 이자와 만기 일정도 반영합니다.':smooth?'중간에 돈이 모자라지 않도록 월 금액을 낮추고 마지막 달에 남은 현금을 씁니다.':'마지막 달까지 현금을 쓰도록 월 금액을 계산합니다.'}`;
   $('planAutoInputs').innerHTML=[['DC 전환',p.dcResult,1],['혼합형 DC',p.mixedResult,.01]].map(([name,result,share])=>
    `<li><strong>${name}</strong> · 첫해 확보한 시작 현금 ${compact(result.config.initial-result.elbPrincipal)} + 첫해 기본 부담금 ${compact(p.dcAnnualUsed*share)} + 첫해 성과금 ${compact(current.config.bonus)}</li>`).join('');
  }
@@ -1629,22 +1616,18 @@ function calculatePlans(){
  $('planDcGrowthApplied').textContent=p.assumptions.dcGrowthMode==='wage'
   ?`이번 계산의 기본 DC 부담금 연 증가율에 임금상승률 ${decimal.format(p.dcGrowth)}%를 반영했습니다.`
   :'기본 DC 부담금에 임금상승률을 반영하지 않았습니다. 매년 첫해 금액을 유지합니다 (연 0%).';
- renderMonthlyBuyCards('planMonthlyBuyCards',[
-  {name:'DC 전환 + 성과금',...p.dcResult,initial:p.dcResult.marks[0].spent},
-  {name:'혼합형의 DC 계좌',...p.mixedResult,initial:p.mixedResult.marks[0].spent}
- ],current.config.funding==='lump');
  $('planTotals').innerHTML=p.rows.map((x,i)=>{
   const base=p.dcAnnualUsed*(i===2?.01:1);
   const funding=i===0?'':`<p class="plan-funding">첫해 기본 DC 부담금 <strong title="${won(base)}">${compact(base)}</strong><br>첫해 성과금 DC 적립 <strong>${compact(current.config.bonus)}</strong></p>`;
   const account=i===1?p.dcResult:p.mixedResult;
- const elb=i&&account.rollingElb?`<p class="hint">첫해 매수용 현금 <strong>${compact(account.config.initial-account.elbPrincipal)}</strong> · 첫 ELB 예치금 <strong>${compact(account.elbPrincipal)}</strong><br>ELB 재예치 ${account.elbRenewals}회 · 누적 이자 ${compact(account.elbInterest)} · 종료 시 ELB 잔액 ${compact(account.elbBalance)} (계좌 합계에 포함)</p>`:'';
+ const elb=i&&account.rollingElb?`<p class="hint">첫해 매수용 현금 <strong>${compact(account.config.initial-account.elbPrincipal)}</strong> · 첫 ELB나 예금 예치금 <strong>${compact(account.elbPrincipal)}</strong><br>ELB나 예금 재예치 ${account.elbRenewals}회 · 누적 이자 ${compact(account.elbInterest)} · 종료 시 ELB나 예금 잔액 ${compact(account.elbBalance)} (계좌 합계에 포함)</p>`:'';
  const breakdownId=i===1?'dcMonthlyDetails':'mixedMonthlyDetails';
   const isOpen=$(breakdownId)?.open;
   const breakdown=i===0?'':`<details class="disclosure monthly-breakdown" id="${breakdownId}"${isOpen?' open':''}>
    <summary>매달 살 금액은 어떻게 나왔나요?</summary>
    ${renderMonthlyBreakdown(p,i===1?p.dcResult:p.mixedResult,i===1?1:.01)}
   </details>`;
-  return `<div class="plan-total"><span>${escape(x.name)}</span><b title="${won(x.total)}">${compact(x.total)}</b>${funding}${elb}${i&&account.config.aceRule?`<p class="hint">ACE 첫 매수 <strong>${account.firstAceTrade?account.firstAceTrade.date.slice(0,7):'없음'}</strong> · ACE만 매수한 달 <strong>${account.aceOnlyMonths}개월</strong></p>`: ''}${breakdown}</div>`;
+  return `<div class="plan-total"><span>${escape(x.name)}</span><b title="${won(x.total)}">${compact(x.total)}</b>${i?monthlyBuyResult({monthly:account.monthly,shortfalls:account.shortfalls,unfilled:account.unfilled,initial:account.marks[0].spent},current.config.funding==='lump'):''}${funding}${elb}${i&&account.config.aceRule?`<p class="hint">ACE 첫 매수 <strong>${account.firstAceTrade?account.firstAceTrade.date.slice(0,7):'없음'}</strong> · ACE만 매수한 달 <strong>${account.aceOnlyMonths}개월</strong></p>`: ''}${breakdown}</div>`;
  }).join('');
  $('planBody').innerHTML=p.rows.map(x=>`<tr><td><b>${escape(x.name)}</b></td><td>${compact(x.db)}</td><td>${compact(x.dc)}</td><td>${compact(x.outside)}</td><td><b>${compact(x.total)}</b></td><td>${x.monthly?compact(x.monthly):'—'}</td></tr>`).join('');
  const impliedGap=Math.abs(p.dbInitialImplied-p.enteredCurrentPension)/p.enteredCurrentPension;
@@ -1849,7 +1832,7 @@ function updateFutureCashSettings(){
  $('futureMonthlyReadable').textContent=Number.isFinite(monthly)?preciseMonthly(monthly):'';
  $('futureBuyHint').textContent=fixed
   ?'DC와 혼합형에 같은 월 금액을 적용합니다. 현금이 모자라면 남은 돈만 사고, 마지막 달에도 정한 금액까지만 삽니다.'
-  :rollingElb?'선택한 ELB 만기 일정에 맞춰 매달 매수할 수 있는 금액을 계산합니다.'
+  :rollingElb?'선택한 ELB나 예금 만기 일정에 맞춰 매달 매수할 수 있는 금액을 계산합니다.'
    :mode==='smooth'?'선택한 방식은 매달 현금이 충분한 월액입니다.'
    :'선택한 방식은 전체 기간 기준 월액입니다.';
  $('futureGrowthHint').textContent=$('futureDcGrowth').value==='wage'
@@ -1904,14 +1887,14 @@ function runFuture(){
    const ranges=yearRanges.at(-1);
    $('futurePeriod').textContent=`앞으로 ${years}년 · ${dates[0]} ~ ${dates.at(-1)} · ${number.format(count)}개 모의 경로`;
    $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor,c.sp500)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
-   renderMonthlyBuyCards('futureMonthlyBuyCards',[
-    {name:'DC 전환 + 성과금',monthly:example.dcMonthly,shortfalls:example.dcShortfalls,unfilled:example.dcUnfilled},
-    {name:'혼합형의 DC 계좌',monthly:example.mixedMonthly,shortfalls:example.mixedShortfalls,unfilled:example.mixedUnfilled}
-   ]);
+   const purchasePlans=[
+    {monthly:example.dcMonthly,shortfalls:example.dcShortfalls,unfilled:example.dcUnfilled},
+    {monthly:example.mixedMonthly,shortfalls:example.mixedShortfalls,unfilled:example.mixedUnfilled}
+   ];
    $('futureCashRule').textContent=`마지막에 남은 현금의 중앙값 · DC ${compact(cashMedians[0])} · 혼합형 ${compact(cashMedians[1])}. 각 경로의 현금은 해당 경로의 최종 금액에 포함됩니다.`;
    $('futurePayments').textContent=`시작 퇴직금 ${compact(c.initial)} · 첫해 기본 DC 부담금 ${compact(example.dcAnnual)} · 연 성과금 ${compact(c.bonus)}`;
    if(assumptions.elb!=='none'){
-    $('futureAssumptions').textContent+=` · 1년 만기 ELB 연 ${elbRateFormat.format(assumptions.elbRate)}% · 첫해 DC 현금 ${compact(example.dcOpeningCash)} / ELB ${compact(example.dcElbInitial)} · 혼합형 현금 ${compact(example.mixedOpeningCash)} / ELB ${compact(example.mixedElbInitial)} · 누적 ELB 이자 DC ${compact(example.dcElbInterest)} / 혼합형 ${compact(example.mixedElbInterest)}`;
+    $('futureAssumptions').textContent+=` · 1년 만기 ELB나 예금 연 ${elbRateFormat.format(assumptions.elbRate)}% · 첫해 DC 현금 ${compact(example.dcOpeningCash)} / ELB나 예금 ${compact(example.dcElbInitial)} · 혼합형 현금 ${compact(example.mixedOpeningCash)} / ELB나 예금 ${compact(example.mixedElbInitial)} · 누적 ELB나 예금 이자 DC ${compact(example.dcElbInterest)} / 혼합형 ${compact(example.mixedElbInterest)}`;
    }
    renderFutureRangeChart(example.names,ranges);
    $('futureSummaryCards').innerHTML=example.names.map((name,i)=>{
@@ -1921,7 +1904,7 @@ function runFuture(){
      `<div><dt>${label}</dt><dd title="${won(value)}">${compact(value)}</dd></div>`).join('')}</dl>`:'';
     return `<article class="plan-total"><h4>${escape(name)}</h4>
      <p class="future-result-median"><span>${i?'중앙값':'DB 예상 합계'}</span><b title="${won(median)}">${compact(median)}</b></p>
-     ${details}<p class="future-result-note">${i?`DB보다 적었던 모의 경로 <strong>${percent(below[i-1]/count)}</strong>`:'모든 모의 경로에서 같은 금액입니다.'}</p></article>`;
+     ${i?monthlyBuyResult(purchasePlans[i-1]):''}${details}<p class="future-result-note">${i?`DB보다 적었던 모의 경로 <strong>${percent(below[i-1]/count)}</strong>`:'모든 모의 경로에서 같은 금액입니다.'}</p></article>`;
    }).join('');
    $('futureBody').innerHTML=example.names.map((name,i)=>{
     const points=ranges[i].map((value,index)=>`<td title="${won(value)}">${index===2?`<strong>${compact(value)}</strong>`:compact(value)}</td>`).join('');
@@ -1951,45 +1934,7 @@ function renderOptimization(){
   $('validationBody').innerHTML=[['앞부분에서 고른 투자 비율',v.chosen],['기존 설정을 유지',v.baseline]].map(([name,r])=>`<tr><td>${name}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');
  }else{$('validationSummary').textContent='전반 구간에서 조건을 만족하는 조합이 없어 후반 검증을 하지 않았습니다.';$('validationBody').innerHTML='';}
 }
-function initElbQuotes(){
- const storageKey='retirement-lab-elb-quotes';
- const brokers=Object.entries(E.elbBrokers);
- let quotes={};
- try{quotes=JSON.parse(localStorage.getItem(storageKey))??{};}catch{}
- for(const [key,{name}] of brokers)$('elbQuoteBroker').add(new Option(name,key));
- const cards=$('elbQuoteCards'),status=$('elbQuoteStatus');
- const recordedDate=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium'});
- function renderQuotes(){
-  cards.innerHTML=brokers.map(([key,{name}])=>{
-   const quote=quotes[key],valid=Number.isFinite(quote?.rate)&&quote.rate>=0&&quote.rate<=100&&Number.isFinite(Date.parse(quote?.at));
-   const info=valid?`연 ${elbRateFormat.format(quote.rate)}% · 기록일 ${recordedDate.format(new Date(quote.at))}`:'기록한 금리 없음';
-   return `<div class="elb-quote-card"><strong>${name}</strong><p class="hint">${info}</p>${valid?`<p class="hint">${escape(quote.term??'')}</p><button type="button" class="btn" value="${key}">이 금리를 가정에 적용</button>`:''}</div>`;
-  }).join('');
- }
- $('elbQuoteSave').onclick=()=>{
-  const rate=$('elbQuoteRate');
-  if(!rate.validity.valid||!Number.isFinite(rate.valueAsNumber)){status.textContent='금리는 연 0~100% 범위에서 소수점 둘째 자리까지 입력해 주세요.';rate.focus();return;}
-  const key=$('elbQuoteBroker').value;
-  quotes[key]={rate:rate.valueAsNumber,term:$('elbQuoteTerm').value.trim(),at:new Date().toISOString()};
-  status.textContent=E.elbBrokers[key].name+' 금리를 기록했습니다.';
-  try{localStorage.setItem(storageKey,JSON.stringify(quotes));}catch{status.textContent+=' 이 브라우저에서는 새로 열면 기록이 지워집니다.';}
-  renderQuotes();
- };
- cards.onclick=event=>{
-  const button=event.target.closest('button');
-  if(!button)return;
-  const key=button.value,quote=quotes[key];
-  $('planElb').value='elb';
-  $('planElbRate').disabled=false;
-  $('planElbRate').value=quote.rate;
-  markDirty();
-  const calculated=run();
-  status.textContent=E.elbBrokers[key].name+(calculated?'에 기록한 금리를 적용했습니다.':'에 기록한 금리를 입력란에 넣었습니다. 계산 상태를 확인해 주세요.');
- };
- renderQuotes();
-}
 function init(){
- initElbQuotes();
  $('analysisMode').value='historical';
  $('futureTrendYear').oninput=drawFutureTrend;
  $('futureTrendPlan').onchange=drawFutureTrend;
@@ -2000,6 +1945,13 @@ function init(){
  };
  $('futureYears').oninput=invalidateFuture;
  $('futurePaths').onchange=invalidateFuture;
+ $('futureWageGrowth').addEventListener('input',()=>{futureWageEdited=true;});
+ $('futureDcGrowth').addEventListener('input',()=>{
+  if($('futureDcGrowth').value==='wage'&&!futureWageEdited){
+   $('futureWageGrowth').value=3;
+   futureWageEdited=true;
+  }
+ });
  for(const id of ['futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth']){
   $(id).addEventListener('input',()=>{updateFutureCashSettings();invalidateFuture();});
  }
@@ -2120,12 +2072,14 @@ function init(){
   $('futureBuyMode').value='fixed';
   $('futureMonthly').value=E.defaults.monthly;
   $('futureWageGrowth').value=$('futureWageGrowth').defaultValue;
+  futureWageEdited=false;
   $('futureDcGrowth').value='flat';
+  $('futureTrendPlan').value='1';
   updateFutureCashSettings();
   restoreChip();
   const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'same',planDcGrowthMode:'flat',planElb:'none',planElbRate:3,
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
-  set(E.defaults);run();
+  set(E.defaults);clearProfile();invalidateFuture();updateFutureCashSettings();
  };
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
  document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
@@ -2153,14 +2107,25 @@ function init(){
   $('rollingSummary').innerHTML=rollingRows.length?`<span>구간 수 <b>${rollingRows.length}</b></span><span>최저 XIRR <b>${percent(valid[0])}</b></span><span>중앙 <b>${percent(median)}</b></span><span>최고 <b>${percent(valid.at(-1))}</b></span>`:'선택한 기간이 분석 구간 길이보다 짧습니다.';
   $('rollingBody').innerHTML=rollingRows.map(r=>`<tr><td>${r.start} ~ ${r.end}</td><td>${compact(r.monthly)}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');});
  for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).addEventListener('input',()=>{
-  $(key).value=$(plan).value||'0';if(key==='monthlyGross'&&Number($(key).value)>0&&Number($('base').value)===0)$('baseMode').value='salary';markDirty();
+  $(key).value=$(plan).value;if(key==='monthlyGross'&&Number($(key).value)>0&&Number($('base').value)===0)$('baseMode').value='salary';markDirty();
  });
  $('planElb').addEventListener('change',()=>{$('planElbRate').disabled=$('planElb').value==='none';});
- for(const id of ['planDcGrowthMode','planDcSpeed','planElb','planElbRate'])$(id).addEventListener('change',()=>{markDirty();run();});
+ for(const id of ['planDcGrowthMode','planDcSpeed','planElb','planElbRate','planWageGrowth'])$(id).addEventListener('change',()=>{markDirty();run();});
  for(const id of ['planDbMode','planDbMonthly','planDcMode','planDcAnnual','planDcTiming','planBonusGrowth','planOutside']){
   $(id).addEventListener('change',markDirty);
  }
  $('profileForm').addEventListener('submit',event=>{event.preventDefault();run();});
+ let taps=0,lastTap=0;
+ $('profileTitle').addEventListener('click',()=>{
+  const now=performance.now();
+  taps=now-lastTap<=650?taps+1:1;
+  lastTap=now;
+  if(taps!==3)return;
+  taps=0;
+  for(const [visible,setting] of profileFields)$(visible).value=$(setting).value=E.defaults[setting];
+  markDirty();
+  $('profileStatus').textContent='기본 예시 금액을 입력했습니다. 계산을 눌러 결과를 확인하세요.';
+ });
  $('planApplyDc').onclick=()=>{
   if(!ensure())return;
   calculatePlans();
@@ -2199,7 +2164,7 @@ function init(){
   tip.innerHTML=`<b>${m.date}</b><br>계좌 ${compact(m.value)}<br>대기자금 ${compact(m.cash)}<br>안전자산 ${percent(m.safeRatio)}`;tip.style.display='block';tip.style.left=Math.max(0,Math.min(x+12,rect.width-190))+'px';tip.style.top='16px';
  });
  $('equityChart').addEventListener('pointerleave',()=>$('equityTip').style.display='none');
- run();
+ clearProfile();
 }
 function assertFile(ok){if(!ok)throw Error('설정 파일 크기가 너무 큽니다.');}
 init();
