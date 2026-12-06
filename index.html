@@ -199,7 +199,23 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .asset-flow-bar { appearance:none; display:flex; justify-content:flex-end; flex-direction:column; align-items:stretch; padding:0; border:0; border-radius:5px 5px 0 0; background:transparent; min-width:0; cursor:pointer; }
 .asset-flow-bar[aria-pressed="true"] { outline:2px solid #223a69; outline-offset:1px; }
 .asset-flow-bar.is-over { box-shadow:inset 0 -3px #a43455; }
-.asset-flow-bar span { display:block; }
+ .asset-flow-bar { position:relative; container-type:inline-size; }
+.asset-flow-segment { display:grid; place-items:center; flex:none; overflow:hidden; color:#112846; font-size:11px; font-weight:800; font-variant-numeric:tabular-nums; }
+.asset-flow-segment span { white-space:nowrap; }
+.asset-flow-total { position:absolute; inset-inline:0; bottom:calc(var(--bar-height) + 3px); font-size:10px; font-weight:800; white-space:nowrap; color:#142a4b; font-variant-numeric:tabular-nums; }
+.asset-flow-plot { padding-top:54px; }
+.asset-flow-selection { display:flex; flex-wrap:wrap; gap:4px 14px; margin:10px 0 0; color:#243d5e; font-size:.82rem; }
+.asset-flow-selection strong { color:#17243b; }
+@container (max-width:42px) {
+ .asset-flow-total { writing-mode:vertical-rl; transform:rotate(180deg); margin-inline:auto; width:max-content; font-size:9px; }
+}
+@container (max-width:26px) {
+ .asset-flow-segment span { font-size:9px; }
+}
+@container (max-width:17px) {
+ .asset-flow-segment span { display:none; }
+ .asset-flow-segment .asset-flow-share-vertical { display:block; writing-mode:vertical-rl; transform:rotate(180deg); font-size:9px; }
+}
 .asset-flow-cash { background:#7db9e6; }
 .asset-flow-risk { background:#55ba94; }
 .asset-flow-safe { background:#ecc76b; }
@@ -276,7 +292,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .elb-quote-editor { align-items:end; }
 .elb-quote-editor .btn { min-height:42px; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V5.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -582,6 +598,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <li><i class="asset-flow-risk" aria-hidden="true"></i>위험자산 ETF</li>
    <li><i class="asset-flow-safe" aria-hidden="true"></i>ACE 등 안전자산 ETF</li>
   </ul>
+  <p class="asset-flow-selection" data-flow-selection aria-live="polite"></p>
   <div class="asset-flow-plot">
    <div class="asset-flow-axis" data-flow-axis aria-hidden="true"></div>
    <div>
@@ -1205,11 +1222,22 @@ function renderAssetFlow(id,accounts,note){
  host.replaceChildren($('assetFlowTemplate').content.cloneNode(true));
  const find=name=>host.querySelector(`[data-flow-${name}]`);
  const account=find('account'), year=find('year'),bars=find('bars');
+ const share=(amount,total)=>total>0?amount/total:0;
+ const chartTotal=value=>{
+  const [unit,label]=value>=1e8?[1e8,'억']:value>=1e6?[1e6,'백만']:value>=1e4?[1e4,'만']:[1,'원'];
+  return `${decimal.format(value/unit)}${label}`;
+ };
+ const segments=row=>[
+  {amount:row.safe,style:'safe'},
+  {amount:row.risk,style:'risk'},
+  {amount:row.cash+row.elb,style:'cash'}
+ ];
  find('note').textContent=note;
  account.value=previous;
  function selectYear(){
   const row=accounts[Number(account.value)].rows[Number(year.value)];
-  const risky=row.risk/row.value;
+  const risky=share(row.risk,row.value);
+  find('selection').innerHTML=`<strong>합계 ${compact(row.value)}</strong><span>위험자산 비중 <strong>${percent(risky)}</strong></span>`;
   for(const button of bars.children)button.setAttribute('aria-pressed',String(button.value===year.value));
   const facts=[
    ['연초 ELB·대기현금',compact(row.opening)],['이 기간 ELB 이자',compact(row.elbInterest)],
@@ -1229,9 +1257,16 @@ function renderAssetFlow(id,accounts,note){
   find('axis').innerHTML=Array.from({length:5},(_,i)=>`<span>${compact((4-i)*step)}</span>`).join('');
   find('ticks').innerHTML=[...new Set([0,Math.floor((rows.length-1)/2),rows.length-1])].map(i=>`<span>${durationLabel(rows[i].month)}</span>`).join('');
   bars.innerHTML=rows.map((row,i)=>{
-   const values=[row.safe,row.risk,row.cash+row.elb],styles=['safe','risk','cash'];
-   const label=`${labels[i]} · 합계 ${compact(row.value)}`;
-   return `<button class="asset-flow-bar${row.exceeded?' is-over':''}" type="button" value="${i}" title="${label}" aria-label="${label}">${values.map((value,j)=>`<span class="asset-flow-${styles[j]}" style="height:${value/(4*step)*100}%"></span>`).join('')}</button>`;
+   const parts=segments(row);
+   const risky=share(row.risk,row.value);
+   const label=`${labels[i]} · 합계 ${won(row.value)} · 위험자산 비중 ${percent(risky)}`;
+   const scale=4*step;
+   const colors=parts.map(({amount,style})=>{
+    const height=amount/scale*100;
+    const percentage=style==='risk'&&height>=7.5?`<span${height>=17?' class="asset-flow-share-vertical"':''}>${decimal.format(risky*100)}%</span>`:'';
+    return `<span class="asset-flow-segment asset-flow-${style}" style="height:${height}%">${percentage}</span>`;
+   }).join('');
+   return `<button class="asset-flow-bar${row.exceeded?' is-over':''}" type="button" value="${i}" style="--bar-height:${row.value/scale*100}%" title="${label}" aria-label="${label}"><span class="asset-flow-total" aria-hidden="true">${chartTotal(row.value)}</span>${colors}</button>`;
   }).join('');
   find('limit').textContent=firstAceMonth===null?'이 기간에 한도에 따른 ACE 매수가 없었습니다.':`한도에 따른 첫 ACE 매수 · ${firstAceMonth?durationLabel(firstAceMonth)+' 경과':'시작 시점'}`;
   selectYear();
