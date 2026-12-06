@@ -191,7 +191,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .calibration-status { color:#813e21; }
 .calibration-status:empty { display:none; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V4.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V4.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -280,7 +280,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     <small id="futureMonthlyReadable" class="amount-preview"></small>
    </div>
    <div class="field"><label for="futureWageGrowth">월급이 해마다 오르는 비율 (%)</label>
-    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="3" aria-describedby="futureGrowthHint">
+    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="0" aria-describedby="futureGrowthHint">
    </div>
    <div class="field"><label for="futureDcGrowth">기본 DC 부담금도 월급처럼 올릴까요?</label>
     <select id="futureDcGrowth" aria-describedby="futureGrowthHint">
@@ -1439,7 +1439,7 @@ function init(){
  $('reset').onclick=()=>{
   $('futureBuyMode').value='fixed';
   $('futureMonthly').value=E.defaults.monthly;
-  $('futureWageGrowth').value=E.defaults.wageGrowth;
+  $('futureWageGrowth').value=$('futureWageGrowth').defaultValue;
   $('futureDcGrowth').value='flat';
   updateFutureCashSettings();
   restoreChip();
