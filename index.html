@@ -296,8 +296,18 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .asset-flow-first::after { content:""; position:absolute; z-index:2; background:#976521; border:1px solid #fff; width:8px; height:8px; bottom:1px; left:50%; transform:translateX(-50%) rotate(45deg); }
 .asset-flow-first-result { margin-top:10px; }
 .asset-flow-first-result strong { color:#694a16; }
+
+.plan-trend-chart .chart-wrap { height:clamp(220px,30vw,330px); }
+.plan-trend-chart select { max-width:22rem; }
+.plan-trend-chart .asset-flow-facts { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.plan-trend-chart .asset-flow-facts dd { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+@media (max-width:420px) {
+ .plan-trend-chart .asset-flow-facts { gap:4px; }
+ .plan-trend-chart .asset-flow-facts > div { padding:5px; }
+ .plan-trend-chart .asset-flow-facts dd { font-size:.85rem; }
+}
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V5.5</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.6</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -513,12 +523,20 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </div>
 <p id="dcFundingSource" class="hint"></p>
 </div>
-<div id="planTotals" class="plan-totals"></div><div id="planAssetFlow"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
+<div id="planTotals" class="plan-totals"></div>
+<figure class="future-range-chart plan-trend-chart">
+ <figcaption><strong>DB·DC·혼합형의 연도별 합계 비교</strong></figcaption>
+ <p class="hint">혼합형은 DB와 DC를 합친 금액입니다.</p>
+ <div class="field"><label for="planTrendYear">확인할 시점</label><select id="planTrendYear"></select></div>
+ <dl id="planTrendReadout" class="asset-flow-facts" aria-live="polite"></dl>
+ <div class="chart-wrap"><canvas id="planChart" aria-label="DB 유지, DC 전환, 혼합형의 총금액 추이" aria-describedby="planTrendReadout"></canvas></div>
+</figure>
+<div id="planAssetFlow"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
 <p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
 <p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
 <p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
 </details>
-<p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>금액을 나눠 보고 그래프로 확인하기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p><div class="chart-wrap"><canvas id="planChart" aria-label="DB DC 혼합형 비교"></canvas></div><div class="legend"><span><i class="dot" style="background:#788aa0"></i>DB + 따로 모은 성과금</span><span><i class="dot" style="background:#175ed4"></i>DC + 성과금</span><span><i class="dot" style="background:#26967c"></i>혼합형</span></div></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
+<p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>제도별 계산 금액 내역 보기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p></details></div><div class="card section"><h2>퇴직연금 계산 설정</h2>
 <details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
 <details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan15Years">최근 15년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
 <div id="planSummary" class="summary-strip" aria-live="polite"></div>
@@ -1270,6 +1288,14 @@ function lines(id,list,dates,band=null,selected=null){
  }
  for(const l of list){ctx.strokeStyle=l.color;ctx.lineWidth=l.width||2;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const y=T+ph-v/max*ph;if(i)ctx.lineTo(x(i),y);else ctx.moveTo(x(i),y);});ctx.stroke();}
  ctx.setLineDash([]);
+ if(selected!==null){
+  for(const line of list.filter(line=>line.marker)){
+   ctx.fillStyle=line.color;
+   ctx.strokeStyle='#fff';
+   ctx.lineWidth=1.5;
+   ctx.beginPath();ctx.arc(x(selected),y(line.values[selected]),4,0,2*Math.PI);ctx.fill();ctx.stroke();
+  }
+ }
 }
 function allocation(){
  const cv=canvas('allocationChart');if(!cv||!current)return;const {ctx,w,h}=cv,L=48,R=15,T=10,B=28,pw=w-L-R,ph=h-T-B,rows=current.marks;
@@ -1292,7 +1318,22 @@ function drawFutureTrend(){
  ],dates,{low:balances.map(row=>row[0]),high:balances.map(row=>row[4])},index);
  $('futureTrendReadout').textContent=`${index}년 차 · DB ${compact(db)} · 선택한 방식 중앙값 ${compact(selected[2])} (가운데 80% ${compact(selected[0])} ~ ${compact(selected[4])})`;
 }
-function renderAssetFlow(id,accounts,note,pathTiming=null){
+const planTrendSeries=[
+ {key:'dbTotal',label:'DB 유지',color:'#7158ad',dash:[5,3]},
+ {key:'dc',label:'DC 전환',color:'#14745c'},
+ {key:'mixedTotal',label:'혼합형',color:'#a3631f',dash:[2,3]}
+];
+function drawPlanTrend(){
+ if(!planResult||$('planPanel').hidden)return;
+ const marks=planResult.marks;
+ const month=Number($('planTrendYear').selectedOptions[0]?.dataset.month??marks.length-1);
+ const row=marks[month];
+ $('planTrendReadout').innerHTML=planTrendSeries.map(({key,label,color})=>
+  `<div><dt><i class="dot" style="background:${color}"></i>${label}</dt><dd>${compact(row[key])}</dd></div>`).join('');
+ lines('planChart',planTrendSeries.map(series=>({...series,marker:true,values:marks.map(row=>row[series.key])})),
+  marks.map(row=>row.date),null,month);
+}
+function renderAssetFlow(id,accounts,note,pathTiming=null,onYearChange=null){
  const host=$(id),previous=host.querySelector('[data-flow-account]')?.value??'0';
  host.replaceChildren($('assetFlowTemplate').content.cloneNode(true));
  const find=name=>host.querySelector(`[data-flow-${name}]`);
@@ -1310,6 +1351,7 @@ function renderAssetFlow(id,accounts,note,pathTiming=null){
  find('note').textContent=note;
  account.value=previous;
  function selectYear(){
+  onYearChange?.(year.selectedIndex);
   const selected=accounts[Number(account.value)];
   const row=selected.rows[Number(year.value)];
   const risky=share(row.risk,row.value);
@@ -1337,6 +1379,7 @@ function renderAssetFlow(id,accounts,note,pathTiming=null){
 
  }
  function selectAccount(){
+  const previousYear=year.selectedIndex;
   const accountIndex=Number(account.value);
   const {rows,firstAceMonth,firstAceTrade}=accounts[accountIndex];
   const firstBar=firstAceMonth===null?-1:rows.findIndex(row=>row.month>=firstAceMonth);
@@ -1344,7 +1387,7 @@ function renderAssetFlow(id,accounts,note,pathTiming=null){
   const step=Math.ceil(peak/4/magnitude)*magnitude;
   const labels=rows.map(row=>`${durationLabel(row.month)} 경과 · ${row.date.slice(0,7)}`);
   year.innerHTML=labels.map((label,i)=>`<option value="${i}">${label}</option>`).join('');
-  year.value=rows.length-1;
+  year.selectedIndex=previousYear<0?rows.length-1:Math.min(previousYear,rows.length-1);
   find('axis').innerHTML=Array.from({length:5},(_,i)=>`<span>${compact((4-i)*step)}</span>`).join('');
   find('ticks').innerHTML=[...new Set([0,Math.floor((rows.length-1)/2),rows.length-1])].map(i=>`<span>${durationLabel(rows[i].month)}</span>`).join('');
   bars.innerHTML=rows.map((row,i)=>{
@@ -1386,7 +1429,7 @@ function drawAll(){
  if(current){lines('equityChart',[{values:current.marks.map(x=>x.value),color:'#175ed4'},{values:current.marks.map(x=>x.external),color:'#9aa9bb',dash:[5,4],width:1.5}],current.marks.map(x=>x.date));allocation();}
  if(comparison.length)lines('compareChart',comparison.map((r,i)=>({values:r.marks.map(x=>x.value),color:colors[i]})),comparison[0].marks.map(x=>x.date));
  else lines('compareChart',[],DATA.dates);
- if(planResult)lines('planChart',[{values:planResult.marks.map(x=>x.dbTotal),color:'#788aa0'},{values:planResult.marks.map(x=>x.dc),color:'#175ed4'},{values:planResult.marks.map(x=>x.mixedTotal),color:'#26967c'}],planResult.marks.map(x=>x.date));
+ drawPlanTrend();
 }
 function download(name,text,type='text/plain;charset=utf-8'){
  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1462,7 +1505,19 @@ function renderMonthlyBreakdown(p,result,share){
 }
 function calculatePlans(){
  if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
- renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult,p.basicFlows,p.bonusFlows),E.assetFlow(p.mixedResult,p.basicFlows,p.bonusFlows,.01)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 매년 1년치 매수 현금을 먼저 남기고 잔액을 예치합니다.');
+ const accounts=[E.assetFlow(p.dcResult,p.basicFlows,p.bonusFlows),E.assetFlow(p.mixedResult,p.basicFlows,p.bonusFlows,.01)];
+ const trendYear=$('planTrendYear');
+ trendYear.innerHTML=accounts[0].rows.map(row=>
+  `<option data-month="${row.month}">${durationLabel(row.month)} 경과 · ${row.date.slice(0,7)}</option>`).join('');
+ renderAssetFlow('planAssetFlow',accounts,'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 매년 1년치 매수 현금을 먼저 남기고 잔액을 예치합니다.',null,index=>{
+  trendYear.selectedIndex=index;
+  drawPlanTrend();
+ });
+ trendYear.onchange=()=>{
+  const year=$('planAssetFlow').querySelector('[data-flow-year]');
+  year.selectedIndex=trendYear.selectedIndex;
+  year.dispatchEvent(new Event('change'));
+ };
  $('planElbRate').disabled=p.assumptions.elb==='none';
  const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`1년 만기 ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · 매년 매수 현금을 먼저 남긴 뒤 나머지를 예치합니다.`;
  $('elbProjection').textContent=elbSummary;
