@@ -161,9 +161,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .plan-primary-settings .summary-strip { margin-bottom:8px; }
 
 .analysis-choice { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
-.analysis-choice select { flex:1 1 220px; max-width:385px; }
 #futurePanel .plan-fields { margin:12px 0; }
-@media screen and (max-width:600px) { .analysis-choice select { max-width:none; min-width:0; } }
 #futureProgress { width:100%; margin:0 0 10px; accent-color:var(--blue); }
 
 .future-range-chart { margin:14px 0; padding:12px; background:#f4f5fc; border:1px solid var(--line); border-radius:12px; }
@@ -247,7 +245,6 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  #weightTotal.weight-warning { background:#fbe9e4; color:#802f20; }
  [data-years][aria-pressed="true"] { background:#e5e8ff; color:#283783; border-color:#8c9bd5; font-weight:750; }
  .analysis-choice { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; border-top:3px solid #858fd0; }
- .analysis-choice > select { max-width:none; min-height:44px; font-weight:720; color:#293a85; background:#edf0ff; }
  .analysis-choice > .fields { margin-top:2px; padding-top:10px; border-top:1px solid #dde5f3; }
  .analysis-choice > p { margin:0; }
  .tabs { gap:5px; background:#e7edf9; }
@@ -341,8 +338,14 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .awaiting-profile .output-zone,.awaiting-profile .zone-data { display:none; }
 .monthly-buy-in-result { margin:10px 0; }
 .plan-total .monthly-buy-in-result .monthly-buy-amount { font-size:clamp(21px,2.5vw,33px); }
+
+.analysis-mode-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:5px; border:1px solid #c0cce4; border-radius:13px; background:#e6edf9; }
+.analysis-mode-tab { min-width:0; min-height:52px; padding:7px 6px; border:1px solid transparent; border-radius:9px; background:transparent; color:#344a6b; font:inherit; font-weight:750; line-height:1.25; cursor:pointer; }
+.analysis-mode-tab small { display:block; margin:3px 0 0; font-size:.74rem; font-weight:550; }
+.analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
+.analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V6.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V6.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -406,11 +409,10 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <details class="disclosure "><summary>설정 파일</summary><div class="buttons"><button class="btn" type="button" id="saveConfig">설정 저장</button><button class="btn" type="button" id="loadConfig">설정 불러오기</button><input id="configFile" type="file" accept=".json,application/json" hidden></div></details></details><div class="sticky-actions"><button class="btn primary wide" type="submit" id="run">설정으로 다시 계산</button></div></form></aside>
 <section>
 <div id="analysisChoice" class="card section analysis-choice input-zone">
- <label for="analysisMode"><strong>무엇을 계산할까요?</strong></label>
- <select id="analysisMode">
-  <option value="historical" selected>과거 기록으로 비교 (백테스트)</option>
-  <option value="future">앞으로의 결과 범위 보기 (몬테카를로)</option>
- </select>
+ <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
+  <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
+  <button type="button" id="futureModeTab" class="analysis-mode-tab" role="tab" aria-controls="futurePanel" aria-selected="false" tabindex="-1">몬테카를로<small>미래 결과 범위 계산</small></button>
+ </div>
 <div class="fields plan-fields">
  <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb">1년치 매수 현금을 남기고 ELB나 예금에 예치</option></select></div>
  <div class="field"><label for="planElbRate">ELB나 예금 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
@@ -419,8 +421,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 
 <p class="hint"><strong>1년치 매수 현금 = 월 매수 계획액 × 12개월.</strong> 예를 들어 시작금이 1억 7천만원이고 월 100만원을 매수하면, 첫해 1,200만원은 현금으로 남기고 1억 5,800만원을 ELB나 예금에 예치합니다. 12개월마다 만기 원리금과 남은 현금을 합쳐 다음 1년치 매수 현금을 먼저 남깁니다. 부담금과 성과금은 실제 입금 달부터 사용할 수 있습니다. 세전 금리는 매년 같다고 가정합니다. 마지막 달 전액 매수 설정도 만기 전 ELB나 예금에는 적용되지 않습니다. 일시투자는 가용 현금 전액을 즉시 매수합니다.</p>
 </div>
-<nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav><div id="status" class="status" role="status" aria-live="polite"></div>
-<div id="futurePanel" class="tab-panel" hidden>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="futurePanel" class="tab-panel" role="tabpanel" aria-labelledby="futureModeTab" hidden>
  <section class="card section input-zone" aria-labelledby="futureInputTitle">
   <h2 id="futureInputTitle" class="zone-title">미래 시뮬레이션 입력</h2>
   <p>과거 시장의 여러 구간을 무작위로 이어 붙여, 앞으로 얼마가 모일 수 있는지 범위로 비교합니다. 미래 금액을 확정하는 계산은 아닙니다.</p>
@@ -525,6 +527,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <p>난수의 시작값을 2026으로 고정해, 같은 설정과 경로 수로 다시 계산하면 같은 결과가 나옵니다. 경로 수를 바꿔도 기간이나 수익률을 뽑는 방식은 같습니다. 과거에 없었던 충격, 시장 구조의 변화, 물가와 세금은 따로 반영하지 않습니다.</p>
   </details>
 </div>
+<div id="historicalModePanel" role="tabpanel" aria-labelledby="historicalModeTab">
+<nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav>
 <div id="planPanel" class="tab-panel"><div class="card section"><div class="title-row"><h2>퇴직연금 비교(백테스트) <button type="button" class="help-button" data-ticker="DC" aria-label="DC 부담금과 월 매수액 설명" aria-haspopup="dialog">?</button></h2><div class="pills"><span id="planPending" class="pill amount-pending" hidden>이전 계산 결과</span><span id="planPeriod" class="pill"></span></div></div>
 <section class="plan-primary-settings input-zone zone-block" aria-labelledby="planInputTitle">
 <h3 id="planInputTitle" class="zone-title">제도 비교 조건 입력</h3>
@@ -626,7 +630,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </details><dl id="dataInfo" class="data-list"></dl><p id="baselineNote" class="table-note"></p></div>
 <div class="info-grid"><div class="card section"><h2>매월 계산 순서</h2><ol class="note-list"><li>기존 ETF 평가액과 환율을 월말 값으로 갱신합니다.</li><li>대기자금 이자와 추가 보수 가정을 반영합니다.</li><li>성과금·기본 DC 부담금을 현금으로 추가합니다.</li><li>계획 월액을 가용 현금 이내에서 ETF로 이동합니다.</li><li>설정한 주기로 비중을 복원합니다. 한도는 매월 별도 확인합니다.</li><li>매매비용을 투자금 안에서 차감하고 현금·보유단위·손익을 검산합니다.</li></ol><div class="code">안전자산 ETF 목표액 = max(0, 계좌 평가액 × 최소 안전자산 비중 − 대기자금)</div></div><div class="card section"><h2>결과를 읽는 방법</h2><ul class="note-list"><li><strong>XIRR</strong>: 외부 납입 시점을 반영한 계좌 수익률입니다. 현금→ETF 이동은 계좌에 더 들어오는 돈이 아닙니다.</li><li><strong>최대 낙폭</strong>: 추가로 넣은 돈의 영향을 빼고, 월말마다 비교해 이전 고점보다 가장 많이 떨어졌을 때의 비율을 계산합니다.</li><li><strong>현금 금리</strong>: 입력한 이자율을 기간 내내 사용합니다. 과거 예금 이자의 변동은 반영하지 않습니다.</li><li><strong>환율 고정</strong>: 환율 영향 제거 실험입니다. 실제 환헤지 상품의 성과가 아닙니다.</li><li><strong>투자 단위</strong>: 소수 지수단위의 금액배분 모형입니다. 실제 국내 ETF 정수주 체결을 재현하지 않습니다.</li><li><strong>세금</strong>: 최종 퇴직급여 수령세금과 국내 상품별 과세 차이는 반영하지 않았습니다.</li></ul></div></div>
 <div class="card section"><h2>어떤 자료를 썼고 무엇이 빠졌나요?</h2><ul class="note-list"><li>나스닥100은 QQQ, 테크는 정보기술 섹터 ETF XLK로 근사합니다. XLK는 실제 미국테크TOP10이 아닙니다.</li><li>TDF는 IOO 글로벌 대형주 100개와 AGG 미국 투자등급 채권의 고정 비중입니다. 실제 TDF2040·2050·2060이 거둔 수익이나 시간이 지나며 바뀌는 주식 비율과는 차이가 있습니다.</li><li>국채혼합은 QQQ와 BIL 50:50의 일별 비중 복원 모형입니다. BIL이 없는 초반 122개 일별 수익률은 SHY로 연결했습니다. 국내 국고채 혼합 상품의 재현이 아닙니다.</li><li>현재의 적격 상품 분류를 과거에 가상 적용했습니다. 2006년에 해당 국내 상품을 매수할 수 있었다는 뜻은 아닙니다.</li><li>데이터는 이 HTML에 내장되어 있습니다. 실행 시 인터넷에서 자동 갱신하거나 금융계좌에 접근하지 않습니다.</li><li>국내 ETF의 실제 가격, TDF가 은퇴 연도에 맞춰 비율을 바꾸는 과정, 매일의 거래, 예금 만기와 중도해지는 이 계산에 들어 있지 않습니다.</li></ul><div class="buttons"><button class="btn" id="exportResult">현재 계산 결과 받기 (JSON)</button><button class="btn" id="exportData">가격과 환율 자료 받기 (JSON)</button><button class="btn" onclick="window.print()">현재 화면 인쇄</button></div></div></div>
-<footer>RETIREMENT INVESTMENT LAB · 데이터 조회 기준 2026-12-05 · 특정 과거 구간을 재생하는 시나리오 도구입니다.</footer></section></div></main>
+<footer>RETIREMENT INVESTMENT LAB · 데이터 조회 기준 2026-12-05 · 특정 과거 구간을 재생하는 시나리오 도구입니다.</footer></div></section></div></main>
 <dialog id="tickerDialog" class="ticker-dialog" aria-labelledby="tickerTitle" aria-describedby="tickerDescription">
   <h2 id="tickerTitle"></h2>
   <p id="tickerDescription"></p>
@@ -1935,14 +1939,36 @@ function renderOptimization(){
  }else{$('validationSummary').textContent='전반 구간에서 조건을 만족하는 조합이 없어 후반 검증을 하지 않았습니다.';$('validationBody').innerHTML='';}
 }
 function init(){
- $('analysisMode').value='historical';
  $('futureTrendYear').oninput=drawFutureTrend;
  $('futureTrendPlan').onchange=drawFutureTrend;
- $('analysisMode').onchange=()=>{
-  const future=$('analysisMode').value==='future';
-  $('historicalTabs').hidden=future;
-  switchPanel(future?'futurePanel':'planPanel');
- };
+ const modeTabs=[$('historicalModeTab'),$('futureModeTab')];
+ let modeIndex=0;
+ let historicalScreen='planPanel';
+ function selectMode(index){
+  if(index===modeIndex)return;
+  if(modeIndex===0){
+   historicalScreen=$('historicalTabs').querySelector('.tab.active')?.dataset.panel??'planPanel';
+  }
+  modeIndex=index;
+  const future=index===1;
+  for(const [i,tab] of modeTabs.entries()){
+   tab.setAttribute('aria-selected',String(i===index));
+   tab.tabIndex=i===index?0:-1;
+  }
+  $('historicalModePanel').hidden=future;
+  switchPanel(future?'futurePanel':historicalScreen);
+ }
+ for(const [i,tab] of modeTabs.entries()){
+  tab.onclick=()=>selectMode(i);
+  tab.onkeydown=event=>{
+   const positions={ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1};
+   if(!Object.hasOwn(positions,event.key))return;
+   event.preventDefault();
+   const next=positions[event.key];
+   selectMode(next);
+   modeTabs[next].focus();
+  };
+ }
  $('futureYears').oninput=invalidateFuture;
  $('futurePaths').onchange=invalidateFuture;
  $('futureWageGrowth').addEventListener('input',()=>{futureWageEdited=true;});
