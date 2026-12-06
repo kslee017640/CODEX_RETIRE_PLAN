@@ -191,7 +191,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .calibration-status { color:#813e21; }
 .calibration-status:empty { display:none; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V4.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V4.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -266,7 +266,33 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    </select></div>
    <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000" selected>1,000개</option><option value="10000">10,000개</option><option value="100000">100,000개</option></select></div>
   </div>
-  <p class="hint">기본 방식은 과거 시장 기록에서 자산별 통계값을 구해 미래 경로를 만듭니다. 만든 경로에 지금 입력한 퇴직금·월급·성과금과 계좌별 월 매수 계획을 적용합니다.</p>
+  <h3>미래 계산에 넣을 돈과 월급</h3>
+  <div class="fields plan-fields">
+   <div class="field"><label for="futureBuyMode">매달 어떻게 투자할까요?</label>
+    <select id="futureBuyMode" aria-describedby="futureBuyHint">
+     <option value="fixed" selected>매달 정한 금액만 매수</option>
+     <option value="auto">마지막 달까지 현금을 쓰도록 자동 계산</option>
+     <option value="smooth">중간에 현금이 모자라지 않게 자동 계산</option>
+    </select>
+   </div>
+   <div class="field" id="futureMonthlyField"><label for="futureMonthly">매달 살 금액 (원)</label>
+    <input id="futureMonthly" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="1000000" aria-describedby="futureMonthlyReadable">
+    <small id="futureMonthlyReadable" class="amount-preview"></small>
+   </div>
+   <div class="field"><label for="futureWageGrowth">월급이 해마다 오르는 비율 (%)</label>
+    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="3" aria-describedby="futureGrowthHint">
+   </div>
+   <div class="field"><label for="futureDcGrowth">기본 DC 부담금도 월급처럼 올릴까요?</label>
+    <select id="futureDcGrowth" aria-describedby="futureGrowthHint">
+     <option value="flat" selected>첫해 부담금 유지 (연 0%)</option>
+     <option value="wage">월급이 오르는 비율만큼 반영</option>
+    </select>
+   </div>
+  </div>
+  <p id="futureBuyHint" class="hint"></p>
+  <p id="futureGrowthHint" class="hint"></p>
+  <p class="hint">이 설정은 미래 계산에만 적용합니다. 시작 퇴직금·현재 월급·성과금은 화면 맨 위의 입력값을 사용합니다.</p>
+  <p class="hint">기본 방식은 과거 시장 기록에서 자산별 통계값을 구해 미래 경로를 만듭니다. 만든 경로마다 이 화면에서 정한 월 매수 방법과 임금상승률을 적용합니다.</p>
   <p class="hint">경로 수가 많거나 기간이 길면 시간이 더 걸립니다. 진행률을 보면서 언제든 중단할 수 있습니다.</p>
   <div class="buttons"><button id="futureCalibrate" class="btn" type="button" aria-controls="futureCalibration" aria-expanded="false" aria-describedby="futureCalibrationStatus">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
   <p id="futureCalibrationStatus" class="hint calibration-status" role="status"></p>
@@ -284,6 +310,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <p class="summary-strip" id="futurePeriod"></p>
    <p id="futureAssumptions" class="hint"></p>
    <p id="futurePayments" class="hint"></p>
+   <p id="futureCashRule" class="hint"></p>
    <figure class="future-range-chart">
     <figcaption><strong>기간이 끝났을 때 모인 금액 비교</strong></figcaption>
     <ul class="future-range-key">
@@ -1111,7 +1138,8 @@ function futureWorkerMain(){
     const result=engine.plans(simulated,argumentsConfig,assumptions,runOptions);
     if(!example)example={names:result.rows.map(row=>row.name),db:result.rows[0].total,
      salaryGrowth:result.assumptions.salaryGrowth,dcGrowth:result.dcGrowth,dcAnnual:result.dcAnnualUsed,
-     dcMonthly:result.dcResult.monthly,mixedMonthly:result.mixedResult.monthly};
+     dcMonthly:result.dcResult.monthly,mixedMonthly:result.mixedResult.monthly,
+     dcCash:result.dcResult.finalCash,mixedCash:result.mixedResult.finalCash};
     for(let i=0;i<picks.length;i++){
      const total=result.rows[i+1].total;
      picks[i][path]=total;
@@ -1197,6 +1225,21 @@ function renderFutureRangeChart(names,ranges){
  }).join('');
  $('futureRangeAxis').innerHTML=Array.from({length:5},(_,i)=>`<span style="left:${i*25}%">${compact(step*i)}</span>`).join('');
 }
+function updateFutureCashSettings(){
+ const mode=$('futureBuyMode').value, fixed=mode==='fixed';
+ $('futureMonthlyField').hidden=!fixed;
+ $('futureMonthly').disabled=!fixed;
+ const monthly=$('futureMonthly').valueAsNumber;
+ $('futureMonthlyReadable').textContent=Number.isFinite(monthly)?preciseMonthly(monthly):'';
+ $('futureBuyHint').textContent=fixed
+  ?'DC와 혼합형에 같은 월 금액을 적용합니다. 현금이 모자라면 남은 돈만 사고, 마지막 달에도 정한 금액까지만 삽니다.'
+  :mode==='smooth'
+   ?'계좌별로 중간에 현금이 모자라지 않을 월 금액을 구하고, 마지막 달에 남은 돈을 모두 투자합니다.'
+   :'두 계좌의 시작자금, 입금 날짜와 금액, 현금 이자를 반영해 월 매수액을 각각 구합니다. 마지막 달에 남은 돈을 모두 투자합니다.';
+ $('futureGrowthHint').textContent=$('futureDcGrowth').value==='wage'
+  ?'입력한 임금상승률을 DB 퇴직금과 DC·혼합형의 기본 부담금에 적용합니다.'
+  :'입력한 임금상승률은 DB를 계산할 때 적용하고, DC·혼합형의 기본 부담금은 첫해 금액으로 유지합니다.';
+}
 function runFuture(){
  if(futureWorker)return;
  const message=$('futureStatus'),years=$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
@@ -1205,11 +1248,20 @@ function runFuture(){
   if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
   if(![1000,10000,100000].includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
   const setup=readFutureSetup();
+  const budgetMode=$('futureBuyMode').value;
+  const monthly=$('futureMonthly').valueAsNumber;
+  const salaryGrowth=$('futureWageGrowth').valueAsNumber;
+  if(budgetMode==='fixed'&&(!Number.isFinite(monthly)||!$('futureMonthly').validity.valid))
+   throw Error('매달 살 금액을 0원 이상으로 입력해 주세요.');
+  if(!Number.isFinite(salaryGrowth)||!$('futureWageGrowth').validity.valid)
+   throw Error('임금상승률을 −90%~100% 사이로 입력해 주세요.');
   renderFutureCalibration(setup);
-  const {config:c,first,last,model}=setup;
+  const {first,last,model}=setup;
+  const c={...setup.config,funding:'monthly',budgetMode,monthly:budgetMode==='fixed'?monthly:0,flush:budgetMode!=='fixed'};
+  const assumptions={...planAssumptions(),salaryGrowth,dcGrowthMode:$('futureDcGrowth').value,
+   dcSpeed:budgetMode==='fixed'?'same':'auto'};
   const baseDate=DATA.dates.at(-1),anchor=new Date(baseDate+'T00:00:00Z');
   const dates=[baseDate,...Array.from({length:years*12},(_,i)=>new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i+2,0)).toISOString().slice(0,10))];
-  const assumptions=planAssumptions();
   const script=new Blob([$('retirementEngine').textContent,';(',futureWorkerMain.toString(),')();'],{type:'text/javascript'});
   const url=URL.createObjectURL(script);
   let worker;
@@ -1235,7 +1287,8 @@ function runFuture(){
    const {example,ranges,below}=data;
    $('futurePeriod').textContent=`앞으로 ${years}년 · ${dates[0]} ~ ${dates.at(-1)} · ${number.format(count)}개 모의 경로`;
    $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
-   const schedule=c.funding==='lump'?'가용 현금 전액을 일시투자':`월 매수 계획 DC ${preciseMonthly(example.dcMonthly)} · 혼합형 ${preciseMonthly(example.mixedMonthly)}`;
+   const schedule=`월 매수 계획 DC ${preciseMonthly(example.dcMonthly)} · 혼합형 ${preciseMonthly(example.mixedMonthly)}`;
+   $('futureCashRule').textContent=`마지막 달 이후 남은 현금 · DC ${compact(example.dcCash)} · 혼합형 ${compact(example.mixedCash)}. 이 현금도 아래 최종 금액에 포함됩니다.`;
    $('futurePayments').textContent=`시작 퇴직금 ${compact(c.initial)} · 첫해 기본 DC 부담금 ${compact(example.dcAnnual)} · 연 성과금 ${compact(c.bonus)} · ${schedule}`;
    renderFutureRangeChart(example.names,ranges);
    $('futureBody').innerHTML=example.names.map((name,i)=>{
@@ -1245,7 +1298,7 @@ function runFuture(){
    $('futureResults').hidden=false;finishFuture();
    message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
   };
-  worker.postMessage({...setup,dates,count,assumptions});
+  worker.postMessage({...setup,config:c,dates,count,assumptions});
  }catch(error){finishFuture();message.textContent=error.message;}
 }
 function optSearch(){return {target:$('optTarget').value,objective:$('optObjective').value,maxMdd:Number($('optMaxMdd').value),riskStep:Number($('optRiskStep').value),safeStep:Number($('optSafeStep').value),
@@ -1269,6 +1322,10 @@ function init(){
  };
  $('futureYears').oninput=invalidateFuture;
  $('futurePaths').onchange=invalidateFuture;
+ for(const id of ['futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth']){
+  $(id).addEventListener('input',()=>{updateFutureCashSettings();invalidateFuture();});
+ }
+ updateFutureCashSettings();
  $('futureModel').onchange=invalidateFuture;
  $('futureCalibrate').onclick=()=>{
   const feedback=$('futureCalibrationStatus');
@@ -1380,6 +1437,11 @@ function init(){
  $('settingsForm').addEventListener('input',e=>{if(e.target.id==='monthlyGross'&&Number(e.target.value)>0&&Number($('base').value)===0)$('baseMode').value='salary';if(e.target.id!=='configFile')markDirty();});
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
  $('reset').onclick=()=>{
+  $('futureBuyMode').value='fixed';
+  $('futureMonthly').value=E.defaults.monthly;
+  $('futureWageGrowth').value=E.defaults.wageGrowth;
+  $('futureDcGrowth').value='flat';
+  updateFutureCashSettings();
   restoreChip();
   const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'same',planDcGrowthMode:'flat',
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
