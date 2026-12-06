@@ -191,7 +191,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .calibration-status { color:#813e21; }
 .calibration-status:empty { display:none; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V4.6</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V4.7</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -333,6 +333,21 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     </ul>
     <div id="futureRangeRows"></div>
     <div id="futureRangeAxis" class="future-range-axis" aria-hidden="true"></div>
+   </figure>
+   <figure class="future-range-chart">
+    <figcaption><strong>해마다 모이는 금액</strong></figcaption>
+    <div class="fields plan-fields">
+     <div class="field"><label for="futureTrendPlan">DB 유지와 비교할 방식</label><select id="futureTrendPlan"><option value="1">DC 전환 + 성과금</option><option value="2">DB 99% / DC 1% 혼합</option></select></div>
+     <div class="field"><label for="futureTrendYear">금액을 확인할 해</label><input id="futureTrendYear" type="range" min="1" max="20" step="1" value="20"></div>
+    </div>
+    <ul class="future-range-key">
+     <li><i class="range-wide" aria-hidden="true"></i>가운데 80%</li>
+     <li><i class="range-median" aria-hidden="true"></i>중앙값</li>
+     <li>회색 점선 · DB 유지</li>
+    </ul>
+    <div class="chart-wrap"><canvas id="futureTrendChart" aria-label="연도별 예상 잔액 중앙값과 가운데 80% 범위" aria-describedby="futureTrendReadout"></canvas></div>
+    <p id="futureTrendReadout" class="hint" aria-live="polite"></p>
+    <p class="hint">각 해의 모든 모의 경로에서 구한 범위입니다. 중앙값을 이은 선은 한 계좌의 투자 경로와 다를 수 있습니다.</p>
    </figure>
    <div class="scroll"><table><thead><tr><th>제도</th><th>하위 10% 경계</th><th>하위 30% 경계</th><th>중앙값</th><th>상위 30% 경계</th><th>상위 10% 경계</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
    <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
@@ -972,17 +987,30 @@ function canvas(id){
  const ctx=el.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);ctx.font='11px sans-serif';
  return {ctx,w:rect.width,h:rect.height,el};
 }
-function lines(id,list,dates){
+function lines(id,list,dates,band=null,selected=null){
  const cv=canvas(id);if(!cv)return;const {ctx,w,h}=cv,L=65,R=15,T=16,B=35,pw=w-L-R,ph=h-T-B;
  if(!list.length){ctx.fillStyle='#7e8fa2';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
- const max=Math.max(...list.flatMap(l=>l.values))*1.08||1;
+ const max=Math.max(...list.flatMap(l=>l.values),...(band?.high??[]))*1.08||1;
  const axis=max>=1e8?1e8:1e4,unit=max>=1e8?'억원':'만원';
  ctx.textAlign='right';ctx.fillStyle='#75879c';
  for(let k=0;k<=5;k++){const y=T+ph-k/5*ph;ctx.strokeStyle='#e7edf4';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText((max*k/5/axis).toFixed(1),L-9,y+4);}
  ctx.textAlign='left';ctx.fillText(unit,5,12);
  const x=i=>L+i/Math.max(1,dates.length-1)*pw;
- const ticks=w<500?3:5;
+ const ticks=Math.min(dates.length-1,w<500?3:5);
  for(let k=0;k<=ticks;k++){const i=Math.round((dates.length-1)*k/ticks);ctx.textAlign=k===0?'left':k===ticks?'right':'center';ctx.fillText(dates[i].slice(0,7),x(i),h-11);}
+ const y=value=>T+ph-value/max*ph;
+ if(band){
+  ctx.fillStyle='#dce3f8';
+  ctx.beginPath();
+  band.high.forEach((value,i)=>i?ctx.lineTo(x(i),y(value)):ctx.moveTo(x(i),y(value)));
+  for(let i=band.low.length-1;i>=0;i--)ctx.lineTo(x(i),y(band.low[i]));
+  ctx.closePath();
+  ctx.fill();
+ }
+ if(selected!==null){
+  ctx.strokeStyle='#a1aec0';
+  ctx.beginPath();ctx.moveTo(x(selected),T);ctx.lineTo(x(selected),T+ph);ctx.stroke();
+ }
  for(const l of list){ctx.strokeStyle=l.color;ctx.lineWidth=l.width||2;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const y=T+ph-v/max*ph;if(i)ctx.lineTo(x(i),y);else ctx.moveTo(x(i),y);});ctx.stroke();}
  ctx.setLineDash([]);
 }
@@ -994,7 +1022,21 @@ function allocation(){
  ctx.fillStyle='#72869a';ctx.textAlign='right';for(let k=0;k<=5;k++){ctx.fillText(k*20+'%',L-8,y(k/5)+4);}
  for(let k=0;k<=4;k++){const i=Math.round((rows.length-1)*k/4);ctx.textAlign=k===0?'left':k===4?'right':'center';ctx.fillText(rows[i].date.slice(0,7),x(i),h-9);}
 }
+let futureTrend=null;
+function drawFutureTrend(){
+ if(!futureTrend||$('futureResults').hidden)return;
+ const {years,dates}=futureTrend;
+ const account=Number($('futureTrendPlan').value),index=$('futureTrendYear').valueAsNumber;
+ const selected=years[index][account],db=years[index][0][2];
+ const balances=years.map(row=>row[account]);
+ lines('futureTrendChart',[
+  {values:balances.map(row=>row[2]),color:'#233e8b',width:2.5},
+  {values:years.map(row=>row[0][2]),color:'#6b778b',dash:[5,4]}
+ ],dates,{low:balances.map(row=>row[0]),high:balances.map(row=>row[4])},index);
+ $('futureTrendReadout').textContent=`${index}년 차 · DB ${compact(db)} · 선택한 방식 중앙값 ${compact(selected[2])} (가운데 80% ${compact(selected[0])} ~ ${compact(selected[4])})`;
+}
 function drawAll(){
+ drawFutureTrend();
  if(current){lines('equityChart',[{values:current.marks.map(x=>x.value),color:'#175ed4'},{values:current.marks.map(x=>x.external),color:'#9aa9bb',dash:[5,4],width:1.5}],current.marks.map(x=>x.date));allocation();}
  if(comparison.length)lines('compareChart',comparison.map((r,i)=>({values:r.marks.map(x=>x.value),color:colors[i]})),comparison[0].marks.map(x=>x.date));
  else lines('compareChart',[],DATA.dates);
@@ -1155,7 +1197,9 @@ function futureWorkerMain(){
    const simulated={dates,price,fx};
    if(semiconductor)simulated.semiconductor={source:chipSource,prices:semiconductor};
    const argumentsConfig={...config,start:dates[0],end:dates.at(-1)};
-   const picks=[new Float64Array(count),new Float64Array(count)],below=[0,0];
+   const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
+   const finalCash=[new Float64Array(count),new Float64Array(count)],below=[0,0];
+   let dbAnnual;
    const runOptions={skipIrr:true};
    let example, seed=2026, lastProgress=0;
    const random=()=>{
@@ -1192,22 +1236,26 @@ function futureWorkerMain(){
     if(!example)example={names:result.rows.map(row=>row.name),db:result.rows[0].total,
      salaryGrowth:result.assumptions.salaryGrowth,dcGrowth:result.dcGrowth,dcAnnual:result.dcAnnualUsed,
      dcMonthly:result.dcResult.monthly,mixedMonthly:result.mixedResult.monthly,
-     dcCash:result.dcResult.finalCash,mixedCash:result.mixedResult.finalCash,dcElb:result.dcResult.elbBalance,mixedElb:result.mixedResult.elbBalance,dcElbInterest:result.dcResult.elbInterest,mixedElbInterest:result.mixedResult.elbInterest};
-    for(let i=0;i<picks.length;i++){
-     const total=result.rows[i+1].total;
-     picks[i][path]=total;
-     if(total<example.db)below[i]++;
-    }
+     dcElb:result.dcResult.elbBalance,mixedElb:result.mixedResult.elbBalance,dcElbInterest:result.dcResult.elbInterest,mixedElbInterest:result.mixedResult.elbInterest};
+    if(!dbAnnual)dbAnnual=annual.map((_,i)=>result.marks[i*12].dbTotal);
+    finalCash[0][path]=result.dcResult.finalCash;
+    finalCash[1][path]=result.mixedResult.finalCash;
+    annual.forEach(([dc,mixed],i)=>{
+     dc[path]=result.marks[i*12].dc;
+     mixed[path]=result.marks[i*12].mixedTotal;
+    });
+    for(let i=0;i<below.length;i++)if(result.rows[i+1].total<example.db)below[i]++;
     if(path%64===0&&performance.now()-lastProgress>=150){
      self.postMessage({done:path+1});lastProgress=performance.now();
     }
    }
    self.postMessage({done:count,sorting:true});
-   const ranges=[Array(5).fill(example.db),...picks.map(values=>{
+   const years=annual.map((accounts,i)=>[Array(5).fill(dbAnnual[i]),...accounts.map(values=>{
     values.sort();
     return [.1,.3,.5,.7,.9].map(fraction=>percentile(values,fraction));
-   })];
-   self.postMessage({example,ranges,below});
+   })]);
+   const cashMedians=finalCash.map(values=>percentile(values.sort(),.5));
+   self.postMessage({example,years,below,cashMedians});
   }catch(error){self.postMessage({error:error.message});}
  };
 }
@@ -1337,11 +1385,12 @@ function runFuture(){
     message.textContent=data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`;
     return;
    }
-   const {example,ranges,below}=data;
+   const {example,years:yearRanges,below,cashMedians}=data;
+   const ranges=yearRanges.at(-1);
    $('futurePeriod').textContent=`앞으로 ${years}년 · ${dates[0]} ~ ${dates.at(-1)} · ${number.format(count)}개 모의 경로`;
    $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor,c.sp500)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
    const schedule=`월 매수 계획 DC ${preciseMonthly(example.dcMonthly)} · 혼합형 ${preciseMonthly(example.mixedMonthly)}`;
-   $('futureCashRule').textContent=`마지막 달 이후 남은 현금 · DC ${compact(example.dcCash)} · 혼합형 ${compact(example.mixedCash)}. 이 현금도 아래 최종 금액에 포함됩니다.`;
+   $('futureCashRule').textContent=`마지막에 남은 현금의 중앙값 · DC ${compact(cashMedians[0])} · 혼합형 ${compact(cashMedians[1])}. 각 경로의 현금은 해당 경로의 최종 금액에 포함됩니다.`;
    $('futurePayments').textContent=`시작 퇴직금 ${compact(c.initial)} · 첫해 기본 DC 부담금 ${compact(example.dcAnnual)} · 연 성과금 ${compact(c.bonus)} · ${schedule}`;
    if(example.dcElb)$('futureAssumptions').textContent+=` · ELB 연 ${decimal.format(assumptions.elbRate)}% · DC ${compact(example.dcElb)} (이자 ${compact(example.dcElbInterest)}) · 혼합형 ${compact(example.mixedElb)} (이자 ${compact(example.mixedElbInterest)})`;
    renderFutureRangeChart(example.names,ranges);
@@ -1349,7 +1398,12 @@ function runFuture(){
     const points=ranges[i].map((value,index)=>`<td title="${won(value)}">${index===2?`<strong>${compact(value)}</strong>`:compact(value)}</td>`).join('');
     return `<tr><td>${escape(name)}</td>${points}<td>${i?percent(below[i-1]/count):'—'}</td></tr>`;
    }).join('');
-   $('futureResults').hidden=false;finishFuture();
+   futureTrend={years:yearRanges,dates:dates.filter((_,i)=>i%12===0)};
+   $('futureTrendYear').max=years;
+   $('futureTrendYear').value=years;
+   $('futureResults').hidden=false;
+   drawFutureTrend();
+   finishFuture();
    message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
   };
   worker.postMessage({...setup,config:c,dates,count,assumptions});
@@ -1369,6 +1423,8 @@ function renderOptimization(){
 }
 function init(){
  $('analysisMode').value='historical';
+ $('futureTrendYear').oninput=drawFutureTrend;
+ $('futureTrendPlan').onchange=drawFutureTrend;
  $('analysisMode').onchange=()=>{
   const future=$('analysisMode').value==='future';
   $('historicalTabs').hidden=future;

@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V4.6 인수인계
+# 퇴직연금 투자 실험실 V4.7 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V4.6.html](versions/retirement_backtest_lab_V4.6.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V4.7, V4.8 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V4.7.html](versions/retirement_backtest_lab_V4.7.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V4.8, V4.9 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V4.7 변경
+
+- 몬테카를로 결과에 DB와 선택한 투자 방식의 연도별 잔액 차트를 추가했습니다. 연도마다 전체 경로에서 계산한 P10~P90과 중앙값을 그립니다. DC·혼합형을 전환하고 슬라이더로 연도별 금액을 읽을 수 있습니다. 마지막 해의 값은 종료 잔액 표와 같습니다.
+- 종료 후 남는 현금은 전체 경로의 중앙값으로 표시합니다.
+- 공유된 제미나이 원본은 링크로 열리지 않아 이번 차트의 모양과 보완점은 현행 시뮬레이터를 기준으로 정했습니다.
 
 ## V4.6 변경
 
