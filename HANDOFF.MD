@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V5.9 인수인계
+# 퇴직연금 투자 실험실 V6.0 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V5.9.html](versions/retirement_backtest_lab_V5.9.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V6.0, V6.1 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V6.0.html](versions/retirement_backtest_lab_V6.0.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V6.1, V6.2 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V6.0 변경
+
+- 백테스트와 몬테카를로의 가장 중요한 결과 아래에 월 매수 카드 두 개를 추가했습니다. DC 전환과 혼합형 DC의 계획액을 크게 표시하고 계획액 미달 개월 및 합계도 카드에 표시합니다. 일시투자를 선택하면 월액 대신 시작 즉시 매수액을 표시합니다.
+- 투자 계좌 하나의 과거 성적에서도 월 매수 카드의 크기를 키웠습니다.
+- 몬테카를로 경로수는 1,000·5,000·1만·5만·10만 개를 제공하며 첫 화면과 초기화 기본값은 1만 개입니다.
 
 ## V5.9 변경
 
