@@ -306,8 +306,19 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  .plan-trend-chart .asset-flow-facts > div { padding:5px; }
  .plan-trend-chart .asset-flow-facts dd { font-size:.85rem; }
 }
+
+.future-summary-title { margin:16px 0 4px; }
+#futureSummaryCards { margin:12px 0 16px; }
+#futureSummaryCards .plan-total { padding:14px; min-width:0; }
+.future-result-median { margin:5px 0 10px; }
+.future-result-median span { display:block; font-size:.8rem; color:var(--muted); }
+#futureSummaryCards .future-result-median b { font-size:clamp(22px,2.65vw,40px); line-height:1.2; overflow-wrap:anywhere; }
+.future-result-range { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0; padding-top:10px; border-top:1px solid #27385826; }
+.future-result-range dt { font-size:.76rem; color:var(--muted); }
+.future-result-range dd { margin:2px 0 0; font-size:.9rem; font-weight:750; overflow-wrap:anywhere; }
+.future-result-note { margin:0; font-size:.8rem; color:var(--muted); }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V5.7</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.8</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -456,6 +467,11 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   </div>
   <div id="futureResults" hidden>
    <p class="summary-strip" id="futurePeriod"></p>
+   <section aria-labelledby="futureSummaryTitle">
+    <h3 id="futureSummaryTitle" class="future-summary-title">기간이 끝날 때 모인 금액</h3>
+    <p class="hint">세전 금액입니다. DC와 혼합형은 모의 경로의 중앙값과 결과 범위를 보여 줍니다.</p>
+    <div id="futureSummaryCards" class="plan-totals"></div>
+   </section>
    <p id="futureAssumptions" class="hint"></p>
    <p id="futurePayments" class="hint"></p>
    <p id="futureCashRule" class="hint"></p>
@@ -1842,6 +1858,15 @@ function runFuture(){
     $('futureAssumptions').textContent+=` · 1년 만기 ELB 연 ${elbRateFormat.format(assumptions.elbRate)}% · 첫해 DC 현금 ${compact(example.dcOpeningCash)} / ELB ${compact(example.dcElbInitial)} · 혼합형 현금 ${compact(example.mixedOpeningCash)} / ELB ${compact(example.mixedElbInitial)} · 누적 ELB 이자 DC ${compact(example.dcElbInterest)} / 혼합형 ${compact(example.mixedElbInterest)}`;
    }
    renderFutureRangeChart(example.names,ranges);
+   $('futureSummaryCards').innerHTML=example.names.map((name,i)=>{
+    const [p10,p30,median,p70,p90]=ranges[i];
+    const boundaries=[['하위 10% 경계',p10],['하위 30% 경계',p30],['상위 30% 경계',p70],['상위 10% 경계',p90]];
+    const details=i?`<dl class="future-result-range">${boundaries.map(([label,value])=>
+     `<div><dt>${label}</dt><dd title="${won(value)}">${compact(value)}</dd></div>`).join('')}</dl>`:'';
+    return `<article class="plan-total"><h4>${escape(name)}</h4>
+     <p class="future-result-median"><span>${i?'중앙값':'DB 예상 합계'}</span><b title="${won(median)}">${compact(median)}</b></p>
+     ${details}<p class="future-result-note">${i?`DB보다 적었던 모의 경로 <strong>${percent(below[i-1]/count)}</strong>`:'모든 모의 경로에서 같은 금액입니다.'}</p></article>`;
+   }).join('');
    $('futureBody').innerHTML=example.names.map((name,i)=>{
     const points=ranges[i].map((value,index)=>`<td title="${won(value)}">${index===2?`<strong>${compact(value)}</strong>`:compact(value)}</td>`).join('');
     return `<tr><td>${escape(name)}</td>${points}<td>${i?percent(below[i-1]/count):'—'}</td></tr>`;
