@@ -270,13 +270,13 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .elb-quotes summary { min-height:34px; color:#293a85; cursor:pointer; font-weight:700; }
 .elb-quote-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:8px; margin:8px 0 12px; }
 .elb-quote-card { border:1px solid #d8e2f1; border-radius:11px; padding:9px; background:#fff; }
-.elb-quote-card a { display:inline-block; font-weight:700; line-height:1.5; padding:4px 0; }
+.elb-quote-card > strong { display:block; color:var(--ink); line-height:1.5; }
 .elb-quote-card p { margin:2px 0 6px; }
 .elb-quote-card .btn { min-height:38px; }
 .elb-quote-editor { align-items:end; }
 .elb-quote-editor .btn { min-height:42px; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V4.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -350,8 +350,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </div>
 <p id="elbProjection" class="hint" aria-live="polite"></p>
 <details class="elb-quotes">
- <summary>증권사별 ELB 판매 금리 확인</summary>
- <p class="hint">공식 홈페이지나 앱의 퇴직연금 원리금보장상품 메뉴에서 현재 모집 중인 ELB의 회차, 만기, 세전 연 금리를 확인하세요. 아래에 기록한 금리는 이 브라우저에 보관되며 자동으로 갱신되지 않습니다.</p>
+ <summary>증권사별 ELB 금리 기록</summary>
+ <p class="hint">확인한 세전 연 금리와 회차·만기를 기록해 계산에 적용할 수 있습니다. 기록은 이 브라우저에 저장됩니다.</p>
  <div id="elbQuoteCards" class="elb-quote-grid"></div>
  <div class="fields plan-fields elb-quote-editor">
   <div class="field"><label for="elbQuoteBroker">기록할 증권사</label><select id="elbQuoteBroker"></select></div>
@@ -895,10 +895,10 @@ async function optimize(data,input,search={},onProgress=()=>{},isCancelled=()=>f
  return {config:c,search:{...search},tested:combos.length,feasible:rows.length,best:rows[0]||null,top:rows.slice(0,20),validation};
 }
 const elbBrokers={
- kb:{name:'KB증권',url:'https://www.kbsec.com/'},
- nh:{name:'NH투자증권',url:'https://www.nhqv.com/'},
- samsung:{name:'삼성증권',url:'https://www.samsungpop.com/'},
- mirae:{name:'미래에셋증권',url:'https://securities.miraeasset.com/'}
+ kb:{name:'KB증권'},
+ nh:{name:'NH투자증권'},
+ samsung:{name:'삼성증권'},
+ mirae:{name:'미래에셋증권'}
 };
 function plans(data,input,assumptions={},runOptions={}){
  const c=config(input,data),s=series(data,c),dates=s.dates,N=dates.length-1;
@@ -1657,10 +1657,10 @@ function initElbQuotes(){
  const cards=$('elbQuoteCards'),status=$('elbQuoteStatus');
  const recordedDate=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium'});
  function renderQuotes(){
-  cards.innerHTML=brokers.map(([key,{name,url}])=>{
+  cards.innerHTML=brokers.map(([key,{name}])=>{
    const quote=quotes[key],valid=Number.isFinite(quote?.rate)&&quote.rate>=0&&quote.rate<=100&&Number.isFinite(Date.parse(quote?.at));
    const info=valid?`연 ${elbRateFormat.format(quote.rate)}% · 기록일 ${recordedDate.format(new Date(quote.at))}`:'기록한 금리 없음';
-   return `<div class="elb-quote-card"><a href="${url}" target="_blank" rel="noopener noreferrer">${name} 공식 사이트 ↗</a><p class="hint">${info}</p>${valid?`<p class="hint">${escape(quote.term??'')}</p><button type="button" class="btn" value="${key}">이 금리를 가정에 적용</button>`:''}</div>`;
+   return `<div class="elb-quote-card"><strong>${name}</strong><p class="hint">${info}</p>${valid?`<p class="hint">${escape(quote.term??'')}</p><button type="button" class="btn" value="${key}">이 금리를 가정에 적용</button>`:''}</div>`;
   }).join('');
  }
  $('elbQuoteSave').onclick=()=>{
