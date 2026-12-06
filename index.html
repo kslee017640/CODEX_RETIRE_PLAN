@@ -297,7 +297,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .asset-flow-first-result { margin-top:10px; }
 .asset-flow-first-result strong { color:#694a16; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V5.4</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V5.5</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -366,7 +366,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <option value="future">앞으로의 결과 범위 보기 (몬테카를로)</option>
  </select>
 <div class="fields plan-fields">
- <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb">ELB에 보관</option></select></div>
+ <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb">1년치 매수 현금을 남기고 ELB에 예치</option></select></div>
  <div class="field"><label for="planElbRate">ELB 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
 </div>
 <p id="elbProjection" class="hint" aria-live="polite"></p>
@@ -382,7 +382,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  </div>
  <p class="hint" id="elbQuoteStatus" role="status"></p>
 </details>
-<p class="hint">백테스트와 미래 시뮬레이션에 같은 ELB 설정을 씁니다. 시작 퇴직금만 ELB에 두고, 부담금과 성과금으로 ETF를 삽니다. 금리는 만기마다 같은 금리로 재투자한다고 가정한 세전 수치입니다.</p>
+<p class="hint"><strong>1년치 매수 현금 = 월 매수 계획액 × 12개월.</strong> 예를 들어 시작금이 1억 7천만원이고 월 100만원을 매수하면, 첫해 1,200만원은 현금으로 남기고 1억 5,800만원을 ELB에 예치합니다. 12개월마다 만기 원리금과 남은 현금을 합쳐 다음 1년치 매수 현금을 먼저 남깁니다. 부담금과 성과금은 실제 입금 달부터 사용할 수 있습니다. 세전 금리는 매년 같다고 가정합니다. 마지막 달 전액 매수 설정도 만기 전 ELB에는 적용되지 않습니다. 일시투자는 가용 현금 전액을 즉시 매수합니다.</p>
 </div>
 <nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav><div id="status" class="status" role="status" aria-live="polite"></div>
 <div id="futurePanel" class="tab-panel" hidden>
@@ -615,7 +615,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <p class="hint" data-flow-path-summary hidden></p>
   <details class="disclosure">
    <summary>다른 예시와 첫 매수 시점이 왜 다른가요?</summary>
-   <p class="hint">제미나이 예시는 DB 이전금 1억 5천만원과 연 1,100만원 입금을 바탕으로 ELB 자금을 월 매수에 활용합니다. 예시의 위험자산 수익률은 연 11% 고정입니다. 이 앱은 ELB에 보관한 시작 퇴직금을 별도로 두고, 백테스트 또는 몬테카를로의 월별 수익률을 적용합니다. 같은 시점을 비교하려면 ELB 자금 사용 방식, 시작금, 입금일, 월 매수액, 수익률과 첫 매수 판정 기준을 맞춰야 합니다.</p>
+   <p class="hint">제미나이 예시는 DB 이전금 1억 5천만원과 연 1,100만원 입금을 바탕으로 ELB 자금을 월 매수에 활용합니다. 예시의 위험자산 수익률은 연 11% 고정입니다. 이 앱은 1년치 매수 현금을 먼저 남긴 뒤 잔액을 ELB에 넣고 만기마다 갱신합니다. ETF에는 백테스트 또는 몬테카를로의 월별 수익률을 적용합니다. 같은 시점을 비교하려면 ELB 자금 사용 방식, 시작금, 입금일, 월 매수액, 수익률과 첫 매수 판정 기준을 맞춰야 합니다.</p>
   </details>
   <p class="hint" data-flow-period></p>
   <dl class="asset-flow-facts" data-flow-facts aria-live="polite"></dl>
@@ -745,6 +745,36 @@ function budget(c,dates,offset=0,customFlows=null){
  theory=pv/annuity;
  return {theory,smooth:Number.isFinite(prefix)?prefix:theory,flows};
 }
+function rollingElbBudget(c,dates,flows,elbRate,estimate){
+ const cashGrowth=[1],elbGrowth=[1],last=dates.length-1;
+ for(let n=1;n<=last;n++){
+  const duration=years(dates[n-1],dates[n]);
+  cashGrowth.push((1+c.cashRate/100)**duration);
+  elbGrowth.push((1+elbRate/100)**duration);
+ }
+ function feasible(monthly){
+  let cash=Math.min(c.initial,monthly*12),elb=c.initial-cash;
+  for(let n=1;n<=last;n++){
+   cash=cash*cashGrowth[n]+flows[n];
+   elb*=elbGrowth[n];
+   if(n%12===0){cash+=elb;elb=0;}
+   if(cash<monthly)return false;
+   cash-=monthly;
+   if(n%12===0&&n<last){
+    elb=Math.max(0,cash-monthly*12);
+    cash-=elb;
+   }
+  }
+  return true;
+ }
+ let low=0,high=Math.max(1,estimate);
+ while(feasible(high))high*=2;
+ for(let i=0;i<46&&high-low>.001;i++){
+  const middle=(low+high)/2;
+  if(feasible(middle))low=middle;else high=middle;
+ }
+ return low;
+}
 function irr(flows){
  const base=flows[0][0];const npv=r=>sum(flows.map(([date,value])=>value/(1+r)**years(base,date)));
  let lo=-.999999,hi=1;const fLo=npv(lo);let fHi=npv(hi);
@@ -757,13 +787,23 @@ function run(data,input={},detail=true,options={}){
  const carry=options.carry||null;
  if(carry){const gross=input.monthlyGross||input.initial/input.serviceYears;input={...input,monthlyGross:input.baseMode==='salary'?gross:input.monthlyGross,initial:carry.cash+sum(carry.values)+(carry.elb??0),budgetMode:'fixed',monthly:carry.monthly};}
  const c=config(input,data),s=series(data,c),dates=s.dates,prices=s.prices,N=dates.length-1;
- const elbPrincipal=options.elbRate===undefined?0:(carry?.elb??c.initial);
- let elb=elbPrincipal,elbInterest=0;
- const b=budget({...c,initial:c.initial-elbPrincipal},dates,carry?.offset||0,options.flows||null);
- const monthly=c.budgetMode==='fixed'?c.monthly:c.budgetMode==='smooth'?b.smooth:b.theory;
+ const rollingElb=options.elbRate!==undefined&&c.funding==='monthly';
+ const b=budget(c,dates,carry?.offset||0,options.flows||null);
+ let monthly=c.budgetMode==='fixed'?c.monthly:c.budgetMode==='smooth'?b.smooth:b.theory;
+ if(rollingElb&&c.budgetMode!=='fixed'){
+  const cache=options.elbBudgetCache;
+  const key=cache?JSON.stringify([c.start,c.end,c.initial,c.cashRate,options.elbRate,b.flows]):null;
+  if(cache?.has(key))monthly=cache.get(key);
+  else{
+   monthly=rollingElbBudget(c,dates,b.flows,options.elbRate,b.theory);
+   cache?.set(key,monthly);
+  }
+ }
+ const elbPrincipal=rollingElb?(carry?.elb??Math.max(0,c.initial-monthly*12)):0;
+ let elb=elbPrincipal,elbInterest=0,elbRenewals=0;
  const names=['nasdaq','tech','tdf',c.aceRule?'ace':'mix','semiconductor','sp500'],chip=c.semiconductor/100,sp500=c.sp500/100,remaining=1-(c.semiconductor+c.sp500)/100,a=c.alpha/100,safeMin=c.aceRule?Math.max(.3,c.minSafe/100):c.minSafe/100,w=c.safeTdf/100,friction=(c.commission+c.slippage)/10000;
  let cash=carry?carry.cash:c.initial-elbPrincipal,units=carry?carry.values.map((v,j)=>v/prices[0][j]):names.map(()=>0),basis=carry?[...carry.values]:names.map(()=>0),nav=1,prev=c.initial,interest=0,external=c.initial,txCost=0,annualCost=0;
- const initialReserve=cash,initialUnits=[...units];
+ const initialReserve=cash+elb,initialUnits=[...units];
  let realized=0,grossBuy=0,grossSell=0,firstSafe=null,minSafe=1,peak=1,mdd=0,internal=0,shortfalls=0,unfilled=0,buys=0,sells=0;
  let cashResidual=0,unitResidual=0,aceOnlyMonths=0,firstAceMonth=null,firstAceTrade=null,ledger=[],marks=[],flows=[[dates[0],-c.initial]];
  const events=[];
@@ -842,8 +882,10 @@ function run(data,input={},detail=true,options={}){
    }
    annualCost+=annualThis;
   }
-  const elbEarned=elbPrincipal?elb*((1+options.elbRate/100)**dt-1):0;
+  const elbEarned=rollingElb?elb*((1+options.elbRate/100)**dt-1):0;
   elb+=elbEarned;elbInterest+=elbEarned;
+  const maturity=rollingElb&&n>0&&(n+(carry?.offset??0))%12===0;
+  if(maturity){cash+=elb;elb=0;}
   const beforeFlow=cash+elb+dot(units,p);nav*=beforeFlow/prev;
   const added=b.flows[n];if(added){cash+=added;external+=added;flows.push([dates[n],-added]);}
   let spent=0,fee=0;
@@ -855,6 +897,11 @@ function run(data,input={},detail=true,options={}){
    if(c.funding==='monthly'&&!sweep&&spent<monthly-.01){shortfalls++;unfilled+=monthly-spent;}
    cash-=spent;if(Math.abs(cash)<1e-6)cash=0;internal+=spent;
    fee=trade(n,spent,false);
+  }
+  if((maturity&&n<N)||(rollingElb&&carry&&n===0&&carry.offset%12===0)){
+   const deposit=Math.max(0,cash-monthly*12);
+   elb+=deposit;cash-=deposit;
+   if(deposit>0)elbRenewals++;
   }
   const value=cash+elb+dot(units,p),afterFlow=beforeFlow+added;
   if(afterFlow>0)nav*=value/afterFlow;
@@ -869,7 +916,7 @@ function run(data,input={},detail=true,options={}){
     external,interest,elbInterest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
   events.push({date:dates[n],month:n,contribution:added,spent,cash,value});prev=value;
  }
- const last=marks.at(-1),netFunding=initialReserve+sum(b.flows)+interest-internal-last.cash;
+ const last=marks.at(-1),netFunding=initialReserve+sum(b.flows)+interest+elbInterest-internal-last.cash-last.elb;
  assert(Math.abs(netFunding)<.05,'대기자금 합계 검산에 실패했습니다.');
  const unrealized=dot(units,prices.at(-1))-sum(basis),profit=last.value-external;
  assert(Math.abs(realized+unrealized+interest+elbInterest-profit)<.5,'손익 합계 검산에 실패했습니다.');
@@ -878,9 +925,9 @@ function run(data,input={},detail=true,options={}){
   assert(unitResidual<1e-5,'보유 단위 합계 검산에 실패했습니다.');
  }
  const moneyRate=options.skipIrr?null:irr([...flows,[dates.at(-1),last.value]]),duration=years(dates[0],dates.at(-1));
- return {config:c,monthly,theoretical:b.theory,smooth:b.smooth,months:N,final:last.value,finalCash:last.cash,external,profit,
+ return {config:c,monthly,theoretical:rollingElb&&c.budgetMode!=='fixed'?monthly:b.theory,smooth:rollingElb&&c.budgetMode!=='fixed'?monthly:b.smooth,months:N,final:last.value,finalCash:last.cash,external,profit,
   xirr:moneyRate,twr:nav**(1/duration)-1,mdd,interest,internal,txCost,annualCost,grossBuy,grossSell,buys,sells,realized,unrealized,
-  firstSafe,minSafe,shortfalls,unfilled,aceOnlyMonths,firstAceMonth,firstAceTrade,elbPrincipal,elbBalance:elb,elbInterest,endUnits:units,endValues:units.map((u,j)=>u*prices.at(-1)[j]),marks,ledger:detail?ledger:[],events,flowsApplied:b.flows,
+  firstSafe,minSafe,shortfalls,unfilled,aceOnlyMonths,firstAceMonth,firstAceTrade,rollingElb,elbRenewals,elbPrincipal,elbBalance:elb,elbInterest,endUnits:units,endValues:units.map((u,j)=>u*prices.at(-1)[j]),marks,ledger:detail?ledger:[],events,flowsApplied:b.flows,
   audit:{cashResidual:Math.abs(netFunding),tradeResidual:cashResidual,unitResidual,safeRatio:minSafe}};
 }
 function compare(data,c){
@@ -1169,7 +1216,7 @@ function render(){
  $('allocationMixLabel').textContent=c.aceRule?'ACE 혼합 ETF':'나스닥100·미국 초단기 국채 혼합';
  $('allocationSp500Legend').hidden=c.sp500===0;
  const [qqqValue,xlkValue,,,chipValue,sp500Value]=r.endValues;
- $('resultEquitySources').textContent=equitySourceSummary(r)+(r.elbPrincipal?` · ELB 원금 ${compact(r.elbPrincipal)} + 이자 ${compact(r.elbInterest)}`:'');
+ $('resultEquitySources').textContent=equitySourceSummary(r)+(r.rollingElb?` · 첫 ELB 예치금 ${compact(r.elbPrincipal)} · 누적 ELB 이자 ${compact(r.elbInterest)}`:'');
  $('resultEndWeights').textContent=`종료 시 계좌 전체에서 차지한 비율 · QQQ ${percent(qqqValue/r.final)} · XLK ${percent(xlkValue/r.final)} · ${semiconductorName} ${percent(chipValue/r.final)} · S&P 500 ${percent(sp500Value/r.final)}`;
  $('resultAssetMix').textContent=`일반 주식 배분은 ${stockMix(c.alpha,c.semiconductor,c.sp500)}입니다. 안전자산 ETF 배분은 ${safeMix}입니다. 종료 시 계좌 전체의 주식 비중은 ${percent(last.stockExposure)}입니다.`;
  const schedule=c.bonusTiming==='cycle12'?'매 12회차 입금':c.bonusTiming==='cycle1'?'첫 회차부터 12개월마다':`매년 ${c.bonusMonth}월 입금`;
@@ -1372,6 +1419,14 @@ function renderMonthlyBreakdown(p,result,share){
   }else if(c.budgetMode==='fixed'){
    const origin=current.config.budgetMode==='fixed'?'직접 입력한 공통 월액':'공통 투자 설정에서 산정한 월액';
    calculation=`<p>${origin} = <strong>${won(result.monthly)}</strong></p>`;
+  }else if(result.rollingElb){
+   calculation=`<p>시작 퇴직금과 매달 들어오는 부담금·성과금, ELB 이자와 대기현금 이자를 반영해 월 매수액을 계산합니다. ELB 만기 전에는 예치금을 쓰지 않고, 만기에는 다음 1년치 매수 현금을 먼저 남깁니다.</p>
+   <dl class="monthly-formula">
+    <dt>계산된 월 매수 계획액</dt><dd>${won(result.monthly)}</dd>
+    <dt>첫해 현금 확보 목표 (월 계획액 × 12)</dt><dd>${won(result.monthly*12)}</dd>
+    <dt>첫해 매수용 현금</dt><dd>${won(c.initial-result.elbPrincipal)}</dd>
+    <dt>첫 ELB 예치금</dt><dd>${won(result.elbPrincipal)}</dd>
+   </dl>`;
   }else{
    const dates=result.marks.map(mark=>mark.date);
    const empty=dates.map(()=>0);
@@ -1407,9 +1462,9 @@ function renderMonthlyBreakdown(p,result,share){
 }
 function calculatePlans(){
  if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
- renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult,p.basicFlows,p.bonusFlows),E.assetFlow(p.mixedResult,p.basicFlows,p.bonusFlows,.01)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 시작 퇴직금은 별도 예치하고 부담금과 성과금으로 ETF를 매수합니다.');
+ renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult,p.basicFlows,p.bonusFlows),E.assetFlow(p.mixedResult,p.basicFlows,p.bonusFlows,.01)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 매년 1년치 매수 현금을 먼저 남기고 잔액을 예치합니다.');
  $('planElbRate').disabled=p.assumptions.elb==='none';
- const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · DC ${compact(p.dcResult.elbPrincipal)} / 혼합형 DC ${compact(p.mixedResult.elbPrincipal)}를 ELB에 보관합니다.`;
+ const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`1년 만기 ELB · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · 매년 매수 현금을 먼저 남긴 뒤 나머지를 예치합니다.`;
  $('elbProjection').textContent=elbSummary;
  $('futureElbSettings').textContent=elbSummary;
  $('planPeriod').textContent=`비교 기간 ${durationLabel(current.months)}`;
@@ -1429,9 +1484,9 @@ function calculatePlans(){
  if(showAuto){
   const smooth=p.dcResult.config.budgetMode==='smooth';
   const timing=p.assumptions.dcTiming==='monthly'?'매달 기본 부담금의 1/12 입금':'12개월마다 기본 부담금 입금';
-  $('planAutoBasis').textContent=`${current.months}개월 동안 ${p.assumptions.elb==='none'?'시작 퇴직금 + 기본 부담금 + 성과금':'기본 부담금 + 성과금'}을 씁니다. ${timing}과 남은 현금에 붙는 이자(연 ${decimal.format(current.config.cashRate)}%)를 반영합니다. ${smooth?'중간에 돈이 모자라지 않도록 월 금액을 낮추고 마지막 달에 남은 현금을 씁니다.':'마지막 달까지 현금을 쓰도록 월 금액을 계산합니다.'}`;
+  $('planAutoBasis').textContent=`${current.months}개월 동안 시작 퇴직금 + 기본 부담금 + 성과금을 씁니다. ${timing}과 남은 현금에 붙는 이자(연 ${decimal.format(current.config.cashRate)}%)를 반영합니다. ${p.dcResult.rollingElb?'ELB 이자와 만기 일정도 반영합니다.':smooth?'중간에 돈이 모자라지 않도록 월 금액을 낮추고 마지막 달에 남은 현금을 씁니다.':'마지막 달까지 현금을 쓰도록 월 금액을 계산합니다.'}`;
   $('planAutoInputs').innerHTML=[['DC 전환',p.dcResult,1],['혼합형 DC',p.mixedResult,.01]].map(([name,result,share])=>
-   `<li><strong>${name}</strong> · 매수에 쓸 시작 퇴직금 ${compact(result.config.initial-result.elbPrincipal)} + 첫해 기본 부담금 ${compact(p.dcAnnualUsed*share)} + 첫해 성과금 ${compact(current.config.bonus)}</li>`).join('');
+   `<li><strong>${name}</strong> · 첫해 확보한 시작 현금 ${compact(result.config.initial-result.elbPrincipal)} + 첫해 기본 부담금 ${compact(p.dcAnnualUsed*share)} + 첫해 성과금 ${compact(current.config.bonus)}</li>`).join('');
  }
  const source=p.assumptions.dcMode==='manual'?'직접 입력한 연 부담금':
   p.salaryEstimated?`월급 미입력 · 예상퇴직금 ÷ 근속연수로 임시 월급 ${compact(p.monthlyGrossUsed)} 추정`:
@@ -1447,7 +1502,7 @@ function calculatePlans(){
   const base=p.dcAnnualUsed*(i===2?.01:1);
   const funding=i===0?'':`<p class="plan-funding">첫해 기본 DC 부담금 <strong title="${won(base)}">${compact(base)}</strong><br>첫해 성과금 DC 적립 <strong>${compact(current.config.bonus)}</strong></p>`;
   const account=i===1?p.dcResult:p.mixedResult;
- const elb=i&&account.elbPrincipal?`<p class="hint">ELB 원금 ${compact(account.elbPrincipal)} + 이자 ${compact(account.elbInterest)} = <strong>${compact(account.elbBalance)}</strong> (위 합계에 포함)</p>`:'';
+ const elb=i&&account.rollingElb?`<p class="hint">첫해 매수용 현금 <strong>${compact(account.config.initial-account.elbPrincipal)}</strong> · 첫 ELB 예치금 <strong>${compact(account.elbPrincipal)}</strong><br>ELB 재예치 ${account.elbRenewals}회 · 누적 이자 ${compact(account.elbInterest)} · 종료 시 ELB 잔액 ${compact(account.elbBalance)} (계좌 합계에 포함)</p>`:'';
  const missed=i&&account.shortfalls?`<p class="hint">가용 현금 부족 ${account.shortfalls}개월 · 계획보다 ${compact(account.unfilled)} 적게 매수</p>`:'';
  const breakdownId=i===1?'dcMonthlyDetails':'mixedMonthlyDetails';
   const isOpen=$(breakdownId)?.open;
@@ -1501,7 +1556,7 @@ function futureWorkerMain(){
    const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
    const finalCash=[new Float64Array(count),new Float64Array(count)],below=[0,0];
    let dbAnnual;
-   const runOptions={skipIrr:true};
+   const runOptions={skipIrr:true,elbBudgetCache:new Map()};
    let example, seed=2026, lastProgress=0;
    const random=()=>{
     seed=(seed+0x6D2B79F5)>>>0;
@@ -1546,7 +1601,7 @@ function futureWorkerMain(){
     if(!example)example={names:result.rows.map(row=>row.name),db:result.rows[0].total,
      salaryGrowth:result.assumptions.salaryGrowth,dcGrowth:result.dcGrowth,dcAnnual:result.dcAnnualUsed,
      dcMonthly:result.dcResult.monthly,mixedMonthly:result.mixedResult.monthly,
-     dcElb:result.dcResult.elbBalance,mixedElb:result.mixedResult.elbBalance,dcElbInterest:result.dcResult.elbInterest,mixedElbInterest:result.mixedResult.elbInterest};
+     dcElbInitial:result.dcResult.elbPrincipal,mixedElbInitial:result.mixedResult.elbPrincipal,dcOpeningCash:result.dcResult.marks[0].cash,mixedOpeningCash:result.mixedResult.marks[0].cash,dcElb:result.dcResult.elbBalance,mixedElb:result.mixedResult.elbBalance,dcElbInterest:result.dcResult.elbInterest,mixedElbInterest:result.mixedResult.elbInterest};
     if(!dbAnnual)dbAnnual=annual.map((_,i)=>result.marks[i*12].dbTotal);
     finalCash[0][path]=result.dcResult.finalCash;
     finalCash[1][path]=result.mixedResult.finalCash;
@@ -1716,7 +1771,9 @@ function runFuture(){
    const schedule=`월 매수 계획 DC ${preciseMonthly(example.dcMonthly)} · 혼합형 ${preciseMonthly(example.mixedMonthly)}`;
    $('futureCashRule').textContent=`마지막에 남은 현금의 중앙값 · DC ${compact(cashMedians[0])} · 혼합형 ${compact(cashMedians[1])}. 각 경로의 현금은 해당 경로의 최종 금액에 포함됩니다.`;
    $('futurePayments').textContent=`시작 퇴직금 ${compact(c.initial)} · 첫해 기본 DC 부담금 ${compact(example.dcAnnual)} · 연 성과금 ${compact(c.bonus)} · ${schedule}`;
-   if(example.dcElb)$('futureAssumptions').textContent+=` · ELB 연 ${elbRateFormat.format(assumptions.elbRate)}% · DC ${compact(example.dcElb)} (이자 ${compact(example.dcElbInterest)}) · 혼합형 ${compact(example.mixedElb)} (이자 ${compact(example.mixedElbInterest)})`;
+   if(assumptions.elb!=='none'){
+    $('futureAssumptions').textContent+=` · 1년 만기 ELB 연 ${elbRateFormat.format(assumptions.elbRate)}% · 첫해 DC 현금 ${compact(example.dcOpeningCash)} / ELB ${compact(example.dcElbInitial)} · 혼합형 현금 ${compact(example.mixedOpeningCash)} / ELB ${compact(example.mixedElbInitial)} · 누적 ELB 이자 DC ${compact(example.dcElbInterest)} / 혼합형 ${compact(example.mixedElbInterest)}`;
+   }
    renderFutureRangeChart(example.names,ranges);
    $('futureBody').innerHTML=example.names.map((name,i)=>{
     const points=ranges[i].map((value,index)=>`<td title="${won(value)}">${index===2?`<strong>${compact(value)}</strong>`:compact(value)}</td>`).join('');
