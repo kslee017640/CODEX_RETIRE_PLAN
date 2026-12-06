@@ -190,8 +190,26 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 #futureCalibration { scroll-margin-top:12px; }
 .calibration-status { color:#813e21; }
 .calibration-status:empty { display:none; }
+
+.asset-flow { margin:14px 0; }
+.asset-flow-plot { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px; margin-top:12px; }
+.asset-flow-axis,.asset-flow-ticks { display:flex; justify-content:space-between; color:#405572; font-size:.75rem; }
+.asset-flow-axis { flex-direction:column; height:190px; min-width:3.4em; text-align:right; }
+.asset-flow-bars { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:2px; height:190px; background:repeating-linear-gradient(to top,#d6dfed 0 1px,transparent 1px 25%); }
+.asset-flow-bar { appearance:none; display:flex; justify-content:flex-end; flex-direction:column; align-items:stretch; padding:0; border:0; border-radius:5px 5px 0 0; background:transparent; min-width:0; cursor:pointer; }
+.asset-flow-bar[aria-pressed="true"] { outline:2px solid #223a69; outline-offset:1px; }
+.asset-flow-bar.is-over { box-shadow:inset 0 -3px #a43455; }
+.asset-flow-bar span { display:block; }
+.asset-flow-cash { background:#7db9e6; }
+.asset-flow-risk { background:#55ba94; }
+.asset-flow-safe { background:#ecc76b; }
+.asset-flow-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); gap:8px; margin:12px 0; }
+.asset-flow-facts > div { padding:8px; background:#fff; border-radius:8px; }
+.asset-flow-facts dt { color:#405572; font-size:.78rem; }
+.asset-flow-facts dd { margin:3px 0 0; font-weight:700; }
+.asset-flow-facts .is-over { background:#fff0f3; color:#862244; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V4.7</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V4.8</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 시장으로 투자 연습</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell"><div class="notice">비슷한 해외 투자 상품의 과거 가격으로 비교합니다. 세금은 빼기 전이며, 실제 국내 상품 성과나 미래에 받을 금액과 다를 수 있습니다.</div>
 <form id="profileForm" class="card section profile" novalidate>
  <h2>먼저 내 퇴직금·월급·성과금을 입력하세요</h2>
@@ -334,6 +352,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     <div id="futureRangeRows"></div>
     <div id="futureRangeAxis" class="future-range-axis" aria-hidden="true"></div>
    </figure>
+   <div id="futureAssetFlow"></div>
    <figure class="future-range-chart">
     <figcaption><strong>해마다 모이는 금액</strong></figcaption>
     <div class="fields plan-fields">
@@ -393,7 +412,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </div>
 <p id="dcFundingSource" class="hint"></p>
 </div>
-<div id="planTotals" class="plan-totals"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
+<div id="planTotals" class="plan-totals"></div><div id="planAssetFlow"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
 <p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
 <p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
 <p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
@@ -469,6 +488,31 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     계좌마다 시작 퇴직금에 앞으로 들어올 회사 부담금과 성과금을 더합니다. 돈이 들어오는 날짜와 남은 현금에 붙는 이자를 반영해, 마지막 달까지 쓸 수 있는 월 매수액을 구합니다. 혼합형 DC에 들어가는 시작 퇴직금과 기본 부담금은 일반 DC의 1%입니다. 따라서 두 계좌의 월 매수액이 달라질 수 있습니다.<br><br>
     월 매수액은 계좌 안에서 ETF를 사는 데 옮기는 돈입니다. 두 방식 모두 해당 달에 가용 현금이 적으면 남은 현금까지만 매수합니다.
   </dd>
+</template>
+<template id="assetFlowTemplate">
+ <figure class="future-range-chart asset-flow">
+  <figcaption><strong>연도별 자산 구성과 남은 현금</strong></figcaption>
+  <p class="hint" data-flow-note></p>
+  <div class="fields plan-fields">
+   <div class="field"><label>계좌<select data-flow-account><option value="0">DC 전환 계좌</option><option value="1">혼합형의 DC 계좌</option></select></label></div>
+   <div class="field"><label>확인할 시점<select data-flow-year></select></label></div>
+  </div>
+  <ul class="future-range-key">
+   <li><i class="asset-flow-cash" aria-hidden="true"></i>ELB·대기현금</li>
+   <li><i class="asset-flow-risk" aria-hidden="true"></i>위험자산 ETF</li>
+   <li><i class="asset-flow-safe" aria-hidden="true"></i>ACE 등 안전자산 ETF</li>
+  </ul>
+  <div class="asset-flow-plot">
+   <div class="asset-flow-axis" data-flow-axis aria-hidden="true"></div>
+   <div>
+    <div class="asset-flow-bars" data-flow-bars aria-label="시점별 자산 구성"></div>
+    <div class="asset-flow-ticks" data-flow-ticks aria-hidden="true"></div>
+   </div>
+  </div>
+  <p class="hint" data-flow-limit></p>
+  <dl class="asset-flow-facts" data-flow-facts aria-live="polite"></dl>
+  <p class="hint">주식 노출은 혼합 ETF 속 주식까지 포함한 추정치입니다. ACE는 비교지수의 주식 비중 30%로 계산합니다. 막대 아래 붉은 표시는 기간 중 월말 위험자산 비중이 70%를 넘었다는 뜻입니다. 이 모델은 70% 한도를 새 매수에 적용합니다.</p>
+ </figure>
 </template>
 <template id="assetGuide">
   <details class="disclosure">
@@ -608,7 +652,7 @@ function run(data,input={},detail=true,options={}){
  let cash=carry?carry.cash:c.initial-elbPrincipal,units=carry?carry.values.map((v,j)=>v/prices[0][j]):names.map(()=>0),basis=carry?[...carry.values]:names.map(()=>0),nav=1,prev=c.initial,interest=0,external=c.initial,txCost=0,annualCost=0;
  const initialReserve=cash,initialUnits=[...units];
  let realized=0,grossBuy=0,grossSell=0,firstSafe=null,minSafe=1,peak=1,mdd=0,internal=0,shortfalls=0,buys=0,sells=0;
- let cashResidual=0,unitResidual=0,aceOnlyMonths=0,ledger=[],marks=[],flows=[[dates[0],-c.initial]];
+ let cashResidual=0,unitResidual=0,aceOnlyMonths=0,firstAceMonth=null,ledger=[],marks=[],flows=[[dates[0],-c.initial]];
  const events=[];
  function fullTargets(I,C){const R=c.policy==='cashFirst'?Math.min(I,(1-safeMin)*(C+I)):(1-safeMin)*I;const S=Math.max(0,I-R);return [R*remaining*a,R*remaining*(1-a),S*w,S*(1-w),R*chip,R*sp500];}
  function trade(n,spent,force){
@@ -643,7 +687,10 @@ function run(data,input={},detail=true,options={}){
   if(c.aceRule){
    const riskBefore=old[0]+old[1]+old[4]+old[5];
    const riskAfter=targets[0]+targets[1]+targets[4]+targets[5];
-   if(n>0&&targets[3]>old[3]+EPS&&riskAfter<=riskBefore+EPS)aceOnlyMonths++;
+   if(targets[3]>old[3]+EPS){
+    firstAceMonth??=n;
+    if(n>0&&riskAfter<=riskBefore+EPS)aceOnlyMonths++;
+   }
    assert(riskAfter<=Math.max(riskBefore,(1-safeMin)*(cash+I+elb))+1e-5,'위험자산 신규 매수 한도 검산에 실패했습니다.');
   }
   const turnover=sum(targets.map((x,j)=>Math.abs(x-old[j])));
@@ -694,7 +741,7 @@ function run(data,input={},detail=true,options={}){
   if(!c.aceRule)assert(ratio>=safeMin-1e-8,'월말 안전자산 비중 검산에 실패했습니다.');
   const grossExposure=(risk+safeTdf*c.tdfStock/100+safeMix*(c.aceRule?.3:.5))/value;
   marks.push({date:dates[n],month:n,value,cash,elb,risk,semiconductor,sp500:sp500Value,tdf:safeTdf,mix:safeMix,safeRatio:ratio,stockExposure:grossExposure,
-    external,interest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
+    external,interest,elbInterest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
   events.push({date:dates[n],month:n,contribution:added,spent,cash,value});prev=value;
  }
  const last=marks.at(-1),netFunding=initialReserve+sum(b.flows)+interest-internal-last.cash;
@@ -708,7 +755,7 @@ function run(data,input={},detail=true,options={}){
  const moneyRate=options.skipIrr?null:irr([...flows,[dates.at(-1),last.value]]),duration=years(dates[0],dates.at(-1));
  return {config:c,monthly,theoretical:b.theory,smooth:b.smooth,months:N,final:last.value,finalCash:last.cash,external,profit,
   xirr:moneyRate,twr:nav**(1/duration)-1,mdd,interest,internal,txCost,annualCost,grossBuy,grossSell,buys,sells,realized,unrealized,
-  firstSafe,minSafe,shortfalls,aceOnlyMonths,elbPrincipal,elbBalance:elb,elbInterest,endUnits:units,endValues:units.map((u,j)=>u*prices.at(-1)[j]),marks,ledger:detail?ledger:[],events,flowsApplied:b.flows,
+  firstSafe,minSafe,shortfalls,aceOnlyMonths,firstAceMonth,elbPrincipal,elbBalance:elb,elbInterest,endUnits:units,endValues:units.map((u,j)=>u*prices.at(-1)[j]),marks,ledger:detail?ledger:[],events,flowsApplied:b.flows,
   audit:{cashResidual:Math.abs(netFunding),tradeResidual:cashResidual,unitResidual,safeRatio:minSafe}};
 }
 function compare(data,c){
@@ -803,7 +850,17 @@ function plans(data,input,assumptions={},runOptions={}){
    {name:'DB 99% / DC 1% 혼합',db:last.mixedDb,dc:last.mixedDc,outside:0,total:last.mixedTotal,monthly:mixed.monthly,xirr:mixed.xirr,elbPrincipal:mixed.elbPrincipal,elbInterest:mixed.elbInterest,elbBalance:mixed.elbBalance}],
   dcResult:full,mixedResult:mixed};
 }
-const API={defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
+function assetFlow(result){
+ const {marks}=result;
+ return {firstAceMonth:result.firstAceMonth,rows:marks.filter((row,i)=>i>0&&(i%12===0||i===marks.length-1)).map(row=>{
+  const start=Math.floor((row.month-1)/12)*12;
+  const previous=marks[start];
+  const exceeded=marks.slice(start+1,row.month+1).some(mark=>mark.risk/mark.value>.70000001);
+  return {date:row.date,month:row.month,exceeded,opening:previous.cash+previous.elb,elbInterest:row.elbInterest-previous.elbInterest,
+   cash:row.cash,elb:row.elb,risk:row.risk,safe:row.tdf+row.mix,value:row.value,stockExposure:row.stockExposure};
+ })};
+}
+const API={assetFlow,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.RetirementEngine=API;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>(function(){
@@ -1035,6 +1092,50 @@ function drawFutureTrend(){
  ],dates,{low:balances.map(row=>row[0]),high:balances.map(row=>row[4])},index);
  $('futureTrendReadout').textContent=`${index}년 차 · DB ${compact(db)} · 선택한 방식 중앙값 ${compact(selected[2])} (가운데 80% ${compact(selected[0])} ~ ${compact(selected[4])})`;
 }
+function renderAssetFlow(id,accounts,note){
+ const host=$(id),previous=host.querySelector('[data-flow-account]')?.value??'0';
+ host.replaceChildren($('assetFlowTemplate').content.cloneNode(true));
+ const find=name=>host.querySelector(`[data-flow-${name}]`);
+ const account=find('account'), year=find('year'),bars=find('bars');
+ find('note').textContent=note;
+ account.value=previous;
+ function selectYear(){
+  const row=accounts[Number(account.value)].rows[Number(year.value)];
+  const risky=row.risk/row.value;
+  for(const button of bars.children)button.setAttribute('aria-pressed',String(button.value===year.value));
+  const facts=[
+   ['연초 ELB·대기현금',compact(row.opening)],['이 기간 ELB 이자',compact(row.elbInterest)],
+   ['기말 ELB',compact(row.elb)],['기말 대기현금',compact(row.cash)],['위험자산 ETF',compact(row.risk)],
+   ['안전자산 ETF',compact(row.safe)],['DC 계좌 합계',compact(row.value)],
+   ['기말 위험자산 비중 (한도 기준)',percent(risky),risky>.70000001],['주식 노출 추정',percent(row.stockExposure)],['기간 중 월말 70% 초과',row.exceeded?'있음':'없음',row.exceeded]
+  ];
+  find('facts').innerHTML=facts.map(([label,value,over])=>`<div${over?' class="is-over"':''}><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+ }
+ function selectAccount(){
+  const {rows,firstAceMonth}=accounts[Number(account.value)];
+  const peak=Math.max(...rows.map(row=>row.value),1), magnitude=10**Math.floor(Math.log10(peak/4));
+  const step=Math.ceil(peak/4/magnitude)*magnitude;
+  const labels=rows.map(row=>`${durationLabel(row.month)} 경과 · ${row.date.slice(0,7)}`);
+  year.innerHTML=labels.map((label,i)=>`<option value="${i}">${label}</option>`).join('');
+  year.value=rows.length-1;
+  find('axis').innerHTML=Array.from({length:5},(_,i)=>`<span>${compact((4-i)*step)}</span>`).join('');
+  find('ticks').innerHTML=[...new Set([0,Math.floor((rows.length-1)/2),rows.length-1])].map(i=>`<span>${durationLabel(rows[i].month)}</span>`).join('');
+  bars.innerHTML=rows.map((row,i)=>{
+   const values=[row.safe,row.risk,row.cash+row.elb],styles=['safe','risk','cash'];
+   const label=`${labels[i]} · 합계 ${compact(row.value)}`;
+   return `<button class="asset-flow-bar${row.exceeded?' is-over':''}" type="button" value="${i}" title="${label}" aria-label="${label}">${values.map((value,j)=>`<span class="asset-flow-${styles[j]}" style="height:${value/(4*step)*100}%"></span>`).join('')}</button>`;
+  }).join('');
+  find('limit').textContent=firstAceMonth===null?'이 기간에 한도에 따른 ACE 매수가 없었습니다.':`한도에 따른 첫 ACE 매수 · ${firstAceMonth?durationLabel(firstAceMonth)+' 경과':'시작 시점'}`;
+  selectYear();
+ }
+ bars.onclick=event=>{
+  const button=event.target.closest('button');
+  if(button){year.value=button.value;selectYear();}
+ };
+ year.onchange=selectYear;
+ account.onchange=selectAccount;
+ selectAccount();
+}
 function drawAll(){
  drawFutureTrend();
  if(current){lines('equityChart',[{values:current.marks.map(x=>x.value),color:'#175ed4'},{values:current.marks.map(x=>x.external),color:'#9aa9bb',dash:[5,4],width:1.5}],current.marks.map(x=>x.date));allocation();}
@@ -1108,6 +1209,7 @@ function renderMonthlyBreakdown(p,result,share){
 }
 function calculatePlans(){
  if(!current)return;planResult=E.plans(DATA,current.config,planAssumptions());const p=planResult;
+ renderAssetFlow('planAssetFlow',[E.assetFlow(p.dcResult),E.assetFlow(p.mixedResult)],'과거 시장 자료로 계산한 DC 계좌 구성입니다. ELB 선택 시 시작 퇴직금은 별도 예치하고 부담금과 성과금으로 ETF를 매수합니다.');
  const elbLabel=p.assumptions.elb==='kb'?'KB증권 ELB':'NH투자증권 ELB';
  const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`${elbLabel} · 가정 금리 연 ${decimal.format(p.assumptions.elbRate)}% · DC ${compact(p.dcResult.elbPrincipal)} / 혼합형 DC ${compact(p.mixedResult.elbPrincipal)}를 ELB에 보관합니다.`;
  $('elbProjection').textContent=elbSummary;
@@ -1209,7 +1311,7 @@ function futureWorkerMain(){
     return ((value^(value>>>14))>>>0)/4294967296;
    };
    const normals=new Float64Array(columns.length);
-   for(let path=0;path<count;path++){
+   function simulate(){
     if(model==='gbm'){
      for(let month=1;month<dates.length;month++){
       for(let j=0;j<normals.length;j+=2){
@@ -1232,7 +1334,12 @@ function futureWorkerMain(){
       }
      }
     }
-    const result=engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+    return engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+   }
+   const initialSeeds=new Uint32Array(count);
+   for(let path=0;path<count;path++){
+    initialSeeds[path]=seed;
+    const result=simulate();
     if(!example)example={names:result.rows.map(row=>row.name),db:result.rows[0].total,
      salaryGrowth:result.assumptions.salaryGrowth,dcGrowth:result.dcGrowth,dcAnnual:result.dcAnnualUsed,
      dcMonthly:result.dcResult.monthly,mixedMonthly:result.mixedResult.monthly,
@@ -1250,12 +1357,20 @@ function futureWorkerMain(){
     }
    }
    self.postMessage({done:count,sorting:true});
+   const representative=annual.at(-1).map((totals,account)=>{
+    const median=percentile(totals.slice().sort(),.5);
+    let closest=0;
+    for(let i=1;i<count;i++)if(Math.abs(totals[i]-median)<Math.abs(totals[closest]-median))closest=i;
+    seed=initialSeeds[closest];
+    const path=simulate();
+    return engine.assetFlow(account===0?path.dcResult:path.mixedResult);
+   });
    const years=annual.map((accounts,i)=>[Array(5).fill(dbAnnual[i]),...accounts.map(values=>{
     values.sort();
     return [.1,.3,.5,.7,.9].map(fraction=>percentile(values,fraction));
    })]);
    const cashMedians=finalCash.map(values=>percentile(values.sort(),.5));
-   self.postMessage({example,years,below,cashMedians});
+   self.postMessage({example,years,below,cashMedians,representative});
   }catch(error){self.postMessage({error:error.message});}
  };
 }
@@ -1385,7 +1500,7 @@ function runFuture(){
     message.textContent=data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`;
     return;
    }
-   const {example,years:yearRanges,below,cashMedians}=data;
+   const {example,years:yearRanges,below,cashMedians,representative}=data;
    const ranges=yearRanges.at(-1);
    $('futurePeriod').textContent=`앞으로 ${years}년 · ${dates[0]} ~ ${dates.at(-1)} · ${number.format(count)}개 모의 경로`;
    $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor,c.sp500)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
@@ -1403,6 +1518,7 @@ function runFuture(){
    $('futureTrendYear').value=years;
    $('futureResults').hidden=false;
    drawFutureTrend();
+   renderAssetFlow('futureAssetFlow',representative,'제도별 최종 합계가 중앙값에 가장 가까운 모의 경로 한 개의 DC 계좌 구성입니다. 혼합형 대표 경로는 DB를 포함한 최종 합계로 고릅니다.');
    finishFuture();
    message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
   };
