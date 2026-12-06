@@ -345,7 +345,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V6.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V6.4</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -358,7 +358,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <div class="layout"><aside class="card settings input-zone"><div class="title-row"><h2 class="zone-title">기간과 투자 조건 입력</h2><div class="buttons"><button class="link-btn" id="reset">처음 설정으로</button></div></div><form id="settingsForm" novalidate>
 <div class="group"><h3>과거 분석 기간</h3><div class="fields"><div class="field"><label for="start">시작 달</label><select id="start"></select></div><div class="field"><label for="end">끝나는 달</label><select id="end"></select></div><div class="full buttons"><button class="btn" type="button" data-years="5">최근 5년</button><button class="btn" type="button" data-years="10">10년</button><button class="btn" type="button" data-years="15">15년</button><button class="btn" type="button" data-years="20">20년</button></div></div></div>
 <div hidden><div class="field full"><label for="initial">현시점 예상퇴직금 (원)</label><input id="initial" type="number" min="1" step="10000" value="170000000"></div><div class="field"><label for="monthlyGross">세전 월급 (원 · 미입력 0)</label><input id="monthlyGross" type="number" min="0" step="100000" value="9500000"></div><div class="field"><label for="annualEligibleBonus">산정대상 연상여 (원)</label><input id="annualEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="serviceYears">지금 회사에서 일한 기간 (년)</label><input id="serviceYears" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="wageGrowth">임금상승률 가정 (연 %)</label><input id="wageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="bonus">성과금 추가 적립 (연, 원)</label><input id="bonus" type="number" min="0" step="100000" value="2000000"></div></div><div class="group"><h3>투자 기본 설정</h3><div class="fields">
-<div class="field full"><label><input id="aceRule" type="checkbox" checked> 위험자산 한도에 닿으면 ACE 혼합 ETF 매수</label><p class="hint">새로 사는 금액으로 위험자산 비율이 70%를 넘지 않게 합니다. 70% 이상이면 그달 매수액은 ACE 미국나스닥100미국채혼합50액티브에만 쓰고, 이미 가진 ETF는 강제로 팔지 않습니다.</p></div>
+<div class="field full"><label><input id="aceRule" type="checkbox" checked> 위험자산 한도에 닿으면 안전자산 매수</label><p class="hint">새로 사는 금액으로 위험자산 비율이 70%를 넘지 않게 합니다. 70% 이상이면 그달 매수액은 안전자산 (ACE 미국나스닥100미국채혼합50액티브)에만 쓰고, 이미 가진 ETF는 강제로 팔지 않습니다.</p></div>
 <fieldset class="stock-weights full" aria-describedby="weightTotal">
  <legend>일반 주식을 어떻게 나눌까요?</legend>
  <div class="weight-row">
@@ -664,7 +664,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <ul class="future-range-key">
    <li><i class="asset-flow-cash" aria-hidden="true"></i>ELB나 예금·대기현금</li>
    <li><i class="asset-flow-risk" aria-hidden="true"></i>위험자산 ETF</li>
-   <li><i class="asset-flow-safe" aria-hidden="true"></i>ACE 등 안전자산 ETF</li>
+   <li><i class="asset-flow-safe" aria-hidden="true"></i><span data-flow-safe-label>안전자산 ETF</span></li>
   </ul>
   <p class="asset-flow-selection" data-flow-selection aria-live="polite"></p>
   <div class="asset-flow-plot">
@@ -1119,6 +1119,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.Reti
 'use strict';
 const E=window.RetirementEngine,DATA=JSON.parse(document.getElementById('marketData').textContent),$=id=>document.getElementById(id);
 E.validateData(DATA);
+const aceSafetyLabel='안전자산 ('+DATA.localEtf.ace.name.replace(/ \(438100\)$/,'')+')';
 let futureWageEdited=false;
 let current=null,comparison=[],gridRows=[],rollingRows=[],page=0,dirty=false,planResult=null,optimization=null,optCancelled=false;
 const colors=['#175ed4','#2b957d','#c48b35','#8b74be','#788aa0'];
@@ -1294,7 +1295,7 @@ function render(){
  $('resultChipLabel').textContent=semiconductorName;
  $('allocationChipLabel').textContent=semiconductorName;
  $('allocationChipLegend').hidden=c.semiconductor===0;
- $('allocationMixLabel').textContent=c.aceRule?'ACE 혼합 ETF':'나스닥100·미국 초단기 국채 혼합';
+ $('allocationMixLabel').textContent=c.aceRule?aceSafetyLabel:'나스닥100·미국 초단기 국채 혼합';
  $('allocationSp500Legend').hidden=c.sp500===0;
  const [qqqValue,xlkValue,,,chipValue,sp500Value]=r.endValues;
  $('resultEquitySources').textContent=equitySourceSummary(r)+(r.rollingElb?` · 첫 ELB나 예금 예치금 ${compact(r.elbPrincipal)} · 누적 ELB나 예금 이자 ${compact(r.elbInterest)}`:'');
@@ -1441,14 +1442,15 @@ function renderAssetFlow(id,accounts,note,pathTiming=null,onYearChange=null){
   find('facts').innerHTML=facts.map(([label,value,over])=>`<div${over?' class="is-over"':''}><dt>${label}</dt><dd>${value}</dd></div>`).join('');
   find('monthly').innerHTML=row.purchases.map(({date,spent})=>`<div><dt>${date.slice(0,7)} 실제 매수 집행액</dt><dd>${won(spent)}</dd></div>`).join('');
   const cap=decimal.format(selected.riskCap*100)+'%';
-  const rule=selected.aceRule?`신규 주문으로 위험자산 평가액 비중이 ${cap}를 넘지 않도록 제한합니다. 이미 한도에 닿았으면 ACE만 매수합니다. 보유 ETF 가격이 오르면 평가액 비중은 한도를 넘을 수 있으며, 이 모드에서는 기존 보유분을 강제 매도하지 않습니다.`:`이 모드는 월말 위험자산 비중을 ${cap} 이내로 조정합니다.`;
+  const rule=selected.aceRule?`신규 주문으로 위험자산 평가액 비중이 ${cap}를 넘지 않도록 제한합니다. 이미 한도에 닿았으면 안전자산 ETF만 매수합니다. 보유 ETF 가격이 오르면 평가액 비중은 한도를 넘을 수 있으며, 이 모드에서는 기존 보유분을 강제 매도하지 않습니다.`:`이 모드는 월말 위험자산 비중을 ${cap} 이내로 조정합니다.`;
   find('cap').textContent=`기말 위험자산 평가액 ${compact(row.risk)} ÷ DC 계좌 합계 ${compact(row.value)} = ${percent(risky)}. ${rule}`;
 
  }
  function selectAccount(){
   const previousYear=year.selectedIndex;
   const accountIndex=Number(account.value);
-  const {rows,firstAceMonth,firstAceTrade}=accounts[accountIndex];
+  const {rows,firstAceMonth,firstAceTrade,aceRule}=accounts[accountIndex];
+  find('safe-label').textContent=aceRule?aceSafetyLabel:'안전자산 ETF';
   const firstBar=firstAceMonth===null?-1:rows.findIndex(row=>row.month>=firstAceMonth);
   const peak=Math.max(...rows.map(row=>row.value),1), magnitude=10**Math.floor(Math.log10(peak/4));
   const step=Math.ceil(peak/4/magnitude)*magnitude;
@@ -1461,7 +1463,7 @@ function renderAssetFlow(id,accounts,note,pathTiming=null,onYearChange=null){
    const parts=segments(row);
    const risky=share(row.risk,row.value);
    const first=i===firstBar;
-   const label=`${labels[i]} · 합계 ${won(row.value)} · 위험자산 비중 ${percent(risky)}${first?' · ACE 첫 매수 '+firstAceTrade.date.slice(0,7):''}`;
+   const label=`${labels[i]} · 합계 ${won(row.value)} · 위험자산 비중 ${percent(risky)}${first?' · '+aceSafetyLabel+' 첫 매수 '+firstAceTrade.date.slice(0,7):''}`;
    const scale=4*step;
    const colors=parts.map(({amount,style})=>{
     const height=amount/scale*100;
@@ -1472,14 +1474,14 @@ function renderAssetFlow(id,accounts,note,pathTiming=null,onYearChange=null){
   }).join('');
   const elapsed=firstAceMonth?durationLabel(firstAceMonth)+' 경과':'시작 시점';
   find('limit').innerHTML=firstAceTrade
-   ?`<strong>◆ ACE 첫 매수 · ${firstAceTrade.date.slice(0,7)} (${elapsed})</strong><br>ACE 매수액 ${won(firstAceTrade.amount)} · 위험자산 비중 ${percent(firstAceTrade.riskBefore)} → ${percent(firstAceTrade.riskAfter)} · ${firstAceTrade.aceOnly?'ACE만 매수':'위험자산과 ACE를 나눠 매수'}`
-   :'이 기간에 한도에 따른 ACE 매수가 없었습니다.';
+   ?`<strong>◆ ${aceSafetyLabel} 첫 매수 · ${firstAceTrade.date.slice(0,7)} (${elapsed})</strong><br>안전자산 매수액 ${won(firstAceTrade.amount)} · 위험자산 비중 ${percent(firstAceTrade.riskBefore)} → ${percent(firstAceTrade.riskAfter)} · ${firstAceTrade.aceOnly?'안전자산만 매수':'위험자산과 안전자산을 나눠 매수'}`
+   :'이 기간에 한도에 따른 안전자산 매수가 없었습니다.';
   const timing=pathTiming?.[accountIndex];
   const summary=find('path-summary');
   summary.hidden=!timing;
   if(timing){
    const middle=timing.median===null?'해당 없음':timing.median===0?'시작 시점':durationLabel(timing.median)+' 경과';
-   summary.textContent=`전체 모의 경로 중 ACE 매수 발생 ${percent(timing.withPurchase/timing.count)} · 매수한 경로의 첫 매수 중앙 시점 ${middle}`;
+   summary.textContent=`전체 모의 경로 중 안전자산 매수 발생 ${percent(timing.withPurchase/timing.count)} · 매수한 경로의 첫 매수 중앙 시점 ${middle}`;
   }
   selectYear();
  }
@@ -1631,7 +1633,7 @@ function calculatePlans(){
    <summary>매달 살 금액은 어떻게 나왔나요?</summary>
    ${renderMonthlyBreakdown(p,i===1?p.dcResult:p.mixedResult,i===1?1:.01)}
   </details>`;
-  return `<div class="plan-total"><span>${escape(x.name)}</span><b title="${won(x.total)}">${compact(x.total)}</b>${i?monthlyBuyResult({monthly:account.monthly,shortfalls:account.shortfalls,unfilled:account.unfilled,initial:account.marks[0].spent},current.config.funding==='lump'):''}${funding}${elb}${i&&account.config.aceRule?`<p class="hint">ACE 첫 매수 <strong>${account.firstAceTrade?account.firstAceTrade.date.slice(0,7):'없음'}</strong> · ACE만 매수한 달 <strong>${account.aceOnlyMonths}개월</strong></p>`: ''}${breakdown}</div>`;
+  return `<div class="plan-total"><span>${escape(x.name)}</span><b title="${won(x.total)}">${compact(x.total)}</b>${i?monthlyBuyResult({monthly:account.monthly,shortfalls:account.shortfalls,unfilled:account.unfilled,initial:account.marks[0].spent},current.config.funding==='lump'):''}${funding}${elb}${i&&account.config.aceRule?`<p class="hint">${aceSafetyLabel} 첫 매수 <strong>${account.firstAceTrade?account.firstAceTrade.date.slice(0,7):'없음'}</strong> · 안전자산만 매수한 달 <strong>${account.aceOnlyMonths}개월</strong></p>`: ''}${breakdown}</div>`;
  }).join('');
  $('planBody').innerHTML=p.rows.map(x=>`<tr><td><b>${escape(x.name)}</b></td><td>${compact(x.db)}</td><td>${compact(x.dc)}</td><td>${compact(x.outside)}</td><td><b>${compact(x.total)}</b></td><td>${x.monthly?compact(x.monthly):'—'}</td></tr>`).join('');
  const impliedGap=Math.abs(p.dbInitialImplied-p.enteredCurrentPension)/p.enteredCurrentPension;
