@@ -1,11 +1,16 @@
-# 퇴직연금 투자 실험실 V6.6 인수인계
+# 퇴직연금 투자 실험실 V6.7 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V6.6.html](versions/retirement_backtest_lab_V6.6.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V6.7, V6.8 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V6.7.html](versions/retirement_backtest_lab_V6.7.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V6.8, V6.9 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V6.7 변경
+
+- 첫 화면과 초기화의 기본값을 예상퇴직금 1억 7천만원, 세전 월급 900만원, 연 성과금 100만원 및 과거 15년으로 적용했습니다. 기본 백테스트 결과를 자동으로 계산합니다.
+- 백테스트 기본 월액은 직접 입력 180만원입니다. 제도 비교에서는 계좌별 자동 월액, 1년치 현금을 남기는 ELB나 예금 연 3%, 기본 DC 부담금에 연 8% 임금상승률 반영을 사용합니다.
 
 ## V6.6 변경
 
