@@ -349,7 +349,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V6.7</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V6.8</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -431,20 +431,20 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <h2 id="futureInputTitle" class="zone-title">미래 시뮬레이션 입력</h2>
   <p>과거 시장의 여러 구간을 무작위로 이어 붙여, 앞으로 얼마가 모일 수 있는지 범위로 비교합니다. 미래 금액을 확정하는 계산은 아닙니다.</p>
   <div class="fields plan-fields">
-   <div class="field"><label for="futureYears">앞으로 몇 년을 비교할까요?</label><input type="number" id="futureYears" min="1" max="30" step="1" inputmode="numeric" value="20"></div>
+   <div class="field"><label for="futureYears">앞으로 몇 년을 비교할까요?</label><input type="number" id="futureYears" min="1" max="30" step="1" inputmode="numeric" value="15"></div>
    <div class="field"><label for="futureModel">미래 수익률을 어떻게 만들까요?</label><select id="futureModel">
     <option value="gbm" selected>과거 성장률·변동성·상관관계로 계산 (GBM)</option>
     <option value="bootstrap">과거 3개월씩 다시 뽑기</option>
    </select></div>
-   <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
+   <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000">1만 개</option><option value="50000">5만 개</option><option value="100000" selected>10만 개</option></select></div>
   </div>
   <p id="futureElbSettings" class="hint"></p>
   <h3>미래 계산에 넣을 돈과 월급</h3>
   <div class="fields plan-fields">
    <div class="field"><label for="futureBuyMode">매달 어떻게 투자할까요?</label>
     <select id="futureBuyMode" aria-describedby="futureBuyHint futureBuyDifference">
-     <option value="fixed" selected>매달 정한 금액만 매수</option>
-     <option value="auto">전체 기간 기준으로 월액 계산</option>
+     <option value="fixed">매달 정한 금액만 매수</option>
+     <option value="auto" selected>전체 기간 기준으로 월액 계산</option>
      <option value="smooth">매달 현금이 충분한 월액 계산</option>
     </select>
    </div>
@@ -453,7 +453,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     <small id="futureMonthlyReadable" class="amount-preview"></small>
    </div>
    <div class="field"><label for="futureWageGrowth">월급이 해마다 오르는 비율 (%)</label>
-    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="0" aria-describedby="futureGrowthHint">
+    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="8" aria-describedby="futureGrowthHint">
    </div>
    <div class="field"><label for="futureDcGrowth">기본 DC 부담금도 월급처럼 올릴까요?</label>
     <select id="futureDcGrowth" aria-describedby="futureGrowthHint">
@@ -1137,7 +1137,6 @@ if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.Reti
 const E=window.RetirementEngine,DATA=JSON.parse(document.getElementById('marketData').textContent),$=id=>document.getElementById(id);
 E.validateData(DATA);
 const aceSafetyLabel='안전자산 ('+DATA.localEtf.ace.name.replace(/ \(438100\)$/,'')+')';
-let futureWageEdited=false;
 let current=null,comparison=[],gridRows=[],rollingRows=[],page=0,dirty=false,planResult=null,optimization=null,optCancelled=false;
 const colors=['#175ed4','#2b957d','#c48b35','#8b74be','#788aa0'];
 const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
@@ -2037,13 +2036,6 @@ function init(){
  }
  $('futureYears').oninput=invalidateFuture;
  $('futurePaths').onchange=invalidateFuture;
- $('futureWageGrowth').addEventListener('input',()=>{futureWageEdited=true;});
- $('futureDcGrowth').addEventListener('input',()=>{
-  if($('futureDcGrowth').value==='wage'&&!futureWageEdited){
-   $('futureWageGrowth').value=3;
-   futureWageEdited=true;
-  }
- });
  for(const id of ['futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth']){
   $(id).addEventListener('input',()=>{updateFutureCashSettings();invalidateFuture();});
  }
@@ -2164,13 +2156,11 @@ function init(){
  $('settingsForm').addEventListener('input',e=>{if(e.target.id==='monthlyGross'&&Number(e.target.value)>0&&Number($('base').value)===0)$('baseMode').value='salary';if(e.target.id!=='configFile')markDirty();});
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
  $('reset').onclick=()=>{
-  const paths=$('futurePaths');
-  paths.selectedIndex=Array.from(paths.options).findIndex(option=>option.defaultSelected);
-  $('futureBuyMode').value='fixed';
-  $('futureMonthly').value=$('futureMonthly').defaultValue;
-  $('futureWageGrowth').value=$('futureWageGrowth').defaultValue;
-  futureWageEdited=false;
-  $('futureDcGrowth').value='flat';
+  for(const id of ['futureModel','futurePaths','futureBuyMode','futureDcGrowth']){
+   const select=$(id);
+   select.selectedIndex=Array.from(select.options).findIndex(option=>option.defaultSelected);
+  }
+  for(const id of ['futureYears','futureMonthly','futureWageGrowth'])$(id).value=$(id).defaultValue;
   $('futureTrendPlan').value='1';
   updateFutureCashSettings();
   restoreChip();
