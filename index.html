@@ -349,7 +349,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V6.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V7.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -432,9 +432,11 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <p>과거 시장의 여러 구간을 무작위로 이어 붙여, 앞으로 얼마가 모일 수 있는지 범위로 비교합니다. 미래 금액을 확정하는 계산은 아닙니다.</p>
   <div class="fields plan-fields">
    <div class="field"><label for="futureYears">앞으로 몇 년을 비교할까요?</label><input type="number" id="futureYears" min="1" max="30" step="1" inputmode="numeric" value="15"></div>
-   <div class="field"><label for="futureModel">미래 수익률을 어떻게 만들까요?</label><select id="futureModel">
+   <div class="field"><label for="futureModel">미래 수익률을 어떻게 만들까요?</label> <button type="button" class="help-button" data-ticker="MC-MODEL" aria-label="미래 수익률을 어떻게 만들까요 설명" aria-haspopup="dialog">?</button><select id="futureModel">
     <option value="gbm" selected>과거 성장률·변동성·상관관계로 계산 (GBM)</option>
     <option value="bootstrap">과거 3개월씩 다시 뽑기</option>
+    <option value="bootstrap6">과거 6개월씩 다시 뽑기</option>
+    <option value="bootstrap12">과거 12개월씩 다시 뽑기</option>
    </select></div>
    <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000">1만 개</option><option value="50000">5만 개</option><option value="100000" selected>10만 개</option></select></div>
   </div>
@@ -526,10 +528,35 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <div class="scroll"><table><thead><tr><th>제도</th><th>하위 10% 경계</th><th>하위 30% 경계</th><th>중앙값</th><th>상위 30% 경계</th><th>상위 10% 경계</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
    <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
  </section>
+ <section class="card section output-zone" aria-labelledby="modelStudyTitle">
+  <h2 id="modelStudyTitle" class="zone-title">모델 비교와 과거 예측 검증 <button type="button" class="help-button" data-ticker="MC-CHECK" aria-label="모델 비교와 과거 예측 검증 설명" aria-haspopup="dialog">?</button></h2>
+  <p class="hint">GBM과 3·6·12개월 블록 부트스트랩을 비교합니다. 네 모델에 같은 월 매수 방식, 입금 일정, 비용, ELB나 예금 및 위험자산 한도를 적용합니다.</p>
+  <div class="buttons">
+   <button class="btn primary" type="button" id="modelCompareRun">미래 모델 비교</button>
+   <button class="btn" type="button" id="walkForwardRun">과거 시점별 검증</button>
+   <button class="btn" type="button" id="modelStudyStop" hidden>계산 중단</button>
+  </div>
+  <p class="status" id="modelStudyStatus" role="status"></p>
+  <progress id="modelStudyProgress" aria-label="모델 비교 및 검증 진행률" hidden></progress>
+  <div id="modelCompareResults" hidden>
+   <h3>미래 모델별 최종 금액</h3>
+   <p class="summary-strip" id="modelCompareInfo"></p>
+   <div class="scroll"><table><thead><tr><th>모델</th><th>제도</th><th>하위 10% 경계</th><th>중앙값</th><th>상위 10% 경계</th><th>DB보다 적은 경로</th></tr></thead><tbody id="modelCompareBody"></tbody></table></div>
+  </div>
+  <div id="walkForwardResults" hidden>
+   <h3>과거 시점에서 내다본 1·3·5년</h3>
+   <p class="hint">각 시작일에 알 수 있었던 수익률만 사용합니다. 최소 10년을 추정에 쓰고, 기간별로 최근 최대 5개 시작점을 1년 간격으로 검사합니다. 구간이 겹칠 수 있어 포함률은 참고값입니다. 구간·모델당 1,000개 경로를 사용합니다.</p>
+   <div class="scroll"><table><thead><tr><th>기간</th><th>모델</th><th>제도</th><th>가운데 80% 범위에 포함</th></tr></thead><tbody id="walkForwardSummary"></tbody></table></div>
+   <details class="disclosure"><summary>구간별 실제 결과와 예측 범위</summary>
+    <div class="scroll"><table><thead><tr><th>기간</th><th>예측 시작일</th><th>비교 종료일</th><th>모델</th><th>제도</th><th>실제 시장 경로</th><th>모의 중앙값</th><th>모의 가운데 80%</th><th>실제 결과의 백분위</th></tr></thead><tbody id="walkForwardBody"></tbody></table></div>
+   </details>
+   <p class="hint">실제 시장 경로는 미래 계산과 같은 해외 대용 자료와 현재 입력한 현금흐름으로 재생합니다. 예측에 쓰인 자료는 시작일까지로 제한합니다.</p>
+  </div>
+ </section>
  <section class="card section output-zone" aria-labelledby="validation20Title">
-  <h2 id="validation20Title" class="zone-title">과거 20년 몬테카를로 검증</h2>
+  <h2 id="validation20Title" class="zone-title">과거 20년 재현 비교 <button type="button" class="help-button" data-ticker="MC-REPLAY" aria-label="과거 20년 재현 비교 설명" aria-haspopup="dialog">?</button></h2>
   <p class="hint">과거 20년의 수익률에서 성장률·변동성·상관관계를 추출한 뒤, 같은 20년의 실제 시장 경로와 GBM 모의 경로를 비교합니다.</p>
-  <div class="buttons"><button class="btn primary" id="validation20Run" type="button">과거 20년 검증 실행</button><button class="btn" id="validation20Stop" type="button" hidden>검증 중단</button></div>
+  <div class="buttons"><button class="btn primary" id="validation20Run" type="button">20년 재현 비교 실행</button><button class="btn" id="validation20Stop" type="button" hidden>검증 중단</button></div>
   <p class="status" id="validation20Status" role="status"></p>
   <progress id="validation20Progress" max="1" value="0" aria-label="과거 20년 검증 진행률" hidden></progress>
   <div id="validation20Results" hidden>
@@ -540,7 +567,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <p class="hint">두 계산은 같은 과거 대용 가격, 환율 설정, 시작금, 입금 일정, 월 매수 방식과 비용을 사용합니다. 통계를 추출한 기간과 검증 기간이 같으므로 미래 예측력을 확인하려면 별도 기간이 필요합니다. 실제 시장 수익률이 어떤 순서로 나타났는지에 따라 백테스트 금액은 모의 중앙값과 달라질 수 있습니다.</p>
  </section>
   <details class="card section disclosure reference-zone"><summary>미래 경로는 어떻게 만드나요?</summary>
-   <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·XLK·SOX 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
+   <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3·6·12개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·XLK·SOX 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
    <p>난수의 시작값을 2026으로 고정해, 같은 설정과 경로 수로 다시 계산하면 같은 결과가 나옵니다. 경로 수를 바꿔도 기간이나 수익률을 뽑는 방식은 같습니다. 과거에 없었던 충격, 시장 구조의 변화, 물가와 세금은 따로 반영하지 않습니다.</p>
   </details>
 </div>
@@ -669,6 +696,14 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     계좌마다 시작 퇴직금에 앞으로 들어올 회사 부담금과 성과금을 더합니다. 돈이 들어오는 날짜와 남은 현금에 붙는 이자를 반영해, 마지막 달까지 쓸 수 있는 월 매수액을 구합니다. 혼합형 DC에 들어가는 시작 퇴직금과 기본 부담금은 일반 DC의 1%입니다. 따라서 두 계좌의 월 매수액이 달라질 수 있습니다.<br><br>
     월 매수액은 계좌 안에서 ETF를 사는 데 옮기는 돈입니다. 두 방식 모두 해당 달에 가용 현금이 적으면 남은 현금까지만 매수합니다.
   </dd>
+  <dt data-ticker-definition="MC-MODEL">미래 수익률을 만드는 두 방법</dt>
+  <dd><strong>GBM · 과거 통계로 새 경로 만들기</strong><br>과거에 얼마나 성장했고, 얼마나 흔들렸고, 주식·채권·환율이 얼마나 함께 움직였는지 계산합니다. 이 특징을 이용해 매달 새 수익률을 뽑습니다. 한 달의 하락이 다음 달 하락으로 이어지는 패턴은 따로 반영하지 않습니다.<br><br>
+  <strong>블록 부트스트랩 · 실제 과거 여러 달을 묶어 다시 뽑기</strong><br>예를 들어 ‘3개월 블록’은 과거의 연속된 3·6·12개월을 한 묶음으로 뽑습니다. 같은 달의 주식·채권·환율을 함께 가져와 그 기간의 하락과 반등 순서를 보존합니다. 6·12개월 블록은 더 긴 흐름을 한 번에 가져옵니다.</dd>
+  <dt data-ticker-definition="MC-CHECK">모델 비교와 과거 검증 읽는 법</dt>
+  <dd><strong>미래 모델 비교</strong><br>같은 돈과 매수 규칙으로 수익률 생성 방식만 바꿉니다. ‘DB보다 적은 경로’가 10%라면 모의 경로 100개 중 약 10개가 DB 유지보다 적게 끝났다는 뜻입니다.<br><br>
+  <strong>과거 시점별 검증</strong><br>예를 들어 2018년 말에서 출발하면 그때까지의 수익률로만 전망을 만든 뒤, 이후 3년간 실제 시장이 보인 결과를 예측 범위와 비교합니다. ‘4/5구간 포함’은 다섯 번 중 네 번 실제 결과가 하위 10% 경계와 상위 10% 경계 사이에 들어왔다는 뜻입니다. 실제 결과가 20번째 백분위라면 모의 경로의 약 20%가 그보다 낮았습니다. 몇 년씩 겹치는 구간이 있어 포함률은 참고용입니다.</dd>
+  <dt data-ticker-definition="MC-REPLAY">20년 재현 비교 읽는 법</dt>
+  <dd>같은 20년의 수익률로 GBM을 만들고, 그 20년간 시장이 실제로 움직인 순서로 투자한 결과와 비교합니다. 시작금과 월 매수 규칙이 같아도 초반에 하락한 경우와 은퇴 직전에 하락한 경우 결과는 달라질 수 있습니다. 당시까지 알려진 정보로 이후를 예측해 보는 방식은 ‘과거 시점별 검증’에서 확인할 수 있습니다.</dd>
 </template>
 <template id="assetFlowTemplate">
  <figure class="future-range-chart asset-flow">
@@ -1661,6 +1696,9 @@ function finishFuture(){
  $('validation20Run').disabled=false;
  $('validation20Stop').hidden=true;
  $('validation20Progress').hidden=true;
+ for(const id of ['modelCompareRun','walkForwardRun'])$(id).disabled=false;
+ $('modelStudyStop').hidden=true;
+ $('modelStudyProgress').hidden=true;
 }
 function setFutureCalibrationVisible(visible){
  $('futureCalibration').hidden=!visible;
@@ -1673,6 +1711,9 @@ function invalidateFuture(){
  $('futureResults').hidden=true;
  $('validation20Results').hidden=true;
  $('validation20Status').textContent='';
+ $('modelCompareResults').hidden=true;
+ $('walkForwardResults').hidden=true;
+ $('modelStudyStatus').textContent='';
  setFutureCalibrationVisible(false);
  $('futureCalibrationStatus').textContent='';
  $('futureStatus').textContent=running?'설정이 바뀌어 계산을 멈췄습니다. 다시 계산해 주세요.':'';
@@ -1728,12 +1769,21 @@ function futureWorkerMain(){
     }
     return engine.plans(simulated,argumentsConfig,assumptions,runOptions);
    }
-   if(data.benchmark){
+   if(data.benchmark||data.summaryOnly){
     const actual=data.benchmark;
-    const samples=actual.map(()=>new Float64Array(count));
+    const samples=Array.from({length:3},()=>new Float64Array(count));
+    let names, db;
+    const below=[0,0,0];
     for(let path=0;path<count;path++){
      const result=simulate();
-     result.rows.forEach((row,i)=>{samples[i][path]=row.total;});
+     if(!names){
+      names=result.rows.map(row=>row.name);
+      db=result.rows[0].total;
+     }
+     result.rows.forEach((row,i)=>{
+      samples[i][path]=row.total;
+      if(row.total<db)below[i]++;
+     });
      if(path%64===0&&performance.now()-lastProgress>=150){
       self.postMessage({done:path+1});
       lastProgress=performance.now();
@@ -1742,13 +1792,15 @@ function futureWorkerMain(){
     self.postMessage({done:count,sorting:true});
     const checks=samples.map((values,i)=>{
      values.sort();
+     const summary={name:names[i],median:percentile(values,.5),low:percentile(values,.1),high:percentile(values,.9),below:below[i]/count};
+     if(!actual)return summary;
      const target=actual[i].total;
      let rank=0;
      for(const value of values){
       if(value>target)break;
       rank+=value===target ? .5 : 1;
      }
-     return {...actual[i],median:percentile(values,.5),low:percentile(values,.1),high:percentile(values,.9),rank:rank/count};
+     return {...summary,...actual[i],rank:rank/count};
     });
     self.postMessage({checks});
     return;
@@ -1828,11 +1880,13 @@ function estimateFutureParameters(changes){
 function readFutureSetup(validation=false){
  const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
  const last=validation?DATA.dates.length-1:(chip?.last??DATA.dates.length-1);
- const first=validation?last-240:(chip?.first??0),block=3;
+ const first=validation?last-240:(chip?.first??0);
  if(validation&&(first<0||(chip&&(chip.first>first||chip.last<last)))){
   throw Error('과거 20년 검증에는 최신 시장 기록까지 241개의 월말 가격이 필요합니다. 반도체 자료의 기간을 확인해 주세요.');
  }
- const model=validation?'gbm':$('futureModel').value;
+ const selection=validation?'gbm':$('futureModel').value;
+ const model=selection==='gbm'?'gbm':'bootstrap';
+ const block=Number(selection.slice('bootstrap'.length))||3;
  const requiredMonths=model==='gbm'?12:block;
  if(last-first<requiredMonths)throw Error(`선택한 방식에는 서로 겹치는 가격 기록이 최소 ${requiredMonths+1}개월 필요합니다.`);
  const config=read({start:DATA.dates[first],end:DATA.dates[last]});
@@ -1843,10 +1897,10 @@ function readFutureSetup(validation=false){
  return {config,changes,block,model,parameters,first,last,keys,chipSource:chip?.source};
 }
 function renderFutureCalibration(setup){
- const {first,last,keys,parameters,model,chipSource}=setup;
+ const {first,last,keys,parameters,model,block,chipSource}=setup;
  const names={nasdaq:'QQQ',tech:'XLK',sp500:'SPY',ace:'ACE 대용 (QQQ 50% + 단기 미국채 50%)',world:'IOO',bond:'AGG',mix:'나스닥100·미국 초단기 국채 혼합',
   fx:'원·달러 환율',semiconductor:chipSource==='tiger'?'TIGER 381180':'SOX'};
- $('futureCalibrationDates').textContent=`${DATA.dates[first]} ~ ${DATA.dates[last]} · 월 수익률 ${last-first}개 · ${model==='gbm'?'아래 통계값으로 미래 수익률을 뽑습니다.':'이 방식에서는 아래 값은 참고용이며, 실제 과거 3개월 수익률을 뽑습니다.'}`;
+ $('futureCalibrationDates').textContent=`${DATA.dates[first]} ~ ${DATA.dates[last]} · 월 수익률 ${last-first}개 · ${model==='gbm'?'아래 통계값으로 미래 수익률을 뽑습니다.':`이 방식에서는 아래 값은 참고용이며, 실제 과거 ${block}개월 수익률을 뽑습니다.`}`;
  $('futureCalibrationBody').innerHTML=keys.map((key,i)=>`<tr><td>${names[key]}</td><td>${percent(Math.expm1(parameters.means[i]*12))}</td><td>${percent(parameters.deviation[i]*Math.sqrt(12))}</td></tr>`).join('');
  $('futureCorrelations').innerHTML=keys.flatMap((key,i)=>keys.slice(i+1).map((other,j)=>{
   const value=parameters.correlations[i][i+j+1];
@@ -1892,6 +1946,31 @@ function updateFutureCashSettings(){
   ?'입력한 임금상승률을 DB 퇴직금과 DC·혼합형의 기본 부담금에 적용합니다.'
   :'입력한 임금상승률은 DB를 계산할 때 적용하고, DC·혼합형의 기본 부담금은 첫해 금액으로 유지합니다.';
 }
+function futureCashInputs(setup){
+ const budgetMode=$('futureBuyMode').value;
+ const monthly=$('futureMonthly').valueAsNumber;
+ const salaryGrowth=$('futureWageGrowth').valueAsNumber;
+ if(budgetMode==='fixed'&&(!Number.isFinite(monthly)||!$('futureMonthly').validity.valid))
+  throw Error('매달 살 금액을 0원 이상으로 입력해 주세요.');
+ if(!Number.isFinite(salaryGrowth)||!$('futureWageGrowth').validity.valid)
+  throw Error('임금상승률을 −90%~100% 사이로 입력해 주세요.');
+ const config={...setup.config,equityData:'proxy',funding:'monthly',budgetMode,monthly:budgetMode==='fixed'?monthly:0,flush:budgetMode!=='fixed'};
+ const assumptions={...planAssumptions(),salaryGrowth,dcGrowthMode:$('futureDcGrowth').value,
+  dcSpeed:budgetMode==='fixed'?'same':'auto'};
+ return {config,assumptions};
+}
+function futureDates(years){
+ const base=DATA.dates.at(-1),anchor=new Date(base+'T00:00:00Z');
+ return [base,...Array.from({length:years*12},(_,i)=>new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i+2,0)).toISOString().slice(0,10))];
+}
+function createFutureWorker(){
+ const script=new Blob([$('retirementEngine').textContent,';(',futureWorkerMain.toString(),')();'],{type:'text/javascript'});
+ const url=URL.createObjectURL(script);
+ try{return new Worker(url);}finally{URL.revokeObjectURL(url);}
+}
+function disableFutureRuns(){
+ for(const id of ['futureRun','validation20Run','modelCompareRun','walkForwardRun'])$(id).disabled=true;
+}
 function runFuture(validation=false){
  if(futureWorker)return;
  const message=$(validation?'validation20Status':'futureStatus'),years=validation?20:$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
@@ -1900,30 +1979,16 @@ function runFuture(validation=false){
   if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
   if(!Array.from($('futurePaths').options,option=>Number(option.value)).includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
   const setup=readFutureSetup(validation);
-  const budgetMode=$('futureBuyMode').value;
-  const monthly=$('futureMonthly').valueAsNumber;
-  const salaryGrowth=$('futureWageGrowth').valueAsNumber;
-  if(budgetMode==='fixed'&&(!Number.isFinite(monthly)||!$('futureMonthly').validity.valid))
-   throw Error('매달 살 금액을 0원 이상으로 입력해 주세요.');
-  if(!Number.isFinite(salaryGrowth)||!$('futureWageGrowth').validity.valid)
-   throw Error('임금상승률을 −90%~100% 사이로 입력해 주세요.');
+  const {config:c,assumptions}=futureCashInputs(setup);
   if(!validation)renderFutureCalibration(setup);
   const {first,last,model}=setup;
-  const c={...setup.config,equityData:'proxy',funding:'monthly',budgetMode,monthly:budgetMode==='fixed'?monthly:0,flush:budgetMode!=='fixed'};
-  const assumptions={...planAssumptions(),salaryGrowth,dcGrowthMode:$('futureDcGrowth').value,
-   dcSpeed:budgetMode==='fixed'?'same':'auto'};
-  const baseDate=DATA.dates.at(-1),anchor=new Date(baseDate+'T00:00:00Z');
-  const dates=validation?DATA.dates.slice(first,last+1):
-   [baseDate,...Array.from({length:years*12},(_,i)=>new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+i+2,0)).toISOString().slice(0,10))];
+  const dates=validation?DATA.dates.slice(first,last+1):futureDates(years);
   const benchmark=validation?E.plans(DATA,c,assumptions,{skipIrr:true}).rows.map(({name,total})=>({name,total})):null;
-  const script=new Blob([$('retirementEngine').textContent,';(',futureWorkerMain.toString(),')();'],{type:'text/javascript'});
-  const url=URL.createObjectURL(script);
-  let worker;
-  try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+  const worker=createFutureWorker();
   futureWorker=worker;
   const progress=$(validation?'validation20Progress':'futureProgress');
   progress.max=count;progress.value=0;progress.hidden=false;
-  $('futureRun').disabled=true;$('validation20Run').disabled=true;
+  disableFutureRuns();
   $(validation?'validation20Stop':'futureStop').hidden=false;
   message.textContent=`${number.format(count)}개 경로 계산을 시작합니다.`;
   worker.onerror=()=>{
@@ -1958,7 +2023,7 @@ function runFuture(validation=false){
    const {example,years:yearRanges,below,cashMedians,representative,pathTiming}=data;
    const ranges=yearRanges.at(-1);
    $('futurePeriod').textContent=`앞으로 ${years}년 · ${dates[0]} ~ ${dates.at(-1)} · ${number.format(count)}개 모의 경로`;
-   $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':'3개월씩 추출'} · ${stockMix(c.alpha,c.semiconductor,c.sp500)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
+   $('futureAssumptions').textContent=`뽑아 쓴 과거 자료 ${DATA.dates[first]} ~ ${DATA.dates[last]} · ${model==='gbm'?'과거 통계 기반 (GBM)':`${setup.block}개월씩 추출`} · ${stockMix(c.alpha,c.semiconductor,c.sp500)} · 현금 이자 연 ${decimal.format(c.cashRate)}% · DB 임금상승률 ${decimal.format(example.salaryGrowth)}% · 기본 DC 부담금 증가율 ${decimal.format(example.dcGrowth)}%`;
    const purchasePlans=[
     {monthly:example.dcMonthly,shortfalls:example.dcShortfalls,unfilled:example.dcUnfilled},
     {monthly:example.mixedMonthly,shortfalls:example.mixedShortfalls,unfilled:example.mixedUnfilled}
@@ -1993,6 +2058,97 @@ function runFuture(validation=false){
   };
   worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark});
  }catch(error){finishFuture();message.textContent=error.message;}
+}
+const studyModels=[
+ {model:'gbm',label:'GBM'},
+ ...[3,6,12].map(block=>({model:'bootstrap',block,label:`${block}개월 블록`}))
+];
+function studyJobs(setup,config,assumptions,validate){
+ if(!validate){
+  if(setup.changes.length<12)throw Error('모델 비교에는 최소 12개월의 공통 월별 수익률이 필요합니다.');
+  const years=$('futureYears').valueAsNumber;
+  if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
+  return [{years,dates:futureDates(years),changes:setup.changes,parameters:setup.parameters}];
+ }
+ const jobs=[];
+ for(const years of [1,3,5]){
+  for(let offset=0;offset<5;offset++){
+   const end=setup.last-offset*12,start=end-years*12;
+   const trainingMonths=start-setup.first;
+   if(trainingMonths<120)break;
+   const dates=DATA.dates.slice(start,end+1);
+   const changes=setup.changes.slice(0,trainingMonths);
+   const actual=E.plans(DATA,{...config,start:dates[0],end:dates.at(-1)},assumptions,{skipIrr:true});
+   jobs.push({years,dates,changes,parameters:estimateFutureParameters(changes),
+    benchmark:actual.rows.map(({name,total})=>({name,total}))});
+  }
+ }
+ if(!jobs.length)throw Error('과거 시점별 검증에는 추정 10년과 검증 1년을 합해 최소 11년의 공통 월별 수익률이 필요합니다.');
+ return jobs;
+}
+function renderModelStudy(results,validate,count,setup){
+ const td=values=>'<tr>'+values.map(value=>`<td>${escape(String(value))}</td>`).join('')+'</tr>';
+ if(!validate){
+  const db=results[0].checks[0];
+  $('modelCompareInfo').textContent=`${results[0].job.years}년 전망 · 모델당 ${number.format(count)}개 경로 · DB 유지 ${won(db.median)} · 추정 자료 ${DATA.dates[setup.first]} ~ ${DATA.dates[setup.last]}`;
+  $('modelCompareBody').innerHTML=results.flatMap(({label,checks})=>checks.slice(1).map(row=>
+   td([label,row.name,compact(row.low),compact(row.median),compact(row.high),percent(row.below)]))).join('');
+  $('modelCompareResults').hidden=false;
+  return;
+ }
+ const summary=new Map(), detail=[];
+ for(const {job,label,checks} of results){
+  for(const row of checks.slice(1)){
+   const key=JSON.stringify([job.years,label,row.name]);
+   const group=summary.get(key)??{years:job.years,label,name:row.name,count:0,inside:0};
+   group.count++;
+   if(row.total>=row.low&&row.total<=row.high)group.inside++;
+   summary.set(key,group);
+   detail.push(td([job.years+'년',job.dates[0],job.dates.at(-1),label,row.name,compact(row.total),compact(row.median),
+    compact(row.low)+' ~ '+compact(row.high),percent(row.rank)]));
+  }
+ }
+ $('walkForwardSummary').innerHTML=Array.from(summary.values(),group=>
+  td([group.years+'년',group.label,group.name,`${group.inside}/${group.count}구간 · ${percent(group.inside/group.count)}`])).join('');
+ $('walkForwardBody').innerHTML=detail.join('');
+ $('walkForwardResults').hidden=false;
+}
+function runModelStudy(validate){
+ if(futureWorker)return;
+ const status=$('modelStudyStatus'),progress=$('modelStudyProgress');
+ $(validate?'walkForwardResults':'modelCompareResults').hidden=true;
+ const fail=message=>{finishFuture();status.textContent=message;};
+ try{
+  const setup=readFutureSetup();
+  const {config,assumptions}=futureCashInputs(setup);
+  const count=validate?1000:Number($('futurePaths').value);
+  const queue=studyJobs(setup,config,assumptions,validate).flatMap(job=>studyModels.map(model=>({job,...model})));
+  const results=[];
+  const worker=createFutureWorker();
+  futureWorker=worker;
+  disableFutureRuns();
+  $('modelStudyStop').hidden=false;
+  progress.max=queue.length*count;
+  progress.value=0;
+  progress.hidden=false;
+  function next(){
+   const {job,model,block,label}=queue[results.length];
+   status.textContent=`${results.length+1}/${queue.length} · ${label} · ${job.years}년 경로 계산 중…`;
+   worker.postMessage({...setup,...job,config,assumptions,count,model,block,summaryOnly:true});
+  }
+  worker.onerror=()=>{if(futureWorker===worker)fail('백그라운드 계산을 계속할 수 없습니다.');};
+  worker.onmessage=({data})=>{
+   if(futureWorker!==worker)return;
+   if(data.error){fail(data.error);return;}
+   if(data.done!==undefined){progress.value=results.length*count+data.done;return;}
+   results.push({...queue[results.length],checks:data.checks});
+   if(results.length<queue.length){next();return;}
+   renderModelStudy(results,validate,count,setup);
+   finishFuture();
+   status.textContent=validate?'과거 시점별 검증 완료':'미래 모델 비교 완료';
+  };
+  next();
+ }catch(error){fail(error.message);}
 }
 function optSearch(){return {target:$('optTarget').value,objective:$('optObjective').value,maxMdd:Number($('optMaxMdd').value),riskStep:Number($('optRiskStep').value),safeStep:Number($('optSafeStep').value),
  frequency:$('optFrequency').checked,trainPercent:Number($('optTrain').value)};}
@@ -2059,6 +2215,12 @@ function init(){
   }
  };
  $('futureRun').onclick=()=>runFuture();
+ $('modelCompareRun').onclick=()=>runModelStudy(false);
+ $('walkForwardRun').onclick=()=>runModelStudy(true);
+ $('modelStudyStop').onclick=()=>{
+  finishFuture();
+  $('modelStudyStatus').textContent='계산을 중단했습니다.';
+ };
  $('validation20Run').onclick=()=>runFuture(true);
  $('validation20Stop').onclick=()=>{
   finishFuture();
