@@ -366,7 +366,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V8.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V8.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -607,13 +607,14 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <li><strong>전액 분할</strong> · 입금 다음 달부터 매수 예산을 위험자산에 먼저 씁니다. 매수 후 계좌의 위험자산 비중이 70%에 닿으면 남은 예산을 안전자산에 씁니다.</li>
    <li><strong>7:3 일시매수</strong> · 입금 당일 위험자산 70%, 안전자산 30%를 매수합니다.</li>
    <li><strong>위험 70% 즉시 + 안전 30% 분할</strong> · 입금 당일 위험자산 70%를 사고, 다음 달부터 남은 돈으로 안전자산만 나눠 삽니다.</li>
+   <li><strong>7:3 정액 분할</strong> · 1년부터 비교 기간 끝까지 연 단위로 각각 계산합니다. 남은 현금의 이자를 반영해 목돈의 월 정액을 정하고, 추가 납입액은 입금월에 별도로 7:3 매수 예산에 더합니다. 위험자산 한도에 걸린 금액은 안전자산에 씁니다.</li>
   </ul>
-  <p class="hint">위험자산은 위의 투자 기본 설정을 따르고, 안전자산은 ACE 미국나스닥100미국채혼합50액티브로 가정합니다. 시장 움직임으로 이미 보유한 위험자산이 70%를 넘으면 강제 매도하지 않습니다. 기본 정보의 예상퇴직금·세전 월급·연 성과금을 사용합니다. 기본 부담금과 성과금은 퇴직연금 설정의 입금 시점에 세 전략에 똑같이 반영합니다. 전액 분할은 입금액 전부를 분할 예산에 더합니다. 일시매수는 입금되는 달에 7:3으로 매수합니다. 안전자산만 분할하는 경우 새 입금액의 70%는 그달 위험자산 매수에, 30%는 안전자산 분할에 사용합니다. 한도로 인해 사지 못한 위험자산 예산은 안전자산으로 돌립니다. 자동 방식은 입금 전에도 매달 지킬 수 있는 금액을 계산합니다. 두 방식 모두 마지막 분할 달에는 그달 납입액과 남은 현금·이자를 모두 사용합니다. 분할 종료 후 입금액은 그달에 매수합니다. 전액 분할 전략은 이때도 위험자산을 한도까지 먼저 매수합니다. 다른 두 전략은 7:3을 기준으로 매수합니다. 세금과 별도 매매 비용은 제외합니다.</p>
+  <p class="hint">위험자산은 위의 투자 기본 설정을 따르고, 안전자산은 ACE 미국나스닥100미국채혼합50액티브로 가정합니다. 시장 움직임으로 이미 보유한 위험자산이 70%를 넘으면 강제 매도하지 않습니다. 기본 정보의 예상퇴직금·세전 월급·연 성과금을 사용합니다. 기본 부담금과 성과금은 퇴직연금 설정의 입금 시점에 모든 전략에 똑같이 반영합니다. 전액 분할은 입금액 전부를 분할 예산에 더합니다. 일시매수는 입금되는 달에 7:3으로 매수합니다. 안전자산만 분할하는 경우 새 입금액의 70%는 그달 위험자산 매수에, 30%는 안전자산 분할에 사용합니다. 한도로 인해 사지 못한 위험자산 예산은 안전자산으로 돌립니다. 자동 방식은 입금 전에도 매달 지킬 수 있는 금액을 계산합니다. 두 방식 모두 마지막 분할 달에는 그달 납입액과 남은 현금·이자를 모두 사용합니다. 분할 종료 후 입금액은 그달에 매수합니다. 전액 분할 전략은 이때도 위험자산을 한도까지 먼저 매수합니다. 다른 두 전략은 7:3을 기준으로 매수합니다. 세금과 별도 매매 비용은 제외합니다.</p>
   <p class="summary-strip" id="dcEntryFunding" aria-live="polite"></p>
   <h3>매수 금액 미리 보기</h3>
   <p id="dcEntryBudgetPreview" class="hint" role="status"></p>
   <div class="info-grid" id="dcEntryPreviewCards"></div>
-  <button type="button" class="btn primary" id="dcEntryRun">세 전략 비교하기</button>
+  <button type="button" class="btn primary" id="dcEntryRun">매수 전략 비교하기</button>
   <p class="status" id="dcEntryStatus" role="status"></p>
  </div>
  <div class="card section output-zone" id="dcEntryResults" hidden>
@@ -622,11 +623,22 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <figure class="dc-entry-chart" aria-labelledby="dcEntryChartTitle">
    <figcaption id="dcEntryChartTitle"></figcaption>
    <p class="hint" id="dcEntryChartKey"></p>
+   <div class="field" id="dcEntryDurationChoice" hidden>
+    <label for="dcEntryDuration">그래프에 함께 볼 7:3 정액 분할 기간</label>
+    <select id="dcEntryDuration"></select>
+   </div>
    <div id="dcEntryChartRows"></div>
    <div class="future-range-axis" id="dcEntryAxis" aria-hidden="true"></div>
   </figure>
+  <details class="disclosure" id="dcEntryDurationDetails">
+   <summary id="dcEntryDurationCaption">7:3 정액 분할 · 전체 기간별 결과</summary>
+   <div class="scroll"><table>
+    <thead><tr><th>분할 기간</th><th>목돈 월 매수액</th><th>최종 금액 / 중앙값</th><th>가운데 80% 범위</th><th>최대 낙폭 / 중앙값</th></tr></thead>
+    <tbody id="dcEntryDurationRows"></tbody>
+   </table></div>
+  </details>
   <details class="disclosure"><summary>결과를 읽는 방법</summary>
-   <p class="hint">최대 낙폭은 부담금과 성과금 입금의 영향을 제거한 이전 최고점 대비 하락폭입니다. 미래 비교에서는 세 전략에 같은 시장 경로를 적용합니다. 최종 금액이 같은 경우 최고 경로 비율을 나눠 셉니다.</p>
+   <p class="hint">최대 낙폭은 부담금과 성과금 입금의 영향을 제거한 이전 최고점 대비 하락폭입니다. 미래 비교에서는 모든 전략에 같은 시장 경로를 적용합니다. 최종 금액이 같은 경우 최고 경로 비율을 나눠 셉니다.</p>
   </details>
  </div>
 </section>
@@ -1874,15 +1886,15 @@ function futureWorkerMain(){
    }
    if(data.dcEntryMatched){
     const options=data.dcEntryMatched;
-    let totals,drawdowns,names,monthly;
-    const wins=[0,0,0];
+    let totals,drawdowns,metadata,monthly,wins;
     for(let path=0;path<count;path++){
      const plan=simulate();
      const rows=matchedDcEntryRows(engine,simulated,argumentsConfig,assumptions,plan,options.weights);
      if(!totals){
-      names=rows.map(row=>row.name);
-      totals=names.map(()=>new Float64Array(count));
-      drawdowns=names.map(()=>new Float64Array(count));
+      metadata=rows.map(({name,duration,monthlyBudget})=>({name,duration,monthlyBudget}));
+      totals=rows.map(()=>new Float64Array(count));
+      drawdowns=rows.map(()=>new Float64Array(count));
+      wins=rows.map(()=>0);
       monthly=plan.dcResult.monthly;
      }
      rows.forEach((row,i)=>{
@@ -1896,10 +1908,10 @@ function futureWorkerMain(){
      }
     }
     self.postMessage({done:count,sorting:true});
-    const rows=names.map((name,i)=>{
+    const rows=metadata.map((meta,i)=>{
      totals[i].sort();
      drawdowns[i].sort();
-     return {name,low:percentile(totals[i],.1),middle:percentile(totals[i],.5),high:percentile(totals[i],.9),
+     return {...meta,low:percentile(totals[i],.1),middle:percentile(totals[i],.5),high:percentile(totals[i],.9),
       drawdown:percentile(drawdowns[i],.5),bestShare:wins[i]/count};
     });
     self.postMessage({rows,monthly});
@@ -2472,26 +2484,36 @@ function dcEntryBudget(amount,flows,split,rate,automatic){
  return {factor,splitBudget,lastBudget,flows,automatic};
 }
 function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,future,progress){
- const names=['전액 분할','7:3 일시매수','위험 70% 즉시 + 안전 30% 분할'];
  const {factor,splitBudget,flows,automatic}=budget;
- const totals=names.map(()=>[]),drawdowns=names.map(()=>[]),wins=[0,0,0];
-
+ const strategies=[
+  {name:'전액 분할'},{name:'7:3 일시매수'},{name:'위험 70% 즉시 + 안전 30% 분할'}
+ ];
+ for(let duration=12;duration<=horizon;duration+=12){
+  const monthlyBudget=amount*(factor===1?1/duration:(factor-1)/(1-factor**(-duration)));
+  strategies.push({name:`7:3 정액 분할 · ${duration/12}년`,duration,monthlyBudget});
+ }
+ if(horizon%12){
+  const monthlyBudget=amount*(factor===1?1/horizon:(factor-1)/(1-factor**(-horizon)));
+  strategies.push({name:`7:3 정액 분할 · ${horizon}개월`,duration:horizon,monthlyBudget});
+ }
+ const totals=strategies.map(()=>new Float64Array(paths)),drawdowns=strategies.map(()=>new Float64Array(paths)),wins=strategies.map(()=>0);
  let seed=2026;
  function random(){
   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
   return seed/4294967296;
  }
  for(let path=0;path<paths;path++){
-  const risk=names.map((_,i)=>weights.map(w=>i?amount*.7*w:0));
-  const safe=[0,amount*.3,0],cash=[amount,0,amount*.3];
-  const peaks=[1,1,1],indices=[1,1,1],drops=[0,0,0],values=[amount,amount,amount];
+  const risk=strategies.map((_,i)=>weights.map(w=>i===1||i===2?amount*.7*w:0));
+  const safe=strategies.map((_,i)=>i===1?amount*.3:0);
+  const cash=strategies.map((_,i)=>i===1?0:i===2?amount*.3:amount);
+  const peaks=strategies.map(()=>1),indices=peaks.slice(),drops=strategies.map(()=>0),values=strategies.map(()=>amount);
   let blockStart=0;
   for(let month=1;month<=horizon;month++){
    const offset=(month-1)%3;
    if(future&&!offset)blockStart=Math.floor(random()*(changes.length-2));
    const ratios=changes[future?blockStart+offset:month-1];
    const monthlyIn=flows[month];
-   for(let i=0;i<names.length;i++){
+   for(let i=0;i<strategies.length;i++){
     let riskValue=0;
     for(let j=0;j<weights.length;j++){
      risk[i][j]*=ratios[j];
@@ -2499,11 +2521,13 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
     }
     safe[i]*=ratios[weights.length];
     cash[i]=cash[i]*factor+monthlyIn;
-    const withinSplit=month<=split;
+    const {duration,monthlyBudget:fixed}=strategies[i];
+    const end=duration??split;
+    const withinSplit=month<=end;
     const deferred=i!==1&&withinSplit;
     const monthlyBudget=splitBudget+(automatic?0:monthlyIn);
-    const planned=i===2?monthlyBudget*.3+monthlyIn*.7:monthlyBudget;
-    const spend=deferred?(month===split?cash[i]:Math.min(cash[i],planned)):monthlyIn;
+    const planned=duration?fixed+monthlyIn:i===2?monthlyBudget*.3+monthlyIn*.7:monthlyBudget;
+    const spend=deferred?(month===end?cash[i]:Math.min(cash[i],planned)):monthlyIn;
     const room=Math.max(0,(riskValue+safe[i]+cash[i])*.7-riskValue);
     const riskBudget=i===0?spend:(i===2&&withinSplit?monthlyIn:spend)*.7;
     const buyRisk=Math.min(riskBudget,room,spend);
@@ -2521,8 +2545,8 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
   const best=Math.max(...values);
   const leaders=values.filter(value=>Math.abs(value-best)<.01).length;
   values.forEach((value,i)=>{
-   totals[i].push(value);
-   drawdowns[i].push(drops[i]);
+   totals[i][path]=value;
+   drawdowns[i][path]=drops[i];
    if(Math.abs(value-best)<.01)wins[i]+=1/leaders;
   });
   if(future&&((path+1)%1000===0||path+1===paths))progress?.(path+1);
@@ -2531,11 +2555,11 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
   const position=(values.length-1)*q,low=Math.floor(position);
   return values[low]+(values[Math.ceil(position)]-values[low])*(position-low);
  }
- return names.map((name,i)=>{
-  totals[i].sort((a,b)=>a-b);
-  drawdowns[i].sort((a,b)=>a-b);
+ return strategies.map((strategy,i)=>{
+  totals[i].sort();
+  drawdowns[i].sort();
   const drawdown=quantile(drawdowns[i],.5);
-  return {name,low:quantile(totals[i],.1),middle:quantile(totals[i],.5),high:quantile(totals[i],.9),
+  return {...strategy,low:quantile(totals[i],.1),middle:quantile(totals[i],.5),high:quantile(totals[i],.9),
    drawdown:Math.abs(drawdown)<1e-12?0:drawdown,bestShare:wins[i]/paths};
  });
 }
@@ -2554,11 +2578,31 @@ function matchedDcEntryRows(engine,data,config,assumptions,plan,weights){
  return rows.map(row=>({...row,bestShare:Math.abs(best-row.middle)<.01?1/leaders:0}));
 }
 function renderDcEntryChart(rows,future){
- const colors=['#596cb0','#29846f','#a7752d'];
+ const base=rows.slice(0,3),durations=rows.slice(3);
+ const picker=$('dcEntryDuration');
+ const best=durations.reduce((best,row)=>!best||row.middle>best.middle?row:best,null);
+ $('dcEntryDurationChoice').hidden=!best;
+ $('dcEntryDurationDetails').hidden=!best;
+ $('dcEntryDurationCaption').textContent=`7:3 정액 분할 · ${durations.length}개 기간별 결과`;
+ const period=row=>row.duration%12?`${row.duration}개월`:`${row.duration/12}년`;
+ picker.replaceChildren(...durations.map(row=>new Option(`${period(row)} · ${compact(row.middle)}`,row.duration)));
+ if(best)picker.value=best.duration;
+ $('dcEntryDurationRows').innerHTML=durations.map(row=>`<tr><td>${period(row)}</td>
+  <td>${preciseMonthly(row.monthlyBudget)}</td><td><strong>${compact(row.middle)}</strong></td>
+  <td>${future?`${compact(row.low)} ~ ${compact(row.high)}`:'—'}</td><td>${percent(row.drawdown)}</td></tr>`).join('');
+ function draw(){
+  const selected=durations.find(row=>row.duration===Number(picker.value));
+  drawDcEntryChart(selected?[...base,selected]:base,future);
+ }
+ picker.onchange=draw;
+ draw();
+}
+function drawDcEntryChart(rows,future){
+ const colors=['#596cb0','#29846f','#a7752d','#9a5490'];
  const {position,labels}=moneyAxis(Math.max(...rows.map(row=>row.high)));
  $('dcEntryChartTitle').textContent=future?'최종 평가액 범위':'최종 평가액 비교';
  $('dcEntryChartKey').textContent=future?'막대는 하위 10%~상위 10% 경계, 점은 중앙값입니다.':'막대가 길수록 기간 끝의 평가액이 큽니다.';
- $('dcEntryChartRows').innerHTML=rows.map(({name,low,middle,high,drawdown,bestShare},i)=>{
+ $('dcEntryChartRows').innerHTML=rows.map(({name,low,middle,high,drawdown,bestShare,monthlyBudget},i)=>{
   const left=future?position(low):0;
   return `<div class="dc-entry-chart-row" style="--entry-color:${colors[i]}">
    <div class="dc-entry-result-head"><span class="dc-entry-result-name">${escape(name)}</span>
@@ -2569,8 +2613,9 @@ function renderDcEntryChart(rows,future){
    </div>
    ${future?`<div class="dc-entry-edges"><span>하위 10% 경계 <strong>${compact(low)}</strong></span><span>상위 10% 경계 <strong>${compact(high)}</strong></span></div>`:''}
    <div class="dc-entry-result-stats">
+    ${monthlyBudget!==undefined?`<span>목돈 월 매수 <strong>${preciseMonthly(monthlyBudget)}</strong></span>`: ''}
     <span>최대 낙폭${future?' 중앙값':''} <strong>${percent(drawdown)}</strong></span>
-    ${future?`<span>가장 높게 끝난 경로 <strong>${percent(bestShare)}</strong></span>`:''}
+    ${future?`<span>전체 전략 중 가장 높게 끝난 경로 <strong>${percent(bestShare)}</strong></span>`:''}
    </div>
   </div>`;
  }).join('');
