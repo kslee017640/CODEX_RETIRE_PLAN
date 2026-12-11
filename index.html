@@ -373,7 +373,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V9.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V9.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -617,18 +617,22 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <div class="field" id="dcEntryYearsField" hidden><label for="dcEntryYears">미래 비교 기간 (년)</label><input id="dcEntryYears" type="number" min="1" max="30" step="1" value="15"></div>
    <div class="field"><label for="dcEntryPaths">모의 경로 수 (미래·20년 재현)</label><select id="dcEntryPaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
   </div>
+  <details class="disclosure">
+   <summary>전략별 매수 규칙</summary>
   <ul class="note-list">
    <li><strong>전액 분할</strong> <button type="button" class="help-button" data-ticker="DC-ENTRY-SPLIT" aria-label="전액 분할 매수 조건 설명" aria-haspopup="dialog">?</button> · 목돈을 즉시 매수하지 않고, 다음 달부터 월 계획액으로 위험자산을 한도까지 먼저 삽니다.</li>
    <li><strong>7:3 일시매수</strong> · 입금 당일 위험자산 70%, 안전자산 30%를 매수합니다.</li>
    <li><strong>위험 70% 즉시 + 안전 30% 분할</strong> · 입금 당일 위험자산 70%를 사고, 다음 달부터 남은 돈으로 안전자산만 나눠 삽니다.</li>
    <li><strong>7:3 정액 분할</strong> · 1년부터 비교 기간 끝까지 연 단위로 각각 계산합니다. 남은 현금의 이자를 반영해 목돈의 월 정액을 정하고, 추가 납입액은 입금월에 별도로 7:3 매수 예산에 더합니다. 위험자산 한도에 걸린 금액은 안전자산에 씁니다.</li>
   </ul>
-  <p class="hint">위험자산은 위의 투자 기본 설정을 따르고, 안전자산은 ACE 미국나스닥100미국채혼합50액티브로 가정합니다. 시장 움직임으로 이미 보유한 위험자산이 70%를 넘으면 강제 매도하지 않습니다. 기본 정보의 예상퇴직금·세전 월급·연 성과금을 사용합니다. 기본 부담금과 성과금은 퇴직연금 설정의 입금 시점에 모든 전략에 똑같이 반영합니다. 전액 분할은 입금액 전부를 분할 예산에 더합니다. 일시매수는 입금되는 달에 7:3으로 매수합니다. 안전자산만 분할하는 경우 새 입금액의 70%는 그달 위험자산 매수에, 30%는 안전자산 분할에 사용합니다. 한도로 인해 사지 못한 위험자산 예산은 안전자산으로 돌립니다. 자동 방식은 입금 전에도 매달 지킬 수 있는 금액을 계산합니다. 두 방식 모두 마지막 분할 달에는 그달 납입액과 남은 현금·이자를 모두 사용합니다. 분할 종료 후 입금액은 그달에 매수합니다. 전액 분할 전략은 이때도 위험자산을 한도까지 먼저 매수합니다. 다른 두 전략은 7:3을 기준으로 매수합니다. 세금과 별도 매매 비용은 제외합니다.</p>
+  <p class="hint">위험자산은 위의 투자 기본 설정을 따르고, 안전자산은 ACE 미국나스닥100미국채혼합50액티브로 가정합니다. 시장 움직임으로 이미 보유한 위험자산이 70%를 넘으면 강제 매도하지 않습니다. 기본 정보의 예상퇴직금·세전 월급·연 성과금을 사용합니다. 기본 부담금과 성과금은 퇴직연금 설정의 입금 시점에 모든 전략에 똑같이 반영합니다. 전액 분할은 입금액 전부를 분할 예산에 더합니다. 일시매수는 입금되는 달에 7:3으로 매수합니다. 안전자산만 분할하는 경우 새 입금액의 70%는 그달 위험자산 매수에, 30%는 안전자산 분할에 사용합니다. 한도로 인해 사지 못한 위험자산 예산은 안전자산으로 돌립니다. 자동 방식은 입금 전에도 매달 지킬 수 있는 금액을 계산합니다. 두 방식 모두 마지막 분할 달에는 그달 납입액과 남은 현금·이자를 모두 사용합니다. 분할 종료 후 입금액은 그달에 매수합니다. 전액 분할 전략은 이때도 위험자산을 한도까지 먼저 매수합니다. 다른 전략은 7:3을 기준으로 매수합니다. 세금과 별도 매매 비용은 제외합니다.</p>
+  </details>
   <p class="summary-strip" id="dcEntryFunding" aria-live="polite"></p>
   <h3>매수 금액 미리 보기</h3>
   <p id="dcEntryBudgetPreview" class="hint" role="status"></p>
   <div class="info-grid" id="dcEntryPreviewCards"></div>
   <button type="button" class="btn primary" id="dcEntryRun">매수 전략 비교하기</button>
+  <button type="button" class="btn" id="dcEntryStop" hidden>계산 중단</button>
   <p class="status" id="dcEntryStatus" role="status"></p>
  </div>
  <div class="card section output-zone" id="dcEntryResults" hidden>
@@ -1386,6 +1390,7 @@ function plans(data,input,assumptions={},runOptions={}){
  }
  const dcOptions=p.elb==='none'?runOptions:{...runOptions,elbRate:p.elbRate};
  const full=run(data,dcCfg,false,dcOptions);
+ if(runOptions.dcOnly)return {dcResult:full,basicFlows,bonusFlows,marketSeries:s};
  const mixed=run(data,{...dcCfg,initial:c.initial*.01,base:dcA*.01},false,dcOptions);
  const {monthly:dbA,marks:dbMarks}=dbProjection(c,dates,p,bonusFlows);
  const marks=dbMarks.map((mark,n)=>({...mark,dc:full.marks[n].value,mixedDb:.99*mark.dbPension,
@@ -1986,7 +1991,7 @@ function futureWorkerMain(){
    const argumentsConfig={...config,start:dates[0],end:dates.at(-1)};
 
 
-   const runOptions={skipIrr:true,elbBudgetCache:new Map()};
+   const runOptions={skipIrr:true,elbBudgetCache:new Map(),dcOnly:Boolean(data.dcEntryMatched||data.dcEntryReplay)};
    let example, seed=2026, lastProgress=0;
    const random=()=>{
     seed=(seed+0x6D2B79F5)>>>0;
@@ -2025,7 +2030,7 @@ function futureWorkerMain(){
     const samples=baseline.map(()=>new Float64Array(count));
     for(let path=0;path<count;path++){
      const plan=simulate(Boolean(budget));
-     const rows=plan?matchedDcEntryRows(engine,simulated,argumentsConfig,assumptions,plan,weights,true):
+     const rows=plan?matchedDcEntryRows(argumentsConfig,plan,weights,true,true):
       dcEntryReplayRows(engine,simulated,argumentsConfig,weights,budget,split);
      rows.forEach((row,i)=>{samples[i][path]=row.middle;});
      if((path+1)%64===0&&performance.now()-lastProgress>=150){
@@ -2052,7 +2057,7 @@ function futureWorkerMain(){
     let totals,drawdowns,metadata,monthly,wins,trend,topSamples;
     for(let path=0;path<count;path++){
      const plan=simulate();
-     const rows=matchedDcEntryRows(engine,simulated,argumentsConfig,assumptions,plan,options.weights,true);
+     const rows=matchedDcEntryRows(argumentsConfig,plan,options.weights,true);
      if(!totals){
       metadata=rows.map(({name,duration,monthlyBudget})=>({name,duration,monthlyBudget}));
       totals=rows.map(()=>new Float64Array(count));
@@ -2753,10 +2758,11 @@ function dcEntryBudget(amount,flows,split,rate,automatic){
 function dcEntryTrendStep(horizon,future){
  return future&&horizon>24?12:1;
 }
-function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,future,progress,trendStep=dcEntryTrendStep(horizon,future)){
+function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,future,progress,options={}){
+ const {baseline,finalOnly=false,trendStep=dcEntryTrendStep(horizon,future)}=options;
  const {factor,splitBudget,flows,automatic}=budget;
  const strategies=[
-  {name:'전액 분할'},{name:'7:3 일시매수'},{name:'위험 70% 즉시 + 안전 30% 분할'}
+  {name:baseline?'전액 분할 · DC 전환과 동일':'전액 분할'},{name:'7:3 일시매수'},{name:'위험 70% 즉시 + 안전 30% 분할'}
  ];
  for(let duration=12;duration<=horizon;duration+=12){
   const monthlyBudget=amount*(factor===1?1/duration:(factor-1)/(1-factor**(-duration)));
@@ -2767,8 +2773,9 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
   strategies.push({name:`7:3 정액 분할 · ${horizon}개월`,duration:horizon,monthlyBudget});
  }
  const totals=strategies.map(()=>new Float64Array(paths)),drawdowns=strategies.map(()=>new Float64Array(paths)),wins=strategies.map(()=>0);
- const trend=strategies.map(()=>new Float64Array(Math.ceil(horizon/trendStep)+1));
- trend.forEach(points=>{points[0]=amount*paths;});
+ const trend=finalOnly?null:strategies.map(()=>new Float64Array(Math.ceil(horizon/trendStep)+1));
+ trend?.forEach(points=>{points[0]=amount*paths;});
+ const firstStrategy=baseline?1:0;
  const topSamples=future?strategies.map(()=>[]):null;
  let seed=2026;
  function random(){
@@ -2786,9 +2793,9 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
    if(future&&!offset)blockStart=Math.floor(random()*(changes.length-2));
    const ratios=changes[future?blockStart+offset:month-1];
    const monthlyIn=flows[month];
-   const record=month%trendStep===0||month===horizon;
+   const record=trend&&(month%trendStep===0||month===horizon);
    const point=Math.ceil(month/trendStep);
-   for(let i=0;i<strategies.length;i++){
+   for(let i=firstStrategy;i<strategies.length;i++){
     let riskValue=0;
     for(let j=0;j<weights.length;j++){
      risk[i][j]*=ratios[j];
@@ -2811,13 +2818,20 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
     safe[i]+=spend-buyRisk;
     cash[i]-=spend;
     const total=riskValue+safe[i]+cash[i];
-    indices[i]*=Math.max(0,total-monthlyIn)/values[i];
+    if(!finalOnly){
+     indices[i]*=Math.max(0,total-monthlyIn)/values[i];
+     if(record)trend[i][point]+=total;
+     peaks[i]=Math.max(peaks[i],indices[i]);
+     drops[i]=Math.min(drops[i],indices[i]/peaks[i]-1);
+    }
     values[i]=total;
-    if(record)trend[i][point]+=total;
-    peaks[i]=Math.max(peaks[i],indices[i]);
-    drops[i]=Math.min(drops[i],indices[i]/peaks[i]-1);
    }
   }
+  if(baseline){
+   values[0]=baseline.final;
+   drops[0]=baseline.mdd;
+  }
+  if(finalOnly)return strategies.map((strategy,i)=>({...strategy,middle:values[i]}));
   const best=Math.max(...values);
   const leaders=values.filter(value=>Math.abs(value-best)<.01).length;
   values.forEach((value,i)=>{
@@ -2841,29 +2855,25 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
   const top=topSamples?.[i].sort((a,b)=>a-b);
   const winnerRange=top?.length?{count:top.length,low:quantile(top,.1),middle:quantile(top,.5),high:quantile(top,.9)}:null;
   return {...strategy,paths,winnerRange,low:quantile(totals[i],.1),middle:quantile(totals[i],.5),high:quantile(totals[i],.9),
-   drawdown:Math.abs(drawdown)<1e-12?0:drawdown,bestShare:wins[i]/paths,trend:Array.from(trend[i],value=>value/paths)};
+   drawdown:Math.abs(drawdown)<1e-12?0:drawdown,bestShare:wins[i]/paths,trend:baseline&&i===0
+    ?baseline.marks.filter((_,month)=>month%trendStep===0||month===horizon).map(mark=>mark.value)
+    :Array.from(trend[i],value=>value/paths)};
  });
 }
-function dcEntryReplayRows(engine,data,config,weights,budget,split){
- const {prices}=engine.series(data,config);
- const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
- return dcEntryComparison(changes,weights,config.initial,split,budget,changes.length,1,false,undefined,12);
+function dcEntryMarketChanges(prices){
+ return prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
 }
-function matchedDcEntryRows(engine,data,config,assumptions,plan,weights,future=false){
- const {prices}=engine.series(data,config);
- const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
+function dcEntryReplayRows(engine,data,config,weights,budget,split){
+ const changes=dcEntryMarketChanges(engine.series(data,config).prices);
+ return dcEntryComparison(changes,weights,config.initial,split,budget,changes.length,1,false,undefined,{finalOnly:true});
+}
+function matchedDcEntryRows(config,plan,weights,future=false,finalOnly=false){
+ const changes=dcEntryMarketChanges(plan.marketSeries.prices);
  const flows=plan.basicFlows.map((value,i)=>value+plan.bonusFlows[i]);
- const rate=assumptions.elb==='elb'?assumptions.elbRate:config.cashRate;
  const horizon=changes.length;
- const budget=dcEntryBudget(config.initial,flows,horizon,rate,true);
- const step=dcEntryTrendStep(horizon,future);
- const rows=dcEntryComparison(changes,weights,config.initial,horizon,budget,horizon,1,false,undefined,step);
- const {final,mdd}=plan.dcResult;
- rows[0]={name:'전액 분할 · DC 전환과 동일',low:final,middle:final,high:final,drawdown:mdd,
-  trend:plan.dcResult.marks.filter((_,i)=>i%step===0||i===horizon).map(mark=>mark.value)};
- const best=Math.max(...rows.map(row=>row.middle));
- const leaders=rows.filter(row=>Math.abs(best-row.middle)<.01).length;
- return rows.map(row=>({...row,bestShare:Math.abs(best-row.middle)<.01?1/leaders:0}));
+ const budget=dcEntryBudget(config.initial,flows,horizon,config.cashRate,true);
+ return dcEntryComparison(changes,weights,config.initial,horizon,budget,horizon,1,false,undefined,
+  {baseline:plan.dcResult,finalOnly,trendStep:dcEntryTrendStep(horizon,future)});
 }
 function dcEntryDbBaseline(config,dates,assumptions,future){
  const bonus=E.dcCashFlows(config,dates,0,0,assumptions.bonusGrowth,assumptions.dcTiming).bonusFlows;
@@ -2983,17 +2993,20 @@ function drawDcEntryChart(rows,future){
 function initDcEntry(){
  const mode=$('dcEntryMode'),result=$('dcEntryResults'),status=$('dcEntryStatus');
  const splitMode=$('dcEntrySplitMode'),preview=$('dcEntryBudgetPreview'),conditions=$('dcEntryConditions');
- const run=$('dcEntryRun'),replayRun=$('dcEntryReplayRun'),replayStop=$('dcEntryReplayStop');
+ const run=$('dcEntryRun'),stop=$('dcEntryStop'),replayRun=$('dcEntryReplayRun'),replayStop=$('dcEntryReplayStop');
  const replayStatus=$('dcEntryReplayStatus'),replayResult=$('dcEntryReplayResults');
  let worker=null;
- function startWorker(){
+ function startWorker(replay=false){
   run.disabled=replayRun.disabled=true;
+  stop.hidden=replay;
+  replayStop.hidden=!replay;
  }
  function finish(){
   worker?.terminate();
   worker=null;
   run.disabled=replayRun.disabled=false;
   replayStop.hidden=true;
+  stop.hidden=true;
  }
  function reset(){
   finish();
@@ -3049,7 +3062,7 @@ function initDcEntry(){
    `${$('start').value.slice(0,7)} ~ ${$('end').value.slice(0,7)}`;
   const growthMode=$(future?'futureDcGrowth':'planDcGrowthMode').value;
   const growth=$(future?'futureWageGrowth':'planWageGrowth').value;
-  const deposit=$('planElb').value==='elb'?`1년 만기 ELB나 예금 연 ${$('planElbRate').value}%`:
+  const deposit=$('planElb').value==='elb'?`전액 분할 ELB나 예금 연 ${$('planElbRate').value}% · 다른 전략 대기현금 연 ${$('cashRate').value}%`:
    `대기현금 연 ${$('cashRate').value}%`;
   $('dcEntrySharedInputs').textContent=`${period} · DC 부담금 ${growthMode==='wage'?`연 ${growth}% 반영`:'첫해 금액 유지'} · ${matched?deposit:`대기현금 연 ${$('dcEntryRate').value}%`}`;
   $('dcEntryYearsField').hidden=!future||matched;
@@ -3059,7 +3072,7 @@ function initDcEntry(){
   if(matched){
    $('dcEntryFunding').textContent='';
    $('dcEntryPreviewCards').replaceChildren();
-   preview.textContent=(future?`몬테카를로 탭의 ${$('futureYears').value}년 기간·수익률 모델·DC 투자 조건을 사용합니다. 비교하려면 두 탭의 경로 수를 같게 선택하세요.`:'퇴직연금 백테스트의 DC 전환 조건으로 계산합니다.')+' 전액 분할에만 DC 전환의 예치·월 매수 방식을 그대로 적용합니다. 나머지 두 전략은 같은 납입액과 시장 경로를 사용합니다. 안전자산 분할은 비교 기간 전체에 걸쳐 매수하며, 대기금에는 해당 가정 금리를 월 복리로 적용합니다.';
+   preview.textContent=(future?`몬테카를로 탭의 ${$('futureYears').value}년 기간·수익률 모델·DC 투자 조건을 사용합니다. 비교하려면 두 탭의 경로 수를 같게 선택하세요.`:'퇴직연금 백테스트의 DC 전환 조건으로 계산합니다.')+` 전액 분할은 DC 전환의 예치·월 매수 방식을 따릅니다. 다른 전략의 대기현금에는 연 ${$('cashRate').value}%를 적용합니다.`;
    return;
   }
   try{
@@ -3083,6 +3096,7 @@ function initDcEntry(){
  }
  $('dcEntryPanel').addEventListener('dc-entry-inputs-changed',updateInputs);
  $('dcEntryPanel').addEventListener('dc-entry-opened',updatePreview);
+ stop.onclick=()=>{finish();status.textContent='매수 전략 비교를 중단했습니다.';};
  replayStop.onclick=()=>{
   finish();
   replayStatus.textContent='재현 비교를 중단했습니다.';
@@ -3100,13 +3114,12 @@ function initDcEntry(){
     {config:{...setup.config,equityData:'proxy'},assumptions:planAssumptions()};
    const weights=Object.values(stockWeights(config.alpha,config.semiconductor,config.sp500)).map(weight=>weight/100);
    const settings=matched?null:inputs(dates);
-   const baseline=matched?matchedDcEntryRows(E,DATA,config,assumptions,E.plans(DATA,config,assumptions,{skipIrr:true}),weights):
+   const baseline=matched?matchedDcEntryRows(config,E.plans(DATA,config,assumptions,{skipIrr:true,dcOnly:true}),weights,false,true):
     dcEntryReplayRows(E,DATA,config,weights,settings.budget,settings.split);
    const db=dcEntryDbBaseline(config,dates,assumptions,future).middle;
-   worker=createFutureWorker([dcEntryBudget,dcEntryTrendStep,dcEntryComparison,matchedDcEntryRows,dcEntryReplayRows].map(fn=>fn.toString()).join('\n'));
+   worker=createFutureWorker([dcEntryBudget,dcEntryTrendStep,dcEntryMarketChanges,dcEntryComparison,matchedDcEntryRows,dcEntryReplayRows].map(fn=>fn.toString()).join('\n'));
    const job=worker;
-   startWorker();
-   replayStop.hidden=false;
+   startWorker(true);
    replayStatus.textContent=`${number.format(count)}개 경로 계산 중…`;
    job.onmessage=({data})=>{
     if(worker!==job)return;
@@ -3156,12 +3169,12 @@ function initDcEntry(){
    status.textContent='';
   }
   if(!future){
-   const plan=E.plans(DATA,config,assumptions,{skipIrr:true});
-   show(matchedDcEntryRows(E,DATA,config,assumptions,plan,weights),plan.dcResult.monthly);
+   const plan=E.plans(DATA,config,assumptions,{skipIrr:true,dcOnly:true});
+   show(matchedDcEntryRows(config,plan,weights),plan.dcResult.monthly);
    return;
   }
   if(!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
-  worker=createFutureWorker([dcEntryBudget,dcEntryTrendStep,dcEntryComparison,matchedDcEntryRows].map(fn=>fn.toString()).join('\n'));
+  worker=createFutureWorker([dcEntryBudget,dcEntryTrendStep,dcEntryMarketChanges,dcEntryComparison,matchedDcEntryRows].map(fn=>fn.toString()).join('\n'));
   const job=worker;
   startWorker();
   status.textContent=`${number.format(paths)}개 경로 계산 중…`;
@@ -3196,7 +3209,7 @@ function initDcEntry(){
    const config=read({initial:amount,aceRule:true,...dateOverrides});
    const {dates,prices}=E.series(DATA,config);
    const weights=Object.values(stockWeights(config.alpha,config.semiconductor,config.sp500)).map(weight=>weight/100);
-   const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
+   const changes=dcEntryMarketChanges(prices);
    if(!future&&horizon!==changes.length)throw Error('비교 기간에 월말 기록이 부족합니다.');
    if(future&&changes.length<12)throw Error('몬테카를로에는 과거 월별 수익률이 12개 이상 필요합니다.');
    const timeline=future?futureDates(yearCount):dates;
