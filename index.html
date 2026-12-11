@@ -373,7 +373,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V9.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V9.1</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -615,7 +615,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <div class="field" id="dcEntrySplitField" hidden><label for="dcEntrySplit">분할매수 기간 (개월)</label><input id="dcEntrySplit" type="number" min="1" max="120" step="1" value="12"></div>
    <div class="field" id="dcEntryRateField"><label for="dcEntryRate">대기현금 연이율 (%)</label><input id="dcEntryRate" type="number" min="0" max="100" step="0.01" value="3"></div>
    <div class="field" id="dcEntryYearsField" hidden><label for="dcEntryYears">미래 비교 기간 (년)</label><input id="dcEntryYears" type="number" min="1" max="30" step="1" value="15"></div>
-   <div class="field" id="dcEntryPathsField" hidden><label for="dcEntryPaths">투자 경로 수</label><select id="dcEntryPaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
+   <div class="field"><label for="dcEntryPaths">모의 경로 수 (미래·20년 재현)</label><select id="dcEntryPaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
   </div>
   <ul class="note-list">
    <li><strong>전액 분할</strong> <button type="button" class="help-button" data-ticker="DC-ENTRY-SPLIT" aria-label="전액 분할 매수 조건 설명" aria-haspopup="dialog">?</button> · 목돈을 즉시 매수하지 않고, 다음 달부터 월 계획액으로 위험자산을 한도까지 먼저 삽니다.</li>
@@ -660,6 +660,23 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <p class="hint">최대 낙폭은 부담금과 성과금 입금의 영향을 제거한 이전 최고점 대비 하락폭입니다. 미래 비교에서는 모든 전략에 같은 시장 경로를 적용합니다. 최종 금액이 같은 경우 최고 경로 비율을 나눠 셉니다. DB 유지는 비교 기준이며 DC 전략의 최고 경로 비율 집계에서 제외합니다.</p>
   </details>
  </div>
+ <section class="card section output-zone" aria-labelledby="dcEntryReplayTitle">
+  <h2 id="dcEntryReplayTitle">DC 목돈 · 과거 20년 재현 비교 <button type="button" class="help-button" data-ticker="MC-REPLAY" aria-label="20년 재현 비교 설명" aria-haspopup="dialog">?</button></h2>
+  <p class="hint">같은 20년의 해외 대용 수익률로 GBM을 추정하고, 그 기간의 실제 시장 순서와 비교합니다. 선택한 DC 목돈 매수·입금 조건을 양쪽에 똑같이 적용합니다. 추정과 비교에 같은 구간을 사용하므로 미래 예측력 검증과는 구분합니다.</p>
+  <div class="buttons">
+   <button id="dcEntryReplayRun" class="btn primary" type="button">20년 재현 비교 실행</button>
+   <button id="dcEntryReplayStop" class="btn" type="button" hidden>계산 중단</button>
+  </div>
+  <p id="dcEntryReplayStatus" class="status" role="status"></p>
+  <div id="dcEntryReplayResults" hidden>
+   <p id="dcEntryReplayPeriod" class="summary-strip"></p>
+   <div class="scroll"><table><thead><tr><th>전략</th><th>과거 결과</th><th>모의 중앙값</th><th>모의 − 과거</th><th>모의 가운데 80%</th><th>과거 결과 위치</th></tr></thead><tbody id="dcEntryReplayRows"></tbody></table></div>
+   <details class="disclosure">
+    <summary>7:3 정액 분할 · 1~20년 재현 결과</summary>
+    <div class="scroll"><table><thead><tr><th>분할 기간</th><th>과거 결과</th><th>모의 중앙값</th><th>모의 − 과거</th><th>모의 가운데 80%</th><th>과거 결과 위치</th></tr></thead><tbody id="dcEntryReplayDurationRows"></tbody></table></div>
+   </details>
+  </div>
+ </section>
 </section>
 <div id="historicalModePanel" role="tabpanel" aria-labelledby="historicalModeTab">
 <nav class="tabs" id="historicalTabs" aria-label="백테스트 화면">
@@ -1978,7 +1995,7 @@ function futureWorkerMain(){
     return ((value^(value>>>14))>>>0)/4294967296;
    };
    const normals=new Float64Array(columns.length);
-   function simulate(){
+   function simulate(skipPlan=false){
     if(model==='gbm'){
      for(let month=1;month<dates.length;month++){
       for(let j=0;j<normals.length;j+=2){
@@ -2001,7 +2018,34 @@ function futureWorkerMain(){
       }
      }
     }
-    return engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+    return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+   }
+   if(data.dcEntryReplay){
+    const {weights,baseline,budget,split}=data.dcEntryReplay;
+    const samples=baseline.map(()=>new Float64Array(count));
+    for(let path=0;path<count;path++){
+     const plan=simulate(Boolean(budget));
+     const rows=plan?matchedDcEntryRows(engine,simulated,argumentsConfig,assumptions,plan,weights,true):
+      dcEntryReplayRows(engine,simulated,argumentsConfig,weights,budget,split);
+     rows.forEach((row,i)=>{samples[i][path]=row.middle;});
+     if((path+1)%64===0&&performance.now()-lastProgress>=150){
+      self.postMessage({done:path+1});
+      lastProgress=performance.now();
+     }
+    }
+    self.postMessage({done:count,sorting:true});
+    const checks=samples.map((sample,i)=>{
+     sample.sort();
+     const {name,middle:actual}=baseline[i];
+     let rank=0;
+     for(const value of sample){
+      if(value>actual)break;
+      rank+=value===actual?.5:1;
+     }
+     return {name,actual,median:percentile(sample,.5),low:percentile(sample,.1),high:percentile(sample,.9),rank:rank/count};
+    });
+    self.postMessage({checks});
+    return;
    }
    if(data.dcEntryMatched){
     const options=data.dcEntryMatched;
@@ -2150,7 +2194,7 @@ function estimateFutureParameters(changes){
  }
  return {means,deviation,correlations,factor};
 }
-function readFutureSetup(validation=false){
+function readFutureSetup(validation=false,overrides={}){
  const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
  const last=validation?DATA.dates.length-1:(chip?.last??DATA.dates.length-1);
  const first=validation?last-240:(chip?.first??0);
@@ -2162,7 +2206,7 @@ function readFutureSetup(validation=false){
  const block=Number(selection.slice('bootstrap'.length))||3;
  const requiredMonths=model==='gbm'?12:block;
  if(last-first<requiredMonths)throw Error(`선택한 방식에는 서로 겹치는 가격 기록이 최소 ${requiredMonths+1}개월 필요합니다.`);
- const config=read({start:DATA.dates[first],end:DATA.dates[last]});
+ const config=read({...overrides,start:DATA.dates[first],end:DATA.dates[last]});
  const keys=['nasdaq','tech','world','bond',config.aceRule?'ace':'mix','fx',...(config.semiconductor?['semiconductor']:[]),...(config.sp500?['sp500']:[])];
  const history={...DATA.price,fx:DATA.fx,semiconductor:chip?.prices};
  const changes=Array.from({length:last-first},(_,i)=>keys.map(key=>history[key][first+i+1]/history[key][first+i]));
@@ -2800,6 +2844,11 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
    drawdown:Math.abs(drawdown)<1e-12?0:drawdown,bestShare:wins[i]/paths,trend:Array.from(trend[i],value=>value/paths)};
  });
 }
+function dcEntryReplayRows(engine,data,config,weights,budget,split){
+ const {prices}=engine.series(data,config);
+ const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
+ return dcEntryComparison(changes,weights,config.initial,split,budget,changes.length,1,false,undefined,12);
+}
 function matchedDcEntryRows(engine,data,config,assumptions,plan,weights,future=false){
  const {prices}=engine.series(data,config);
  const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
@@ -2934,35 +2983,40 @@ function drawDcEntryChart(rows,future){
 function initDcEntry(){
  const mode=$('dcEntryMode'),result=$('dcEntryResults'),status=$('dcEntryStatus');
  const splitMode=$('dcEntrySplitMode'),preview=$('dcEntryBudgetPreview'),conditions=$('dcEntryConditions');
- const run=$('dcEntryRun');
+ const run=$('dcEntryRun'),replayRun=$('dcEntryReplayRun'),replayStop=$('dcEntryReplayStop');
+ const replayStatus=$('dcEntryReplayStatus'),replayResult=$('dcEntryReplayResults');
  let worker=null;
+ function startWorker(){
+  run.disabled=replayRun.disabled=true;
+ }
  function finish(){
   worker?.terminate();
   worker=null;
-  run.disabled=false;
+  run.disabled=replayRun.disabled=false;
+  replayStop.hidden=true;
  }
  function reset(){
   finish();
   result.hidden=true;
   status.textContent='';
  }
- function inputs(){
+ function inputs(replayDates=null){
   const future=mode.value==='future';
   const amount=Number($('planInitial').value),salary=Number($('planSalary').value),bonus=Number($('planBonus').value);
   const rate=$('dcEntryRate').valueAsNumber,yearCount=$('dcEntryYears').valueAsNumber;
   const automatic=splitMode.value==='auto';
   const paths=future?Number($('dcEntryPaths').value):1;
-  const horizon=future?yearCount*12:DATA.dates.indexOf($('end').value)-DATA.dates.indexOf($('start').value);
+  const horizon=replayDates?replayDates.length-1:future?yearCount*12:DATA.dates.indexOf($('end').value)-DATA.dates.indexOf($('start').value);
   const split=automatic?horizon:$('dcEntrySplit').valueAsNumber;
   if(!Number.isFinite(amount)||amount<=0)throw Error('상단 기본 정보에 예상퇴직금을 입력해 주세요.');
   if(!Number.isFinite(salary)||salary<0||!Number.isFinite(bonus)||bonus<0)throw Error('상단 월급과 성과금을 0원 이상으로 입력해 주세요.');
   if(!$('dcEntryRate').validity.valid||!Number.isFinite(rate))throw Error('대기현금 연이율을 0~100%로 입력해 주세요.');
   if(future&&!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
-  if(future&&(!$('dcEntryYears').validity.valid||!Number.isInteger(yearCount)))throw Error('미래 비교 기간을 1~30년으로 입력해 주세요.');
+  if(future&&!replayDates&&(!$('dcEntryYears').validity.valid||!Number.isInteger(yearCount)))throw Error('미래 비교 기간을 1~30년으로 입력해 주세요.');
   if(!automatic&&(!$('dcEntrySplit').validity.valid||!Number.isInteger(split)))throw Error('분할 기간을 1~120개월 사이의 정수로 입력해 주세요.');
   if(split<1||horizon<split)throw Error('비교 기간은 분할 기간 이상으로 설정해 주세요.');
   const start=DATA.dates.indexOf($('start').value);
-  const dates=future?futureDates(yearCount):DATA.dates.slice(start,start+horizon+1);
+  const dates=replayDates??(future?futureDates(yearCount):DATA.dates.slice(start,start+horizon+1));
   const assumptions=planAssumptions();
   const annual=(salary||amount/Number($('planTenure').value))+Number($('annualEligibleBonus').value)/12;
   const growthMode=future?$('futureDcGrowth').value:assumptions.dcGrowthMode;
@@ -2999,7 +3053,6 @@ function initDcEntry(){
    `대기현금 연 ${$('cashRate').value}%`;
   $('dcEntrySharedInputs').textContent=`${period} · DC 부담금 ${growthMode==='wage'?`연 ${growth}% 반영`:'첫해 금액 유지'} · ${matched?deposit:`대기현금 연 ${$('dcEntryRate').value}%`}`;
   $('dcEntryYearsField').hidden=!future||matched;
-  $('dcEntryPathsField').hidden=!future;
   $('dcEntrySplitModeField').hidden=matched;
   $('dcEntryRateField').hidden=matched;
   $('dcEntrySplitField').hidden=matched||splitMode.value==='auto';
@@ -3019,12 +3072,72 @@ function initDcEntry(){
    $('dcEntryPreviewCards').replaceChildren();
   }
  }
- const updateInputs=()=>{reset();updatePreview();};
+ const updateInputs=()=>{
+  reset();
+  replayResult.hidden=true;
+  replayStatus.textContent='';
+  updatePreview();
+ };
  for(const id of ['dcEntryMode','dcEntryConditions','dcEntrySplit','dcEntrySplitMode','dcEntryRate','dcEntryYears','dcEntryPaths','profileForm']){
   $(id).addEventListener('input',updateInputs);
  }
  $('dcEntryPanel').addEventListener('dc-entry-inputs-changed',updateInputs);
  $('dcEntryPanel').addEventListener('dc-entry-opened',updatePreview);
+ replayStop.onclick=()=>{
+  finish();
+  replayStatus.textContent='재현 비교를 중단했습니다.';
+ };
+ replayRun.onclick=()=>{
+  replayResult.hidden=true;
+  replayStatus.textContent='';
+  try{
+   const future=mode.value==='future',matched=conditions.value==='matched';
+   const count=Number($('dcEntryPaths').value);
+   if(!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(count))throw Error('모의 경로 수를 선택해 주세요.');
+   const setup=readFutureSetup(true,matched?{}:{aceRule:true});
+   const dates=DATA.dates.slice(setup.first,setup.last+1);
+   const {config,assumptions}=future&&matched?futureCashInputs(setup):
+    {config:{...setup.config,equityData:'proxy'},assumptions:planAssumptions()};
+   const weights=Object.values(stockWeights(config.alpha,config.semiconductor,config.sp500)).map(weight=>weight/100);
+   const settings=matched?null:inputs(dates);
+   const baseline=matched?matchedDcEntryRows(E,DATA,config,assumptions,E.plans(DATA,config,assumptions,{skipIrr:true}),weights):
+    dcEntryReplayRows(E,DATA,config,weights,settings.budget,settings.split);
+   const db=dcEntryDbBaseline(config,dates,assumptions,future).middle;
+   worker=createFutureWorker([dcEntryBudget,dcEntryTrendStep,dcEntryComparison,matchedDcEntryRows,dcEntryReplayRows].map(fn=>fn.toString()).join('\n'));
+   const job=worker;
+   startWorker();
+   replayStop.hidden=false;
+   replayStatus.textContent=`${number.format(count)}개 경로 계산 중…`;
+   job.onmessage=({data})=>{
+    if(worker!==job)return;
+    if(data.done!==undefined){
+     replayStatus.textContent=data.sorting?'모의 결과 범위를 정리하고 있습니다…':`${number.format(data.done)} / ${number.format(count)}개 경로 계산 중…`;
+     return;
+    }
+    finish();
+    if(data.error){replayStatus.textContent=data.error;return;}
+    $('dcEntryReplayPeriod').textContent=`${dates[0]} ~ ${dates.at(-1)} · GBM ${number.format(count)}개 경로 · 해외 대용 자료`;
+    const checks=[{name:'DB 유지',actual:db,median:db,low:db,high:db,rank:null},...data.checks];
+    const rendered=checks.map(({name,actual,median,low,high,rank})=>{
+     const gap=median-actual,sign=gap>0?'+':'';
+     const location=actual<low?'하위 10% 미만':actual>high?'상위 10% 초과':'가운데 80% 안';
+     const cells=[name,compact(actual),compact(median),`${sign}${compact(gap)} · ${actual>0?sign+percent(gap/actual):'—'}`,
+      rank===null?'모든 경로 동일':`${compact(low)} ~ ${compact(high)}`,rank===null?'—':`${location} · ${percent(rank)} 순위`];
+     return '<tr>'+cells.map(value=>'<td>'+escape(value)+'</td>').join('')+'</tr>';
+    });
+    $('dcEntryReplayRows').innerHTML=rendered.slice(0,4).join('');
+    $('dcEntryReplayDurationRows').innerHTML=rendered.slice(4).join('');
+    replayResult.hidden=false;
+    replayStatus.textContent='과거 20년 재현 비교 완료';
+   };
+   job.onerror=()=>{
+    if(worker!==job)return;
+    finish();
+    replayStatus.textContent='백그라운드 계산을 완료하지 못했습니다.';
+   };
+   job.postMessage({...setup,dates,config,assumptions,count,dcEntryReplay:{baseline,weights,budget:settings?.budget,split:settings?.split}});
+  }catch(error){finish();replayStatus.textContent=error.message;}
+ };
  function runMatched(){
   const future=mode.value==='future';
   const yearCount=$('futureYears').valueAsNumber;
@@ -3050,7 +3163,7 @@ function initDcEntry(){
   if(!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
   worker=createFutureWorker([dcEntryBudget,dcEntryTrendStep,dcEntryComparison,matchedDcEntryRows].map(fn=>fn.toString()).join('\n'));
   const job=worker;
-  run.disabled=true;
+  startWorker();
   status.textContent=`${number.format(paths)}개 경로 계산 중…`;
   job.onmessage=({data})=>{
    if(worker!==job)return;
@@ -3105,7 +3218,7 @@ ${dcEntryComparison.toString()}
    const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
    try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
    const job=worker;
-   run.disabled=true;
+   startWorker();
    status.textContent=`${number.format(paths)}개 경로를 계산하고 있습니다…`;
    job.onmessage=({data})=>{
     if(worker!==job)return;
