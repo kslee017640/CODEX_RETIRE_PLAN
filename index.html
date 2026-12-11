@@ -349,7 +349,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V7.4</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V7.5</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -428,6 +428,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 </div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 <div id="futurePanel" class="tab-panel" role="tabpanel" aria-labelledby="futureModeTab" hidden>
+ <button class="btn" type="button" id="openDcEntryFuture">DC 목돈 3가지 매수 전략 비교</button>
  <section class="card section input-zone" aria-labelledby="futureInputTitle">
   <h2 id="futureInputTitle" class="zone-title">미래 시뮬레이션 입력</h2>
   <p>과거 시장의 여러 구간을 무작위로 이어 붙여, 앞으로 얼마가 모일 수 있는지 범위로 비교합니다. 미래 금액을 확정하는 계산은 아닙니다.</p>
@@ -573,7 +574,33 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   </details>
 </div>
 <div id="historicalModePanel" role="tabpanel" aria-labelledby="historicalModeTab">
-<nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><button class="tab" data-panel="holdingsPanel">내장 종목 검색·비교</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav>
+<nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><button class="tab" data-panel="dcEntryPanel">DC 목돈 매수 비교</button><button class="tab" data-panel="holdingsPanel">내장 종목 검색·비교</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav>
+<section id="dcEntryPanel" class="tab-panel" hidden>
+ <div class="card section input-zone">
+  <h2>DC 목돈 매수 전략 비교</h2>
+  <div class="fields plan-fields">
+   <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
+   <div class="field"><label for="dcEntryAmount">DC로 들어온 목돈 (원)</label><input id="dcEntryAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="미입력 시 예상퇴직금 사용"></div>
+   <div class="field"><label for="dcEntrySplit">분할매수 기간 (개월)</label><input id="dcEntrySplit" type="number" min="1" max="120" step="1" value="12"></div>
+   <div class="field"><label for="dcEntryRate">대기현금 연이율 (%)</label><input id="dcEntryRate" type="number" min="0" max="100" step="0.01" value="3"></div>
+   <div class="field" id="dcEntryYearsField" hidden><label for="dcEntryYears">미래 비교 기간 (년)</label><input id="dcEntryYears" type="number" min="1" max="30" step="1" value="15"></div>
+  </div>
+  <ul class="note-list">
+   <li><strong>전액 분할</strong> · 입금 다음 달부터 매수 예산을 7:3으로 나눕니다. 위험자산 매수로 계좌 비중이 70%를 넘게 되는 금액은 안전자산으로 돌립니다.</li>
+   <li><strong>7:3 일시매수</strong> · 입금 당일 위험자산 70%, 안전자산 30%를 매수합니다.</li>
+   <li><strong>위험 70% 즉시 + 안전 30% 분할</strong> · 입금 당일 위험자산 70%를 사고, 다음 달부터 남은 돈으로 안전자산만 나눠 삽니다.</li>
+  </ul>
+  <p class="hint">위험자산은 위의 투자 기본 설정을 따르고, 안전자산은 ACE 미국나스닥100미국채혼합50액티브로 가정합니다. 시장 움직임으로 이미 보유한 위험자산이 70%를 넘으면 강제 매도하지 않습니다. 대기현금에는 입력 금리를 월 복리로 적용하며 분할 마지막 달에 남은 이자까지 사용합니다. 이 비교는 처음 들어온 목돈에 한정하며, 추가 부담금·성과금·세금·별도 매매 비용을 제외합니다.</p>
+  <button type="button" class="btn primary" id="dcEntryRun">세 전략 비교하기</button>
+  <p class="status" id="dcEntryStatus" role="status"></p>
+ </div>
+ <div class="card section output-zone" id="dcEntryResults" hidden>
+  <h2>DC 목돈 비교 결과</h2>
+  <p class="summary-strip" id="dcEntrySummary"></p>
+  <div class="scroll"><table><thead><tr><th>전략</th><th>즉시 위험 매수</th><th>즉시 안전 매수</th><th>분할 월 기본 예산</th><th>하위 10% 금액</th><th>최종 금액 또는 중앙값</th><th>상위 10% 금액</th><th>최대 낙폭 또는 중앙값</th><th>최고 금액 경로</th></tr></thead><tbody id="dcEntryBody"></tbody></table></div>
+  <p class="hint">최대 낙폭은 월말 계좌 총액의 이전 최고점 대비 하락폭입니다. 미래 비교에서는 세 전략에 같은 시장 경로를 적용합니다. 최종 금액이 같은 경우 최고 경로 비율을 나눠 셉니다.</p>
+ </div>
+</section>
 <section id="holdingsPanel" class="tab-panel" hidden>
  <div class="card section input-zone">
   <h2 id="holdingsTitle" tabindex="-1">기본 종목과 추가 종목 비교</h2>
@@ -1247,7 +1274,8 @@ function status(s,error=false){$('status').textContent=s;$('status').className='
 const weightInputs=['weightQqq','weightXlk','weightSox','weightSp500'];
 const otherSettings=Object.keys(E.defaults).filter(key=>!['alpha','semiconductor','sp500'].includes(key));
 function read(overrides={}){
- if(!Number.isFinite(Number($('initial').value))||Number($('initial').value)<=0){
+ const startAmount=Number(overrides.initial??$('initial').value);
+ if(!Number.isFinite(startAmount)||startAmount<=0){
   $('profileStatus').textContent='예상퇴직금을 0원보다 큰 금액으로 입력해 주세요.';
   throw Error('기본 정보에 예상퇴직금을 입력해 주세요.');
  }
@@ -1318,7 +1346,7 @@ function labels(){
  $('planElbRate').disabled=$('planElb').value==='none';
  $('planDbMonthly').disabled=$('planDbMode').value!=='manual';$('planDcAnnual').disabled=$('planDcMode').value!=='manual';
 }
-function markDirty(){invalidateFuture();dirty=true;$('planPending').hidden=false;optCancelled=true;labels();status('설정을 바꾸셨습니다. 다시 계산을 눌러 적용해 주세요.');$('runSummary').classList.add('pending');}
+function markDirty(){$('dcEntryResults').hidden=true;invalidateFuture();dirty=true;$('planPending').hidden=false;optCancelled=true;labels();status('설정을 바꾸셨습니다. 다시 계산을 눌러 적용해 주세요.');$('runSummary').classList.add('pending');}
 function run(elbRate){
  invalidateFuture();
  try{
@@ -2353,7 +2381,100 @@ function initHoldings(){
  }
 
 }
+function dcEntryComparison(changes,weights,amount,split,rate,horizon,future){
+ const names=['전액 분할','7:3 일시매수','위험 70% 즉시 + 안전 30% 분할'];
+ const paths=future?10000:1;
+ const cashFactor=(1+rate/100)**(1/12);
+ const totals=names.map(()=>[]),drawdowns=names.map(()=>[]),wins=[0,0,0];
+ const batches=[amount/split,0,amount*.3/split];
+ let seed=2026;
+ function random(){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  return seed/4294967296;
+ }
+ for(let path=0;path<paths;path++){
+  const risk=names.map((_,i)=>weights.map(w=>i?amount*.7*w:0));
+  const safe=[0,amount*.3,0],cash=[amount,0,amount*.3];
+  const peaks=[amount,amount,amount],drops=[0,0,0],values=[amount,amount,amount];
+  let blockStart=0;
+  for(let month=1;month<=horizon;month++){
+   const offset=(month-1)%3;
+   if(future&&!offset)blockStart=Math.floor(random()*(changes.length-2));
+   const ratios=changes[future?blockStart+offset:month-1];
+   for(let i=0;i<names.length;i++){
+    let riskValue=0;
+    for(let j=0;j<weights.length;j++){
+     risk[i][j]*=ratios[j];
+     riskValue+=risk[i][j];
+    }
+    safe[i]*=ratios[weights.length];
+    cash[i]*=cashFactor;
+    if(i!==1&&month<=split){
+     const spend=month===split?cash[i]:Math.min(cash[i],batches[i]);
+     const buyRisk=i===0?Math.min(spend*.7,Math.max(0,(riskValue+safe[i]+cash[i])*.7-riskValue)):0;
+     for(let j=0;j<weights.length;j++)risk[i][j]+=buyRisk*weights[j];
+     riskValue+=buyRisk;
+     safe[i]+=spend-buyRisk;
+     cash[i]-=spend;
+    }
+    values[i]=riskValue+safe[i]+cash[i];
+    peaks[i]=Math.max(peaks[i],values[i]);
+    drops[i]=Math.min(drops[i],values[i]/peaks[i]-1);
+   }
+  }
+  const best=Math.max(...values);
+  const leaders=values.filter(value=>Math.abs(value-best)<.01).length;
+  values.forEach((value,i)=>{
+   totals[i].push(value);
+   drawdowns[i].push(drops[i]);
+   if(Math.abs(value-best)<.01)wins[i]+=1/leaders;
+  });
+ }
+ function quantile(values,q){
+  const position=(values.length-1)*q,low=Math.floor(position);
+  return values[low]+(values[Math.ceil(position)]-values[low])*(position-low);
+ }
+ return names.map((name,i)=>{
+  totals[i].sort((a,b)=>a-b);
+  drawdowns[i].sort((a,b)=>a-b);
+  return [name,won(i?amount*.7:0),won(i===1?amount*.3:0),won(batches[i]),
+   future?won(quantile(totals[i],.1)):'—',won(quantile(totals[i],.5)),future?won(quantile(totals[i],.9)):'—',
+   percent(quantile(drawdowns[i],.5)),future?percent(wins[i]/paths):'—'];
+ });
+}
+function initDcEntry(){
+ const mode=$('dcEntryMode'),result=$('dcEntryResults'),status=$('dcEntryStatus');
+ const reset=()=>{result.hidden=true;status.textContent='';};
+ for(const id of ['dcEntryMode','dcEntryAmount','dcEntrySplit','dcEntryRate','dcEntryYears'])$(id).addEventListener('input',reset);
+ mode.onchange=()=>{$('dcEntryYearsField').hidden=mode.value!=='future';};
+ $('dcEntryRun').onclick=()=>{
+  reset();
+  try{
+   const future=mode.value==='future',amountField=$('dcEntryAmount');
+   const amount=amountField.value===''?Number($('initial').value):amountField.valueAsNumber;
+   const split=$('dcEntrySplit').valueAsNumber,rate=$('dcEntryRate').valueAsNumber,yearCount=$('dcEntryYears').valueAsNumber;
+   if(!Number.isFinite(amount)||amount<=0||!amountField.validity.valid)throw Error('DC 목돈을 0원보다 크게 입력해 주세요.');
+   if(!$('dcEntrySplit').validity.valid||!Number.isInteger(split))throw Error('분할 기간을 1~120개월 사이의 정수로 입력해 주세요.');
+   if(!$('dcEntryRate').validity.valid||!Number.isFinite(rate))throw Error('대기현금 연이율을 0~100%로 입력해 주세요.');
+   if(future&&(!$('dcEntryYears').validity.valid||!Number.isInteger(yearCount)))throw Error('미래 비교 기간을 1~30년으로 입력해 주세요.');
+   const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
+   const dateOverrides=future?{start:DATA.dates[chip?.first??0],end:DATA.dates[chip?.last??DATA.dates.length-1],equityData:'proxy'}:{};
+   const config=read({initial:amount,aceRule:true,...dateOverrides});
+   const {dates,prices}=E.series(DATA,config);
+   const weights=Object.values(stockWeights(config.alpha,config.semiconductor,config.sp500)).map(weight=>weight/100);
+   const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
+   const horizon=future?yearCount*12:changes.length;
+   if(horizon<split)throw Error('분할 기간보다 비교 기간을 길게 설정해 주세요.');
+   if(future&&changes.length<12)throw Error('몬테카를로에는 과거 월별 수익률이 12개 이상 필요합니다.');
+   const rows=dcEntryComparison(changes,weights,amount,split,rate,horizon,future);
+   $('dcEntryBody').innerHTML=rows.map(row=>'<tr>'+row.map(cell=>'<td>'+escape(cell)+'</td>').join('')+'</tr>').join('');
+   $('dcEntrySummary').textContent=`${won(amount)} · ${split}개월 분할 · ${future?`미래 ${yearCount}년 · 3개월 블록 1만 경로 · 추정 기간 `:'백테스트 · '}${dates[0]} ~ ${dates.at(-1)} · ${stockMix(config.alpha,config.semiconductor,config.sp500)}`;
+   result.hidden=false;
+  }catch(error){status.textContent=error.message;}
+ };
+}
 function init(){
+ initDcEntry();
  initHoldings();
  $('futureTrendYear').oninput=drawFutureTrend;
  $('futureTrendPlan').onchange=drawFutureTrend;
@@ -2385,6 +2506,14 @@ function init(){
    modeTabs[next].focus();
   };
  }
+ $('openDcEntryFuture').onclick=()=>{
+  selectMode(0);
+  switchPanel('dcEntryPanel');
+  $('dcEntryMode').value='future';
+  $('dcEntryMode').dispatchEvent(new Event('input'));
+  $('dcEntryMode').dispatchEvent(new Event('change'));
+  $('dcEntryMode').focus();
+ };
  $('openAdditionalHoldings').onclick=()=>{
   selectMode(0);
   switchPanel('holdingsPanel');
