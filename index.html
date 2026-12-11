@@ -366,7 +366,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V7.8</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V7.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -600,6 +600,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    <div class="field" id="dcEntrySplitField" hidden><label for="dcEntrySplit">분할매수 기간 (개월)</label><input id="dcEntrySplit" type="number" min="1" max="120" step="1" value="12"></div>
    <div class="field"><label for="dcEntryRate">대기현금 연이율 (%)</label><input id="dcEntryRate" type="number" min="0" max="100" step="0.01" value="3"></div>
    <div class="field" id="dcEntryYearsField" hidden><label for="dcEntryYears">미래 비교 기간 (년)</label><input id="dcEntryYears" type="number" min="1" max="30" step="1" value="15"></div>
+   <div class="field" id="dcEntryPathsField" hidden><label for="dcEntryPaths">투자 경로 수</label><select id="dcEntryPaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
   </div>
   <ul class="note-list">
    <li><strong>전액 분할</strong> · 입금 다음 달부터 매수 예산을 7:3으로 나눕니다. 위험자산 매수로 계좌 비중이 70%를 넘게 되는 금액은 안전자산으로 돌립니다.</li>
@@ -2436,9 +2437,8 @@ function dcEntryBudget(amount,flows,split,rate,automatic){
  }
  return {factor,splitBudget,lastBudget,flows,automatic};
 }
-function dcEntryComparison(changes,weights,amount,split,budget,horizon,future){
+function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,future,progress){
  const names=['전액 분할','7:3 일시매수','위험 70% 즉시 + 안전 30% 분할'];
- const paths=future?10000:1;
  const {factor,splitBudget,flows,automatic}=budget;
  const totals=names.map(()=>[]),drawdowns=names.map(()=>[]),wins=[0,0,0];
 
@@ -2491,6 +2491,7 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,future){
    drawdowns[i].push(drops[i]);
    if(Math.abs(value-best)<.01)wins[i]+=1/leaders;
   });
+  if(future&&((path+1)%1000===0||path+1===paths))progress?.(path+1);
  }
  function quantile(values,q){
   const position=(values.length-1)*q,low=Math.floor(position);
@@ -2531,17 +2532,30 @@ function renderDcEntryChart(rows,future){
 function initDcEntry(){
  const mode=$('dcEntryMode'),result=$('dcEntryResults'),status=$('dcEntryStatus');
  const splitMode=$('dcEntrySplitMode'),preview=$('dcEntryBudgetPreview');
- const reset=()=>{result.hidden=true;status.textContent='';};
+ const run=$('dcEntryRun');
+ let worker=null;
+ function finish(){
+  worker?.terminate();
+  worker=null;
+  run.disabled=false;
+ }
+ function reset(){
+  finish();
+  result.hidden=true;
+  status.textContent='';
+ }
  function inputs(){
   const future=mode.value==='future';
   const amount=Number($('planInitial').value),salary=Number($('planSalary').value),bonus=Number($('planBonus').value);
   const rate=$('dcEntryRate').valueAsNumber,yearCount=$('dcEntryYears').valueAsNumber;
   const automatic=splitMode.value==='auto';
+  const paths=future?Number($('dcEntryPaths').value):1;
   const horizon=future?yearCount*12:DATA.dates.indexOf($('end').value)-DATA.dates.indexOf($('start').value);
   const split=automatic?horizon:$('dcEntrySplit').valueAsNumber;
   if(!Number.isFinite(amount)||amount<=0)throw Error('상단 기본 정보에 예상퇴직금을 입력해 주세요.');
   if(!Number.isFinite(salary)||salary<0||!Number.isFinite(bonus)||bonus<0)throw Error('상단 월급과 성과금을 0원 이상으로 입력해 주세요.');
   if(!$('dcEntryRate').validity.valid||!Number.isFinite(rate))throw Error('대기현금 연이율을 0~100%로 입력해 주세요.');
+  if(future&&!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
   if(future&&(!$('dcEntryYears').validity.valid||!Number.isInteger(yearCount)))throw Error('미래 비교 기간을 1~30년으로 입력해 주세요.');
   if(!automatic&&(!$('dcEntrySplit').validity.valid||!Number.isInteger(split)))throw Error('분할 기간을 1~120개월 사이의 정수로 입력해 주세요.');
   if(split<1||horizon<split)throw Error('비교 기간은 분할 기간 이상으로 설정해 주세요.');
@@ -2555,7 +2569,7 @@ function initDcEntry(){
   if(![annual,growth,bonusGrowth].every(Number.isFinite)||annual<0||growth<=-100||bonusGrowth<=-100)throw Error('부담금과 증가율 설정을 확인해 주세요.');
   const {basicFlows,bonusFlows}=E.dcCashFlows({bonus,bonusTiming:$('bonusTiming').value,bonusMonth:Number($('bonusMonth').value)},dates,annual,growth,bonusGrowth,assumptions.dcTiming);
   const flows=basicFlows.map((value,i)=>value+bonusFlows[i]);
-  return {future,amount,split,horizon,yearCount,automatic,annual,bonus,growth,bonusGrowth,timing:assumptions.dcTiming,
+  return {future,amount,split,horizon,yearCount,paths,automatic,annual,bonus,growth,bonusGrowth,timing:assumptions.dcTiming,
    budget:dcEntryBudget(amount,flows,split,rate,automatic)};
  }
  function renderAmounts({amount,split,annual,bonus,growth,bonusGrowth,timing,budget,automatic}){
@@ -2572,6 +2586,7 @@ function initDcEntry(){
  }
  function updatePreview(){
   $('dcEntryYearsField').hidden=mode.value!=='future';
+  $('dcEntryPathsField').hidden=mode.value!=='future';
   $('dcEntrySplitField').hidden=splitMode.value==='auto';
   try{
    const settings=inputs();
@@ -2584,16 +2599,16 @@ function initDcEntry(){
   }
  }
  const updateInputs=()=>{reset();updatePreview();};
- for(const id of ['dcEntryMode','dcEntrySplit','dcEntrySplitMode','dcEntryRate','dcEntryYears','profileForm']){
+ for(const id of ['dcEntryMode','dcEntrySplit','dcEntrySplitMode','dcEntryRate','dcEntryYears','dcEntryPaths','profileForm']){
   $(id).addEventListener('input',updateInputs);
  }
  $('dcEntryPanel').addEventListener('dc-entry-inputs-changed',updateInputs);
  $('dcEntryPanel').addEventListener('dc-entry-opened',updatePreview);
- $('dcEntryRun').onclick=()=>{
+ run.onclick=()=>{
   reset();
   try{
    const settings=inputs();
-   const {future,amount,split,horizon,yearCount,budget}=settings;
+   const {future,amount,split,horizon,yearCount,paths,budget}=settings;
    const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
    const dateOverrides=future?{start:DATA.dates[chip?.first??0],end:DATA.dates[chip?.last??DATA.dates.length-1],equityData:'proxy'}:{};
    const config=read({initial:amount,aceRule:true,...dateOverrides});
@@ -2602,11 +2617,41 @@ function initDcEntry(){
    const changes=prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
    if(!future&&horizon!==changes.length)throw Error('비교 기간에 월말 기록이 부족합니다.');
    if(future&&changes.length<12)throw Error('몬테카를로에는 과거 월별 수익률이 12개 이상 필요합니다.');
-   const rows=dcEntryComparison(changes,weights,amount,split,budget,horizon,future);
-   renderDcEntryChart(rows,future);
-   $('dcEntrySummary').textContent=future?`미래 ${yearCount}년 · 1만 경로 · 과거 추정 자료 ${dates[0]} ~ ${dates.at(-1)}`:`백테스트 · ${dates[0]} ~ ${dates.at(-1)}`;
-   result.hidden=false;
-  }catch(error){status.textContent=error.message;}
+   function showResult(rows){
+    renderDcEntryChart(rows,future);
+    $('dcEntrySummary').textContent=future?`미래 ${yearCount}년 · ${number.format(paths)}개 경로 · 과거 추정 자료 ${dates[0]} ~ ${dates.at(-1)}`:`백테스트 · ${dates[0]} ~ ${dates.at(-1)}`;
+    status.textContent='';
+    result.hidden=false;
+   }
+   const args=[changes,weights,amount,split,budget,horizon,paths,future];
+   if(!future){showResult(dcEntryComparison(...args));return;}
+   const source=`${dcEntryComparison.toString()}
+    self.onmessage=({data})=>{
+     try{self.postMessage({rows:dcEntryComparison(...data,done=>self.postMessage({done}))});}
+     catch(error){self.postMessage({error:error.message});}
+    };`;
+   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+   try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+   const job=worker;
+   run.disabled=true;
+   status.textContent=`${number.format(paths)}개 경로를 계산하고 있습니다…`;
+   job.onmessage=({data})=>{
+    if(worker!==job)return;
+    if(data.done!==undefined){
+     status.textContent=`${number.format(data.done)} / ${number.format(paths)}개 경로 계산 중…`;
+     return;
+    }
+    finish();
+    if(data.error){status.textContent=data.error;return;}
+    showResult(data.rows);
+   };
+   job.onerror=()=>{
+    if(worker!==job)return;
+    finish();
+    status.textContent='백그라운드 계산을 완료하지 못했습니다.';
+   };
+   job.postMessage(args);
+  }catch(error){finish();status.textContent=error.message;}
  };
 }
 function init(){
@@ -2782,6 +2827,7 @@ function init(){
    select.selectedIndex=Array.from(select.options).findIndex(option=>option.defaultSelected);
   }
   for(const id of ['futureYears','futureMonthly','futureWageGrowth'])$(id).value=$(id).defaultValue;
+  $('dcEntryPaths').selectedIndex=Array.from($('dcEntryPaths').options).findIndex(option=>option.defaultSelected);
   $('futureTrendPlan').value='1';
   updateFutureCashSettings();
   restoreChip();
