@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V7.3 인수인계
+# 퇴직연금 투자 실험실 V7.4 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V7.3.html](versions/retirement_backtest_lab_V7.3.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V7.4, V7.5 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V7.4.html](versions/retirement_backtest_lab_V7.4.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V7.5, V7.6 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V7.4 변경
+
+- 평일 18:17 한국시간에 GitHub Actions가 국내 ETF 35개의 최근 거래일 종가를 가져와 저장합니다. 한 종목이라도 조회에 실패하면 이전 저장분을 유지합니다.
+- 내장 종목 비교 화면은 최신 종가와 저장 시각을 표시하고, 완료된 월의 가격을 비교 데이터에 추가합니다. 제도 비교와 몬테카를로의 시장 자료는 별도로 유지합니다.
+- 자동 갱신은 루트 HTML을 갱신합니다. 버전 폴더의 V7.4 HTML은 출시 시점의 스냅샷입니다.
 
 ## V7.3 변경
 
