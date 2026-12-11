@@ -373,7 +373,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V8.9</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V9.0</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -875,6 +875,16 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <div class="info-grid"><div class="card section"><h2>매월 계산 순서</h2><ol class="note-list"><li>기존 ETF 평가액과 환율을 월말 값으로 갱신합니다.</li><li>대기자금 이자와 추가 보수 가정을 반영합니다.</li><li>성과금·기본 DC 부담금을 현금으로 추가합니다.</li><li>계획 월액을 가용 현금 이내에서 ETF로 이동합니다.</li><li>설정한 주기로 비중을 복원합니다. 한도는 매월 별도 확인합니다.</li><li>매매비용을 투자금 안에서 차감하고 현금·보유단위·손익을 검산합니다.</li></ol><div class="code">안전자산 ETF 목표액 = max(0, 계좌 평가액 × 최소 안전자산 비중 − 대기자금)</div></div><div class="card section"><h2>결과를 읽는 방법</h2><ul class="note-list"><li><strong>XIRR</strong>: 외부 납입 시점을 반영한 계좌 수익률입니다. 현금→ETF 이동은 계좌에 더 들어오는 돈이 아닙니다.</li><li><strong>최대 낙폭</strong>: 추가로 넣은 돈의 영향을 빼고, 월말마다 비교해 이전 고점보다 가장 많이 떨어졌을 때의 비율을 계산합니다.</li><li><strong>현금 금리</strong>: 입력한 이자율을 기간 내내 사용합니다. 과거 예금 이자의 변동은 반영하지 않습니다.</li><li><strong>환율 고정</strong>: 환율 영향 제거 실험입니다. 실제 환헤지 상품의 성과가 아닙니다.</li><li><strong>투자 단위</strong>: 소수 지수단위의 금액배분 모형입니다. 실제 국내 ETF 정수주 체결을 재현하지 않습니다.</li><li><strong>세금</strong>: 최종 퇴직급여 수령세금과 국내 상품별 과세 차이는 반영하지 않았습니다.</li></ul></div></div>
 <div class="card section"><h2>어떤 자료를 썼고 무엇이 빠졌나요?</h2><ul class="note-list"><li>나스닥100은 QQQ, 테크는 정보기술 섹터 ETF XLK로 근사합니다. XLK는 실제 미국테크TOP10이 아닙니다.</li><li>TDF는 IOO 글로벌 대형주 100개와 AGG 미국 투자등급 채권의 고정 비중입니다. 실제 TDF2040·2050·2060이 거둔 수익이나 시간이 지나며 바뀌는 주식 비율과는 차이가 있습니다.</li><li>국채혼합은 QQQ와 BIL 50:50의 일별 비중 복원 모형입니다. BIL이 없는 초반 122개 일별 수익률은 SHY로 연결했습니다. 국내 국고채 혼합 상품의 재현이 아닙니다.</li><li>현재의 적격 상품 분류를 과거에 가상 적용했습니다. 2006년에 해당 국내 상품을 매수할 수 있었다는 뜻은 아닙니다.</li><li>데이터는 이 HTML에 내장되어 있습니다. 실행 시 인터넷에서 자동 갱신하거나 금융계좌에 접근하지 않습니다.</li><li>국내 ETF의 실제 가격, TDF가 은퇴 연도에 맞춰 비율을 바꾸는 과정, 매일의 거래, 예금 만기와 중도해지는 이 계산에 들어 있지 않습니다.</li></ul><div class="buttons"><button class="btn" id="exportResult">현재 계산 결과 받기 (JSON)</button><button class="btn" id="exportData">가격과 환율 자료 받기 (JSON)</button><button class="btn" onclick="window.print()">현재 화면 인쇄</button></div></div></div>
 <footer>RETIREMENT INVESTMENT LAB · 데이터 조회 기준 2026-12-05 · 특정 과거 구간을 재생하는 시나리오 도구입니다.</footer></div></section></div></main>
+<dialog id="dcEntryWinnerDialog" class="ticker-dialog" aria-labelledby="dcEntryWinnerTitle">
+ <form method="dialog" class="title-row">
+  <h2 id="dcEntryWinnerTitle">최종 1위 경로와 금액 범위</h2>
+  <button type="submit" class="btn" autofocus>닫기</button>
+ </form>
+ <p id="dcEntryWinnerSummary" class="summary-strip"></p>
+ <div id="dcEntryWinnerPlot" class="dc-entry-chart"></div>
+ <p class="hint"><strong>최종 1위 경로 비율</strong>은 같은 모의 시장에서 모든 DC 전략을 실행했을 때 이 전략이 가장 큰 금액으로 끝난 비율입니다. 예를 들어 1,000개 중 300개에서 단독으로 가장 높았다면 30%입니다. 공동 1위는 비율을 나눠 계산합니다. 순위에는 그래프에 표시하지 않은 정액분할 기간도 모두 포함하며 DB 유지는 제외합니다.</p>
+ <p class="hint"><strong>금액 범위</strong>는 아래에서 10%에 해당하는 경계부터 위에서 10%에 해당하는 경계까지입니다. 점은 중앙값입니다. 1위 경로만 담은 막대에는 공동 1위도 포함하므로 표본 수와 1위 비율의 분자가 다를 수 있습니다. 이 비율은 선택한 모델과 비교 대상에 따른 모의 결과입니다.</p>
+</dialog>
 <dialog id="tickerDialog" class="ticker-dialog" aria-labelledby="tickerTitle" aria-describedby="tickerDescription">
   <h2 id="tickerTitle"></h2>
   <p id="tickerDescription"></p>
@@ -1995,7 +2005,7 @@ function futureWorkerMain(){
    }
    if(data.dcEntryMatched){
     const options=data.dcEntryMatched;
-    let totals,drawdowns,metadata,monthly,wins,trend;
+    let totals,drawdowns,metadata,monthly,wins,trend,topSamples;
     for(let path=0;path<count;path++){
      const plan=simulate();
      const rows=matchedDcEntryRows(engine,simulated,argumentsConfig,assumptions,plan,options.weights,true);
@@ -2004,6 +2014,7 @@ function futureWorkerMain(){
       totals=rows.map(()=>new Float64Array(count));
       drawdowns=rows.map(()=>new Float64Array(count));
       wins=rows.map(()=>0);
+      topSamples=rows.map(()=>[]);
       trend=rows.map(row=>new Float64Array(row.trend.length));
       monthly=plan.dcResult.monthly;
      }
@@ -2011,6 +2022,7 @@ function futureWorkerMain(){
       totals[i][path]=row.middle;
       drawdowns[i][path]=row.drawdown;
       wins[i]+=row.bestShare;
+      if(row.bestShare>0)topSamples[i].push(row.middle);
       row.trend.forEach((value,index)=>{trend[i][index]+=value;});
      });
      if((path+1)%64===0&&performance.now()-lastProgress>=150){
@@ -2022,7 +2034,9 @@ function futureWorkerMain(){
     const rows=metadata.map((meta,i)=>{
      totals[i].sort();
      drawdowns[i].sort();
-     return {...meta,low:percentile(totals[i],.1),middle:percentile(totals[i],.5),high:percentile(totals[i],.9),
+     const top=topSamples[i].sort((a,b)=>a-b);
+     const winnerRange=top.length?{count:top.length,low:percentile(top,.1),middle:percentile(top,.5),high:percentile(top,.9)}:null;
+     return {...meta,paths:count,winnerRange,low:percentile(totals[i],.1),middle:percentile(totals[i],.5),high:percentile(totals[i],.9),
       drawdown:percentile(drawdowns[i],.5),bestShare:wins[i]/count,trend:Array.from(trend[i],value=>value/count)};
     });
     self.postMessage({rows,monthly});
@@ -2711,6 +2725,7 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
  const totals=strategies.map(()=>new Float64Array(paths)),drawdowns=strategies.map(()=>new Float64Array(paths)),wins=strategies.map(()=>0);
  const trend=strategies.map(()=>new Float64Array(Math.ceil(horizon/trendStep)+1));
  trend.forEach(points=>{points[0]=amount*paths;});
+ const topSamples=future?strategies.map(()=>[]):null;
  let seed=2026;
  function random(){
   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
@@ -2764,7 +2779,10 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
   values.forEach((value,i)=>{
    totals[i][path]=value;
    drawdowns[i][path]=drops[i];
-   if(Math.abs(value-best)<.01)wins[i]+=1/leaders;
+   if(Math.abs(value-best)<.01){
+    wins[i]+=1/leaders;
+    if(topSamples)topSamples[i].push(value);
+   }
   });
   if(future&&((path+1)%1000===0||path+1===paths))progress?.(path+1);
  }
@@ -2776,7 +2794,9 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,paths,fut
   totals[i].sort();
   drawdowns[i].sort();
   const drawdown=quantile(drawdowns[i],.5);
-  return {...strategy,low:quantile(totals[i],.1),middle:quantile(totals[i],.5),high:quantile(totals[i],.9),
+  const top=topSamples?.[i].sort((a,b)=>a-b);
+  const winnerRange=top?.length?{count:top.length,low:quantile(top,.1),middle:quantile(top,.5),high:quantile(top,.9)}:null;
+  return {...strategy,paths,winnerRange,low:quantile(totals[i],.1),middle:quantile(totals[i],.5),high:quantile(totals[i],.9),
    drawdown:Math.abs(drawdown)<1e-12?0:drawdown,bestShare:wins[i]/paths,trend:Array.from(trend[i],value=>value/paths)};
  });
 }
@@ -2858,6 +2878,27 @@ function renderDcEntryChart(rows,future,dates,baseline){
  draw();
 }
 const dcEntrySplitHelp='<button type="button" class="help-button" data-ticker="DC-ENTRY-SPLIT" aria-label="전액 분할 매수 조건 설명" aria-haspopup="dialog">?</button>';
+function showDcEntryWinner(row){
+ const dialog=$('dcEntryWinnerDialog');
+ $('dcEntryWinnerTitle').textContent=row.name+' · 최종 1위 경로';
+ const winner=row.winnerRange;
+ $('dcEntryWinnerSummary').textContent=`1위 비율 ${percent(row.bestShare)} · 전체 ${number.format(row.paths)}개 · 공동 1위를 포함한 1위 경로 ${number.format(winner?.count??0)}개`;
+ const ranges=[{...row,label:`전체 ${number.format(row.paths)}개 경로`,color:'#596cb0'}];
+ if(winner)ranges.push({...winner,label:`1위였던 ${number.format(winner.count)}개 경로`,color:'#29846f'});
+ const {position,labels}=moneyAxis(Math.max(...ranges.map(range=>range.high)));
+ $('dcEntryWinnerPlot').innerHTML=ranges.map(({label,color,low,middle,high})=>`
+  <div class="dc-entry-chart-row">
+   <div class="dc-entry-result-head"><strong>${label}</strong><strong title="${won(middle)}">중앙값 ${compact(middle)}</strong></div>
+   <div class="future-range-track" aria-hidden="true" style="--entry-color:${color}">
+    <i class="dc-entry-range-bar" style="left:${position(low)}%;width:${position(high)-position(low)}%"></i>
+    <i class="range-median" style="left:${position(middle)}%"></i>
+   </div>
+   <div class="dc-entry-edges"><span>하위 10% 경계 <strong>${compact(low)}</strong></span>
+    <span>상위 10% 경계 <strong>${compact(high)}</strong></span></div>
+  </div>`).join('')+`<div class="future-range-axis" aria-hidden="true">${labels}</div>`+
+  (winner?'':'<p class="hint">이 전략이 1위로 끝난 모의 경로가 없어 해당 범위를 계산할 수 없습니다.</p>');
+ dialog.showModal();
+}
 function drawDcEntryChart(rows,future){
  const dbAmount=rows.find(row=>row.baseline).middle;
  const {position,labels}=moneyAxis(Math.max(...rows.map(row=>row.high)));
@@ -2879,10 +2920,14 @@ function drawDcEntryChart(rows,future){
     ${baseline?'':`<span>${future?'중앙값 기준 ':''}DB 대비 <strong>${gap>0?'+':''}${compact(gap)}</strong></span>`}
     ${monthlyBudget!==undefined?`<span>목돈 월 매수 <strong>${preciseMonthly(monthlyBudget)}</strong></span>`: ''}
     ${baseline?'<span>설정된 임금과 근속기간으로 계산</span>':`<span>최대 낙폭${future?' 중앙값':''} <strong>${percent(drawdown)}</strong></span>`}
-    ${future&&!baseline?`<span>DC 전략 중 가장 높게 끝난 경로 <strong>${percent(bestShare)}</strong></span>`:''}
+    ${future&&!baseline?`<button type="button" class="btn" data-entry-winner="${i}" aria-haspopup="dialog">최종 1위 경로 <strong>${percent(bestShare)}</strong> · 범위 보기</button>`:''}
    </div>
   </div>`;
  }).join('');
+ $('dcEntryChartRows').onclick=event=>{
+  const button=event.target.closest('[data-entry-winner]');
+  if(button)showDcEntryWinner(rows[Number(button.dataset.entryWinner)]);
+ };
  $('dcEntryAxis').innerHTML=labels;
 }
 
