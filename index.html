@@ -126,7 +126,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .profile h2,.profile p { margin:0; }
 .profile .btn { grid-column:2; grid-row:1; }
 .profile-fields,.profile p { grid-column:1/-1; }
-.profile-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.profile-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .mobile-cell-label { display:none; }
 @media screen and (max-width:600px) {
  .shell { padding-inline:12px; }
@@ -164,7 +164,6 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .plan-primary-settings { margin:0 0 14px; }
 .plan-primary-settings .summary-strip { margin-bottom:8px; }
 
-.analysis-choice { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
 #futurePanel .plan-fields { margin:12px 0; }
 #futureProgress { width:100%; margin:0 0 10px; accent-color:var(--blue); }
 
@@ -269,9 +268,6 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  #weightTotal { display:inline-block; padding:3px 9px; border-radius:9px; background:#e4f2ec; color:#225b46; font-weight:750; }
  #weightTotal.weight-warning { background:#fbe9e4; color:#802f20; }
  [data-years][aria-pressed="true"] { background:#e5e8ff; color:#283783; border-color:#8c9bd5; font-weight:750; }
- .analysis-choice { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; border-top:3px solid #858fd0; }
- .analysis-choice > .fields { margin-top:2px; padding-top:10px; border-top:1px solid #dde5f3; }
- .analysis-choice > p { margin:0; }
  .tabs { gap:5px; background:#e7edf9; }
  .tab { min-height:42px; font-weight:680; }
  .tab.active { background:#fff; color:#293780; border-color:#9ba9d7; box-shadow:0 2px 6px #23355f13; }
@@ -364,24 +360,35 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .monthly-buy-in-result { margin:10px 0; }
 .plan-total .monthly-buy-in-result .monthly-buy-amount { font-size:clamp(21px,2.5vw,33px); }
 
-.analysis-mode-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:5px; border:1px solid #c0cce4; border-radius:13px; background:#e6edf9; }
+.analysis-mode-tabs { margin:12px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:5px; border:1px solid #c0cce4; border-radius:13px; background:#e6edf9; }
 .analysis-mode-tab { min-width:0; min-height:52px; padding:7px 6px; border:1px solid transparent; border-radius:9px; background:transparent; color:#344a6b; font:inherit; font-weight:750; line-height:1.25; cursor:pointer; }
 .analysis-mode-tab small { display:block; margin:3px 0 0; font-size:.74rem; font-weight:550; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V8.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V8.4</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
+ <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
+  <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
+  <button type="button" id="futureModeTab" class="analysis-mode-tab" role="tab" aria-controls="futurePanel" aria-selected="false" tabindex="-1">몬테카를로<small>미래 결과 범위 계산</small></button>
+  <button type="button" id="dcEntryModeTab" class="analysis-mode-tab" role="tab" aria-controls="dcEntryPanel" aria-selected="false" tabindex="-1">DC 목돈 매수<small>매수 방식·기간 비교</small></button>
+ </div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
- <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field"><label for="planBonus">매년 DC에 넣을 성과금 (원)</label><input id="planBonus" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planBonusReadable"><small class="amount-preview" id="planBonusReadable"></small></div></div>
+ <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field" id="profilePastWage"><label for="planWageGrowth">과거 비교 · 임금상승률 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="any" inputmode="decimal" value="8"><small class="hint">DB 계산에 적용합니다. DC는 부담금 증가율에서 반영을 선택했을 때 적용합니다.</small></div>   <div class="field" id="profileFutureWage" hidden><label for="futureWageGrowth">미래 계산 · 임금상승률 (연 %)</label>
+    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="8" aria-describedby="futureGrowthHint">
+   <small class="hint">미래 DB 계산에 적용합니다. DC는 부담금 증가율에서 반영을 선택했을 때 적용합니다.</small></div><div class="field"><label for="planBonus">매년 DC에 넣을 성과금 (원)</label><input id="planBonus" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planBonusReadable"><small class="amount-preview" id="planBonusReadable"></small></div></div>
 <p class="hint">위 금액은 퇴직연금 비교와 과거 투자 계산에 함께 씁니다. 월급을 비우면 예상퇴직금과 근무 기간으로 임시 월급을 계산합니다.</p>
+<details id="profileDepositTiming" class="disclosure" style="grid-column:1/-1">
+ <summary>부담금·성과금 입금 시점</summary>
+ <div class="fields plan-fields"><div class="field"><label for="planDcTiming">회사 DC 부담금 납입 주기</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="bonusTiming">성과금은 언제 들어오나요?</label><select id="bonusTiming"><option value="cycle12">12번째 달마다</option><option value="cycle1">첫 달에 받고 이후 12개월마다</option><option value="calendar">매년 같은 달에 받기</option></select></div><div class="field" id="profileBonusMonthField" hidden><label for="bonusMonth">성과금을 받는 달</label><select id="bonusMonth"></select></div></div>
+</details>
 <p id="profileStatus" class="hint" role="status">예상퇴직금을 입력하고 계산하면 결과를 볼 수 있습니다.</p>
-<button class="btn primary" type="submit" id="planRun">입력한 금액으로 계산</button>
+<button class="btn primary" type="submit" id="planRun">기본 정보 적용</button>
 </form>
-<a class="mobile-result-link btn" href="#analysisChoice">계산 방식과 결과로 이동 ↓</a>
-<div class="layout"><aside class="card settings input-zone"><div class="title-row"><h2 class="zone-title">기간과 투자 조건 입력</h2><div class="buttons"><button class="link-btn" id="reset">처음 설정으로</button></div></div><form id="settingsForm" novalidate>
-<div class="group"><h3>과거 분석 기간</h3><div class="fields"><div class="field"><label for="start">시작 달</label><select id="start"></select></div><div class="field"><label for="end">끝나는 달</label><select id="end"></select></div><div class="full buttons"><button class="btn" type="button" data-years="5">최근 5년</button><button class="btn" type="button" data-years="10">10년</button><button class="btn" type="button" data-years="15">15년</button><button class="btn" type="button" data-years="20">20년</button></div></div></div>
+<a class="mobile-result-link btn" href="#analysisChoice">선택한 계산의 설정과 결과로 이동 ↓</a>
+<div class="layout"><aside class="card settings input-zone" id="investmentSettings"><div class="title-row"><h2 class="zone-title">기간과 투자 조건 입력</h2><div class="buttons"><button class="link-btn" id="reset">처음 설정으로</button></div></div><form id="settingsForm" novalidate>
+<div class="group" id="historyPeriodSettings"><h3>과거 분석 기간</h3><div class="fields"><div class="field"><label for="start">시작 달</label><select id="start"></select></div><div class="field"><label for="end">끝나는 달</label><select id="end"></select></div><div class="full buttons"><button class="btn" type="button" data-years="5">최근 5년</button><button class="btn" type="button" data-years="10">10년</button><button class="btn" type="button" data-years="15">15년</button><button class="btn" type="button" data-years="20">20년</button></div></div></div>
 <div hidden><div class="field full"><label for="initial">현시점 예상퇴직금 (원)</label><input id="initial" type="number" min="1" step="10000" value="170000000"></div><div class="field"><label for="monthlyGross">세전 월급 (원 · 미입력 0)</label><input id="monthlyGross" type="number" min="0" step="100000" value="9500000"></div><div class="field"><label for="annualEligibleBonus">산정대상 연상여 (원)</label><input id="annualEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="serviceYears">지금 회사에서 일한 기간 (년)</label><input id="serviceYears" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="wageGrowth">임금상승률 가정 (연 %)</label><input id="wageGrowth" type="number" min="-90" max="100" step="0.5" value="3"></div><div class="field"><label for="bonus">성과금 추가 적립 (연, 원)</label><input id="bonus" type="number" min="0" step="100000" value="2000000"></div></div><div class="group"><h3>투자 기본 설정</h3><div class="fields">
 <div class="field full"><label><input id="aceRule" type="checkbox" checked> 위험자산 한도에 닿으면 안전자산 매수</label><p class="hint">새로 사는 금액으로 위험자산 비율이 70%를 넘지 않게 합니다. 70% 이상이면 그달 매수액은 안전자산 (ACE 미국나스닥100미국채혼합50액티브)에만 쓰고, 이미 가진 ETF는 강제로 팔지 않습니다.</p></div>
 <fieldset class="stock-weights full" aria-describedby="weightTotal">
@@ -428,19 +435,15 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <button id="chipRestore" class="btn" type="button" hidden>기본 SOX 자료로 돌아가기</button>
   <p class="hint">가져온 파일은 이 화면에서만 사용합니다. 페이지를 다시 열면 기본 SOX 자료로 돌아갑니다.</p>
 </details>
-<div data-asset-guide></div><details class="disclosure "><summary>자세한 설정</summary><details class="disclosure "><summary>계좌에 더 들어오는 돈</summary><div class="group"><div class="fields"><div class="field full"><label for="baseMode">회사가 DC에 넣는 돈을 어떻게 정할까요?</label><select id="baseMode"><option value="manual">확인한 1년치 금액 입력</option><option value="salary">월급과 상여금으로 계산</option></select></div><div class="field"><label for="base">기본 DC 부담금 (연, 원)</label><input id="base" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="bonusTiming">성과금은 언제 들어오나요?</label><select id="bonusTiming"><option value="cycle12">12번째 달마다</option><option value="cycle1">첫 달에 받고 이후 12개월마다</option><option value="calendar">매년 같은 달에 받기</option></select></div><div class="field"><label for="bonusMonth">성과금을 받는 달</label><select id="bonusMonth"></select></div><div class="field"><label for="baseTiming">회사 돈은 언제 들어오나요?</label><select id="baseTiming"><option value="monthly">1년치 금액을 12번에 나눠 매달</option><option value="cycle12">12번째 달마다 1년치 한 번에</option></select></div><div class="field"><label for="growth">따로 정하지 않은 입금액이 해마다 변하는 비율 (%)</label><input id="growth" type="number" value="0" min="-90" max="100" step="0.5"></div></div><p class="hint" id="contributionHint">기본 DC 부담금은 0원으로 가정했습니다. 성과금 외에 별도 입금이 있으면 입력해 주세요.</p></div>
+<div data-asset-guide></div><details class="disclosure "><summary>자세한 설정</summary><details class="disclosure "><summary>계좌에 더 들어오는 돈</summary><div class="group"><div class="fields"><div class="field full"><label for="baseMode">회사가 DC에 넣는 돈을 어떻게 정할까요?</label><select id="baseMode"><option value="manual">확인한 1년치 금액 입력</option><option value="salary">월급과 상여금으로 계산</option></select></div><div class="field"><label for="base">기본 DC 부담금 (연, 원)</label><input id="base" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="baseTiming">회사 돈은 언제 들어오나요?</label><select id="baseTiming"><option value="monthly">1년치 금액을 12번에 나눠 매달</option><option value="cycle12">12번째 달마다 1년치 한 번에</option></select></div><div class="field"><label for="growth">따로 정하지 않은 입금액이 해마다 변하는 비율 (%)</label><input id="growth" type="number" value="0" min="-90" max="100" step="0.5"></div></div><p class="hint" id="contributionHint">기본 DC 부담금은 0원으로 가정했습니다. 성과금 외에 별도 입금이 있으면 입력해 주세요.</p></div>
 </details><details class="disclosure "><summary>남겨 둔 현금과 투자 방법</summary><div class="group"><div class="fields"><div class="field"><label for="cashRate">투자하지 않은 현금에 붙는 이자 (연 %)</label><input id="cashRate" type="number" value="3" min="-20" max="100" step="0.1"></div><div class="field"><label for="funding">투자 방식</label><select id="funding"><option value="monthly">매달 나눠 사기</option><option value="lump">시작할 때 한꺼번에 사기</option></select></div></div><label class="check"><input type="checkbox" id="flush" checked>마지막 달 남은 현금을 전액 투자</label><p class="hint">계좌에 남은 현금으로만 삽니다. 성과금이 들어오기 전에 돈이 부족하면 그달에는 덜 사고 마지막 달에 남은 돈을 투자할 수 있습니다.</p></div>
 </details><details class="disclosure "><summary>안전자산과 환율</summary><div class="group"><div class="fields"><div class="field full"><label for="policy">안전자산 비중은 어떻게 맞출까요?</label><select id="policy"><option value="cashFirst">현금으로 먼저 채우고 부족한 만큼만 ETF 사기</option><option value="etfFixed">ETF에 투자하는 돈부터 안전자산 비중 맞추기</option></select></div><div class="field"><label for="minSafe">계좌에서 안전자산으로 남겨 둘 최소 비율 (%)</label><input id="minSafe" type="number" min="30" max="100" step="5" value="30"></div><div class="field"><label for="frequency">처음 정한 비율로 얼마나 자주 되돌릴까요?</label><select id="frequency"><option value="1">매월</option><option value="3">3개월마다</option><option value="12">12개월마다</option><option value="0">안전자산이 기준보다 적을 때만 조정</option></select></div><div class="field full"><label class="range-label" for="safeTdf">안전자산 ETF 중 TDF를 얼마나 담을까요? <output id="safeTdfValue">100%</output></label><input id="safeTdf" type="range" min="0" max="100" step="5" value="100"><p class="hint">나머지는 나스닥100(QQQ)과 미국 초단기 국채(BIL)를 절반씩 섞은 모형입니다.</p></div><div class="field"><label for="tdfStock">TDF 예시에서 주식이 차지하는 비율 (%)</label><input id="tdfStock" type="number" min="0" max="80" step="5" value="80"></div><div class="field"><label for="fxMode">환율 적용</label><select id="fxMode"><option value="actual">과거 원/달러 반영</option><option value="fixed">환율이 그대로라고 가정</option></select></div></div><p class="hint">이 계산에서는 TDF의 주식·채권 비율을 일정하게 둡니다. 실제 TDF는 은퇴 시점에 가까워지면 비율을 바꾸기도 합니다. 안전자산 기준은 매달 확인합니다.</p></div>
 </details><details><summary>회사 돈과 성과금이 해마다 얼마나 변하나요?</summary><div class="fields" style="margin-top:12px"><div class="field"><label for="baseGrowth">기본 DC 증가율 (연 %)</label><input id="baseGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div><div class="field"><label for="bonusGrowth">성과금 증가율 (연 %)</label><input id="bonusGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div></div><p class="hint">빈칸이면 공통 증가율을 사용합니다. 급여 기준 DC는 임금상승률을 적용합니다.</p></details><details><summary>비용 설정</summary><div class="fields" style="margin-top:12px"><div class="field full"><label for="extraFee">해마다 추가로 드는 비용 (%)</label><input id="extraFee" type="number" min="0" max="20" step="0.05" value="0"></div><div class="field"><label for="commission">사거나 팔 때 내는 수수료 (1bp = 0.01%)</label><input id="commission" type="number" min="0" max="100" step="0.1" value="0"></div><div class="field"><label for="slippage">거래 가격 차이로 생기는 추가 비용 (1bp = 0.01%)</label><input id="slippage" type="number" min="0" max="100" step="0.1" value="0"></div></div><p class="hint">미국 ETF의 기존 운용 비용은 과거 가격에 들어 있습니다. 여기에는 더 내는 비용이 있을 때만 입력하세요.</p></details>
 <details class="disclosure "><summary>설정 파일</summary><div class="buttons"><button class="btn" type="button" id="saveConfig">설정 저장</button><button class="btn" type="button" id="loadConfig">설정 불러오기</button><input id="configFile" type="file" accept=".json,application/json" hidden></div></details></details><div class="sticky-actions"><button class="btn primary wide" type="submit" id="run">설정으로 다시 계산</button></div></form></aside>
 <section>
-<div id="analysisChoice" class="card section analysis-choice input-zone">
- <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
-  <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
-  <button type="button" id="futureModeTab" class="analysis-mode-tab" role="tab" aria-controls="futurePanel" aria-selected="false" tabindex="-1">몬테카를로<small>미래 결과 범위 계산</small></button>
-  <button type="button" id="dcEntryModeTab" class="analysis-mode-tab" role="tab" aria-controls="dcEntryPanel" aria-selected="false" tabindex="-1">DC 목돈 매수<small>세 가지 매수 전략</small></button>
- </div>
-<div id="planDepositSettings">
+<div id="analysisChoice">
+<div id="planDepositSettings" class="card section input-zone">
+<h2 class="zone-title">DC 대기자금 운용</h2>
 <div class="fields plan-fields">
  <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb" selected>1년치 매수 현금을 남기고 ELB나 예금에 예치</option></select></div>
  <div class="field"><label for="planElbRate">ELB나 예금 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
@@ -464,8 +467,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
    </select></div>
    <div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000">1만 개</option><option value="50000">5만 개</option><option value="100000" selected>10만 개</option></select></div>
   </div>
-  <p id="futureElbSettings" class="hint"></p>
-  <h3>미래 계산에 넣을 돈과 월급</h3>
+  <h3>월 매수와 부담금 증가</h3>
   <div class="fields plan-fields">
    <div class="field"><label for="futureBuyMode">매달 어떻게 투자할까요?</label>
     <select id="futureBuyMode" aria-describedby="futureBuyHint futureBuyDifference">
@@ -478,9 +480,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
     <input id="futureMonthly" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="1000000" aria-describedby="futureMonthlyReadable">
     <small id="futureMonthlyReadable" class="amount-preview"></small>
    </div>
-   <div class="field"><label for="futureWageGrowth">월급이 해마다 오르는 비율 (%)</label>
-    <input id="futureWageGrowth" type="number" inputmode="decimal" min="-90" max="100" step="any" value="8" aria-describedby="futureGrowthHint">
-   </div>
+
    <div class="field"><label for="futureDcGrowth">기본 DC 부담금도 월급처럼 올릴까요?</label>
     <select id="futureDcGrowth" aria-describedby="futureGrowthHint">
      <option value="flat" selected>첫해 부담금 유지 (연 0%)</option>
@@ -496,7 +496,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   </div>
   <p id="futureBuyHint" class="hint" aria-live="polite"></p>
   <p id="futureGrowthHint" class="hint"></p>
-  <p class="hint">이 설정은 미래 계산에만 적용합니다. 시작 퇴직금·현재 월급·성과금은 화면 맨 위의 입력값을 사용합니다.</p>
+  <p class="hint">시작 퇴직금·월급·임금상승률·성과금은 <a href="#profileForm">기본 정보</a>에서 바꿀 수 있습니다.</p>
   <p class="hint">기본 방식은 과거 시장 기록에서 자산별 통계값을 구해 미래 경로를 만듭니다. 만든 경로마다 이 화면에서 정한 월 매수 방법과 임금상승률을 적용합니다.</p>
   <p class="hint">경로 수가 많거나 기간이 길면 시간이 더 걸립니다. 진행률을 보면서 언제든 중단할 수 있습니다.</p>
   <div class="buttons"><button id="futureCalibrate" class="btn" type="button" aria-controls="futureCalibration" aria-expanded="false" aria-describedby="futureCalibrationStatus">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
@@ -598,6 +598,8 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <section id="dcEntryPanel" class="tab-panel" role="tabpanel" aria-labelledby="dcEntryModeTab" hidden>
  <div class="card section input-zone">
   <h2>DC 목돈 매수 전략 비교</h2>
+  <p id="dcEntrySharedInputs" class="summary-strip" aria-live="polite"></p>
+  <div class="buttons"><a class="btn" href="#profileForm">기본 정보</a><a class="btn" id="dcEntryPeriodLink" href="#historyPeriodSettings">과거 기간 변경</a><button type="button" class="btn" id="dcEntryFutureSettings" hidden>미래 조건 변경</button></div>
   <div class="fields plan-fields">
    <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
    <div class="field"><label for="dcEntryConditions">전액 분할에 적용할 조건</label><select id="dcEntryConditions"><option value="custom">DC 목돈 탭의 설정 사용</option><option value="matched">DC 전환과 같은 조건</option></select></div>
@@ -705,7 +707,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <option value="flat">임금상승률 미반영 (연 0%)</option>
   <option value="wage" selected>임금상승률 반영</option>
 </select>
-</div><div class="field"><label for="planWageGrowth">월급이 해마다 오르는 비율 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="any" inputmode="decimal" value="8"></div>
+</div>
 </div>
 <p id="planDcGrowthApplied" class="summary-strip" aria-live="polite"></p>
 <div id="planAutoExplanation" class="basic-monthly-note" hidden>
@@ -738,7 +740,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
 </details>
 <p class="hint">표시 금액은 세금 차감 전이며 반올림한 값입니다.</p><details class="disclosure "><summary>제도별 계산 금액 내역 보기</summary><div class="scroll"><table><thead><tr><th>제도</th><th>DB에서 받을 돈 (추정)</th><th>DC 계좌에 남은 돈</th><th>따로 모은 성과금</th><th>합계</th><th>DC에서 매달 살 금액</th></tr></thead><tbody id="planBody"></tbody></table></div><p class="table-note">세전 비교입니다. DB의 성과금을 현금 적립하는 경우 별도 자산에 포함해 DC 적립분과 비교합니다. 최종 퇴직소득세·근로소득세·연금 수령 효과는 계산하지 않았습니다. 외부 성과금에 다른 투자전략을 적용하면 결과가 달라집니다.</p></details></section></div><div class="card section input-zone"><h2 class="zone-title">퇴직연금 상세 조건 입력</h2>
-<details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcTiming">기본 DC 납입 시점</label><select id="planDcTiming"><option value="cycle12">12번째 달마다 1년치 한 번에</option><option value="monthly">1년치 금액을 12번에 나눠 매달</option></select></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
+<details><summary>근속·임금·납입 자세한 설정</summary><div class="fields plan-fields" style="margin-top:12px"><div class="field"><label for="planTenure">지금 회사에서 일한 기간 (년)</label><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field"><label for="planEligibleBonus">퇴직금 계산에 포함되는 1년치 상여금 (원)</label><input id="planEligibleBonus" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="planDbMode">DB 퇴직금을 계산할 때 쓸 월급</label><select id="planDbMode"><option value="calibrated">예상퇴직금을 근무한 해 수로 나눠 계산</option><option value="salary">월급과 상여금으로 계산 근사</option><option value="manual">DB 월평균임금 직접 지정</option></select></div><div class="field"><label for="planDbMonthly">직접 지정 DB 월평균임금 (원)</label><input id="planDbMonthly" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planDcMode">회사가 1년에 DC에 넣는 기본 금액</label><select id="planDcMode"><option value="salary">입력한 월급에 1개월치 상여금을 더해 계산</option><option value="manual">회사에서 확인한 1년치 금액 입력</option></select></div><div class="field"><label for="planDcAnnual">회사가 DC에 넣는 1년치 금액 (원)</label><input id="planDcAnnual" type="number" value="9886209" min="0" step="10000"></div><div class="field"><label for="planBonusGrowth">성과금 증가율 (연 %)</label><input id="planBonusGrowth" type="number" value="0" min="-90" max="100" step="0.5"></div><div class="field"><label for="planOutside">DB에서 현금 수령한 성과금</label><select id="planOutside"><option value="cash">따로 저축하고 현금 이자 받기 (세금 전)</option><option value="consume">생활비로 써서 모은 돈에서 빼기</option></select></div></div></details>
 <details class="disclosure "><summary>DC 설정 가져가기와 파일 받기</summary><div class="buttons" style="margin-top:15px"><button class="btn" id="planApplyDc">DC 설정으로 과거 투자 화면 열기</button><button class="btn" id="plan15Years">최근 15년 구간으로 비교</button><button class="btn" id="exportPlans">비교 표 받기 (CSV)</button></div></details></div>
 <div id="planSummary" class="summary-strip" aria-live="polite"></div>
 <details class="disclosure section"><summary>월급이 오르는 비율별로 비교</summary><div class="card section"><div class="title-row"><h2>월급이 더 오르거나 덜 오르면?</h2><button class="btn" id="planSensitivity">연 0~8% 비교</button></div><p class="subtitle">급여상승률은 확정값이 아닙니다. DC 기본 부담금은 선택한 증가 방식, 성과금은 별도 증가율을 적용합니다.</p><div class="scroll"><table><thead><tr><th>임금상승률</th><th>DB 합계</th><th>DC + 성과금</th><th>혼합형</th></tr></thead><tbody id="planSensitivityBody"></tbody></table></div></div></details>
@@ -1403,6 +1405,7 @@ function labels(){
  $('chipWeightLabel').textContent=actualTiger?'TIGER 381180':'SOX';
  $('chipProductLabel').textContent=actualTiger?'불러온 TIGER 가격':'TIGER 미국필라델피아반도체나스닥 대용 (381180)';
  $('bonusMonth').disabled=$('bonusTiming').value!=='calendar';
+ $('profileBonusMonthField').hidden=$('bonusMonth').disabled;
  $('monthly').disabled=$('budgetMode').value!=='fixed'||$('funding').value==='lump';
  $('monthly').closest('.field').hidden=$('monthly').disabled;
  const monthly=Number($('monthly').value);
@@ -1783,7 +1786,6 @@ function calculatePlans(){
  updateFutureCashSettings();
  const elbSummary=p.assumptions.elb==='none'?'시작 퇴직금은 월 매수에 사용합니다.':`1년 만기 ELB나 예금 · 가정 금리 연 ${elbRateFormat.format(p.assumptions.elbRate)}% · 매년 매수 현금을 먼저 남긴 뒤 나머지를 예치합니다.`;
  $('elbProjection').textContent=elbSummary;
- $('futureElbSettings').textContent=elbSummary;
  $('planPeriod').textContent=`비교 기간 ${durationLabel(current.months)}`;
  $('planEquitySources').textContent=equitySourceSummary(current);
  $('planDates').textContent=`사용한 과거 시장 기록 ${current.config.start} ~ ${current.config.end}`;
@@ -2711,6 +2713,15 @@ function initDcEntry(){
  function updatePreview(){
   const matched=conditions.value==='matched';
   const future=mode.value==='future';
+  $('dcEntryPeriodLink').hidden=future;
+  $('dcEntryFutureSettings').hidden=!(future&&matched);
+  const period=future?`미래 ${$(matched?'futureYears':'dcEntryYears').value}년`:
+   `${$('start').value.slice(0,7)} ~ ${$('end').value.slice(0,7)}`;
+  const growthMode=$(future?'futureDcGrowth':'planDcGrowthMode').value;
+  const growth=$(future?'futureWageGrowth':'planWageGrowth').value;
+  const deposit=$('planElb').value==='elb'?`1년 만기 ELB나 예금 연 ${$('planElbRate').value}%`:
+   `대기현금 연 ${$('cashRate').value}%`;
+  $('dcEntrySharedInputs').textContent=`${period} · DC 부담금 ${growthMode==='wage'?`연 ${growth}% 반영`:'첫해 금액 유지'} · ${matched?deposit:`대기현금 연 ${$('dcEntryRate').value}%`}`;
   $('dcEntryYearsField').hidden=!future||matched;
   $('dcEntryPathsField').hidden=!future;
   $('dcEntrySplitModeField').hidden=matched;
@@ -2927,6 +2938,19 @@ function init(){
  const modeTabs=[$('historicalModeTab'),$('futureModeTab'),$('dcEntryModeTab')];
  let modeIndex=0;
  let historicalScreen='planPanel';
+ function updateModeInputs(){
+  const future=modeIndex===1||(modeIndex===2&&$('dcEntryMode').value==='future');
+  const matched=modeIndex===2&&$('dcEntryConditions').value==='matched';
+  $('profilePastWage').hidden=future;
+  $('profileFutureWage').hidden=!future;
+  $('planDepositSettings').hidden=modeIndex===2&&!matched;
+ }
+ $('dcEntryMode').addEventListener('input',updateModeInputs);
+ $('dcEntryConditions').addEventListener('input',updateModeInputs);
+ $('dcEntryFutureSettings').onclick=()=>{
+  selectMode(1);
+  $('futureYears').focus();
+ };
  function selectMode(index){
   if(index===modeIndex)return;
   if(modeIndex===0){
@@ -2938,7 +2962,7 @@ function init(){
    tab.tabIndex=i===index?0:-1;
   }
   $('historicalModePanel').hidden=index!==0;
-  $('planDepositSettings').hidden=index===2;
+  updateModeInputs();
   switchPanel([historicalScreen,'futurePanel','dcEntryPanel'][index]);
   if(index===2)$('dcEntryPanel').dispatchEvent(new Event('dc-entry-opened'));
  }
@@ -3129,8 +3153,8 @@ function init(){
   $(key).value=$(plan).value;if(key==='monthlyGross'&&Number($(key).value)>0&&Number($('base').value)===0)$('baseMode').value='salary';markDirty();
  });
  $('planElb').addEventListener('change',()=>{$('planElbRate').disabled=$('planElb').value==='none';});
- for(const id of ['planDcGrowthMode','planDcSpeed','planElb','planElbRate','planWageGrowth'])$(id).addEventListener('change',()=>{markDirty();run();});
- for(const id of ['planDbMode','planDbMonthly','planDcMode','planDcAnnual','planDcTiming','planBonusGrowth','planOutside']){
+ for(const id of ['planDcGrowthMode','planDcSpeed','planElb','planElbRate'])$(id).addEventListener('change',()=>{markDirty();run();});
+ for(const id of ['planDbMode','planDbMonthly','planDcMode','planDcAnnual','planDcTiming','planBonusGrowth','planOutside','bonusTiming','bonusMonth']){
   $(id).addEventListener('change',markDirty);
  }
  $('profileForm').addEventListener('submit',event=>{event.preventDefault();run();});
