@@ -349,7 +349,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V7.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V7.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -387,6 +387,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  </div>
  <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p>
  <p id="activeChipData" class="hint">SOX 가격 지수 · 배당 제외</p>
+ <button id="openAdditionalHoldings" class="btn" type="button">추가 종목으로 과거 수익률 비교</button>
 </fieldset>
 <div class="field full">
  <label for="equityData">백테스트에 어떤 가격을 쓸까요?</label>
@@ -575,18 +576,25 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 <nav class="tabs" id="historicalTabs" aria-label="백테스트 화면"><button class="tab active" data-panel="planPanel">퇴직연금 비교(백테스트)</button><button class="tab" data-panel="resultPanel">과거로 투자해 보기</button><button class="tab" data-panel="holdingsPanel">내장 종목 검색·비교</button><details class="disclosure extra-tabs"><summary>더 비교하기</summary><div class="buttons"><button class="tab" data-panel="optPanel">어떤 비율이 좋았을까?</button><button class="tab" data-panel="comparePanel">투자 방법 비교</button><button class="tab" data-panel="dataPanel">자료와 계산 방법</button></div></details></nav>
 <section id="holdingsPanel" class="tab-panel" hidden>
  <div class="card section input-zone">
-  <h2>내장 종목 검색</h2>
-  <p class="hint">ETF 34개와 예금·현금성자산 2개를 내장했습니다. 이름·별칭·종목코드로 검색하세요.</p>
+  <h2 id="holdingsTitle" tabindex="-1">기본 종목과 추가 종목 비교</h2>
+  <p class="hint">기본 4종목은 40%·30%·30%·0%로 시작합니다. 아래에서 비중을 바꾸고 비교할 종목을 추가할 수 있습니다.</p>
+  <details id="holdingAdditional" class="disclosure">
+   <summary>추가 종목 선택</summary>
+   <p class="hint">이름·별칭·종목코드로 검색하세요.</p>
   <div class="fields plan-fields">
    <div class="field"><label for="holdingSearch">종목 검색</label><input id="holdingSearch" type="search" placeholder="예: 타미당, 458730, 반도체"></div>
    <div class="field"><label for="holdingSelection">검색 결과</label><select id="holdingSelection"></select></div>
   </div>
   <p id="holdingInfo" class="hint" aria-live="polite"></p>
   <button id="holdingAdd" class="btn" type="button">비교에 추가</button>
+  </details>
   <p class="hint">이 화면은 선택한 종목의 일시투자 성과를 비교합니다. DB·DC 제도 비교와 몬테카를로는 기존 종목 설정을 사용합니다. 분배금, 매매비용, 세금과 중간 납입은 별도로 반영하지 않습니다. DC 매수 가능 여부와 한도는 가입한 계좌의 상품 목록에서 확인하세요.</p>
  </div>
  <div class="card section input-zone">
-  <h2>과거 수익률 비교 조건</h2>
+  <div class="title-row">
+   <h2>과거 수익률 비교 조건</h2>
+   <button id="holdingReset" class="btn" type="button">기본 4종목으로 초기화</button>
+  </div>
   <div class="scroll"><table><thead><tr><th>종목</th><th>비중 (%)</th><th>가정 연금리 (%)</th><th>편집</th></tr></thead><tbody id="holdingBasket"></tbody></table></div>
   <p class="hint">ETF는 2026년 11월까지의 <a href="https://finance.naver.com/sise/etf.naver" target="_blank" rel="noopener noreferrer">네이버페이 증권</a> 원화 월말 가격을 사용합니다. 예금과 현금성자산은 입력한 연금리를 월 복리로 환산합니다. 예금 만기·재예치 조건에 따른 금리 변화는 적용되지 않습니다.</p>
   <div class="fields plan-fields">
@@ -2194,6 +2202,12 @@ function renderOptimization(){
 }
 function initHoldings(){
  const catalog=JSON.parse($('holdingsData').textContent);
+ const nasdaq=DATA.localEtf.nasdaq;
+ const baseHoldings=[
+  {code:nasdaq.code, name:nasdaq.name, prices:Object.fromEntries(nasdaq.records.filter(Boolean).map(([date,price])=>[date.slice(0,7),price]))},
+  ...['381170','381180','360750'].map(code=>catalog.find(item=>item.code===code))
+ ];
+ const baseCodes=new Set(baseHoldings.map(item=>item.code));
  const search=$('holdingSearch'),picker=$('holdingSelection'),start=$('holdingStart'),end=$('holdingEnd');
  const status=$('holdingStatus'),basket=$('holdingBasket'),results=$('holdingResults');
  const selected=new Map();
@@ -2202,16 +2216,16 @@ function initHoldings(){
  const description={ETF:'ETF',위험:'위험자산',혼합:'혼합 ETF',예금:'예금',현금:'현금성자산'};
  function priceInfo(){
   const item=catalog.find(({code})=>code===picker.value);
-  $('holdingAdd').disabled=!item||selected.has(item.code);
+  const range=item?.prices?Object.keys(item.prices):null;
+  $('holdingAdd').disabled=!item||selected.has(item.code)||(range!==null&&range.length<2);
   if(!item){$('holdingInfo').textContent='일치하는 내장 종목이 없습니다.';return;}
-  const range=item.prices?Object.keys(item.prices):null;
   $('holdingInfo').textContent=description[item.group]+' · '+(range
    ?`원화 월말 가격 ${range[0]} ~ ${range.at(-1)} (${range.length}개월)${range.length<2?' · 수익률 비교에는 월말 가격이 2개 이상 필요합니다.':''}`
    :'연금리를 입력해 잔액 변화를 비교할 수 있습니다.');
  }
  function filter(){
   const previous=picker.value,query=normalize(search.value);
-  picker.replaceChildren(...catalog.filter(item=>normalize(item.name+' '+item.code+' '+item.aliases).includes(query))
+  picker.replaceChildren(...catalog.filter(item=>!baseCodes.has(item.code)&&normalize(item.name+' '+item.code+' '+item.aliases).includes(query))
    .map(item=>new Option(item.name+(item.prices?' ('+item.code+')':''),item.code)));
   if(Array.from(picker.options).some(option=>option.value===previous))picker.value=previous;
   priceInfo();
@@ -2233,10 +2247,10 @@ function initHoldings(){
  }
  function refresh(){
   clear();
-  basket.innerHTML=Array.from(selected.values(),({item,weight,rate})=>`<tr data-holding="${item.code}"><td>${escape(item.name)}</td>
+  basket.innerHTML=Array.from(selected.values(),({item,weight,rate})=>`<tr data-holding="${item.code}"><td>${escape(item.name)} <small>(${baseCodes.has(item.code)?'기본':'추가'})</small></td>
    <td><input type="number" min="0" max="100" step="any" inputmode="decimal" data-holding-field="weight" aria-label="${escape(item.name)} 비중" value="${weight}"></td>
    <td>${item.prices?'—':`<input type="number" min="0" max="100" step="any" inputmode="decimal" data-holding-field="rate" aria-label="${escape(item.name)} 연금리" value="${rate}">`}</td>
-   <td><button type="button" class="btn" data-remove-holding aria-label="${escape(item.name)} 삭제">삭제</button></td></tr>`).join('');
+   <td>${baseCodes.has(item.code)?'—':`<button type="button" class="btn" data-remove-holding aria-label="${escape(item.name)} 삭제">삭제</button>`}</td></tr>`).join('');
   refreshMonths();
   priceInfo();
  }
@@ -2287,8 +2301,17 @@ function initHoldings(){
   $('holdingSummary').textContent=`${start.value} ~ ${end.value} · ${dates.length-1}개월 · 시작 비중대로 매수 후 보유`;
   results.hidden=false;
  };
- filter();
- refreshMonths();
+ function reset(){
+  selected.clear();
+  const {qqqPercent,xlkPercent}=stockWeights(E.defaults.alpha,E.defaults.semiconductor,E.defaults.sp500);
+  const weights=[qqqPercent,xlkPercent,E.defaults.semiconductor,E.defaults.sp500];
+  baseHoldings.forEach((item,index)=>selected.set(item.code,{item,weight:Number(weights[index].toFixed(10)),rate:0}));
+  search.value='';
+  filter();
+  refresh();
+ }
+ $('holdingReset').onclick=reset;
+ reset();
 }
 function init(){
  initHoldings();
@@ -2322,6 +2345,12 @@ function init(){
    modeTabs[next].focus();
   };
  }
+ $('openAdditionalHoldings').onclick=()=>{
+  selectMode(0);
+  switchPanel('holdingsPanel');
+  $('holdingAdditional').open=true;
+  $('holdingsTitle').focus();
+ };
  $('futureYears').oninput=invalidateFuture;
  $('futurePaths').onchange=invalidateFuture;
  for(const id of ['futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth']){

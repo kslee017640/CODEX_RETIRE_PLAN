@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V7.2 인수인계
+# 퇴직연금 투자 실험실 V7.3 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V7.2.html](versions/retirement_backtest_lab_V7.2.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V7.3, V7.4 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V7.3.html](versions/retirement_backtest_lab_V7.3.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V7.4, V7.5 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V7.3 변경
+
+- 내장 종목 비교의 기본 편성을 국내 ETF 4개(나스닥100 40%, 테크TOP10 30%, 필라델피아반도체 30%, S&P 500 0%)로 설정했습니다. 나스닥100은 기존 TIGER 미국나스닥100 원화 가격을 재사용합니다.
+- 다른 내장 종목은 접힌 ‘추가 종목 선택’에서 골라 초기 비중 0%로 넣습니다. 기본 종목과 추가 종목을 표시하고, 추가 종목 삭제 및 기본 편성 초기화를 지원합니다.
+- 투자 기본 설정에서 내장 종목 비교로 이동할 수 있습니다. DB·DC 제도 비교와 몬테카를로는 종전 포트폴리오 설정을 사용합니다.
 
 ## V7.2 변경
 
