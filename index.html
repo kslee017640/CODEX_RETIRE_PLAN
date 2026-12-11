@@ -368,7 +368,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V8.5</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V8.6</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -797,6 +797,29 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
   <h2>선택 종목의 과거 수익률</h2>
   <p class="summary-strip" id="holdingSummary"></p>
   <div class="scroll"><table><thead><tr><th>종목</th><th>시작 비중</th><th>누적 수익률</th><th>최대 낙폭 (월말)</th></tr></thead><tbody id="holdingReturns"></tbody></table></div>
+  <section class="dc-entry-chart" aria-labelledby="holdingLossTitle">
+   <h3 id="holdingLossTitle">하락 구간과 회복 기간</h3>
+   <div id="holdingLossHighlights" class="info-grid"></div>
+   <p class="hint">선택한 투자 비중과 원화 월말 가격으로 계산합니다. 회복은 저점 이후 종전 고점에 다시 도달한 첫 월말입니다.</p>
+   <details class="disclosure"><summary>낙폭이 가장 컸던 하락 구간 3개</summary>
+    <div class="scroll"><table><thead><tr><th>고점</th><th>저점</th><th>최대 낙폭</th><th>하락 기간</th><th>종전 고점 회복</th></tr></thead><tbody id="holdingLossRows"></tbody></table></div>
+   </details>
+  </section>
+  <section class="dc-entry-chart" aria-labelledby="holdingStressTitle">
+   <h3 id="holdingStressTitle">분할매수로 낙폭을 줄였을까?</h3>
+   <div class="fields plan-fields">
+    <div class="field"><label for="holdingStressHorizon">같은 시작일에서 비교할 기간</label><select id="holdingStressHorizon"></select></div>
+    <div class="field"><label for="holdingStressRate">분할 대기현금 연이율 (%)</label><input id="holdingStressRate" type="number" min="0" max="100" step="0.01" value="3"></div>
+   </div>
+   <p class="hint" id="holdingStressSummary" aria-live="polite"></p>
+   <div class="scroll"><table>
+    <thead><tr><th>매수 방식</th><th>최악 낙폭</th><th>낙폭 중앙값</th><th>일시매수보다 낙폭이 작았던 구간</th><th>최종 수익률 중앙값</th><th>일시매수 대비 중앙값 차이</th></tr></thead>
+    <tbody id="holdingStressRows"></tbody>
+   </table></div>
+   <details class="disclosure"><summary>분할매수 비교 방법</summary>
+    <p class="hint">같은 목돈과 종목 비중으로 매월 시작점을 한 달씩 옮깁니다. 일시매수는 시작 월말, 분할매수는 다음 월말부터 매수합니다. 분할기간 중 남은 현금에는 설정 금리를 월 복리로 적용하며, 평가는 현금을 합친 계좌 금액으로 합니다. 추가 납입·세금·거래비용은 제외합니다. 시험 구간은 서로 겹칩니다.</p>
+   </details>
+  </section>
  </div>
 </section>
 <section id="volatilityPanel" class="tab-panel" hidden>
@@ -2374,6 +2397,93 @@ function renderOptimization(){
   $('validationBody').innerHTML=[['앞부분에서 고른 투자 비율',v.chosen],['기존 설정을 유지',v.baseline]].map(([name,r])=>`<tr><td>${name}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');
  }else{$('validationSummary').textContent='전반 구간에서 조건을 만족하는 조합이 없어 후반 검증을 하지 않았습니다.';$('validationBody').innerHTML='';}
 }
+function drawdownEpisodes(levels,start=0,end=levels.length-1){
+ const episodes=[];
+ let high=start,low=start;
+ for(let i=start+1;i<=end;i++){
+  if(levels[i]>=levels[high]){
+   if(low!==high)episodes.push({high,low,recovery:i,value:levels[low]/levels[high]-1});
+   high=low=i;
+  }else if(levels[i]<levels[low])low=i;
+ }
+ if(low!==high)episodes.push({high,low,recovery:null,value:levels[low]/levels[high]-1});
+ return episodes.sort((a,b)=>a.value-b.value);
+}
+function staggeredStress(levels,weights,horizon,rate){
+ const durations=[0,...[3,6,12,24].filter(months=>months<=horizon)];
+ const outcomes=durations.map(duration=>({duration,drops:[],returns:[],improved:0}));
+ const factor=(1+rate/100)**(1/12);
+ for(let start=0;start+horizon<levels[0].length;start++){
+  let lumpDrop=0;
+  for(const outcome of outcomes){
+   const months=outcome.duration;
+   const payment=months?(factor===1?1/months:(factor-1)/(1-factor**(-months))):0;
+   const units=weights.map((weight,j)=>months?0:weight/levels[j][start]);
+   let cash=months?1:0,account=1,peak=1,worst=0;
+   for(let month=1;month<=horizon;month++){
+    const index=start+month;
+    cash*=factor;
+    if(month<=months){
+     const buy=month===months?cash:Math.min(cash,payment);
+     for(let j=0;j<weights.length;j++)units[j]+=buy*weights[j]/levels[j][index];
+     cash-=buy;
+    }
+    account=cash;
+    for(let j=0;j<weights.length;j++)account+=units[j]*levels[j][index];
+    peak=Math.max(peak,account);
+    worst=Math.min(worst,account/peak-1);
+   }
+   outcome.drops.push(worst);
+   outcome.returns.push(account-1);
+   if(months===0)lumpDrop=worst;
+   else if(worst-lumpDrop>1e-10)outcome.improved++;
+  }
+ }
+ function median(sorted){
+  const mid=(sorted.length-1)/2;
+  return (sorted[Math.floor(mid)]+sorted[Math.ceil(mid)])/2;
+ }
+ return outcomes.map(({duration,drops,returns,improved})=>{
+  drops.sort((a,b)=>a-b);
+  returns.sort((a,b)=>a-b);
+  return {duration,worst:drops[0],typical:median(drops),growth:median(returns),improved,windows:drops.length};
+ });
+}
+function renderHoldingLoss(dates,portfolio,series,weights){
+ const episodes=drawdownEpisodes(portfolio);
+ const worst=episodes[0];
+ const date=index=>dates[index]??'—';
+ const recovery=row=>row.recovery===null?'기간 내 미회복':`${date(row.recovery)} · 저점 이후 ${row.recovery-row.low}개월`;
+ $('holdingLossHighlights').innerHTML=worst?[
+  ['최대 낙폭',percent(worst.value),`${date(worst.high)} → ${date(worst.low)} · ${worst.low-worst.high}개월 하락`],
+  ['종전 고점 회복',worst.recovery===null?'미회복':`${worst.recovery-worst.low}개월`,worst.recovery===null?`${dates.at(-1)}까지`:`저점 ${date(worst.low)} → 회복 ${date(worst.recovery)}`]
+ ].map(([label,value,note])=>card(label,value,note)).join(''):'<p>선택 기간에 월말 고점 대비 하락이 없었습니다.</p>';
+ $('holdingLossRows').innerHTML=episodes.slice(0,3).map(row=>`<tr><td>${date(row.high)}</td><td>${date(row.low)}</td><td><strong>${percent(row.value)}</strong></td><td>${row.low-row.high}개월</td><td>${recovery(row)}</td></tr>`).join('');
+ const picker=$('holdingStressHorizon'),rate=$('holdingStressRate'),summary=$('holdingStressSummary'),table=$('holdingStressRows');
+ const max=dates.length-1,previous=Number(picker.value);
+ const horizons=[...new Set([12,24,36,60,max].filter(months=>months>=3&&months<=max))].sort((a,b)=>a-b);
+ picker.replaceChildren(...horizons.map(value=>new Option(`${value}개월`,value)));
+ picker.value=String(horizons.includes(previous)?previous:Math.min(36,max));
+ picker.disabled=!horizons.length;
+ function refresh(){
+  if(picker.disabled||!rate.validity.valid||!Number.isFinite(rate.valueAsNumber)){
+   table.replaceChildren();
+   summary.textContent=picker.disabled?'분할매수 비교에는 최소 3개월의 월별 수익률이 필요합니다.':'대기현금 금리를 0~100%로 입력해 주세요.';
+   return;
+  }
+  const horizon=Number(picker.value);
+  const rows=staggeredStress(series,weights,horizon,rate.valueAsNumber);
+  const base=rows[0];
+  summary.textContent=`${horizon}개월씩 ${base.windows}개 시작 구간 비교 · 최악 낙폭과 최종 수익률을 함께 확인하세요.`;
+  table.innerHTML=rows.map(row=>{
+   const difference=(row.growth-base.growth)*100;
+   const signed=(difference>0?'+':'')+difference.toFixed(2)+'%p';
+   return `<tr><td>${row.duration?row.duration+'개월 분할':'일시매수'}</td><td><strong>${percent(row.worst)}</strong></td><td>${percent(row.typical)}</td><td>${row.duration?`${row.improved}/${row.windows} · ${percent(row.improved/row.windows)}`:'—'}</td><td>${percent(row.growth)}</td><td>${row.duration?signed:'—'}</td></tr>`;
+  }).join('');
+ }
+ picker.onchange=rate.oninput=refresh;
+ refresh();
+}
 function initHoldings(){
  const catalog=JSON.parse($('holdingsData').textContent);
  const updates=JSON.parse($('holdingsUpdates').textContent);
@@ -2481,16 +2591,22 @@ function initHoldings(){
   }
   if(start.selectedIndex>=end.selectedIndex){status.textContent='시작 월보다 뒤의 종료 월을 골라 주세요.';return;}
   const dates=Array.from(start.options).slice(start.selectedIndex,end.selectedIndex+1).map(option=>option.value);
-  const portfolio=dates.map(()=>0);
+  const portfolio=dates.map(()=>0),series=[],weights=[];
   const rows=entries.map(({item,weight,rate})=>{
    if(item.prices&&dates.some(month=>!item.prices[month]))return [item.name,percent(Number(weight)/100),'—','—'];
    const values=dates.map((month,index)=>item.prices?item.prices[month]/item.prices[dates[0]]:(1+Number(rate)/100)**(index/12));
-   values.forEach((value,index)=>{portfolio[index]+=value*Number(weight)/100;});
+   if(Number(weight)>0){
+    const allocation=Number(weight)/100;
+    series.push(values);
+    weights.push(allocation);
+    values.forEach((value,index)=>{portfolio[index]+=value*allocation;});
+   }
    return [item.name,percent(Number(weight)/100),...stats(values)];
   });
   rows.unshift(['포트폴리오 합계',percent(1),...stats(portfolio)]);
   $('holdingReturns').innerHTML=rows.map(row=>'<tr>'+row.map(value=>'<td>'+escape(value)+'</td>').join('')+'</tr>').join('');
   $('holdingSummary').textContent=`${start.value} ~ ${end.value} · ${dates.length-1}개월 · 시작 비중대로 매수 후 보유`;
+  renderHoldingLoss(dates,portfolio,series,weights);
   results.hidden=false;
  };
  function reset(){
@@ -2878,14 +2994,10 @@ function initDcEntry(){
 }
 function priceVolatility(dates,levels){
  function drawdown(start,end){
-  let peak=start;
-  let worst={value:0,start:null,end:null};
-  for(let i=start+1;i<=end;i++){
-   if(levels[i]>=levels[peak])peak=i;
-   const change=levels[i]/levels[peak]-1;
-   if(change<worst.value)worst={value:change,start:dates[peak],end:dates[i]};
-  }
-  return worst;
+  const worst=drawdownEpisodes(levels,start,end)[0];
+  return worst?{value:worst.value,start:dates[worst.high],end:dates[worst.low],
+   recovery:worst.recovery===null?null:dates[worst.recovery],months:worst.low-worst.high,
+   recoveryMonths:worst.recovery===null?null:worst.recovery-worst.low}:{value:0,start:null,end:null};
  }
  const groups=new Map();
  let largest={value:0,start:null,end:null};
@@ -2951,6 +3063,7 @@ function initVolatility(){
    <article class="card metric"><h3>${escape(name)}</h3>
     <div class="label">가장 흔들린 해 · ${mostVolatile.year}년</div><div class="value">${percent(mostVolatile.volatility)}</div>
     <p class="hint">최대 낙폭 <strong>${percent(drop.value)}</strong> · ${period(drop.start,drop.end)}</p>
+    <p class="hint">${drop.start?`하락 ${drop.months}개월 · ${drop.recovery?`저점 후 ${drop.recoveryMonths}개월 만에 회복 (${drop.recovery.slice(0,7)})`:'기간 내 미회복'}`:''}</p>
     <p class="hint">가장 크게 움직인 한 달 <strong>${signed(largest.value)}</strong> · ${period(largest.start,largest.end)}</p>
     <p class="hint">${escape(coverage)}</p>
    </article>`).join('');
