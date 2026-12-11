@@ -372,8 +372,83 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab small { display:block; margin:3px 0 0; font-size:.74rem; font-weight:550; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
+/* Navigation */
+.analysis-mode-tabs { gap:8px; padding:7px; background:#eef2f9; }
+.analysis-mode-tab { min-height:58px; padding:9px 8px; }
+.analysis-mode-tab[aria-selected="true"] { text-decoration:underline; text-underline-offset:4px; }
+.analysis-mode-tab small { text-decoration:none; }
+.tabs { gap:7px; }
+.tabs .tab { min-height:42px; border-color:#d5deed; background:#fff; }
+.tabs .tab.active { background:#e9edff; border-color:#8798cc; color:#253b87; font-weight:750; }
+
+/* Inputs and touch targets */
+.field > label { font-size:.85rem; color:#263955; font-weight:700; line-height:1.4; margin-bottom:6px; }
+.field input:not([type=checkbox]):not([type=range]),.field select { min-height:44px; border-color:#aab9cf; border-radius:9px; }
+.field input:focus,.field select:focus { outline:2px solid #5167aa; outline-offset:2px; }
+.btn,.help-button { min-height:42px; }
+.help-button { min-width:40px; }
+input[type=number],.amount-preview { font-variant-numeric:tabular-nums; }
+
+/* Result hierarchy */
+.plan-total > b,.metric .value { font-variant-numeric:tabular-nums; }
+.plan-total > b { font-size:clamp(1.35rem,2.45vw,2rem); line-height:1.25; margin:6px 0 10px; }
+.dc-entry-result-money { color:#17346e; line-height:1.25; white-space:normal; }
+.summary-strip { border:1px solid #c5d6ea; color:#263d64; }
+
+/* Tables */
+.scroll table { font-variant-numeric:tabular-nums; }
+.scroll th { background:#eaf0fa; color:#263d64; font-weight:750; }
+.scroll tbody tr:nth-child(even) { background:#f5f8fd; }
+.scroll tbody tr:hover { background:#edf3fc; }
+#dcEntryReplayRows td:nth-child(3),#dcEntryReplayDurationRows td:nth-child(3) { font-weight:800; color:#19356d; }
+@media(max-width:600px){
+ .responsive-table tbody tr { border-radius:12px; padding:0 11px 5px; background:#fff; }
+ .responsive-table tbody tr td:first-child:not([colspan]) { margin:0 -11px 3px; padding:8px 11px; background:#eaf0fa; border-radius:11px 11px 0 0; text-align:left; font-weight:750; justify-content:flex-start; }
+ .responsive-table tbody tr td:first-child:not([colspan]) .mobile-cell-label { display:none; }
+ .responsive-table td { padding-block:6px; line-height:1.45; }
+}
+
+/* Balance history */
+.chart-wrap { border-radius:10px; background:#fff; }
+#dcEntryTrendValues > div { border:1px solid #dce4f0; border-radius:10px; }
+#dcEntryTrendValues dd { margin-top:3px; font-size:1rem; font-weight:800; color:#19356d; }
+
+/* Forecast ranges */
+.future-range-track { background-color:#f1f4fa; }
+.future-range-track .range-wide { height:8px; background:#879bd9; }
+.future-range-track .range-median { box-shadow:0 0 0 1px #26395f; }
+.dc-entry-chart-row .dc-entry-range-bar { border-radius:4px; }
+.dc-entry-edges { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-block:6px 9px; }
+.dc-entry-edges span { background:#edf2fa; border-radius:7px; padding:5px 8px; }
+.dc-entry-edges strong { display:block; white-space:normal; font-size:.89rem; }
+
+/* Duration comparison */
+.dc-duration-list { gap:8px; }
+.dc-duration-option { min-height:46px; padding-inline:12px; border-color:#b8c7dc; }
+.dc-duration-option strong { font-size:.96rem; }
+.dc-duration-option[aria-pressed="true"] { background:#e9edff; border-color:#625cae; box-shadow:inset 4px 0 #625cae; }
+
+/* Composition charts */
+.asset-flow-bar[aria-pressed="true"] { outline:2px solid #1d315c; z-index:1; }
+.asset-flow-bar[aria-pressed="true"] .asset-flow-total { color:#172a60; text-decoration:underline; text-underline-offset:2px; }
+.asset-flow-selection { background:#eaf0fa; border:1px solid #cbd8ed; border-radius:9px; padding:8px 10px; }
+
+/* Dialogs */
+.ticker-dialog { background:#fff; padding:clamp(14px,4vw,22px); }
+#dcEntryWinnerDialog { width:min(39rem,calc(100% - 24px)); }
+#dcEntryWinnerDialog form { justify-content:space-between; flex-wrap:nowrap; align-items:flex-start; }
+#dcEntryWinnerDialog form h2 { margin:0; font-size:clamp(1rem,4vw,1.35rem); }
+#dcEntryWinnerDialog form .btn { flex:none; }
+#dcEntryWinnerDialog .dc-entry-chart { background:#f9fbff; padding:10px; }
+
+/* Progress and messages */
+.status:empty { display:none; }
+.status:not(:empty) { background:#edf2fa; border-radius:8px; padding:7px 10px; font-size:.82rem; }
+.status.error { background:#fff0f0; color:#8c2d3a; }
+progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#3847a9; }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { scroll-behavior:auto!important; } }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V9.2</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V9.3</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -1629,17 +1704,30 @@ function canvas(id){
  return {ctx,w:rect.width,h:rect.height,el};
 }
 function lines(id,list,dates,band=null,selected=null){
- const cv=canvas(id);if(!cv)return;const {ctx,w,h}=cv,L=65,R=15,T=16,B=35,pw=w-L-R,ph=h-T-B;
- if(!list.length){ctx.fillStyle='#7e8fa2';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
- const max=Math.max(...list.flatMap(l=>l.values),...(band?.high??[]))*1.08||1;
- const axis=max>=1e8?1e8:1e4,unit=max>=1e8?'억원':'만원';
- ctx.textAlign='right';ctx.fillStyle='#75879c';
- for(let k=0;k<=5;k++){const y=T+ph-k/5*ph;ctx.strokeStyle='#e7edf4';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText((max*k/5/axis).toFixed(1),L-9,y+4);}
- ctx.textAlign='left';ctx.fillText(unit,5,12);
+ const cv=canvas(id);if(!cv)return;
+ const {ctx,w,h}=cv,L=w<500?49:62,R=13,T=24,B=35,pw=w-L-R,ph=h-T-B;
+ if(!list.length){ctx.fillStyle='#536881';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
+ const peak=Math.max(...list.flatMap(l=>l.values),...(band?.high??[]));
+ const {limit,step}=moneyAxis(peak);
+ const axis=limit>=1e8?1e8:1e4,unit=limit>=1e8?'억원':'만원';
+ const tickText=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
+ ctx.font='12px sans-serif';
+ ctx.textAlign='right';ctx.fillStyle='#415674';
+ for(let k=0;k<=4;k++){
+  const y=T+ph-k/4*ph;
+  ctx.strokeStyle=k===0?'#9cacc4':'#d5dfef';
+  ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
+  ctx.fillText(tickText.format(step*k/axis),L-6,y+4);
+ }
+ ctx.textAlign='left';ctx.fillText(unit,5,13);
  const x=i=>L+i/Math.max(1,dates.length-1)*pw;
- const ticks=Math.min(dates.length-1,w<500?3:5);
- for(let k=0;k<=ticks;k++){const i=Math.round((dates.length-1)*k/ticks);ctx.textAlign=k===0?'left':k===ticks?'right':'center';ctx.fillText(dates[i].slice(0,7),x(i),h-11);}
- const y=value=>T+ph-value/max*ph;
+ const ticks=Math.min(Math.max(1,dates.length-1),w<380?2:w<600?3:5);
+ for(let k=0;k<=ticks;k++){
+  const i=Math.round((dates.length-1)*k/ticks);
+  ctx.textAlign=k===0?'left':k===ticks?'right':'center';
+  ctx.fillText(dates[i].slice(0,7).replace('-','.'),x(i),h-11);
+ }
+ const y=value=>T+ph-value/limit*ph;
  if(band){
   ctx.fillStyle='#dce3f8';
   ctx.beginPath();
@@ -1649,10 +1737,11 @@ function lines(id,list,dates,band=null,selected=null){
   ctx.fill();
  }
  if(selected!==null){
-  ctx.strokeStyle='#a1aec0';
-  ctx.beginPath();ctx.moveTo(x(selected),T);ctx.lineTo(x(selected),T+ph);ctx.stroke();
+  ctx.strokeStyle='#7b8fac';
+  ctx.setLineDash([3,3]);
+  ctx.beginPath();ctx.moveTo(x(selected),T);ctx.lineTo(x(selected),T+ph);ctx.stroke();ctx.setLineDash([]);
  }
- for(const l of list){ctx.strokeStyle=l.color;ctx.lineWidth=l.width||2;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const y=T+ph-v/max*ph;if(i)ctx.lineTo(x(i),y);else ctx.moveTo(x(i),y);});ctx.stroke();}
+ for(const l of list){ctx.strokeStyle=l.color;ctx.lineWidth=l.width||2.5;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const plotY=y(v);if(i)ctx.lineTo(x(i),plotY);else ctx.moveTo(x(i),plotY);});ctx.stroke();}
  ctx.setLineDash([]);
  if(selected!==null){
   for(const line of list.filter(line=>line.marker)){
@@ -2236,6 +2325,7 @@ function moneyAxis(peak){
  const step=([1,2,5,10].find(candidate=>candidate*magnitude>=roughStep)??10)*magnitude;
  const limit=step*4;
  return {
+  limit,step,
   position:value=>Math.min(100,Math.max(0,value/limit*100)),
   labels:Array.from({length:5},(_,i)=>`<span style="left:${i*25}%">${compact(step*i)}</span>`).join('')
  };
