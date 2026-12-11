@@ -5,15 +5,6 @@ on:
     # 18:17 Korea Standard Time, Monday through Friday
     - cron: '17 9 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/update-etf-prices.yml'
-      - 'scripts/update_prices.py'
-      - 'index.html'
-      - 'assets/**'
-      - 'manifest.webmanifest'
-      - 'versions/**'
 
 concurrency:
   group: retirement-pages
@@ -30,32 +21,10 @@ jobs:
         with:
           ref: main
       - name: Archive closing prices and update completed months
-        if: github.event_name != 'push'
         run: |
           python3 scripts/update_prices.py
-          git add index.html data/domestic-daily-prices.json
+          git add index.html data/domestic-daily-prices.json data/holdings-snapshot.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update domestic ETF prices'
             git push origin HEAD:main
           fi
-      - name: Prepare static site
-        run: |
-          mkdir _site
-          cp -R index.html manifest.webmanifest assets versions _site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    needs: prepare
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publish GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

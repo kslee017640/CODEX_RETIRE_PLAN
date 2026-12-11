@@ -78,10 +78,12 @@ def main():
         "latest": {code: list(prices.items())[-1] for code, prices in archive["series"].items()},
         "nasdaqMonths": {key: price for key, price in monthly["133690"].items() if key > "2026-11"},
     }
+    snapshot = embedded | {"months": monthly}
     html = replace_script(html, "holdingsData", catalog)
     html = replace_script(html, "holdingsUpdates", embedded)
     ARCHIVE.parent.mkdir(exist_ok=True)
     ARCHIVE.write_text(encode(archive) + "\n")
+    (ARCHIVE.parent / "holdings-snapshot.json").write_text(encode(snapshot) + "\n")
     PAGE.write_text(html)
     print(f"Archived {len(codes)} ETFs · latest close {max(day for day, _ in embedded['latest'].values())}")
 

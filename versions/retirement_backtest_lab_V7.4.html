@@ -2214,9 +2214,11 @@ function initHoldings(){
  const search=$('holdingSearch'),picker=$('holdingSelection'),start=$('holdingStart'),end=$('holdingEnd');
  const status=$('holdingStatus'),basket=$('holdingBasket'),results=$('holdingResults');
  const selected=new Map();
- const months=Array.from(new Set([...DATA.dates.map(date=>date.slice(0,7)),
+ const catalogMonths=()=>Array.from(new Set([...DATA.dates.map(date=>date.slice(0,7)),
   ...[...catalog,...baseHoldings].flatMap(item=>Object.keys(item.prices??{}))])).sort();
- if(updates.updatedKst){
+ let months=catalogMonths();
+ function showFreshness(){
+  if(!updates.updatedKst)return;
   const latest=Object.values(updates.latest).map(([day])=>day).sort().at(-1);
   $('holdingsFreshness').textContent=`마지막 저장 ${updates.updatedKst.slice(0,16).replace('T',' ')} (한국시간) · 최신 거래일 ${latest} · 월별 비교 자료 최대 ${months.at(-1)}`;
  }
@@ -2249,8 +2251,12 @@ function initHoldings(){
    if(priceSets.every(prices=>prices[month]>0))common.unshift(month);
    else if(common.length)break;
   }
+  const previousStart=start.value,previousEnd=end.value;
+  const usedLatest=end.selectedIndex===end.options.length-1;
   for(const select of [start,end])select.replaceChildren(...common.map(month=>new Option(month,month)));
   end.selectedIndex=common.length-1;
+  if(common.includes(previousStart))start.value=previousStart;
+  if(!usedLatest&&common.includes(previousEnd))end.value=previousEnd;
   $('holdingRun').disabled=!selected.size||common.length<2;
   if(selected.size&&common.length<2)status.textContent='선택한 종목의 공통 월말 가격이 두 달 이상 필요합니다.';
  }
@@ -2316,11 +2322,36 @@ function initHoldings(){
   const weights=[qqqPercent,xlkPercent,E.defaults.semiconductor,E.defaults.sp500];
   baseHoldings.forEach((item,index)=>selected.set(item.code,{item,weight:Number(weights[index].toFixed(10)),rate:0}));
   search.value='';
+  start.replaceChildren();
+  end.replaceChildren();
   filter();
   refresh();
  }
  $('holdingReset').onclick=reset;
  reset();
+ showFreshness();
+ if(location.protocol==='https:'&&location.hostname==='kslee017640.github.io'){
+  const url='https://raw.githubusercontent.com/kslee017640/CODEX_RETIRE_PLAN/main/data/holdings-snapshot.json';
+  fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(6000)})
+   .then(response=>response.ok?response.json():null)
+   .then(snapshot=>{
+    if(!snapshot?.latest||!snapshot.months||snapshot.updatedKst<=updates.updatedKst)return;
+    for(const item of [...catalog,...baseHoldings]){
+     if(!item.prices)continue;
+     const lastMonth=Object.keys(item.prices).at(-1);
+     for(const [month,price] of Object.entries(snapshot.months[item.code]??{})){
+      if(/^\d{4}-\d{2}$/.test(month)&&month>lastMonth&&Number.isFinite(price)&&price>0)item.prices[month]=price;
+     }
+    }
+    Object.assign(updates,snapshot);
+    months=catalogMonths();
+    refreshMonths();
+    showFreshness();
+    priceInfo();
+   })
+   .catch(()=>{ /* The embedded snapshot remains available. */ });
+ }
+
 }
 function init(){
  initHoldings();
