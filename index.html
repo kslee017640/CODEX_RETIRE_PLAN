@@ -189,6 +189,23 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .future-range-axis span:last-child { transform:translateX(-100%); text-align:right; }
 @media(max-width:480px) { .future-range-axis span:nth-child(even) { visibility:hidden; } }
 
+.dc-entry-chart { margin:12px 0; padding:clamp(12px,3vw,20px); background:#fff; border:1px solid var(--line); border-radius:14px; }
+.dc-entry-chart figcaption { font-size:1.1rem; font-weight:750; }
+.dc-entry-chart-row { padding:12px 0; border-bottom:1px solid var(--line); }
+.dc-entry-result-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+.dc-entry-result-name { font-weight:750; }
+.dc-entry-result-money { color:#19356d; font-size:clamp(1.35rem,5.5vw,2rem); font-weight:850; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dc-entry-result-money small { font-size:.65rem; color:var(--muted); margin-right:.25em; }
+.dc-entry-chart-row .future-range-track { margin:5px 0; }
+.dc-entry-chart-row .dc-entry-range-bar { height:10px; background:var(--entry-color); }
+.dc-entry-chart-row .range-median { width:12px; height:12px; border:2px solid #fff; background:#122447; }
+.dc-entry-result-stats { display:flex; flex-wrap:wrap; column-gap:1.2em; row-gap:.25em; font-size:.82rem; color:var(--muted); }
+.dc-entry-result-stats strong { color:#182b4b; white-space:nowrap; }
+.dc-entry-edges { display:flex; flex-wrap:wrap; gap:4px 14px; margin-bottom:4px; color:var(--muted); font-size:.8rem; }
+.dc-entry-edges strong { color:#182b4b; white-space:nowrap; }
+#dcEntryAxis { margin:7px 0 0; min-height:1.5em; }
+#dcEntrySummary { margin:8px 0; }
+
 #futureCalibration { scroll-margin-top:12px; }
 .calibration-status { color:#813e21; }
 .calibration-status:empty { display:none; }
@@ -349,7 +366,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .analysis-mode-tab[aria-selected="true"] { border-color:#33418d; background:#37469a; color:#fff; box-shadow:0 2px 5px #23355f25; }
 .analysis-mode-tab:hover:not([aria-selected="true"]) { background:#f4f7fd; }
 </style></head><body>
-<header><div class="headrow"><div><div class="eyebrow">V7.7</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
+<header><div class="headrow"><div><div class="eyebrow">V7.8</div><h1>퇴직연금 투자 실험실</h1><p>퇴직연금 세 가지 방식 비교 · 과거 백테스트와 미래 시뮬레이션</p></div><span class="badge">인터넷 없이 사용 가능</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">과거 비교는 국내 ETF 가격을 우선 사용합니다. 시뮬레이션 금액은 세금 차감 전입니다.</div>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <h2 class="zone-title"><button type="button" class="profile-title" id="profileTitle">기본 정보 입력</button></h2>
@@ -599,10 +616,16 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
  </div>
  <div class="card section output-zone" id="dcEntryResults" hidden>
   <h2>DC 목돈 비교 결과</h2>
-  <p class="summary-strip" id="dcEntrySummary"></p>
-  <div class="info-grid" id="dcEntryBudgetCards"></div>
-  <div class="scroll"><table><thead><tr><th>전략</th><th>즉시 위험 매수</th><th>즉시 안전 매수</th><th>분할 중 월 매수 계획</th><th>하위 10% 금액</th><th>최종 금액 또는 중앙값</th><th>상위 10% 금액</th><th>최대 낙폭 또는 중앙값</th><th>최고 금액 경로</th></tr></thead><tbody id="dcEntryBody"></tbody></table></div>
-  <p class="hint">최대 낙폭은 부담금과 성과금 입금의 영향을 제거한 이전 최고점 대비 하락폭입니다. 미래 비교에서는 세 전략에 같은 시장 경로를 적용합니다. 최종 금액이 같은 경우 최고 경로 비율을 나눠 셉니다.</p>
+  <p class="hint" id="dcEntrySummary"></p>
+  <figure class="dc-entry-chart" aria-labelledby="dcEntryChartTitle">
+   <figcaption id="dcEntryChartTitle"></figcaption>
+   <p class="hint" id="dcEntryChartKey"></p>
+   <div id="dcEntryChartRows"></div>
+   <div class="future-range-axis" id="dcEntryAxis" aria-hidden="true"></div>
+  </figure>
+  <details class="disclosure"><summary>결과를 읽는 방법</summary>
+   <p class="hint">최대 낙폭은 부담금과 성과금 입금의 영향을 제거한 이전 최고점 대비 하락폭입니다. 미래 비교에서는 세 전략에 같은 시장 경로를 적용합니다. 최종 금액이 같은 경우 최고 경로 비율을 나눠 셉니다.</p>
+  </details>
  </div>
 </section>
 <div id="historicalModePanel" role="tabpanel" aria-labelledby="historicalModeTab">
@@ -1987,12 +2010,17 @@ function renderFutureCalibration(setup){
  setFutureCalibrationVisible(true);
  $('futureCalibrationStatus').textContent='';
 }
-function renderFutureRangeChart(names,ranges){
- const peak=Math.max(...ranges.map(range=>range[4]));
+function moneyAxis(peak){
  const roughStep=peak/4||1,magnitude=10**Math.floor(Math.log10(roughStep));
  const step=([1,2,5,10].find(candidate=>candidate*magnitude>=roughStep)??10)*magnitude;
  const limit=step*4;
- const position=value=>Math.min(100,Math.max(0,value/limit*100));
+ return {
+  position:value=>Math.min(100,Math.max(0,value/limit*100)),
+  labels:Array.from({length:5},(_,i)=>`<span style="left:${i*25}%">${compact(step*i)}</span>`).join('')
+ };
+}
+function renderFutureRangeChart(names,ranges){
+ const {position,labels}=moneyAxis(Math.max(...ranges.map(range=>range[4])));
  $('futureRangeRows').innerHTML=names.map((name,i)=>{
   const [p10,p30,median,p70,p90]=ranges[i];
   const label=`${name}, 하위 10% ${won(p10)}, 하위 30% ${won(p30)}, 중앙값 ${won(median)}, 상위 30% 경계 ${won(p70)}, 상위 10% 경계 ${won(p90)}`;
@@ -2005,7 +2033,7 @@ function renderFutureRangeChart(names,ranges){
    </div>
   </div>`;
  }).join('');
- $('futureRangeAxis').innerHTML=Array.from({length:5},(_,i)=>`<span style="left:${i*25}%">${compact(step*i)}</span>`).join('');
+ $('futureRangeAxis').innerHTML=labels;
 }
 function updateFutureCashSettings(){
  const mode=$('futureBuyMode').value, fixed=mode==='fixed';
@@ -2471,11 +2499,35 @@ function dcEntryComparison(changes,weights,amount,split,budget,horizon,future){
  return names.map((name,i)=>{
   totals[i].sort((a,b)=>a-b);
   drawdowns[i].sort((a,b)=>a-b);
-  return [name,won(i?amount*.7:0),won(i===1?amount*.3:0),i===0?preciseMonthly(splitBudget):i===1?'입금월에 매수':preciseMonthly(splitBudget*.3)+' + 입금월 위험 매수',
-   future?won(quantile(totals[i],.1)):'—',won(quantile(totals[i],.5)),future?won(quantile(totals[i],.9)):'—',
-   percent(Math.abs(quantile(drawdowns[i],.5))<1e-12?0:quantile(drawdowns[i],.5)),future?percent(wins[i]/paths):'—'];
+  const drawdown=quantile(drawdowns[i],.5);
+  return {name,low:quantile(totals[i],.1),middle:quantile(totals[i],.5),high:quantile(totals[i],.9),
+   drawdown:Math.abs(drawdown)<1e-12?0:drawdown,bestShare:wins[i]/paths};
  });
 }
+function renderDcEntryChart(rows,future){
+ const colors=['#596cb0','#29846f','#a7752d'];
+ const {position,labels}=moneyAxis(Math.max(...rows.map(row=>row.high)));
+ $('dcEntryChartTitle').textContent=future?'최종 평가액 범위':'최종 평가액 비교';
+ $('dcEntryChartKey').textContent=future?'막대는 하위 10%~상위 10% 경계, 점은 중앙값입니다.':'막대가 길수록 기간 끝의 평가액이 큽니다.';
+ $('dcEntryChartRows').innerHTML=rows.map(({name,low,middle,high,drawdown,bestShare},i)=>{
+  const left=future?position(low):0;
+  return `<div class="dc-entry-chart-row" style="--entry-color:${colors[i]}">
+   <div class="dc-entry-result-head"><span class="dc-entry-result-name">${escape(name)}</span>
+    <strong class="dc-entry-result-money" title="${won(middle)}">${future?'<small>중앙값</small>':''}${compact(middle)}</strong></div>
+   <div class="future-range-track" aria-hidden="true">
+    <i class="dc-entry-range-bar" style="left:${left}%;width:${position(high)-left}%"></i>
+    ${future?`<i class="range-median" style="left:${position(middle)}%"></i>`:''}
+   </div>
+   ${future?`<div class="dc-entry-edges"><span>하위 10% 경계 <strong>${compact(low)}</strong></span><span>상위 10% 경계 <strong>${compact(high)}</strong></span></div>`:''}
+   <div class="dc-entry-result-stats">
+    <span>최대 낙폭${future?' 중앙값':''} <strong>${percent(drawdown)}</strong></span>
+    ${future?`<span>가장 높게 끝난 경로 <strong>${percent(bestShare)}</strong></span>`:''}
+   </div>
+  </div>`;
+ }).join('');
+ $('dcEntryAxis').innerHTML=labels;
+}
+
 function initDcEntry(){
  const mode=$('dcEntryMode'),result=$('dcEntryResults'),status=$('dcEntryStatus');
  const splitMode=$('dcEntrySplitMode'),preview=$('dcEntryBudgetPreview');
@@ -2541,7 +2593,7 @@ function initDcEntry(){
   reset();
   try{
    const settings=inputs();
-   const {future,amount,split,horizon,yearCount,automatic,budget}=settings;
+   const {future,amount,split,horizon,yearCount,budget}=settings;
    const chip=Number($('weightSox').value)>0?DATA.semiconductor:null;
    const dateOverrides=future?{start:DATA.dates[chip?.first??0],end:DATA.dates[chip?.last??DATA.dates.length-1],equityData:'proxy'}:{};
    const config=read({initial:amount,aceRule:true,...dateOverrides});
@@ -2551,9 +2603,8 @@ function initDcEntry(){
    if(!future&&horizon!==changes.length)throw Error('비교 기간에 월말 기록이 부족합니다.');
    if(future&&changes.length<12)throw Error('몬테카를로에는 과거 월별 수익률이 12개 이상 필요합니다.');
    const rows=dcEntryComparison(changes,weights,amount,split,budget,horizon,future);
-   $('dcEntryBudgetCards').innerHTML=renderAmounts(settings);
-   $('dcEntryBody').innerHTML=rows.map(row=>'<tr>'+row.map(cell=>'<td>'+escape(cell)+'</td>').join('')+'</tr>').join('');
-   $('dcEntrySummary').textContent=`${compact(amount)} · ${split}개월 ${automatic?'자동 균등 분할':'분할'} · ${future?`미래 ${yearCount}년 · 3개월 블록 1만 경로 · 추정 기간 `:'백테스트 · '}${dates[0]} ~ ${dates.at(-1)} · ${stockMix(config.alpha,config.semiconductor,config.sp500)}`;
+   renderDcEntryChart(rows,future);
+   $('dcEntrySummary').textContent=future?`미래 ${yearCount}년 · 1만 경로 · 과거 추정 자료 ${dates[0]} ~ ${dates.at(-1)}`:`백테스트 · ${dates[0]} ~ ${dates.at(-1)}`;
    result.hidden=false;
   }catch(error){status.textContent=error.message;}
  };
