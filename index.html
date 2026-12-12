@@ -2,6 +2,31 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/CODEX_RETIRE_PLAN/assets/retirement-icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/CODEX_RETIRE_PLAN/assets/retirement-icon-180.png">
 <link rel="manifest" href="/CODEX_RETIRE_PLAN/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script>
+(function(){
+ const media=matchMedia('(prefers-color-scheme: dark)');
+ let selected='auto';
+ try{selected=localStorage.getItem('pension-theme')||'auto';}catch{}
+ function apply(mode){
+  selected=['auto','light','dark'].includes(mode)?mode:'auto';
+  const dark=selected==='auto'?media.matches:selected==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.querySelector('meta[name=theme-color]').content=dark?'#091322':'#ffffff';
+  document.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tone===selected)));
+  document.dispatchEvent(new Event('palettechange'));
+ }
+ apply(selected);
+ media.addEventListener('change',()=>apply(selected));
+ document.addEventListener('DOMContentLoaded',()=>{
+  apply(selected);
+  document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{
+   apply(b.dataset.tone);
+   try{localStorage.setItem('pension-theme',selected);}catch{}
+  });
+ });
+})();
+</script>
 <style>:root{color-scheme:light;--ink:#152b43;--muted:#63758b;--line:#dce5ef;--blue:#175ed4;--green:#157d69;--bg:#f3f6fb;--panel:#fff;--orange:#be6f20}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #86b5ff;outline-offset:2px}header{background:#102b4b;color:white;padding:28px max(24px,calc((100vw - 1440px)/2)) 30px}header .eyebrow{font-size:11px;letter-spacing:.16em;color:#aac7ed}h1{font-size:29px;line-height:1.3;margin:7px 0 10px;letter-spacing:-.04em}header p{max-width:830px;color:#c2d2e7;margin:0}.headrow{display:flex;justify-content:space-between;align-items:center;gap:20px}.badge{border:1px solid #6e90b4;border-radius:20px;padding:5px 12px;color:#d8e7f7;white-space:nowrap;font-size:12px}.shell{max-width:1488px;margin:auto;padding:22px 24px 44px}.notice{padding:12px 16px;border:1px solid #e8d8a2;background:#fff8e4;color:#756022;border-radius:9px;margin-bottom:18px;font-size:12px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 15px #18385104}.settings{padding:19px;position:sticky;top:16px;max-height:calc(100vh - 35px);overflow:auto;scrollbar-width:thin}.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.title-row h2,h2{font-size:16px;margin:0 0 12px}.group{padding:16px 0;border-top:1px solid var(--line)}.group:first-of-type{border-top:0}.group h3{font-size:12px;color:#536881;margin:0 0 11px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}label{display:block;font-size:12px;color:#536881;margin-bottom:4px}input:not([type=checkbox]):not([type=range]),select{width:100%;border:1px solid #cdd9e6;border-radius:6px;padding:8px 9px;background:white;color:var(--ink);min-height:37px}input:disabled,select:disabled{background:#f0f3f7!important;color:#8490a0!important}.full{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin:6px 0 0}.hint strong{color:#415979}input[type=range]{width:100%;accent-color:var(--blue)}.range-label{display:flex;justify-content:space-between;align-items:center}.range-label output{color:var(--blue);font-weight:700}.check{display:flex;gap:7px;align-items:center;margin-top:9px;font-size:12px}.check input{accent-color:var(--blue)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:8px 12px;border:1px solid #cbd9e8;border-radius:7px;background:white;color:#294560;font-weight:600;font-size:12px;text-decoration:none}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.wide{width:100%;padding:11px;margin-top:7px}.btn:hover{filter:brightness(.97)}.btn:disabled{opacity:.6;cursor:wait}.buttons{display:flex;gap:7px;flex-wrap:wrap}.link-btn{border:0;background:none;padding:0;color:#3772ba;font-size:11px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid transparent;border-radius:7px;background:none;color:var(--muted);font-weight:600;padding:8px 14px}.tab.active{background:#e8f0ff;border-color:#c7dafe;color:#174e9f}.tab-panel[hidden]{display:none}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{padding:15px 17px}.metric .label{color:var(--muted);font-size:11px}.metric .value{font-size:24px;font-weight:750;line-height:1.45;letter-spacing:-.035em;white-space:nowrap}.metric .sub{font-size:11px;color:var(--muted)}.metric.big{border-color:#b9d1f5;background:#f8fbff}.positive{color:var(--blue)}.section{padding:20px;margin-bottom:16px}.subtitle{font-size:12px;color:var(--muted);margin:-4px 0 14px}.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{border-radius:20px;padding:4px 10px;background:#edf3fa;color:#42617f;font-size:11px}.pill.ok{background:#e8f6ef;color:#197557}.pill.warn{background:#fff3de;color:#95601a}.chart-wrap{position:relative;width:100%;height:320px}.chart-wrap.short{height:240px}canvas{display:block;width:100%;height:100%}.tooltip{pointer-events:none;position:absolute;display:none;background:#153452ee;color:white;padding:10px 13px;border-radius:7px;font-size:12px;z-index:2;box-shadow:0 5px 18px #17365122;white-space:nowrap}.legend{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:10px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e4ebf3;padding:9px 10px}th{color:#5d7188;font-weight:600;background:#f7f9fc}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#f7faff}.table-note{font-size:11px;color:var(--muted);margin:10px 0 0}.status{margin:10px 0;font-size:11px;color:var(--muted);min-height:17px}.error{color:#a13f3f;background:#fff0f0;padding:10px;border-radius:7px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.note-list{padding-left:18px;color:#536881;font-size:12px}.note-list li{margin:7px 0}.code{background:#edf2f8;border-radius:6px;padding:11px 13px;word-break:keep-all;font-size:12px;color:#35516f}.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;font-size:12px}.select-small{max-width:130px}.empty{padding:30px 15px;text-align:center;color:var(--muted);font-size:13px}.summary-strip{background:#eaf3ff;padding:12px 15px;border-radius:8px;font-size:12px;margin-bottom:16px;color:#2b527e}.pending{color:#a86d20;background:#fff6e5}.statline{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.statline b{color:var(--ink)}a{color:#2568ba}.small-kpi{font-size:19px;font-weight:700;color:var(--ink)}details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}summary{font-size:12px;color:#426181;cursor:pointer}footer{font-size:11px;color:#78899d;margin-top:18px}#baselineNote{color:#4e739b}#allocationSummary{font-weight:500}.sticky-actions{position:sticky;bottom:-19px;background:white;padding:11px 0 3px;border-top:1px solid var(--line);margin-top:0}.data-list{font-size:12px;display:grid;grid-template-columns:110px 1fr;gap:9px 12px;color:#536881}.data-list dt{font-weight:600}.data-list dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:1150px){.layout{grid-template-columns:295px minmax(0,1fr)}.metric .value{font-size:21px}.shell{padding:18px 18px 35px}.settings{padding:16px}.metrics{gap:9px}.metric{padding:13px}.info-grid{grid-template-columns:1fr}.headrow .badge{display:none}}
 @media(max-width:850px){header{padding:23px 18px}.layout{grid-template-columns:1fr}.settings{position:static;max-height:none}.shell{padding:15px}.group .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}.chart-wrap{height:270px}.section{padding:15px}.sticky-actions{position:static}.metric .value{font-size:23px}}
@@ -527,8 +552,120 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .btn:hover:not(:disabled){translate:0 -1px;box-shadow:0 5px 10px #0e254519}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.theme-pick,.pulse-tools,.zoom-controls,.jumpbar,.goal-inputs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.theme-pick{border-radius:14px;background:#edf2f9;padding:4px;gap:3px}
+.theme-pick button,.pulse-tools button,#zoomLegend button,.jumpbar button{background:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;font-weight:650;border:0;border-radius:10px;min-height:38px;gap:6px;padding:7px 12px;font-size:13px}
+.theme-pick svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.7}
+.theme-pick button[aria-pressed=true]{background:white;color:#1648bf;box-shadow:0 2px 6px #162b451c}
+.pulse-tools{margin:12px 0 5px}
+.pulse-tools button,#zoomLegend button{border:1px solid #ffffff40;color:#e9f3ff;background:#ffffff09}
+.pulse-tools button:hover,.pulse-tools button:focus-visible{background:#ffffff22}
+.pulse-tools button[aria-pressed=true]{background:#60efd2;color:#103344}
+.pulse .saved-view{padding:10px 0;color:#c4d7ed;font-size:13px}
+.saved-view:empty{display:none}
+.pulse .difference{font-variant-numeric:tabular-nums}
+.pulse .pulse-axis{align-items:center}
+.pulse .pulse-axis button{border:0;color:#8ff5df;background:transparent;text-decoration:underline;min-height:36px;padding:2px;font-size:12px}
+.pulse .pulse-axis button:disabled{color:#d6e5ff;text-decoration:none;cursor:default}
+.goal-box{border:1px solid #c7dfe6;background:white;padding:16px;border-radius:16px;margin-bottom:16px}
+.goal-box h3{margin:0 0 8px}
+.goal-inputs label{flex:1 1 125px;min-width:0}
+.goal-row{margin:12px 0}
+.goal-row div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.goal-row strong{font-size:1.1rem}
+.goal-row i{display:block;height:9px;border-radius:9px;background:#e6eef5;margin:6px 0}
+.goal-row i b{display:block;border-radius:inherit;height:100%;transition:width .32s ease-out}
+.chart-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:8px 0}
+.chart-actions .btn{font-size:13px;min-height:38px}
+#zoomDialog{width:min(1120px,96vw);max-width:none;max-height:96dvh;border-radius:20px;border:1px solid var(--line);padding:clamp(10px,2.5vw,24px);color:var(--ink)}
+#zoomDialog h2{font-size:clamp(16px,2vw,22px);margin:0}
+#zoomDialog .title-row{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#zoomLegend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#zoomLegend button{border:1px solid var(--line);color:var(--ink);padding:6px 10px;background:var(--panel)}
+#zoomLegend button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
+#zoomLegend i{width:10px;height:10px;border-radius:50%}
+#zoomCanvas{display:block;width:100%;height:clamp(190px,46dvh,550px);touch-action:pan-y}
+#zoomValues{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+#zoomValues span{flex:1 1 140px;font-size:13px}
+#zoomValues b{display:block;font-size:1.1rem}
+.zoom-controls input{flex:1;min-width:100px;accent-color:#2974ed}
+.jumpbar{display:none}
+@media screen and (max-width:700px){
+ .headrow{flex-wrap:wrap;gap:10px}
+ .theme-pick{width:100%;justify-content:center}
+ .theme-pick button{flex:1;padding:5px;font-size:12px;min-height:34px}
+ .theme-pick svg{width:15px}
+ .pulse-tools{gap:5px}
+ .pulse-tools button{flex:1;font-size:12px;padding:5px;min-height:38px}
+ .jumpbar:not([hidden]){display:flex;position:fixed;z-index:15;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#112b4af5;color:#e1efff;box-shadow:0 4px 24px #07193440;max-width:96vw;width:390px;padding:5px;border:1px solid #ffffff45;border-radius:17px;gap:2px}
+ .jumpbar button{flex:1;padding:6px 2px;min-height:40px;font-size:13px}
+ .jumpbar button:last-child{background:#7ef4d6;color:#122b42}
+ .shell{padding-bottom:85px}
+ html{scroll-padding-bottom:80px}
+ .sticky-actions{position:static}
+ .goal-box{padding:10px}
+ .goal-inputs label{flex-basis:110px}
+}
+@media print{.theme-pick,.pulse-tools,.chart-actions,.jumpbar{display:none}}
+@media screen{
+ html[data-theme=dark]{color-scheme:dark;--ink:#ecf3ff;--muted:#bacbe1;--line:#354a63;--blue:#91baff;--green:#65dbbd;--bg:#091322;--panel:#122238;--orange:#ffbe75;--tile:#192e48;--soft:#213959}
+ [data-theme=dark] body{background:var(--bg);color:var(--ink)}
+ [data-theme=dark] :is(header,.card,.ticker-dialog,.tab,.btn,.analysis-mode-tabs,.dc-entry-chart,.goal-box,.settings,.sticky-actions,.zone-actions,.input-zone,.reference-zone,.tabs,.stock-weights,.responsive-table tr,.monthly-breakdown[open],.asset-flow-facts>div,.future-result-range>div,.dc-entry-edges span,.future-range-chart,.plan-trend-chart,.monthly-buy-card,.dc-duration-list){background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:none}
+ [data-theme=dark] :is(.shell,.ticker-dialog,header) *:not(.pulse,.pulse *,.asset-flow-segment,.asset-flow-segment *,.dot,.range-median,.asset-flow-bar){border-color:var(--line)}
+ [data-theme=dark] :is(h1,h2,h3,h4,legend,label,summary,th,td,dt,dd,.btn,.analysis-mode-tab,.zone-title,.profile-title,.dc-entry-result-name,.dc-entry-result-money,.monthly-buy-name,.monthly-buy-amount,.value,.link-btn,.big,.label,.code,.asset-flow-total,.asset-flow-selection,.asset-flow-ticks,.asset-flow-axis,.future-range-label,.future-range-key,.future-range-axis,.mobile-cell-label,.tab,.tabs .tab,.note-list,.asset-definitions dd){color:var(--ink)}
+ [data-theme=dark] :is(.hint,.subtitle,.sub,.table-note,.empty,.plan-funding,.monthly-buy-status,.future-result-note,.asset-flow-facts dt,.dc-entry-result-stats,.dc-entry-edges,.shell>.notice,.dc-entry-result-money small,.asset-flow-ticks,.asset-flow-axis){color:var(--muted)}
+ [data-theme=dark] :is(.asset-flow-selection,.asset-flow-first-result,.dc-entry-result-stats,.dc-entry-edges,.plan-total,.future-result-range,.monthly-buy-in-result,.summary-strip,.note-list,.asset-flow-facts,.hint,.result-context,.plan-funding,.dc-entry-chart) :is(b,strong,dd){color:#f4f8ff}
+ [data-theme=dark] :is(.theme-pick,.profile-fields .field,.weight-row,.notice,.summary-strip,.reference-zone,.asset-flow,.asset-flow-selection,.asset-flow-first-result,.monthly-buy-in-result,.result-context,.plan-primary-settings,.monthly-formula,.plan-buy,.pill,.context-tag,.help-button,.calibration-status,.zone-data,.basic-monthly-note,.status:not(:empty),.small-kpi,.goal-row i,.future-range-track,.responsive-table tbody tr:nth-child(even),th,.responsive-table th,.tabs .tab.active,.dc-duration-option[aria-pressed=true],.asset-flow-bar[aria-pressed=true]){background:var(--tile);color:var(--ink)}
+ [data-theme=dark] .shell>.notice{background:none}
+ [data-theme=dark] .theme-pick button[aria-pressed=true]{background:#35537a;color:#fff}
+ [data-theme=dark] :is(.eyebrow,.amount-preview,.positive,.ok,.output-zone .zone-title,.asset-flow-first-result strong){color:#6debd0}
+ [data-theme=dark] :is(.profile input,.settings input,input:not([type=range]):not([type=checkbox]),select,.input-zone select,textarea){background:#0b192c!important;color:#eff6ff!important;border-color:#526b8a!important}
+ [data-theme=dark] :is(button,input,select):focus-visible{outline:3px solid #88baff}
+ [data-theme=dark] .analysis-mode-tab{background:none}
+ [data-theme=dark] :is(.btn.primary,.analysis-mode-tab[aria-selected=true],.btn.primary:hover){background:#2459cd;color:white}
+ [data-theme=dark] :is(.analysis-mode-tab:not([aria-selected=true]),.btn:not(.primary)):hover{background:#263f5f;color:white}
+ [data-theme=dark] :is(.tabs .tab.active,.dc-duration-option[aria-pressed=true]){box-shadow:inset 0 0 0 2px #86baff;color:#cae1ff}
+ [data-theme=dark] :is(.output-zone,.zone-data){background:#102c35;color:var(--ink);border-top-color:#4ec7ad!important}
+ [data-theme=dark] .input-zone{border-top-color:#739eff!important}
+ [data-theme=dark] .plan-total{background:#282744;border-top-color:#c2acff!important}
+ [data-theme=dark] .plan-total:nth-child(2){background:#103737;border-top-color:#52debc!important}
+ [data-theme=dark] .plan-total:nth-child(3){background:#392f2c;border-top-color:#ffbb80!important}
+ [data-theme=dark] .asset-flow-bars{background:repeating-linear-gradient(to top,#415875 0 1px,transparent 1px 25%)}
+ [data-theme=dark] .asset-flow-bar[aria-pressed=true]{outline-color:#9bc6ff}
+ [data-theme=dark] .asset-flow-bar[aria-pressed=true] .asset-flow-total{color:#fff}
+ [data-theme=dark] :is(.warn,.error,.is-over,.is-short,.weight-warning,.status.error,.pending){color:#ffbbbc!important;background:#472739!important}
+ [data-theme=dark] :is(.range-median,.dc-entry-range-bar,.range-inner,.range-wide,.dot){filter:brightness(1.45) saturate(.88)}
+ [data-theme=dark] .future-range-track .range-median{background:#fff;border-color:#112442;box-shadow:0 0 0 1px #122238}
+ [data-theme=dark] #dcEntryWinnerDialog .dc-entry-chart{background:#172a43}
+ [data-theme=dark] .pulse{border:1px solid #315372}
+ [data-theme=dark] .pulse h2{color:white}
+ [data-theme=dark] .pulse summary{color:#e2edfa}
+}
+@media screen{
+ [data-theme=dark] a{color:#9fc6ff}
+ [data-theme=dark] .shell>.notice:first-child{background:transparent;color:#bacbe1}
+ [data-theme=dark] #weightTotal{background:#113e38;color:#9cebd0}
+ [data-theme=dark] :is(#dcEntryTrendValues dd,#dcEntryReplayRows td:nth-child(3),#dcEntryReplayDurationRows td:nth-child(3),.dc-duration-option strong){color:#c2ddff}
+ [data-theme=dark] .responsive-table tbody tr td:first-child:not([colspan]){background:var(--tile);color:#f0f6ff}
+ [data-theme=dark] .asset-flow-bar[aria-pressed=true] .asset-flow-segment{color:#0a223f}
+ [data-theme=dark] .ticker-dialog a{color:#9fc6ff}
+ [data-theme=dark] .ticker-dialog .hint{color:#c6d7ee}
+ [data-theme=dark] .scroll th{background:#1b3554;color:#dceafd}
+ [data-theme=dark] .pulse .pulse-tools button[aria-pressed=true]{color:#113344}
+ [data-theme=dark] .pulse .pulse-table .chosen{background:#135b55}
+ .goal-row i b{transform-origin:left}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .goal-row i b{animation:extend .5s ease-out}
+ .jumpbar:not([hidden]){animation:rise .24s ease-out}
+}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V9.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><span class="badge">●　오프라인 계산 지원</span></div></header>
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V9.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
+<button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
+<button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
+</div>
+</div></header>
 <main class="shell awaiting-profile"><div class="notice">세전 기준 · 국내 ETF 종가 우선 · 현금 분배금 별도 미반영</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -679,7 +816,13 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   </div>
  </section>
  <section id="futureResults" class="card section output-zone" aria-labelledby="futureResultsTitle" hidden>
-   <h2 id="futureResultsTitle" class="zone-title">미래 시뮬레이션 결과</h2>
+   <h2 id="futureResultsTitle" class="zone-title">미래 시뮬레이션 결과</h2><section id="goalBox" class="goal-box">
+<h3>퇴직 목표 달성 가능성</h3>
+<div class="goal-inputs"><label>퇴직 시 목표액 (억원)<input type="number" min="0.01" max="100000" step="any" id="goal" value="10"></label><label>연 물가상승률 (%)<input type="number" step="any" min="0" max="30" id="inflation" value="2"></label></div>
+<div id="goalResults" aria-live="polite"></div>
+<p class="hint">목표액 이상으로 끝난 경로의 비율입니다. DB는 입력한 임금 조건으로 고정됩니다. 현재 구매력은 각 제도의 최종 중앙값을 물가상승률로 할인한 값입니다. 입력한 물가상승률은 구매력 표시에만 쓰입니다.</p>
+</section>
+
    <p class="summary-strip" id="futurePeriod"></p>
    <section aria-labelledby="futureSummaryTitle">
     <h3 id="futureSummaryTitle" class="future-summary-title">기간이 끝날 때 모인 금액</h3>
@@ -1056,6 +1199,14 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 <div class="info-grid"><div class="card section"><h2>매월 계산 순서</h2><ol class="note-list"><li>기존 ETF 평가액과 환율을 월말 값으로 갱신합니다.</li><li>대기자금 이자와 추가 보수 가정을 반영합니다.</li><li>성과금·기본 DC 부담금을 현금으로 추가합니다.</li><li>계획 월액을 가용 현금 이내에서 ETF로 이동합니다.</li><li>설정한 주기로 비중을 복원합니다. 한도는 매월 별도 확인합니다.</li><li>매매비용을 투자금 안에서 차감하고 현금·보유단위·손익을 검산합니다.</li></ol><div class="code">안전자산 ETF 목표액 = max(0, 계좌 평가액 × 최소 안전자산 비중 − 대기자금)</div></div><div class="card section"><h2>결과를 읽는 방법</h2><ul class="note-list"><li><strong>XIRR</strong>: 외부 납입 시점을 반영한 계좌 수익률입니다. 현금→ETF 이동은 계좌에 더 들어오는 돈이 아닙니다.</li><li><strong>최대 낙폭</strong>: 추가로 넣은 돈의 영향을 빼고, 월말마다 비교해 이전 고점보다 가장 많이 떨어졌을 때의 비율을 계산합니다.</li><li><strong>현금 금리</strong>: 입력한 이자율을 기간 내내 사용합니다. 과거 예금 이자의 변동은 반영하지 않습니다.</li><li><strong>환율 고정</strong>: 환율 영향 제거 실험입니다. 실제 환헤지 상품의 성과가 아닙니다.</li><li><strong>투자 단위</strong>: 소수 지수단위의 금액배분 모형입니다. 실제 국내 ETF 정수주 체결을 재현하지 않습니다.</li><li><strong>세금</strong>: 최종 퇴직급여 수령세금과 국내 상품별 과세 차이는 반영하지 않았습니다.</li></ul></div></div>
 <div class="card section"><h2>어떤 자료를 썼고 무엇이 빠졌나요?</h2><ul class="note-list"><li>나스닥100은 QQQ, 테크는 정보기술 섹터 ETF XLK로 근사합니다. XLK는 실제 미국테크TOP10이 아닙니다.</li><li>TDF는 IOO 글로벌 대형주 100개와 AGG 미국 투자등급 채권의 고정 비중입니다. 실제 TDF2040·2050·2060이 거둔 수익이나 시간이 지나며 바뀌는 주식 비율과는 차이가 있습니다.</li><li>국채혼합은 QQQ와 BIL 50:50의 일별 비중 복원 모형입니다. BIL이 없는 초반 122개 일별 수익률은 SHY로 연결했습니다. 국내 국고채 혼합 상품의 재현이 아닙니다.</li><li>현재의 적격 상품 분류를 과거에 가상 적용했습니다. 2006년에 해당 국내 상품을 매수할 수 있었다는 뜻은 아닙니다.</li><li>데이터는 이 HTML에 내장되어 있습니다. 실행 시 인터넷에서 자동 갱신하거나 금융계좌에 접근하지 않습니다.</li><li>국내 ETF의 실제 가격, TDF가 은퇴 연도에 맞춰 비율을 바꾸는 과정, 매일의 거래, 예금 만기와 중도해지는 이 계산에 들어 있지 않습니다.</li></ul><div class="buttons"><button class="btn" id="exportResult">현재 계산 결과 받기 (JSON)</button><button class="btn" id="exportData">가격과 환율 자료 받기 (JSON)</button><button class="btn" onclick="window.print()">현재 화면 인쇄</button></div></div></div>
 <footer>RETIREMENT INVESTMENT LAB · 데이터 조회 기준 2026-12-05 · 특정 과거 구간을 재생하는 시나리오 도구입니다.</footer></div></section></div></main>
+<nav id="jumpbar" class="jumpbar" aria-label="바로 이동" hidden><button>↑ 상단</button><button>기본 정보</button><button>계산 조건</button><button>결과 보기</button></nav>
+<dialog class="ticker-dialog" id="zoomDialog" aria-labelledby="zoomTitle">
+ <div class="title-row"><h2 id="zoomTitle">평가액 추이</h2><form method="dialog"><button class="btn">닫기</button></form></div>
+ <div id="zoomLegend" role="group" aria-label="표시할 계좌 선택"></div>
+ <canvas id="zoomCanvas" aria-label="확대 평가액 추이"></canvas>
+ <div class="zoom-controls"><output for="zoomTime" id="zoomDate"></output><input type="range" min="0" step="1" id="zoomTime" aria-label="확인할 시점"></div>
+ <div id="zoomValues" aria-live="polite"></div><p class="hint" id="zoomNote"></p>
+</dialog>
 <dialog id="dcEntryWinnerDialog" class="ticker-dialog" aria-labelledby="dcEntryWinnerTitle">
  <form method="dialog" class="title-row">
   <h2 id="dcEntryWinnerTitle">최종 1위 경로와 금액 범위</h2>
@@ -1791,16 +1942,16 @@ function canvas(id){
 function lines(id,list,dates,band=null,selected=null){
  const cv=canvas(id);if(!cv)return;
  const {ctx,w,h}=cv,L=w<500?49:62,R=13,T=24,B=35,pw=w-L-R,ph=h-T-B;
- if(!list.length){ctx.fillStyle='#536881';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
+ if(!list.length){ctx.fillStyle=isDark()?'#d0dff3':'#536881';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
  const peak=Math.max(...list.flatMap(l=>l.values),...(band?.high??[]));
  const {limit,step}=moneyAxis(peak);
  const axis=limit>=1e8?1e8:1e4,unit=limit>=1e8?'억원':'만원';
  const tickText=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
  ctx.font='12px sans-serif';
- ctx.textAlign='right';ctx.fillStyle='#415674';
+ ctx.textAlign='right';ctx.fillStyle=isDark()?'#d0dff3':'#415674';
  for(let k=0;k<=4;k++){
   const y=T+ph-k/4*ph;
-  ctx.strokeStyle=k===0?'#9cacc4':'#d5dfef';
+  ctx.strokeStyle=isDark()?(k===0?'#8098b5':'#354b65'):(k===0?'#9cacc4':'#d5dfef');
   ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
   ctx.fillText(tickText.format(step*k/axis),L-6,y+4);
  }
@@ -1814,7 +1965,7 @@ function lines(id,list,dates,band=null,selected=null){
  }
  const y=value=>T+ph-value/limit*ph;
  if(band){
-  ctx.fillStyle='#dce3f8';
+  ctx.fillStyle=isDark()?'#29456a':'#dce3f8';
   ctx.beginPath();
   band.high.forEach((value,i)=>i?ctx.lineTo(x(i),y(value)):ctx.moveTo(x(i),y(value)));
   for(let i=band.low.length-1;i>=0;i--)ctx.lineTo(x(i),y(band.low[i]));
@@ -1826,12 +1977,12 @@ function lines(id,list,dates,band=null,selected=null){
   ctx.setLineDash([3,3]);
   ctx.beginPath();ctx.moveTo(x(selected),T);ctx.lineTo(x(selected),T+ph);ctx.stroke();ctx.setLineDash([]);
  }
- for(const l of list){ctx.strokeStyle=l.color;ctx.lineWidth=l.width||2.5;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const plotY=y(v);if(i)ctx.lineTo(x(i),plotY);else ctx.moveTo(x(i),plotY);});ctx.stroke();}
+ for(const l of list){ctx.strokeStyle=paint(l.color);ctx.lineWidth=l.width||2.5;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const plotY=y(v);if(i)ctx.lineTo(x(i),plotY);else ctx.moveTo(x(i),plotY);});ctx.stroke();}
  ctx.setLineDash([]);
  if(selected!==null){
   for(const line of list.filter(line=>line.marker)){
-   ctx.fillStyle=line.color;
-   ctx.strokeStyle='#fff';
+   ctx.fillStyle=paint(line.color);
+   ctx.strokeStyle=isDark()?'#122238':'#fff';
    ctx.lineWidth=1.5;
    ctx.beginPath();ctx.arc(x(selected),y(line.values[selected]),4,0,2*Math.PI);ctx.fill();ctx.stroke();
   }
@@ -1841,8 +1992,8 @@ function allocation(){
  const cv=canvas('allocationChart');if(!cv||!current)return;const {ctx,w,h}=cv,L=48,R=15,T=10,B=28,pw=w-L-R,ph=h-T-B,rows=current.marks;
  const x=i=>L+i/(rows.length-1)*pw,y=v=>T+ph-v*ph,series=[['cash','#b9ccdf'],['tdf','#58a68d'],['mix','#dfaa62'],['risk','#286bc4'],['semiconductor','#7848ab'],['sp500','#52669b']];let lower=rows.map(()=>0);
  for(const [key,color] of series){const upper=lower.map((v,i)=>v+(key==='risk'?rows[i].risk-rows[i].semiconductor-rows[i].sp500:key==='cash'?rows[i].cash+rows[i].elb:rows[i][key])/rows[i].value);ctx.fillStyle=color;ctx.beginPath();upper.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));for(let i=lower.length-1;i>=0;i--)ctx.lineTo(x(i),y(lower[i]));ctx.closePath();ctx.fill();lower=upper;}
- ctx.strokeStyle='#33465a';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,y(current.config.minSafe/100));ctx.lineTo(w-R,y(current.config.minSafe/100));ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle='#72869a';ctx.textAlign='right';for(let k=0;k<=5;k++){ctx.fillText(k*20+'%',L-8,y(k/5)+4);}
+ ctx.strokeStyle=isDark()?'#f4f8ff':'#33465a';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,y(current.config.minSafe/100));ctx.lineTo(w-R,y(current.config.minSafe/100));ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=isDark()?'#d0dff3':'#72869a';ctx.textAlign='right';for(let k=0;k<=5;k++){ctx.fillText(k*20+'%',L-8,y(k/5)+4);}
  for(let k=0;k<=4;k++){const i=Math.round((rows.length-1)*k/4);ctx.textAlign=k===0?'left':k===4?'right':'center';ctx.fillText(rows[i].date.slice(0,7),x(i),h-9);}
 }
 let futureTrend=null;
@@ -2049,6 +2200,110 @@ function renderMonthlyBreakdown(p,result,share){
   }
   return calculation;
 }
+const pinned=new Map();
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+function paint(color){
+ if(!isDark())return color;
+ return ({'#7158ad':'#c2acff','#14745c':'#50ebbf','#a3631f':'#ffba76','#596cb0':'#96adff','#29846f':'#52e3b9','#a7752d':'#ffc86b','#9a5490':'#ef9fdc','#28324e':'#f1f5ff','#175ed4':'#7bb1ff','#2b957d':'#4deac4','#8b74be':'#cbabfc','#c48b35':'#ffcf7e'})[color]||color;
+}
+function goalResults(samples,years,ranges){
+ const update=()=>{
+  const target=$('goal').valueAsNumber*1e8,rate=$('inflation').valueAsNumber;
+  if(!Number.isFinite(target+rate)||!$('goal').validity.valid||!$('inflation').validity.valid){
+   $('goalResults').textContent='목표액은 0.01~100,000억원, 물가상승률은 0~30%로 입력해 주세요.';return;
+  }
+  $('goalResults').innerHTML=planTrendSeries.map(({label,color},i)=>{
+   const values=samples[i];
+   let lo=0,hi=values.length;
+   while(lo<hi){const mid=(lo+hi)>>1;if(values[mid]<target)lo=mid+1;else hi=mid;}
+   const share=(values.length-lo)/values.length;
+   return `<div class="goal-row"><div><b>${label}</b><strong>${percent(share)}</strong></div><i><b style="width:${share*100}%;background:${paint(color)}"></b></i><div>현재 구매력 <b>${compact(ranges[i][2]/(1+rate/100)**years)}</b></div></div>`;
+  }).join('');
+ };
+ $('goal').oninput=$('inflation').oninput=update;
+ update();
+}
+function exportTrends(title,dates,series){
+ const rows=dates.map((date,i)=>Object.fromEntries([['기준일',date],...series.map(s=>[s.label+' (원)',Math.round(s.values[i])])]));
+ csv(title+'.csv',rows);
+}
+function openTrend(title,dates,series,index,note=''){
+ const dialog=$('zoomDialog'),slider=$('zoomTime'),key=$('zoomLegend'),chart=$('zoomCanvas');
+ $('zoomTitle').textContent=title;
+ $('zoomNote').textContent='계좌 이름을 눌러 선을 숨기거나 다시 표시하세요. '+note;
+ slider.max=dates.length-1;slider.value=index;
+ key.replaceChildren(...series.map(s=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-pressed','true');
+  b.innerHTML=`<i style="background:${paint(s.color)}"></i>${escape(s.label)}`;
+  b.onclick=()=>{
+   if(b.getAttribute('aria-pressed')==='true'&&key.querySelectorAll('[aria-pressed=true]').length===1)return;
+   b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');redraw();
+  };return b;
+ }));
+ function redraw(){
+  const i=slider.valueAsNumber;
+  const picked=series.filter((s,j)=>key.children[j].getAttribute('aria-pressed')==='true');
+  lines('zoomCanvas',picked.map(s=>({...s,marker:true})),dates,null,i);
+  $('zoomDate').textContent=dates[i].slice(0,7);
+  $('zoomValues').innerHTML=picked.map(s=>`<span>${escape(s.label)}<b>${won(s.values[i])}</b></span>`).join('');
+ }
+ chart.onpointerdown=chart.onpointermove=e=>{
+  if(e.type==='pointermove'&&!e.buttons)return;
+  const r=chart.getBoundingClientRect(),left=r.width<500?49:62;
+  slider.value=Math.round((e.clientX-r.left-left)/(r.width-left-13)*(dates.length-1));redraw();
+ };
+ slider.oninput=redraw;
+ dialog.showModal();
+ const resize=new ResizeObserver(redraw);resize.observe(chart);
+ dialog.onclose=()=>{resize.disconnect();slider.oninput=chart.onpointerdown=chart.onpointermove=null;key.replaceChildren();};
+ redraw();
+}
+function initDisplay(){
+ document.addEventListener('palettechange',()=>{
+  drawAll();
+  if($('zoomDialog').open)$('zoomTime').oninput();
+  if(!$('futureResults').hidden)$('goal').oninput?.();
+ });
+ const actions=document.createElement('div');
+ actions.className='chart-actions';
+ actions.innerHTML='<button class="btn" type="button">그래프 확대</button><button class="btn" type="button">추이 CSV</button>';
+ $('dcEntryTrendChart').parentElement.after(actions);
+ function entryChart(save){
+  const {rows,dates}=dcEntryTrendView;
+  const list=rows.map((r,i)=>({label:r.name,values:r.trend,color:dcEntryColor(r,i),dash:r.baseline?[6,4]:[]}));
+  const title='DC 목돈 매수 · '+($('dcEntryMode').value==='future'?$('entryMetric').selectedOptions[0].text:'백테스트');
+  if(save)exportTrends(title,dates,list);
+  else openTrend(title,dates,list,+$('dcEntryTrendMonth').value,$('dcEntryTrendNote').textContent);
+ }
+ actions.children[0].onclick=()=>entryChart(false);
+ actions.children[1].onclick=()=>entryChart(true);
+ const dock=$('jumpbar');
+ function update(){
+  dock.hidden=scrollY<370||!$('toolsModePanel').hidden;
+  const past=!$('historicalModePanel').hidden;
+  const hasResult=past?!dirty&&!$('pastPulse').hidden:!$('futurePanel').hidden?!$('futureResults').hidden:!$('dcEntryResults').hidden;
+  dock.lastElementChild.textContent=hasResult?'결과 보기':'계산하기';
+ }
+ const go=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+ dock.children[0].onclick=()=>go(document.body);
+ dock.children[1].onclick=()=>go($('profileForm'));
+ dock.children[2].onclick=()=>go($('analysisChoice'));
+ dock.children[3].onclick=()=>{
+  if(!$('historicalModePanel').hidden){
+   if(!ensure())return;
+   if($('planPanel').hidden)document.querySelector('[data-panel="planPanel"]').click();
+   go($('pastPulse'));
+  }else if(!$('futurePanel').hidden){
+   if($('futureResults').hidden){go($('futureRun'));$('futureRun').click();}else go($('nextPulse'));
+  }else if($('dcEntryResults').hidden){go($('dcEntryRun'));$('dcEntryRun').click();}
+  else go($('dcEntryResults'));
+ };
+ window.addEventListener('scroll',update,{passive:true});
+ const observer=new MutationObserver(update);
+ for(const id of ['pastPulse','futureResults','dcEntryResults','historicalModePanel','toolsModePanel','futurePanel'])observer.observe($(id),{attributes:true,attributeFilter:['hidden']});
+ update();
+}
 function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  const future=id==='nextPulse',last=paths.at(-1),[db,dc,mixed]=last;
  const delta=dc-db,max=Math.max(1,...paths.flat()),months=dates.length-1;
@@ -2079,8 +2334,10 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  <strong class="difference" style="color:${delta<0?'#ffb49f':'#60f1ce'}">${delta>0?'+':''}${compact(delta)}</strong>
  <p>${monthly===null?'가용 현금 일시투자':'DC 월 매수 계획 <b>'+won(monthly)+'</b>'} · 세전</p></div>
  <div><svg tabindex="0" aria-label="세 제도별 평가액 추이, 좌우 방향키로 시점 선택" role="slider" aria-valuemin="0" aria-valuemax="${paths.length-1}" aria-valuenow="${paths.length-1}" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${graph}<path class="cursor" d="M0 5V145" stroke="#fff" stroke-dasharray="3 4" opacity="0"/></svg>
- <div class="pulse-axis"><span>시작</span><span class="inspection">그래프에서 시점 선택</span><span>${durationLabel(months)} 후</span></div></div></div>
+ <div class="pulse-axis"><span>시작</span><span class="inspection">그래프에서 시점 선택</span><button disabled type="button">${durationLabel(months)} 후 ↗</button></div></div></div>
  <div class="pulse-stats">${labels.map((v,i)=>`<div><span style="color:${inks[i]}">●</span> ${v}<b title="${won(last[i])}">${compact(last[i])}</b></div>`).join('')}</div>
+ <div class="pulse-tools"><button type="button">그래프 확대</button><button type="button">비교 고정</button><button type="button">추이 CSV</button></div>
+ <div class="saved-view" aria-live="polite"></div>
  ${extra}
  <details><summary>DB와 같아지는 DC 계좌 수익률　${percent(rates.rate)}</summary>
  <p>임금상승률별로 DB 합계에 도달하는 데 필요한 연환산 수익률입니다. 시작금과 실제 납입일을 기준으로 대기현금·예금을 포함한 계좌 전체의 비용 차감 후 수익률을 구합니다. ETF 자체 수익률과 다릅니다. 해가 없으면 — 로 표시합니다.</p>
@@ -2089,9 +2346,46 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  ${targets.map(t=>[t.g+'%',compact(t.end),percent(t.rate)].map(v=>`<div class="${t.g===wage?'chosen':''}">${v}</div>`).join('')).join('')}</div></details>`;
  const svg=panel.querySelector('svg'),cursor=svg.querySelector('.cursor');
  let active=paths.length-1;
+ const [expand,pin,save]=panel.querySelectorAll('.pulse-tools button');
+ const timeline=future?dates.filter((_,i)=>i%12===0):dates;
+ const series=labels.map((label,j)=>({label,values:paths.map(v=>v[j]),color:planTrendSeries[j].color,dash:planTrendSeries[j].dash}));
+ const title=future?'미래 중앙값 · '+$('shock').selectedOptions[0].text:'백테스트 평가액';
+ expand.onclick=()=>openTrend(title,timeline,series,active);
+ save.onclick=()=>exportTrends(title,timeline,series);
+ panel.querySelector('.pulse-axis button').onclick=()=>inspect(paths.length-1);
+ const saved=panel.querySelector('.saved-view');
+ function showPin(){
+  const held=pinned.get(id);
+  pin.setAttribute('aria-pressed',String(!!held));
+  pin.textContent=held?'고정 해제':'비교 고정';
+  if(!held){saved.textContent='';return;}
+  saved.textContent='고정한 결과 · '+held.caption+' · 이 탭을 새로고침하면 사라집니다.';
+  const grid=document.createElement('div');grid.className='pulse-table';
+  grid.innerHTML='<div>제도</div><div>고정 최종액</div><div>현재 − 고정</div>'+['DB','DC','혼합형'].map((n,i)=>{
+   const gap=last[i]-held.values[i];
+   return `<div>${n}</div><div>${compact(held.values[i])}</div><div>${gap>0?'+':''}${compact(gap)}</div>`;
+  }).join('');
+  saved.append(grid);
+ }
+ pin.onclick=()=>{
+  if(pinned.has(id))pinned.delete(id);
+  else pinned.set(id,{caption:title+' · '+timeline[0].slice(0,7)+' ~ '+timeline.at(-1).slice(0,7)+' · 임금 연 '+wage+'%',values:last.slice()});
+  showPin();
+ };
+ showPin();
  function inspect(k){
   active=Math.max(0,Math.min(paths.length-1,k));
   const date=dates[future?active*12:active].slice(0,7);
+  const gap=paths[active][1]-paths[active][0];
+  panel.querySelector('h2').textContent=(active===paths.length-1?'최종':date)+' DC 전환액과 DB의 차이';
+  const amount=panel.querySelector('.difference');
+  amount.textContent=(gap>0?'+':'')+compact(gap);
+  amount.style.color=gap<0?'#ffb49f':'#60f1ce';
+  panel.querySelector('.pulse-axis button').disabled=active===paths.length-1;
+  panel.querySelectorAll('svg circle').forEach((dot,j)=>{
+   dot.setAttribute('cx',4+492*active/(paths.length-1));
+   dot.setAttribute('cy',143-paths[active][j]*128/max);
+  });
   svg.setAttribute('aria-valuenow',active);
   svg.setAttribute('aria-valuetext',date);
   panel.querySelector('.inspection').textContent=date+' 평가액';
@@ -2203,6 +2497,7 @@ function invalidateFuture(){
  const running=Boolean(futureWorker);
  finishFuture();
  $('nextPulse').hidden=true;
+ $('goal').oninput=$('inflation').oninput=null;
  $('futureResults').hidden=true;
  $('validation20Results').hidden=true;
  $('validation20Status').textContent='';
@@ -2432,7 +2727,7 @@ function futureWorkerMain(){
     const median=withPurchase?months.findIndex(paths=>(running+=paths)>=withPurchase/2):null;
     return {count,withPurchase,median};
    });
-   self.postMessage({example,years,below,checkpoints,above,cashMedians,representative,pathTiming});
+   self.postMessage({example,years,below,checkpoints,above,finalSamples:[[example.db],...annual.at(-1)],cashMedians,representative,pathTiming});
   }catch(error){self.postMessage({error:error.message});}
  };
 }
@@ -2643,6 +2938,7 @@ function runFuture(validation=false){
    drawPulse('nextPulse',c,dates,assumptions,yearRanges.map(r=>r.map(a=>a[2])),example.dcMonthly,`
     <p>${scenario} · DC가 DB를 웃돈 경로 <b>${percent(data.above/count)}</b> · 밑돈 경로 <b>${percent(below[0]/count)}</b></p>
     <details><summary>경로 수에 따른 DC 중앙값 변화</summary><p>같은 모의 경로를 앞에서부터 늘려 본 결과입니다. 변화가 작아도 미래 예측의 정확성을 보장하지 않습니다.</p><div class="pulse-table"><div>경로 수</div><div>DC 중앙값</div><div>직전 대비</div>${convergence}</div></details>`);
+   goalResults(data.finalSamples,years,ranges);
    $('futureResults').hidden=false;
    drawFutureTrend();
    renderAssetFlow('futureAssetFlow',representative,'제도별 최종 합계가 중앙값에 가장 가까운 모의 경로 한 개의 DC 계좌 구성입니다. 혼합형 대표 경로는 DB를 포함한 최종 합계로 고릅니다.',pathTiming);
@@ -3633,6 +3929,7 @@ function initVolatility(){
  draw();
 }
 function init(){
+ initDisplay();
  initVolatility();
  initDcEntry();
  initHoldings();
@@ -3828,19 +4125,19 @@ function init(){
    const select=$(id);
    select.selectedIndex=Math.max(0,Array.from(select.options).findIndex(option=>option.defaultSelected));
   }
-  for(const id of ['futureYears','futureMonthly','futureWageGrowth','dcEntryRate','dcEntrySplit','dcEntryYears'])$(id).value=$(id).defaultValue;
+  for(const id of ['goal','inflation','futureYears','futureMonthly','futureWageGrowth','dcEntryRate','dcEntrySplit','dcEntryYears'])$(id).value=$(id).defaultValue;
   $('dcEntryPaths').selectedIndex=Array.from($('dcEntryPaths').options).findIndex(option=>option.defaultSelected);
   $('futureTrendPlan').value='1';
   updateFutureCashSettings();
   restoreChip();
   const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'auto',planDcGrowthMode:'wage',planElb:'elb',planElbRate:3,
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
-  set(E.defaults);run();updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
+  pinned.clear();set(E.defaults);run();updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
  };
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
  document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
  $('prevPage').onclick=()=>{page--;monthlyTable();};$('nextPage').onclick=()=>{page++;monthlyTable();};
- const savedModeInputs=['shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
+ const savedModeInputs=['goal','inflation','shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
  const fileStatus=$('settingsFileStatus');
  $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:2,config:cfg,plan:planAssumptions(),search:optSearch(),modeInputs:Object.fromEntries(savedModeInputs.map(id=>[id,$(id).value])),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
  $('loadConfig').onclick=()=>$('configFile').click();
@@ -3856,6 +4153,7 @@ function init(){
   $('planDcGrowthMode').value='wage';
   if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode',elb:'planElb',elbRate:'planElbRate'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=key==='elb'?E.normalizeElb(parsed.plan[key]):parsed.plan[key];}
   if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
+  $('goal').value=$('goal').defaultValue;$('inflation').value=$('inflation').defaultValue;
   $('shock').value='base';
   for(const [id,value] of nextModes)$(id).value=value;
   set(cfg);
