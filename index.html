@@ -633,8 +633,45 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  [data-theme=dark] .asset-flow-bars{background:repeating-linear-gradient(to top,#415875 0 1px,transparent 1px 25%)}
  [data-theme=dark] .asset-flow-bar[aria-pressed=true]{outline-color:#9bc6ff}
  [data-theme=dark] .asset-flow-bar[aria-pressed=true] .asset-flow-total{color:#fff}
- [data-theme=dark] :is(.warn,.error,.is-over,.is-short,.weight-warning,.status.error,.pending){color:#ffbbbc!important;background:#472739!important}
- [data-theme=dark] :is(.range-median,.dc-entry-range-bar,.range-inner,.range-wide,.dot){filter:brightness(1.45) saturate(.88)}
+ [data-theme=dark] :is(.warn,.error,.asset-flow-facts .is-over,.is-short,.weight-warning,.status.error,.pending){color:#ffbbbc!important;background:#472739!important}
+ /* Night palette for charts, data panels and controls */
+ [data-theme=dark] .chart-wrap{background:#0c1b2f;box-shadow:inset 0 0 0 1px #334962}
+ [data-theme=dark] .code{background:#0b1a2d;color:#e1efff;font-size:14px;line-height:1.7}
+ [data-theme=dark] #baselineNote{color:#c1d5ef}
+ [data-theme=dark] input[type=range]{background:transparent;color:#ecf3ff;accent-color:#8db8ff}
+ [data-theme=dark] :is(input,select)::placeholder{color:#a5bdd6;opacity:1}
+ [data-theme=dark] input[type=checkbox]{accent-color:#67d9c3}
+ [data-theme=dark] :is(input[type=number],select){border-color:#65809f!important}
+ [data-theme=dark] .shell :is(.btn:not(.primary),.analysis-mode-tab:not([aria-selected=true]),.tab){border-color:#637e9c}
+ [data-theme=dark] :is(.analysis-mode-tab[aria-selected=true],.btn.primary){box-shadow:inset 0 0 0 1px #89b6ff}
+ [data-theme=dark] :is(.theme-pick button[aria-pressed=true],#zoomLegend button[aria-pressed=true]){box-shadow:inset 0 0 0 1px #98c4ff}
+ [data-theme=dark] #zoomLegend button[aria-pressed=false]{opacity:1;color:#b3c5dc;background:#0c192a}
+ [data-theme=dark] .asset-flow-bar.is-over::before{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#ff829c;box-shadow:0 -1px #491633;z-index:1}
+ [data-theme=dark] .asset-flow-facts .is-over :is(dt,dd){color:#ffd3dc}
+ [data-theme=dark] .asset-flow-first{border-inline-start-color:#ffcf72}
+ [data-theme=dark] .asset-flow-first::after{background:#ffca71;border-color:#422707}
+ [data-theme=dark] .asset-flow-bar[aria-pressed=true]{background:#294666;outline-color:#b4d9ff}
+ [data-theme=dark] .asset-flow-total{font-size:11px;line-height:1.15}
+ [data-theme=dark] .asset-flow-plot{padding-top:65px}
+ [data-theme=dark] .asset-flow-risk{background:#69d7b3}
+ [data-theme=dark] .asset-flow-safe{background:#ffd27b}
+ [data-theme=dark] .asset-flow-cash{background:#8cc9ff}
+ [data-theme=dark] .asset-flow-segment{color:#09203a}
+ [data-theme=dark] :is(.legend,.future-range-axis,.future-range-key,.asset-flow-axis,.asset-flow-ticks){font-size:12px;color:#d5e6fa}
+ [data-theme=dark] .future-range-track{background:repeating-linear-gradient(90deg,#38506f 0 1px,transparent 1px 25%),#0b192b}
+ [data-theme=dark] .range-wide,[data-theme=dark] .future-range-track .range-wide{background:#819fe4}
+ [data-theme=dark] .range-inner{background:#62ebc6;box-shadow:0 0 0 1px #122238}
+ [data-theme=dark] .range-median{background:white}
+ [data-theme=dark] #futureTrendBandKey .range-wide{background:#29456a;box-shadow:inset 0 0 0 1px #849ec6}
+ [data-theme=dark] .vol-year .dc-entry-range-bar{background:#8eafff}
+ [data-theme=dark] .vol-peak .dc-entry-range-bar{background:#ffd17c}
+ [data-theme=dark] .vol-peak strong{color:#ffd17c}
+ [data-theme=dark] .future-range-track .dc-entry-range-bar{height:10px}
+ [data-theme=dark] .pulse summary::before,[data-theme=dark] details summary::before{color:#8ebeff}
+ [data-theme=dark] :is(.btn:disabled,select:disabled,input:disabled){opacity:1;color:#b4c5d9!important;background:#203148!important}
+ [data-theme=dark] .status.error{border-inline-start:4px solid #ff8faa}
+ [data-theme=dark] .hint{line-height:1.65}
+
  [data-theme=dark] .future-range-track .range-median{background:#fff;border-color:#112442;box-shadow:0 0 0 1px #122238}
  [data-theme=dark] #dcEntryWinnerDialog .dc-entry-chart{background:#172a43}
  [data-theme=dark] .pulse{border:1px solid #315372}
@@ -660,7 +697,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .jumpbar:not([hidden]){animation:rise .24s ease-out}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V9.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V9.6</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1071,8 +1108,8 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <span><strong id="resultChipLabel">SOX</strong> <button type="button" class="help-button" data-ticker="SOX" aria-label="SOX와 TIGER 반도체 자료 설명" aria-haspopup="dialog">?</button></span>
   <span>S&amp;P 500 <button type="button" class="help-button" data-ticker="SPY" aria-label="S&amp;P 500 설명" aria-haspopup="dialog">?</button></span>
 </div><div data-asset-guide></div></div>
-<div class="card section"><div class="title-row"><h2>계좌 평가액</h2><div class="pills"><span class="pill" id="periodPill"></span><span class="pill ok" id="auditPill">검산 완료</span></div></div><div class="legend"><span><i class="dot" style="background:#175ed4"></i>전체 계좌</span><span><i class="dot" style="background:#9aa9bb"></i>계좌에 넣은 원금</span></div><div class="chart-wrap"><canvas id="equityChart" aria-label="계좌 평가액 시계열"></canvas><div class="tooltip" id="equityTip"></div></div></div>
-<details class="disclosure section"><summary>안전자산 구성</summary><div class="card section"><div class="title-row"><h2>안전자산에 무엇이 들어 있나요?</h2><span class="pill" id="firstSafePill"></span></div><p class="subtitle">대기자금이 줄어들면 안전자산 ETF로 부족분을 채웁니다. 안전자산 분류는 원금 보장을 의미하지 않습니다.</p><div class="legend"><span><i class="dot" style="background:#b9ccdf"></i>대기자금·ELB나 예금</span><span><i class="dot" style="background:#58a68d"></i>TDF 대용</span><span><i class="dot" style="background:#dfaa62"></i><span id="allocationMixLabel">국채혼합 대용</span></span><span><i class="dot" style="background:#286bc4"></i>QQQ·XLK</span><span id="allocationSp500Legend" hidden><i class="dot" style="background:#52669b"></i>S&amp;P 500</span><span id="allocationChipLegend" hidden><i class="dot" style="background:#7848ab"></i><span id="allocationChipLabel">SOX</span></span></div><div class="chart-wrap short"><canvas id="allocationChart" aria-label="계좌 자산 구성비"></canvas></div><p class="table-note" id="exposureNote"></p></div></details>
+<div class="card section"><div class="title-row"><h2>계좌 평가액</h2><div class="pills"><span class="pill" id="periodPill"></span><span class="pill ok" id="auditPill">검산 완료</span></div></div><div class="legend"><span><i class="dot" style="background:var(--chart-175ed4,#175ed4)"></i>전체 계좌</span><span><i class="dot" style="background:#9aa9bb"></i>계좌에 넣은 원금</span></div><div class="chart-wrap"><canvas id="equityChart" aria-label="계좌 평가액 시계열"></canvas><div class="tooltip" id="equityTip"></div></div></div>
+<details class="disclosure section"><summary>안전자산 구성</summary><div class="card section"><div class="title-row"><h2>안전자산에 무엇이 들어 있나요?</h2><span class="pill" id="firstSafePill"></span></div><p class="subtitle">대기자금이 줄어들면 안전자산 ETF로 부족분을 채웁니다. 안전자산 분류는 원금 보장을 의미하지 않습니다.</p><div class="legend"><span><i class="dot" style="background:#b9ccdf"></i>대기자금·ELB나 예금</span><span><i class="dot" style="background:#58a68d"></i>TDF 대용</span><span><i class="dot" style="background:#dfaa62"></i><span id="allocationMixLabel">국채혼합 대용</span></span><span><i class="dot" style="background:var(--chart-286bc4,#286bc4)"></i>QQQ·XLK</span><span id="allocationSp500Legend" hidden><i class="dot" style="background:var(--chart-52669b,#52669b)"></i>S&amp;P 500</span><span id="allocationChipLegend" hidden><i class="dot" style="background:var(--chart-7848ab,#7848ab)"></i><span id="allocationChipLabel">SOX</span></span></div><div class="chart-wrap short"><canvas id="allocationChart" aria-label="계좌 자산 구성비"></canvas></div><p class="table-note" id="exposureNote"></p></div></details>
 <details class="disclosure section"><summary>시간이 지나며 얼마나 모였나요?</summary><div class="card section"><div class="title-row"><h2>해마다 계좌에 남은 돈</h2><button class="btn" id="exportYearly">해마다의 금액 표 받기 (CSV)</button></div><div class="scroll"><table><thead><tr><th>지난 기간 / 확인 날짜</th><th>계좌 평가액</th><th>대기자금</th><th>안전자산 ETF</th><th>안전자산 비중</th><th>계좌에 넣은 원금</th></tr></thead><tbody id="yearlyBody"></tbody></table></div><p class="table-note">선택한 시작일에서 경과한 결과입니다. 해당 미래 연령의 예상 퇴직금을 뜻하지 않습니다.</p></div></details>
 <details class="disclosure section"><summary>달마다 들어오고 나간 돈</summary><div class="card section"><div class="title-row"><h2>월별 자금 흐름</h2><div class="buttons"><button class="btn" id="exportMonthly">월별 CSV</button><button class="btn" id="exportLedger">사고판 기록 받기 (CSV)</button></div></div><div class="scroll"><table><thead><tr><th>회차 / 날짜</th><th>계좌에 더 들어오는 돈</th><th>현금→ETF</th><th>월 현금이자</th><th>대기 잔액</th><th>안전자산 비중</th></tr></thead><tbody id="monthlyBody"></tbody></table></div><div class="pager"><button class="btn" id="prevPage">이전 12개월</button><span id="pageLabel"></span><button class="btn" id="nextPage">다음 12개월</button></div></div></details>
 </div>
@@ -1936,19 +1973,19 @@ function monthlyTable(){
 function canvas(id){
  const el=$(id),rect=el.getBoundingClientRect();if(rect.width<5||rect.height<5)return null;
  const ratio=Math.min(window.devicePixelRatio||1,2);el.width=Math.round(rect.width*ratio);el.height=Math.round(rect.height*ratio);
- const ctx=el.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);ctx.font='11px sans-serif';
+ const ctx=el.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);ctx.font=isDark()?'500 12px sans-serif':'11px sans-serif';
  return {ctx,w:rect.width,h:rect.height,el};
 }
 function lines(id,list,dates,band=null,selected=null){
  const cv=canvas(id);if(!cv)return;
  const {ctx,w,h}=cv,L=w<500?49:62,R=13,T=24,B=35,pw=w-L-R,ph=h-T-B;
- if(!list.length){ctx.fillStyle=isDark()?'#d0dff3':'#536881';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
+ if(!list.length){ctx.fillStyle=isDark()?'#dceaff':'#536881';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
  const peak=Math.max(...list.flatMap(l=>l.values),...(band?.high??[]));
  const {limit,step}=moneyAxis(peak);
  const axis=limit>=1e8?1e8:1e4,unit=limit>=1e8?'억원':'만원';
  const tickText=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
- ctx.font='12px sans-serif';
- ctx.textAlign='right';ctx.fillStyle=isDark()?'#d0dff3':'#415674';
+ ctx.font=isDark()?'500 13px sans-serif':'12px sans-serif';
+ ctx.textAlign='right';ctx.fillStyle=isDark()?'#dceaff':'#415674';
  for(let k=0;k<=4;k++){
   const y=T+ph-k/4*ph;
   ctx.strokeStyle=isDark()?(k===0?'#8098b5':'#354b65'):(k===0?'#9cacc4':'#d5dfef');
@@ -1973,16 +2010,16 @@ function lines(id,list,dates,band=null,selected=null){
   ctx.fill();
  }
  if(selected!==null){
-  ctx.strokeStyle='#7b8fac';
+  ctx.strokeStyle=isDark()?'#bed1ec':'#7b8fac';
   ctx.setLineDash([3,3]);
   ctx.beginPath();ctx.moveTo(x(selected),T);ctx.lineTo(x(selected),T+ph);ctx.stroke();ctx.setLineDash([]);
  }
- for(const l of list){ctx.strokeStyle=paint(l.color);ctx.lineWidth=l.width||2.5;ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const plotY=y(v);if(i)ctx.lineTo(x(i),plotY);else ctx.moveTo(x(i),plotY);});ctx.stroke();}
+ for(const l of list){ctx.strokeStyle=paint(l.color);ctx.lineWidth=(l.width||2.5)+(isDark()?0.5:0);ctx.setLineDash(l.dash||[]);ctx.beginPath();l.values.forEach((v,i)=>{const plotY=y(v);if(i)ctx.lineTo(x(i),plotY);else ctx.moveTo(x(i),plotY);});ctx.stroke();}
  ctx.setLineDash([]);
  if(selected!==null){
   for(const line of list.filter(line=>line.marker)){
    ctx.fillStyle=paint(line.color);
-   ctx.strokeStyle=isDark()?'#122238':'#fff';
+   ctx.strokeStyle=isDark()?'#081629':'#fff';
    ctx.lineWidth=1.5;
    ctx.beginPath();ctx.arc(x(selected),y(line.values[selected]),4,0,2*Math.PI);ctx.fill();ctx.stroke();
   }
@@ -1991,10 +2028,10 @@ function lines(id,list,dates,band=null,selected=null){
 function allocation(){
  const cv=canvas('allocationChart');if(!cv||!current)return;const {ctx,w,h}=cv,L=48,R=15,T=10,B=28,pw=w-L-R,ph=h-T-B,rows=current.marks;
  const x=i=>L+i/(rows.length-1)*pw,y=v=>T+ph-v*ph,series=[['cash','#b9ccdf'],['tdf','#58a68d'],['mix','#dfaa62'],['risk','#286bc4'],['semiconductor','#7848ab'],['sp500','#52669b']];let lower=rows.map(()=>0);
- for(const [key,color] of series){const upper=lower.map((v,i)=>v+(key==='risk'?rows[i].risk-rows[i].semiconductor-rows[i].sp500:key==='cash'?rows[i].cash+rows[i].elb:rows[i][key])/rows[i].value);ctx.fillStyle=color;ctx.beginPath();upper.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));for(let i=lower.length-1;i>=0;i--)ctx.lineTo(x(i),y(lower[i]));ctx.closePath();ctx.fill();lower=upper;}
- ctx.strokeStyle=isDark()?'#f4f8ff':'#33465a';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,y(current.config.minSafe/100));ctx.lineTo(w-R,y(current.config.minSafe/100));ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle=isDark()?'#d0dff3':'#72869a';ctx.textAlign='right';for(let k=0;k<=5;k++){ctx.fillText(k*20+'%',L-8,y(k/5)+4);}
- for(let k=0;k<=4;k++){const i=Math.round((rows.length-1)*k/4);ctx.textAlign=k===0?'left':k===4?'right':'center';ctx.fillText(rows[i].date.slice(0,7),x(i),h-9);}
+ for(const [key,color] of series){const upper=lower.map((v,i)=>v+(key==='risk'?rows[i].risk-rows[i].semiconductor-rows[i].sp500:key==='cash'?rows[i].cash+rows[i].elb:rows[i][key])/rows[i].value);ctx.fillStyle=paint(color);ctx.beginPath();upper.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));for(let i=lower.length-1;i>=0;i--)ctx.lineTo(x(i),y(lower[i]));ctx.closePath();ctx.fill();lower=upper;}
+ ctx.strokeStyle=isDark()?'#071725':'#33465a';ctx.lineWidth=isDark()?2:1;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(L,y(current.config.minSafe/100));ctx.lineTo(w-R,y(current.config.minSafe/100));ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=isDark()?'#dceaff':'#72869a';ctx.textAlign='right';for(let k=0;k<=5;k++){ctx.fillText(k*20+'%',L-8,y(k/5)+4);}
+ const tickCount=w<370?2:4;for(let k=0;k<=tickCount;k++){const i=Math.round((rows.length-1)*k/tickCount);ctx.textAlign=k===0?'left':k===tickCount?'right':'center';ctx.fillText(rows[i].date.slice(0,7),x(i),h-9);}
 }
 let futureTrend=null;
 function drawFutureTrend(){
@@ -2006,7 +2043,7 @@ function drawFutureTrend(){
  const row=years[index];
  $('futureTrendBandKey').hidden=!band;
  $('futureTrendValues').innerHTML=planTrendSeries.map(({label,color},i)=>
-  `<div><dt><i class="dot" style="background:${color}"></i>${label}</dt><dd>${compact(row[i][2])}</dd></div>`).join('');
+  `<div><dt><i class="dot" style="background:${chartInk(color)}"></i>${label}</dt><dd>${compact(row[i][2])}</dd></div>`).join('');
  lines('futureTrendChart',planTrendSeries.map((series,i)=>({...series,marker:true,values:years.map(values=>values[i][2])})),
   dates,band,index);
  const range=account?` · ${planTrendSeries[account].label} 가운데 80% ${compact(row[account][0])} ~ ${compact(row[account][4])}`:'';
@@ -2024,7 +2061,7 @@ function drawPlanTrend(){
  const month=Number($('planTrendYear').selectedOptions[0]?.dataset.month??marks.length-1);
  const row=marks[month];
  $('planTrendReadout').innerHTML=planTrendSeries.map(({key,label,color})=>
-  `<div><dt><i class="dot" style="background:${color}"></i>${label}</dt><dd>${compact(row[key])}</dd></div>`).join('');
+  `<div><dt><i class="dot" style="background:${chartInk(color)}"></i>${label}</dt><dd>${compact(row[key])}</dd></div>`).join('');
  lines('planChart',planTrendSeries.map(series=>({...series,marker:true,values:marks.map(row=>row[series.key])})),
   marks.map(row=>row.date),null,month);
 }
@@ -2202,9 +2239,11 @@ function renderMonthlyBreakdown(p,result,share){
 }
 const pinned=new Map();
 const isDark=()=>document.documentElement.dataset.theme==='dark';
-function paint(color){
- if(!isDark())return color;
- return ({'#7158ad':'#c2acff','#14745c':'#50ebbf','#a3631f':'#ffba76','#596cb0':'#96adff','#29846f':'#52e3b9','#a7752d':'#ffc86b','#9a5490':'#ef9fdc','#28324e':'#f1f5ff','#175ed4':'#7bb1ff','#2b957d':'#4deac4','#8b74be':'#cbabfc','#c48b35':'#ffcf7e'})[color]||color;
+const nightColors={'#7158ad':'#c2acff','#14745c':'#50ebbf','#a3631f':'#ffba76','#596cb0':'#96adff','#29846f':'#52e3b9','#a7752d':'#ffc86b','#9a5490':'#ef9fdc','#28324e':'#f1f5ff','#175ed4':'#7bb1ff','#2b957d':'#4deac4','#8b74be':'#cbabfc','#c48b35':'#ffcf7e','#788aa0':'#c3d1e2','#286bc4':'#4989e7','#7848ab':'#af88ec','#52669b':'#718ed9'};
+function paint(color){return isDark()?nightColors[color]||color:color;}
+function chartInk(color){return 'var(--chart-'+color.slice(1)+','+color+')';}
+function syncChartPalette(){
+ for(const color of Object.keys(nightColors))document.documentElement.style.setProperty('--chart-'+color.slice(1),paint(color));
 }
 function goalResults(samples,years,ranges){
  const update=()=>{
@@ -2235,7 +2274,7 @@ function openTrend(title,dates,series,index,note=''){
  key.replaceChildren(...series.map(s=>{
   const b=document.createElement('button');
   b.setAttribute('aria-pressed','true');
-  b.innerHTML=`<i style="background:${paint(s.color)}"></i>${escape(s.label)}`;
+  b.innerHTML=`<i style="background:${chartInk(s.color)}"></i>${escape(s.label)}`;
   b.onclick=()=>{
    if(b.getAttribute('aria-pressed')==='true'&&key.querySelectorAll('[aria-pressed=true]').length===1)return;
    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');redraw();
@@ -2260,7 +2299,9 @@ function openTrend(title,dates,series,index,note=''){
  redraw();
 }
 function initDisplay(){
+ syncChartPalette();
  document.addEventListener('palettechange',()=>{
+  syncChartPalette();
   drawAll();
   if($('zoomDialog').open)$('zoomTime').oninput();
   if(!$('futureResults').hidden)$('goal').oninput?.();
@@ -3466,7 +3507,7 @@ function drawDcEntryTrend(){
  if(!dcEntryTrendView||$('dcEntryResults').hidden||$('dcEntryPanel').hidden)return;
  const {rows,dates}=dcEntryTrendView;
  const index=Number($('dcEntryTrendMonth').value);
- $('dcEntryTrendValues').innerHTML=rows.map((row,i)=>`<div><dt><i class="dot" style="background:${dcEntryColor(row,i)}"></i>${escape(row.name)}</dt>
+ $('dcEntryTrendValues').innerHTML=rows.map((row,i)=>`<div><dt><i class="dot" style="background:${chartInk(dcEntryColor(row,i))}"></i>${escape(row.name)}</dt>
   <dd title="${won(row.trend[index])}">${compact(row.trend[index])}</dd></div>`).join('');
  lines('dcEntryTrendChart',rows.map((row,i)=>({values:row.trend,color:dcEntryColor(row,i),dash:row.baseline?[6,4]:undefined,marker:true})),dates,null,index);
 }
@@ -3540,7 +3581,7 @@ function showDcEntryWinner(row){
  $('dcEntryWinnerPlot').innerHTML=ranges.map(({label,color,low,middle,high})=>`
   <div class="dc-entry-chart-row">
    <div class="dc-entry-result-head"><strong>${label}</strong><strong title="${won(middle)}">중앙값 ${compact(middle)}</strong></div>
-   <div class="future-range-track" aria-hidden="true" style="--entry-color:${color}">
+   <div class="future-range-track" aria-hidden="true" style="--entry-color:${chartInk(color)}">
     <i class="dc-entry-range-bar" style="left:${position(low)}%;width:${position(high)-position(low)}%"></i>
     <i class="range-median" style="left:${position(middle)}%"></i>
    </div>
@@ -3559,7 +3600,7 @@ function drawDcEntryChart(rows,future){
   const {name,low,middle,high,drawdown,bestShare,monthlyBudget,baseline}=row;
   const left=future&&!baseline?position(low):0;
   const gap=middle-dbAmount;
-  return `<div class="dc-entry-chart-row" style="--entry-color:${dcEntryColor(row,i)}">
+  return `<div class="dc-entry-chart-row" style="--entry-color:${chartInk(dcEntryColor(row,i))}">
    <div class="dc-entry-result-head"><span class="dc-entry-result-name">${escape(name)}${i===0?' '+dcEntrySplitHelp:''}</span>
     <strong class="dc-entry-result-money" title="${won(middle)}">${baseline?'<small>비교 기준</small>':future?'<small>중앙값</small>':''}${compact(middle)}</strong></div>
    <div class="future-range-track" aria-hidden="true">
@@ -4168,7 +4209,7 @@ function init(){
  $('exportYearly').onclick=()=>{if(ensure())csv('retirement_yearly.csv',current.marks.filter(x=>x.month>0&&(x.month%12===0||x.month===current.months)));};
  $('exportResult').onclick=()=>{if(ensure())download('retirement_result.json',JSON.stringify({...current,planComparison:planResult,optimization,metadata:{...DATA.metadata,semiconductorSource:current.config.semiconductor?DATA.semiconductor.source:null}},null,2),'application/json');};
  $('exportData').onclick=()=>download('retirement_market_data.json',JSON.stringify(DATA),'application/json');
- $('compareRun').onclick=()=>job('compareRun',()=>{comparison=E.compare(DATA,current.config);$('compareBody').innerHTML=comparison.map(r=>`<tr><td>${escape(r.name)}</td><td><b>${compact(r.final)}</b></td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td><td>${compact(r.finalCash)}</td></tr>`).join('');$('compareLegend').innerHTML=comparison.map((r,i)=>`<span><i class="dot" style="background:${colors[i]}"></i>${escape(r.name)}</span>`).join('');drawAll();});
+ $('compareRun').onclick=()=>job('compareRun',()=>{comparison=E.compare(DATA,current.config);$('compareBody').innerHTML=comparison.map(r=>`<tr><td>${escape(r.name)}</td><td><b>${compact(r.final)}</b></td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td><td>${compact(r.finalCash)}</td></tr>`).join('');$('compareLegend').innerHTML=comparison.map((r,i)=>`<span><i class="dot" style="background:${chartInk(colors[i])}"></i>${escape(r.name)}</span>`).join('');drawAll();});
  $('gridRun').onclick=()=>job('gridRun',()=>{gridRows=E.grid(DATA,current.config).map(row=>({...row,...stockWeights(row.alpha,current.config.semiconductor,current.config.sp500)}));const best=gridRows.reduce((a,b)=>a.final>b.final?a:b);$('gridSummary').textContent=`이 과거 기간에서 가장 좋았던 비율은 ${stockMix(best.alpha,current.config.semiconductor,current.config.sp500)} / ${compact(best.final)}. 과거 자료로 비교한 결과입니다.`;$('gridBody').innerHTML=gridRows.map(r=>`<tr><td>${stockMix(r.alpha,r.semiconductorPercent,r.sp500Percent)}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');});
  $('exportGrid').onclick=()=>{
   if(dirty||!gridRows.length){status('먼저 현재 설정으로 비율 비교를 실행해 주세요.',true);return;}
