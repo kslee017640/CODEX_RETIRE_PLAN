@@ -464,6 +464,9 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .pulse{background:radial-gradient(ellipse at 87% 2%,#164562,transparent 58%),#0e2240;color:#d4e5f4;padding:clamp(18px,2.4vw,32px);border-radius:21px;margin-bottom:18px;box-shadow:0 8px 20px #11264215;font-variant-numeric:tabular-nums}
  .pulse-main{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
  .pulse svg{display:block;width:100%;max-height:176px;overflow:visible}
+ .pulse .pulse-main p b{font-size:clamp(17px,1.65vw,24px)}
+ .pulse .pulse-main svg{cursor:crosshair;touch-action:pan-y}
+ .pulse .pulse-main svg:focus-visible{outline:2px solid #6affdb}
  .pulse-axis{display:flex;justify-content:space-between;font-size:12px;color:#c6d9e7}
  .pulse-date{font-weight:600;font-size:.85rem;color:#c2d6ec}
  .pulse h2{color:white;font-size:1.15rem;letter-spacing:-.03em;margin:15px 0 2px}
@@ -511,12 +514,12 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  }
 }
 @keyframes rise{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
-@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes trace{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 @keyframes extend{from{scale:0 1}to{scale:1 1}}
 @keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media screen and (prefers-reduced-motion:no-preference){
  .pulse,.pulse-main,.plan-total,.dc-entry-chart-row,.ticker-dialog[open],.output-zone,details[open]>:not(summary),[role=tabpanel]:not([hidden]){animation:rise .36s ease-out backwards}
- .pulse polyline{stroke-dasharray:1;animation:trace 1.05s cubic-bezier(.16,.64,.34,1) backwards}
+ .pulse polyline{animation:trace 1.05s cubic-bezier(.16,.64,.34,1) backwards}
  .pulse polyline:nth-child(4),.plan-total:nth-child(2){animation-delay:.09s}
  .pulse polyline:nth-child(6),.plan-total:nth-child(3){animation-delay:.16s}
  .dc-entry-range-bar,.range-wide,.range-inner{transform-origin:left;animation:extend .68s ease-out backwards}
@@ -525,7 +528,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　V9.4</div><h1>퇴직연금 투자 실험실</h1></div></div><span class="badge">●　오프라인 계산 지원</span></div></header>
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V9.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><span class="badge">●　오프라인 계산 지원</span></div></header>
 <main class="shell awaiting-profile"><div class="notice">세전 기준 · 국내 ETF 종가 우선 · 현금 분배금 별도 미반영</div>
  <div id="analysisMode" class="analysis-mode-tabs" role="tablist" aria-label="계산 방식">
   <button type="button" id="historicalModeTab" class="analysis-mode-tab" role="tab" aria-controls="historicalModePanel" aria-selected="true">백테스트<small>과거 시장 기록으로 비교</small></button>
@@ -2067,16 +2070,16 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  const graph=inks.map((ink,j)=>{
   const points=paths.map((v,i)=>[4+492*i/(paths.length-1),143-v[j]*128/max]);
   const [x,y]=points.at(-1);
-  return `<polyline vector-effect="non-scaling-stroke" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" pathLength="1" points="${points.join(' ')}"/><circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
+  return `<polyline fill="none" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" pathLength="1" points="${points.join(' ')}"/><circle cx="${x}" cy="${y}" r="4" fill="${ink}"/>`;
  }).join('');
  const panel=$(id);
  panel.innerHTML=`<div class="pulse-main"><div>
  <div class="pulse-date">${future?'몬테카를로 · 시점별 중앙값':'백테스트 · 과거 평가액'}　${dates[0].slice(0,7)} – ${dates.at(-1).slice(0,7)}</div>
- <h2>DC 전환 시 DB 대비 차액</h2>
+ <h2>최종 DC 전환액과 DB의 차이</h2>
  <strong class="difference" style="color:${delta<0?'#ffb49f':'#60f1ce'}">${delta>0?'+':''}${compact(delta)}</strong>
  <p>${monthly===null?'가용 현금 일시투자':'DC 월 매수 계획 <b>'+won(monthly)+'</b>'} · 세전</p></div>
- <div><svg aria-label="세 제도별 평가액 추이" role="img" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${graph}</svg>
- <div class="pulse-axis"><span>시작</span><span>${durationLabel(months)} 후</span></div></div></div>
+ <div><svg tabindex="0" aria-label="세 제도별 평가액 추이, 좌우 방향키로 시점 선택" role="slider" aria-valuemin="0" aria-valuemax="${paths.length-1}" aria-valuenow="${paths.length-1}" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${graph}<path class="cursor" d="M0 5V145" stroke="#fff" stroke-dasharray="3 4" opacity="0"/></svg>
+ <div class="pulse-axis"><span>시작</span><span class="inspection">그래프에서 시점 선택</span><span>${durationLabel(months)} 후</span></div></div></div>
  <div class="pulse-stats">${labels.map((v,i)=>`<div><span style="color:${inks[i]}">●</span> ${v}<b title="${won(last[i])}">${compact(last[i])}</b></div>`).join('')}</div>
  ${extra}
  <details><summary>DB와 같아지는 DC 계좌 수익률　${percent(rates.rate)}</summary>
@@ -2084,6 +2087,29 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  <p>기본 부담금은 ${settings.dcGrowthMode==='wage'?'임금과 함께 증가합니다.':'첫해 금액을 유지합니다.'} DB 합계에는 설정에 따라 별도 적립한 성과금이 포함됩니다.</p>
  <div class="pulse-table"><div>임금상승률</div><div>DB 합계</div><div>필요 수익률</div>
  ${targets.map(t=>[t.g+'%',compact(t.end),percent(t.rate)].map(v=>`<div class="${t.g===wage?'chosen':''}">${v}</div>`).join('')).join('')}</div></details>`;
+ const svg=panel.querySelector('svg'),cursor=svg.querySelector('.cursor');
+ let active=paths.length-1;
+ function inspect(k){
+  active=Math.max(0,Math.min(paths.length-1,k));
+  const date=dates[future?active*12:active].slice(0,7);
+  svg.setAttribute('aria-valuenow',active);
+  svg.setAttribute('aria-valuetext',date);
+  panel.querySelector('.inspection').textContent=date+' 평가액';
+  cursor.setAttribute('transform','translate('+(4+492*active/(paths.length-1))+' 0)');
+  cursor.setAttribute('opacity',.8);
+  panel.querySelectorAll('.pulse-stats b').forEach((el,i)=>{
+   el.textContent=compact(paths[active][i]);el.title=won(paths[active][i]);
+  });
+ }
+ svg.onpointerdown=svg.onpointermove=e=>{
+  if(e.type==='pointermove'&&!e.buttons)return;
+  const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  inspect(Math.round((point.x-4)/492*(paths.length-1)));
+ };
+ svg.onkeydown=e=>{
+  const keys={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:paths.length-1};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();inspect(keys[e.key]);}
+ };
  panel.hidden=$(future?'futureModeTab':'historicalModeTab').getAttribute('aria-selected')!=='true'||(!future&&dirty);
 }
 function calculatePlans(){
@@ -3191,6 +3217,7 @@ function renderDcEntryChart(rows,future,dates,baseline){
   if(future&&visible)strategies=visibleWinners(strategies);
   $('rankNote').textContent=visible?'공동 1위는 나눠 계산합니다. 네 전략의 합계는 반올림 전 100%입니다.':'총 '+rows.length+'개 전략이 경쟁합니다. 표시된 네 전략의 합은 100%보다 작을 수 있습니다.';
   $('dcEntryTrendNote').textContent=!future?'매수한 자산과 대기현금을 합친 월말 평가액입니다.':median?'각 시점의 중앙값을 연결합니다. '+(base[0].paths>5000?'중간 시점은 처음 5천 경로로 추정하고 최종값은 전체 경로를 사용합니다.':'모든 경로를 사용합니다.'):'모든 경로의 평균입니다. 막대의 중앙값과 다를 수 있습니다.';
+  $('dcEntryTrendNote').textContent+=' 점선은 DB 유지 금액입니다.';
   const shown=[...strategies.map(r=>median?{...r,trend:r.medianTrend}:r),baseline];
   drawDcEntryChart(shown,future);
   dcEntryTrendView={rows:shown,dates:trendDates};
@@ -3304,6 +3331,7 @@ function initDcEntry(){
   const growthMode=future?$('futureDcGrowth').value:assumptions.dcGrowthMode;
   const growth=growthMode==='wage'?Number($(future?'futureWageGrowth':'planWageGrowth').value):0;
   const bonusGrowth=assumptions.bonusGrowth;
+  if(assumptions.dcMode==='manual'&&$('planDcAnnual').value==='')throw Error('연간 기본 부담금을 입력해 주세요.');
   if(![annual,growth,bonusGrowth].every(Number.isFinite)||annual<0||growth<=-100||bonusGrowth<=-100)throw Error('부담금과 증가율 설정을 확인해 주세요.');
   const {basicFlows,bonusFlows}=E.dcCashFlows({bonus,bonusTiming:$('bonusTiming').value,bonusMonth:Number($('bonusMonth').value)},dates,annual,growth,bonusGrowth,assumptions.dcTiming);
   const flows=basicFlows.map((value,i)=>value+bonusFlows[i]);
@@ -3807,7 +3835,7 @@ function init(){
   restoreChip();
   const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'auto',planDcGrowthMode:'wage',planElb:'elb',planElbRate:3,
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
-  set(E.defaults);updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));run();
+  set(E.defaults);run();updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
  };
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
  document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
@@ -3828,6 +3856,7 @@ function init(){
   $('planDcGrowthMode').value='wage';
   if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode',elb:'planElb',elbRate:'planElbRate'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=key==='elb'?E.normalizeElb(parsed.plan[key]):parsed.plan[key];}
   if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
+  $('shock').value='base';
   for(const [id,value] of nextModes)$(id).value=value;
   set(cfg);
   const loaded=run();
