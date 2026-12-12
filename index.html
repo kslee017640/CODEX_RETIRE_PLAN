@@ -734,7 +734,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  #profileForm .profile-fields .field:has(#planBonus){grid-column:1/-1}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -816,7 +816,11 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  </select>
  <p class="hint">국내 ETF는 원화 종가(분배금 별도 미반영)를 씁니다. 이전 달과 이번 달 가격이 모두 있는 달부터 적용하고, 그 전은 해외 자료를 씁니다.</p>
 </div>
-<details id="pastBuys" class="full disclosure"><summary>과거 투자 상세 · 월 매수 설정</summary><div class="field full"><label for="budgetMode">월 매수 방식</label><select id="budgetMode"><option value="auto">마지막에 현금이 남지 않도록 월 금액 계산</option><option value="smooth">중간에 현금이 모자라지 않게 월 금액 계산</option><option value="fixed" selected>월 매수액 직접 입력</option></select></div><div class="field full"><label for="monthly">월 매수액 (원)</label><input id="monthly" type="number" value="1000000" min="0" step="100000" inputmode="numeric" aria-describedby="monthlyReadable"><small class="amount-preview" id="monthlyReadable"></small><small class="hint">제도 비교에서 같은 월액을 선택한 경우에만 DC·혼합형에 이 금액을 적용합니다.</small></div></details></div></div><details class="disclosure" id="chipSettings"><summary>반도체 가격표 바꾸기 (선택)</summary>
+<details id="pastBuys" class="full disclosure"><summary>과거 투자 상세 · 월 매수 설정</summary><div class="field full"><label for="budgetMode">월 매수 방식</label><select id="budgetMode"><option value="auto">마지막에 현금이 남지 않도록 월 금액 계산</option><option value="smooth">중간에 현금이 모자라지 않게 월 금액 계산</option><option value="fixed" selected>월 매수액 직접 입력</option></select></div><div class="field full"><label for="monthly">월 매수액 (원)</label><input id="monthly" type="number" value="1000000" min="0" step="100000" inputmode="numeric" aria-describedby="monthlyReadable"><small class="amount-preview" id="monthlyReadable"></small><small class="hint">제도 비교에서 같은 월액을 선택한 경우에만 DC·혼합형에 이 금액을 적용합니다.</small></div>
+<label class="check common-row"><input type="checkbox" id="ownDeposits">과거 투자 상세의 입금 조건만 따로 설정</label>
+<p class="hint" id="depositSource"></p>
+<div id="ownDepositFields" hidden><div class="group"><div class="fields"><div class="field full"><label for="baseMode">회사가 DC에 넣는 돈을 어떻게 정할까요?</label><select id="baseMode"><option value="manual">확인한 1년치 금액 입력</option><option value="salary">월급과 상여금으로 계산</option></select></div><div class="field"><label for="base">기본 DC 부담금 (연, 원)</label><input id="base" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="baseTiming">회사 돈은 언제 들어오나요?</label><select id="baseTiming"><option value="monthly">1년치 금액을 12번에 나눠 매달</option><option value="cycle12">12번째 달마다 1년치 한 번에</option></select></div><div class="field"><label for="growth">따로 정하지 않은 입금액이 해마다 변하는 비율 (%)</label><input id="growth" type="number" value="0" min="-90" max="100" step="0.5"></div></div><p class="hint" id="contributionHint">기본 DC 부담금은 0원으로 가정했습니다. 성과금 외에 별도 입금이 있으면 입력해 주세요.</p></div>
+<div class="fields" style="margin-top:12px"><div class="field"><label for="baseGrowth">기본 DC 증가율 (연 %)</label><input id="baseGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div><div class="field"><label for="bonusGrowth">성과금 증가율 (연 %)</label><input id="bonusGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div></div><p class="hint">빈칸이면 공통 증가율을 사용합니다. 급여 기준 DC는 임금상승률을 적용합니다.</p></div></details></div></div><details class="disclosure" id="chipSettings"><summary>반도체 가격표 바꾸기 (선택)</summary>
   <p class="hint">기본 SOX 데이터로 바로 비교할 수 있습니다. TIGER 미국필라델피아반도체나스닥(381180)의 실제 수익률을 보려면 보유한 월별 파일을 가져오세요.</p>
   <div class="field"><label for="chipSource">가져올 자료 종류</label><select id="chipSource"><option value="tiger">TIGER 381180 총수익 또는 수정 가격 (원화)</option><option value="sox">SOX 지수 종가 (달러, 배당 제외)</option></select></div>
   <div class="field"><label for="chipFile">월별 가격표 (CSV)</label><input id="chipFile" type="file" accept=".csv,text/csv" aria-describedby="chipDataStatus"></div>
@@ -826,10 +830,9 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <button id="chipRestore" class="btn" type="button" hidden>기본 SOX 자료로 돌아가기</button>
   <p class="hint">가져온 파일은 이 화면에서만 사용합니다. 페이지를 다시 열면 기본 SOX 자료로 돌아갑니다.</p>
 </details>
-<div data-asset-guide></div><details class="disclosure "><summary>자세한 설정</summary><details class="disclosure "><summary>과거 투자 상세 전용 · 추가 입금</summary><div class="group"><div class="fields"><div class="field full"><label for="baseMode">회사가 DC에 넣는 돈을 어떻게 정할까요?</label><select id="baseMode"><option value="manual">확인한 1년치 금액 입력</option><option value="salary">월급과 상여금으로 계산</option></select></div><div class="field"><label for="base">기본 DC 부담금 (연, 원)</label><input id="base" type="number" min="0" step="100000" value="0"></div><div class="field"><label for="baseTiming">회사 돈은 언제 들어오나요?</label><select id="baseTiming"><option value="monthly">1년치 금액을 12번에 나눠 매달</option><option value="cycle12">12번째 달마다 1년치 한 번에</option></select></div><div class="field"><label for="growth">따로 정하지 않은 입금액이 해마다 변하는 비율 (%)</label><input id="growth" type="number" value="0" min="-90" max="100" step="0.5"></div></div><p class="hint" id="contributionHint">기본 DC 부담금은 0원으로 가정했습니다. 성과금 외에 별도 입금이 있으면 입력해 주세요.</p></div>
-</details><details class="disclosure "><summary>남겨 둔 현금과 투자 방법</summary><div class="group"><div class="fields"><div class="field"><label for="funding">투자 방식</label><select id="funding"><option value="monthly">매달 나눠 사기</option><option value="lump">시작할 때 한꺼번에 사기</option></select></div></div><label class="check"><input type="checkbox" id="flush" checked>마지막 달 남은 현금을 전액 투자</label><p class="hint">계좌에 남은 현금으로만 삽니다. 성과금이 들어오기 전에 돈이 부족하면 그달에는 덜 사고 마지막 달에 남은 돈을 투자할 수 있습니다.</p></div>
+<div data-asset-guide></div><details class="disclosure "><summary>자세한 설정</summary><details class="disclosure "><summary>남겨 둔 현금과 투자 방법</summary><div class="group"><div class="fields"><div class="field"><label for="funding">투자 방식</label><select id="funding"><option value="monthly">매달 나눠 사기</option><option value="lump">시작할 때 한꺼번에 사기</option></select></div></div><label class="check"><input type="checkbox" id="flush" checked>마지막 달 남은 현금을 전액 투자</label><p class="hint">계좌에 남은 현금으로만 삽니다. 성과금이 들어오기 전에 돈이 부족하면 그달에는 덜 사고 마지막 달에 남은 돈을 투자할 수 있습니다.</p></div>
 </details><details class="disclosure "><summary>안전자산과 환율</summary><div class="group"><div class="fields"><div class="field full"><label for="policy">안전자산 비중은 어떻게 맞출까요?</label><select id="policy"><option value="cashFirst">현금으로 먼저 채우고 부족한 만큼만 ETF 사기</option><option value="etfFixed">ETF에 투자하는 돈부터 안전자산 비중 맞추기</option></select></div><div class="field"><label for="minSafe">계좌에서 안전자산으로 남겨 둘 최소 비율 (%)</label><input id="minSafe" type="number" min="30" max="100" step="5" value="30"></div><div class="field"><label for="frequency">처음 정한 비율로 얼마나 자주 되돌릴까요?</label><select id="frequency"><option value="1">매월</option><option value="3">3개월마다</option><option value="12">12개월마다</option><option value="0">안전자산이 기준보다 적을 때만 조정</option></select></div><div class="field full"><label class="range-label" for="safeTdf">안전자산 ETF 중 TDF를 얼마나 담을까요? <output id="safeTdfValue">100%</output></label><input id="safeTdf" type="range" min="0" max="100" step="5" value="100"><p class="hint">나머지는 나스닥100(QQQ)과 미국 초단기 국채(BIL)를 절반씩 섞은 모형입니다.</p></div><div class="field"><label for="tdfStock">TDF 예시에서 주식이 차지하는 비율 (%)</label><input id="tdfStock" type="number" min="0" max="80" step="5" value="80"></div><div class="field"><label for="fxMode">환율 적용</label><select id="fxMode"><option value="actual">과거 원/달러 반영</option><option value="fixed">환율이 그대로라고 가정</option></select></div></div><p class="hint">이 계산에서는 TDF의 주식·채권 비율을 일정하게 둡니다. 실제 TDF는 은퇴 시점에 가까워지면 비율을 바꾸기도 합니다. 안전자산 기준은 매달 확인합니다.</p></div>
-</details><details><summary>과거 투자 상세 전용 · 입금 증가율</summary><div class="fields" style="margin-top:12px"><div class="field"><label for="baseGrowth">기본 DC 증가율 (연 %)</label><input id="baseGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div><div class="field"><label for="bonusGrowth">성과금 증가율 (연 %)</label><input id="bonusGrowth" type="number" min="-90" max="100" step="0.5" placeholder="공통값 사용"></div></div><p class="hint">빈칸이면 공통 증가율을 사용합니다. 급여 기준 DC는 임금상승률을 적용합니다.</p></details><details><summary>비용 설정</summary><div class="fields" style="margin-top:12px"><div class="field full"><label for="extraFee">해마다 추가로 드는 비용 (%)</label><input id="extraFee" type="number" min="0" max="20" step="0.05" value="0"></div><div class="field"><label for="commission">사거나 팔 때 내는 수수료 (1bp = 0.01%)</label><input id="commission" type="number" min="0" max="100" step="0.1" value="0"></div><div class="field"><label for="slippage">슬리피지 · 체결 가격 차이로 드는 비용 (1bp = 0.01%)</label><input id="slippage" type="number" min="0" max="100" step="0.1" value="0"></div></div><p class="hint">미국 ETF의 기존 운용 비용은 과거 가격에 들어 있습니다. 여기에는 더 내는 비용이 있을 때만 입력하세요.</p></details>
+</details><details><summary>비용 설정</summary><div class="fields" style="margin-top:12px"><div class="field full"><label for="extraFee">해마다 추가로 드는 비용 (%)</label><input id="extraFee" type="number" min="0" max="20" step="0.05" value="0"></div><div class="field"><label for="commission">사거나 팔 때 내는 수수료 (1bp = 0.01%)</label><input id="commission" type="number" min="0" max="100" step="0.1" value="0"></div><div class="field"><label for="slippage">슬리피지 · 체결 가격 차이로 드는 비용 (1bp = 0.01%)</label><input id="slippage" type="number" min="0" max="100" step="0.1" value="0"></div></div><p class="hint">미국 ETF의 기존 운용 비용은 과거 가격에 들어 있습니다. 여기에는 더 내는 비용이 있을 때만 입력하세요.</p></details>
 </details><div class="sticky-actions"><button class="btn primary wide" type="submit" id="run">설정으로 다시 계산</button></div></form></aside>
 <section>
 <div id="analysisChoice">
@@ -1853,6 +1856,13 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function status(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'');}
 const weightInputs=['weightQqq','weightXlk','weightSox','weightSp500'];
 const otherSettings=Object.keys(E.defaults).filter(key=>!['alpha','semiconductor','sp500'].includes(key));
+function profileDeposits(c){
+ const plan=planAssumptions();
+ const gross=Number(c.monthlyGross)||Number(c.initial)/Number(c.serviceYears);
+ return {baseMode:'manual',base:plan.dcMode==='manual'?plan.dcAnnual:gross+Number(c.annualEligibleBonus)/12,
+  baseTiming:plan.dcTiming,baseGrowth:plan.dcGrowthMode==='wage'?Number(c.wageGrowth):0,
+  bonusGrowth:plan.bonusGrowth,growth:0};
+}
 function read(overrides={}){
  const startAmount=Number(overrides.initial??$('initial').value);
  if(!Number.isFinite(startAmount)||startAmount<=0){
@@ -1872,7 +1882,9 @@ function read(overrides={}){
  c.alpha=qqq+xlk>0?100*(qqq/(qqq+xlk)):E.defaults.alpha;
  c.semiconductor=sox;
  c.sp500=sp500;
- return E.config({...c,...overrides},DATA);
+ Object.assign(c,overrides);
+ if(!$('ownDeposits').checked)Object.assign(c,profileDeposits(c));
+ return E.config(c,DATA);
 }
 function set(c){
  for(const key of otherSettings){const field=$(key);if(field.type==='checkbox')field.checked=Boolean(c[key]);else field.value=c[key];}
@@ -1907,6 +1919,9 @@ function syncPay(){
  $('shockField').hidden=$('shock').value!=='custom';
 }
 function labels(){
+ const own=$('ownDeposits').checked;
+ $('ownDepositFields').hidden=!own;
+ $('depositSource').textContent=own?'제도 비교에는 기본 정보의 입금 조건을 계속 사용합니다.':'기본 정보의 DC 부담금과 납입 주기, 부담금·성과금 증가율을 그대로 사용합니다.';
  syncPay();
  updateAmountPreviews();
  const start=DATA.dates.indexOf($('start').value),end=DATA.dates.indexOf($('end').value);
@@ -1929,6 +1944,7 @@ function labels(){
  const monthly=Number($('monthly').value);
  $('monthlyReadable').textContent=$('monthly').value===''?'':preciseMonthly(monthly);
  $('budgetMode').disabled=$('funding').value==='lump';
+ $('baseGrowth').closest('.field').hidden=$('baseMode').value==='salary';
  $('flush').disabled=$('budgetMode').value!=='fixed'||$('funding').value==='lump';
  if($('budgetMode').value!=='fixed')$('flush').checked=true;
  const salaryMode=$('baseMode').value==='salary';$('base').disabled=salaryMode;
@@ -2008,7 +2024,7 @@ function render(){
  $('resultAssetMix').textContent=`일반 주식 배분은 ${stockMix(c.alpha,c.semiconductor,c.sp500)}입니다. 안전자산 ETF 배분은 ${safeMix}입니다. 종료 시 계좌 전체의 주식 비중은 ${percent(last.stockExposure)}입니다.`;
  const schedule=c.bonusTiming==='cycle12'?'매 12회차 입금':c.bonusTiming==='cycle1'?'첫 회차부터 12개월마다':`매년 ${c.bonusMonth}월 입금`;
  const basic=c.baseMode==='salary'?(c.monthlyGross||c.initial/c.serviceYears)+c.annualEligibleBonus/12:c.base;
- $('runSummary').textContent=`${c.start} → ${c.end} · ${r.months}회 · 성과금 ${compact(c.bonus)} / 연, ${schedule} · 기본 DC ${compact(basic)} / 연 · 대기 금리 ${c.cashRate}%`;
+ $('runSummary').textContent=`${c.start} → ${c.end} · ${r.months}회 · 성과금 ${compact(c.bonus)} / 연, ${schedule} · 기본 DC ${compact(basic)} / 연 (${c.baseTiming==='monthly'?'매월 분납':'12개월마다 납입'}) · 대기 금리 ${c.cashRate}%`;
  $('periodPill').textContent=(r.months/12).toFixed(r.months%12?1:0)+'년 · '+r.months+'회';
  $('auditPill').textContent='계산 확인 완료';
  $('firstSafePill').textContent=r.firstSafe?'안전자산 ETF 첫 편입 '+r.firstSafe:'안전자산 ETF 편입 없음';
@@ -2532,7 +2548,7 @@ function calculatePlans(){
   :p.assumptions.dcSpeed==='same'
    ?`DC와 혼합형 모두 월 ${sharedMonthly}씩 매수하도록 계산했습니다. 현금이 부족한 달에는 남은 현금만 매수합니다.`
    :`자동 계산 결과 · DC 월 ${preciseMonthly(p.dcResult.monthly)} · 혼합형 월 ${preciseMonthly(p.mixedResult.monthly)}`;
- $('pastBuys').querySelector('summary').textContent=p.assumptions.dcSpeed==='same'?'월 매수 설정 · 제도 비교에도 적용':'과거 투자 상세 · 월 매수 설정';
+ $('pastBuys').querySelector('summary').textContent=p.assumptions.dcSpeed==='same'?'월 매수액 공유 · 과거 투자 상세 입금 설정':'과거 투자 상세 · 월 매수와 입금 설정';
  const showAuto=current.config.funding!=='lump'&&p.assumptions.dcSpeed==='auto';
  $('planAutoExplanation').hidden=!showAuto;
  if(showAuto){
@@ -3692,7 +3708,7 @@ function initDcEntry(){
   if(!Number.isFinite(amount)||amount<=0)throw Error('상단 기본 정보에 예상퇴직금을 입력해 주세요.');
   if(!Number.isFinite(salary)||salary<0||!Number.isFinite(bonus)||bonus<0)throw Error('상단 월급과 성과금을 0원 이상으로 입력해 주세요.');
   if(!$('dcEntryRate').validity.valid||!Number.isFinite(rate))throw Error('대기현금 연이율을 0~100%로 입력해 주세요.');
-  if(future&&!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
+  if(future&&!Array.from(entryPaths().options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
   if(future&&!replayDates&&(!$('dcEntryYears').validity.valid||!Number.isInteger(yearCount)))throw Error('미래 비교 기간을 1~30년으로 입력해 주세요.');
   if(!automatic&&(!Number.isInteger(split)||split<1))throw Error('분할 기간은 비교 기간 안에서 1개월 이상 정수로 입력해 주세요.');
   if(split<1||horizon<split)throw Error(`분할 기간을 1~${horizon}개월로 입력해 주세요.`);
@@ -3724,6 +3740,9 @@ function initDcEntry(){
    card('위험 70% 즉시 + 안전 30% 분할',`<small>안전 월</small> ${money(budget.splitBudget*.3)}`,`즉시 위험자산 ${money(amount*.7)} · ${safeFinal}`)
   ].join('');
  }
+ function entryPaths(){
+  return $(mode.value==='future'&&conditions.value==='matched'?'futurePaths':'dcEntryPaths');
+ }
  function updatePreview(){
   const matched=conditions.value==='matched';
   const future=mode.value==='future';
@@ -3749,7 +3768,7 @@ function initDcEntry(){
   if(matched){
    $('dcEntryFunding').textContent='';
    $('dcEntryPreviewCards').replaceChildren();
-   preview.textContent=(future?`몬테카를로 탭의 ${$('futureYears').value}년 기간·수익률 모델·DC 투자 조건을 사용합니다. 비교하려면 두 탭의 경로 수를 같게 선택하세요.`:'퇴직연금 백테스트의 DC 전환 조건으로 계산합니다.')+` 전액 분할은 DC 전환의 예치·월 매수 방식을 따릅니다. 다른 전략의 대기현금에는 연 ${$('cashRate').value}%를 적용합니다.`;
+   preview.textContent=(future?`몬테카를로 탭의 ${$('futureYears').value}년 기간·수익률 모델·DC 투자 조건을 사용합니다. 모의 경로 수도 두 탭에서 함께 바뀝니다.`:'퇴직연금 백테스트의 DC 전환 조건으로 계산합니다.')+` 전액 분할은 DC 전환의 예치·월 매수 방식을 따릅니다. 다른 전략의 대기현금에는 연 ${$('cashRate').value}%를 적용합니다.`;
    return;
   }
   try{
@@ -3783,8 +3802,8 @@ function initDcEntry(){
   replayStatus.textContent='';
   try{
    const future=mode.value==='future',matched=conditions.value==='matched';
-   const count=Number($('dcEntryPaths').value);
-   if(!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(count))throw Error('모의 경로 수를 선택해 주세요.');
+   const count=Number(entryPaths().value);
+   if(!Array.from(entryPaths().options,option=>Number(option.value)).includes(count))throw Error('모의 경로 수를 선택해 주세요.');
    const setup=readFutureSetup(true,matched?{}:{aceRule:true});
    const dates=DATA.dates.slice(setup.first,setup.last+1);
    const {config,assumptions}=future&&matched?futureCashInputs(setup):
@@ -3833,7 +3852,7 @@ function initDcEntry(){
   const future=mode.value==='future',matched=conditions.value==='matched';
   const settings=matched?null:inputs();
   const yearCount=$(matched?'futureYears':'dcEntryYears').valueAsNumber;
-  const paths=Number($('dcEntryPaths').value);
+  const paths=Number(entryPaths().value);
   if(future&&(!Number.isInteger(yearCount)||yearCount<1||yearCount>30))throw Error('미래 비교 기간을 1~30년으로 정해 주세요.');
   const shock=future?marketShock(yearCount):{};
   const setup=future?readFutureSetup(false,matched?{}:{aceRule:true}):null;
@@ -3860,7 +3879,7 @@ function initDcEntry(){
    }
    return;
   }
-  if(!Array.from($('dcEntryPaths').options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
+  if(!Array.from(entryPaths().options,option=>Number(option.value)).includes(paths))throw Error('투자 경로 수를 선택해 주세요.');
   worker=createFutureWorker([applyEntryCosts,dcEntryBudget,dcEntryTrendStep,dcEntryMarketChanges,dcEntryComparison,matchedDcEntryRows].map(fn=>fn.toString()).join('\n'));
   const job=worker;
   startWorker();
@@ -3982,7 +4001,7 @@ function init(){
  let historicalScreen='planPanel',toolsScreen='holdingsPanel';
  const marketHome=$('marketInputs').parentElement;
  const field=id=>$(id).closest('.field');
- const historyOnly=['baseMode','baseGrowth','funding'].map(id=>$(id).closest('details'));
+ const fundingGroup=$('funding').closest('details');
  function updateModeInputs(){
   const future=modeIndex===1||(modeIndex===2&&$('dcEntryMode').value==='future');
   const matched=modeIndex===2&&$('dcEntryConditions').value==='matched';
@@ -3997,7 +4016,7 @@ function init(){
   $('fxMode').closest('details').querySelector('summary').textContent=custom?'환율':'안전자산과 환율';
   $('fxMode').closest('details').querySelector('.group > .hint').hidden=custom;
   const showPast=modeIndex===0||matched&&!future;
-  for(const group of historyOnly)group.hidden=!showPast;
+  fundingGroup.hidden=!showPast;
   $('pastBuys').hidden=!showPast;
   field('budgetMode').hidden=!showPast;
   field('monthly').hidden=!showPast||$('monthly').disabled;
@@ -4007,8 +4026,11 @@ function init(){
   $('run').closest('.sticky-actions').hidden=modeIndex!==0;
   $('status').hidden=modeIndex!==0;
   $('entryChoice').hidden=modeIndex!==2;
+  const sharedPaths=modeIndex===2&&future&&matched;
+  field('dcEntryPaths').hidden=sharedPaths;
+  if(!sharedPaths&&field('futurePaths').parentElement!==marketHome)marketHome.append(field('futurePaths'));
   if(modeIndex===2&&future){
-   $('entryInputs').append($('marketInputs'),field('dcEntryPaths'));
+   $('entryInputs').append($('marketInputs'),field(sharedPaths?'futurePaths':'dcEntryPaths'));
   }
   else{
    marketHome.insertBefore($('marketInputs'),field('futurePaths'));
@@ -4068,7 +4090,11 @@ function init(){
  };
  $('futureYears').oninput=()=>{invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));};
  $('shock').onchange=$('shockMonth').oninput=()=>{syncPay();invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));};
- $('futurePaths').onchange=invalidateFuture;
+ $('futurePaths').onchange=()=>{
+  invalidateFuture();
+  if($('dcEntryConditions').value==='matched'&&$('dcEntryMode').value==='future')
+   $('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
+ };
  for(const id of ['futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth']){
   $(id).addEventListener('input',()=>{syncPay();updateFutureCashSettings();invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));});
  }
@@ -4193,7 +4219,15 @@ function init(){
  for(let m=1;m<=12;m++){const o=document.createElement('option');o.value=m;o.textContent=m+'월';$('bonusMonth').append(o);}
  set(E.defaults);updateModeInputs();
  $('settingsForm').addEventListener('submit',applyMode);
- $('settingsForm').addEventListener('input',e=>{if(e.target.id==='monthlyGross'&&Number(e.target.value)>0&&Number($('base').value)===0)$('baseMode').value='salary';if(e.target.id!=='configFile')markDirty();});
+ let initializedDeposits=false;
+ $('ownDeposits').oninput=()=>{
+  if(initializedDeposits||!$('ownDeposits').checked)return;
+  const values=profileDeposits(Object.fromEntries(otherSettings.map(id=>[id,$(id).value])));
+  if($('planDcMode').value==='salary'&&$('planDcGrowthMode').value==='wage')values.baseMode='salary';
+  for(const [id,value] of Object.entries(values))$(id).value=value;
+  initializedDeposits=true;
+ };
+ $('settingsForm').addEventListener('input',e=>{if(e.target.id!=='configFile')markDirty();});
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
  $('reset').onclick=()=>{
   for(const id of ['futureModel','futurePaths','futureBuyMode','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','entryRank','entryMetric','shock']){
@@ -4207,6 +4241,8 @@ function init(){
   restoreChip();
   const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'auto',planDcGrowthMode:'wage',planElb:'elb',planElbRate:3,
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
+  initializedDeposits=false;
+  $('ownDeposits').checked=false;
   $('payLink').checked=true;$('shockMonth').value='6';pinned.clear();set(E.defaults);run();updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
  };
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
@@ -4214,7 +4250,7 @@ function init(){
  $('prevPage').onclick=()=>{page--;monthlyTable();};$('nextPage').onclick=()=>{page++;monthlyTable();};
  const savedModeInputs=['shockMonth','goal','inflation','shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
  const fileStatus=$('settingsFileStatus');
- $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:2,config:cfg,plan:planAssumptions(),search:optSearch(),payLinked:$('payLink').checked,modeInputs:Object.fromEntries(savedModeInputs.map(id=>[id,$(id).value])),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
+ $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:2,config:cfg,plan:planAssumptions(),search:optSearch(),ownDeposits:$('ownDeposits').checked,payLinked:$('payLink').checked,modeInputs:Object.fromEntries(savedModeInputs.map(id=>[id,$(id).value])),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
  $('loadConfig').onclick=()=>$('configFile').click();
  $('configFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertFile(file.size<1000000);const parsed=JSON.parse(await file.text());
   const nextModes=Object.entries(parsed.modeInputs??{}).filter(([id])=>savedModeInputs.includes(id));
@@ -4233,6 +4269,8 @@ function init(){
   $('shock').value='base';$('shockMonth').value='6';
   for(const [id,value] of nextModes)$(id).value=value;
   $('payLink').checked=parsed.payLinked??(Number(cfg.wageGrowth)===Number($('futureWageGrowth').value)&&$('planDcGrowthMode').value===$('futureDcGrowth').value);
+  $('ownDeposits').checked=parsed.ownDeposits??true;
+  initializedDeposits=$('ownDeposits').checked;
   set(cfg);
   const loaded=run();
   updateFutureCashSettings();
@@ -4255,7 +4293,7 @@ function init(){
   $('rollingSummary').innerHTML=rollingRows.length?`<span>구간 수 <b>${rollingRows.length}</b></span><span>최저 XIRR <b>${percent(valid[0])}</b></span><span>중앙 <b>${percent(median)}</b></span><span>최고 <b>${percent(valid.at(-1))}</b></span>`:'선택한 기간이 분석 구간 길이보다 짧습니다.';
   $('rollingBody').innerHTML=rollingRows.map(r=>`<tr><td>${r.start} ~ ${r.end}</td><td>${compact(r.monthly)}</td><td>${compact(r.final)}</td><td>${percent(r.xirr)}</td><td>${percent(r.mdd)}</td></tr>`).join('');});
  for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).addEventListener('input',()=>{
-  $(key).value=$(plan).value;if(key==='monthlyGross'&&Number($(key).value)>0&&Number($('base').value)===0)$('baseMode').value='salary';markDirty();
+  $(key).value=$(plan).value;markDirty();
  });
  $('planElb').addEventListener('change',()=>{
   $('planElbRate').disabled=$('planElb').value==='none';
@@ -4289,6 +4327,8 @@ function init(){
   if(!ensure())return;
   calculatePlans();
   const {dcResult,assumptions}=planResult;
+  initializedDeposits=false;
+  $('ownDeposits').checked=false;
   set(dcResult.config);
   if(run(assumptions.elb==='none'?undefined:assumptions.elbRate))switchPanel('resultPanel');
  };
