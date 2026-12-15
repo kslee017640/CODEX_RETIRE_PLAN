@@ -753,8 +753,32 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #safeWinner{border-left:4px solid #239779;background:#23977912;padding:16px;border-radius:12px}
 .sf-money{font-size:clamp(1.35rem,4vw,2.1rem);font-weight:850;margin:8px 0;overflow-wrap:anywhere}
 #safeProgress{width:100%}
+#modelStudyTitle{scroll-margin-top:16px}
+#modelCompareResults{--mc:#235cc7;--risk:#b45218;font-variant-numeric:tabular-nums}
+[data-theme=dark] #modelCompareResults{--mc:#86b9ff;--risk:#ffbd78}
+.study-switch,.study-leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.study-leads>div{padding:12px 9px;border-radius:13px;background:#5486d51a;font-size:.86rem;word-break:keep-all}
+.study-leads>div+div{background:#ea91331a}
+.study-leads strong{display:block;font-size:clamp(1rem,3.8vw,1.45rem);color:var(--mc);margin:4px 0;overflow-wrap:anywhere}
+.study-leads>div+div strong{color:var(--risk)}
+.study-key,.study-pair{display:flex;gap:5px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.study-key{font-size:.85rem;font-weight:700;justify-content:flex-start}
+.study-key span:not(:last-child),.study-pair strong{color:var(--mc)}
+.study-line{margin:16px 0}
+.study-track,.study-risk div{height:10px;background:#8796ac30;border-radius:8px;position:relative;margin:9px 0}
+.study-track span,.study-track b,.study-track i{position:absolute}
+.study-track span{background:var(--mc);opacity:.56;height:100%;border-radius:8px}
+.study-track b{background:var(--mc);border-radius:50%;width:15px;height:15px;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--panel)}
+.study-track i{border-left:2px dashed currentColor;height:23px;top:-6px}
+.study-limits{font-size:.84rem;color:var(--muted)}
+.study-risk{display:grid;grid-template-columns:6em 1fr 4.8em;gap:6px;align-items:center;font-size:.9rem;margin:5px 0}
+.study-risk strong{text-align:right}
+.study-risk i{display:block;background:var(--risk);height:100%;border-radius:inherit}
+[data-theme=dark] #studyChart .study-track i{border-color:#fff}
+#studyJump:not([hidden]){display:inline-block;margin:6px 0 12px}
+#studyChart h3{margin-top:22px}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -953,10 +977,11 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <p id="futureGrowthHint" class="hint"></p>
 
 
-  <p class="hint">경로 수가 많을수록 계산이 오래 걸립니다. 계산 중에는 중단할 수 있습니다.</p>
+  <p class="hint">기본 결과가 나오면 나머지 세 방식도 같은 경로 수로 자동 비교합니다. 비교만 중단해도 기본 결과는 남습니다.</p>
   <div class="buttons"><button id="futureCalibrate" class="btn" type="button" aria-controls="futureCalibration" aria-expanded="false" aria-describedby="futureCalibrationStatus">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
   <p id="futureCalibrationStatus" class="hint calibration-status" role="status"></p>
   <p id="futureStatus" class="status" role="status"></p><progress id="futureProgress" max="1" value="0" aria-label="미래 경로 계산 진행률" hidden></progress>
+  <a href="#modelStudyTitle" class="btn" id="studyJump" hidden>모델 비교 보기 ↓</a> <button type="button" class="btn" id="stopExtra" hidden>추가 비교만 중단</button>
   <div id="futureCalibration" class="basic-monthly-note" hidden>
    <h4 id="futureCalibrationHeading" tabindex="-1">과거 시장에서 구한 값</h4>
    <p id="futureCalibrationDates" class="hint"></p>
@@ -1017,7 +1042,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  </section>
  <section class="card section output-zone" aria-labelledby="modelStudyTitle">
   <h2 id="modelStudyTitle" class="zone-title">모델 비교와 과거 예측 검증 <button type="button" class="help-button" data-ticker="MC-CHECK" aria-label="모델 비교와 과거 예측 검증 설명" aria-haspopup="dialog">?</button></h2>
-  <p class="hint">GBM과 3·6·12개월 블록 부트스트랩을 비교합니다. 네 모델에 같은 월 매수 방식, 입금 일정, 비용, ELB나 예금 및 위험자산 한도를 적용합니다.</p>
+  <p class="hint">GBM은 과거 통계로 월별 수익률을 만듭니다. 블록 방식은 과거 3·6·12개월의 흐름을 묶어서 뽑습니다. 시장 충격과 납입·매수 조건은 네 방식에 똑같이 적용합니다.</p>
   <div class="buttons">
    <button class="btn primary" type="button" id="modelCompareRun">미래 모델 비교</button>
    <button class="btn" type="button" id="walkForwardRun">과거 시점별 검증</button>
@@ -1028,7 +1053,13 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <div id="modelCompareResults" hidden>
    <h3>미래 모델별 최종 금액</h3>
    <p class="summary-strip" id="modelCompareInfo"></p>
-   <div class="scroll"><table><thead><tr><th>모델</th><th>제도</th><th>하위 10% 경계</th><th>중앙값</th><th>상위 10% 경계</th><th>DB보다 적은 경로</th></tr></thead><tbody id="modelCompareBody"></tbody></table></div>
+   <div class="study-switch" role="group" aria-label="비교할 제도">
+    <button class="btn primary" id="studyDC" type="button" aria-pressed="true">DC 전환 + 성과금</button>
+    <button class="btn" id="studyMixed" type="button" aria-pressed="false">혼합형</button>
+   </div>
+   <div id="studyChart"></div>
+   <details><summary>모든 방식의 금액과 비율을 표로 보기</summary>
+   <div class="scroll"><table><thead><tr><th>모델</th><th>제도</th><th>하위 10% 경계</th><th>중앙값</th><th>상위 10% 경계</th><th>DB보다 적은 경로</th></tr></thead><tbody id="modelCompareBody"></tbody></table></div></details>
   </div>
   <div id="walkForwardResults" hidden>
    <h3>과거 시점에서 내다본 1·3·5년</h3>
@@ -2881,6 +2912,7 @@ function finishFuture(){
  $('validation20Progress').hidden=true;
  for(const id of ['modelCompareRun','walkForwardRun'])$(id).disabled=false;
  $('modelStudyStop').hidden=true;
+ $('stopExtra').hidden=true;
  $('modelStudyProgress').hidden=true;
 }
 function setFutureCalibrationVisible(visible){
@@ -2899,6 +2931,7 @@ function invalidateFuture(){
  $('modelCompareResults').hidden=true;
  $('walkForwardResults').hidden=true;
  $('modelStudyStatus').textContent='';
+ $('studyJump').hidden=true;
  setFutureCalibrationVisible(false);
  $('futureCalibrationStatus').textContent='';
  $('futureStatus').textContent=running?'설정이 바뀌어 계산을 멈췄습니다. 다시 계산해 주세요.':'';
@@ -3262,7 +3295,7 @@ function disableFutureRuns(){
 }
 function runFuture(validation=false){
  if(futureWorker)return;
- if(!validation)$('nextPulse').hidden=true;
+ if(!validation){$('nextPulse').hidden=true;$('modelCompareResults').hidden=true;$('studyJump').hidden=true;$('modelStudyStatus').textContent='';}
  const message=$(validation?'validation20Status':'futureStatus'),years=validation?20:$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
  $(validation?'validation20Results':'futureResults').hidden=true;
  try{
@@ -3353,7 +3386,9 @@ function runFuture(validation=false){
    drawFutureTrend();
    renderAssetFlow('futureAssetFlow',representative,'제도별 최종 합계가 중앙값에 가장 가까운 모의 경로 한 개의 DC 계좌 구성입니다. 혼합형 대표 경로는 DB를 포함한 최종 합계로 고릅니다.',pathTiming);
    finishFuture();
-   message.textContent='계산 완료 · 세 방식의 결과 범위를 비교할 수 있습니다.';
+   message.textContent='기본 계산 완료 · 다른 방식과 비교 중입니다.';
+   const checks=ranges.map((r,i)=>({name:example.names[i],low:r[0],median:r[2],high:r[4],below:i?below[i-1]/count:0}));
+   runModelStudy(false,{setup,config:c,assumptions,checks,count});
   };
   worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark,...(validation?{}:marketShock(years))});
  }catch(error){finishFuture();message.textContent=error.message;}
@@ -3385,11 +3420,51 @@ function studyJobs(setup,config,assumptions,validate){
  if(!jobs.length)throw Error('과거 시점별 검증에는 추정 10년과 검증 1년을 합해 최소 11년의 공통 월별 수익률이 필요합니다.');
  return jobs;
 }
+function drawStudyChart(results,account,count){
+ const db=results[0].checks[0].median;
+ const rows=results.map(({checks,label})=>({...checks[account],label}));
+ const low=Math.min(db,...rows.map(r=>r.low)),high=Math.max(db,...rows.map(r=>r.high));
+ const pad=Math.max((high-low)*.06,1),min=Math.max(0,low-pad),max=high+pad;
+ const x=v=>100*(v-min)/(max-min);
+ const riskMax=Math.max(.01,Math.ceil(Math.max(...rows.map(r=>r.below))*100)/100);
+ const medianMax=Math.max(...rows.map(r=>r.median)),riskMin=Math.min(...rows.map(r=>r.below));
+ const highest=rows.filter(r=>r.median===medianMax),safest=rows.filter(r=>r.below===riskMin);
+ const leaders=list=>list.length===rows.length?'모든 방식 동일':list.map(r=>r.label).join(' · ');
+ const complete=rows.length===studyModels.length;
+ const selected=account===1;
+ for(const [id,active] of [['studyDC',selected],['studyMixed',!selected]]){
+  $(id).classList.toggle('primary',active);$(id).setAttribute('aria-pressed',String(active));
+ }
+ const plot=rows.map(r=>`<div class="study-line">
+  <div class="study-pair"><b>${r.label}</b><strong title="${won(r.median)}">${compact(r.median)}</strong></div>
+  <div class="study-track" aria-hidden="true"><span style="left:${x(r.low)}%;width:${x(r.high)-x(r.low)}%"></span><i style="left:${x(db)}%"></i><b style="left:${x(r.median)}%"></b></div>
+  <div class="study-pair study-limits"><span>${compact(r.low)}</span><span>${compact(r.high)}</span></div>
+ </div>`).join('');
+ const risks=rows.map(r=>`<div class="study-risk"><b>${r.label}</b><div><i style="width:${100*r.below/riskMax}%"></i></div><strong>${percent(r.below)}</strong></div>`).join('');
+ $('studyChart').innerHTML=`
+  ${complete?`<div class="study-leads">
+   <div>최고 중앙값<strong>${compact(medianMax)}</strong>${leaders(highest)}</div>
+   <div>최저 DB 미달률<strong>${percent(riskMin)}</strong>${leaders(safest)}</div>
+  </div>`:`<p class="hint">계산이 끝난 ${rows.length}개 방식부터 표시합니다. 네 방식이 모두 끝나면 요약이 나옵니다.</p>`}
+  <h3>퇴직 시 금액은 얼마나 달라질까요?</h3>
+  <p class="study-key"><span>● 중앙값</span><span>━ 가운데 80%</span><span>┆ DB ${compact(db)}</span></p>
+  <p class="hint">막대 아래 두 금액은 하위 10%와 상위 10%의 경계입니다. 점이 DB 기준선 오른쪽이면 중앙값이 DB보다 큽니다.</p>
+  ${plot}
+  <h3>DB보다 적게 끝난 비율</h3>
+  <p class="hint">짧을수록 DB보다 적은 경로가 드뭅니다. 막대 눈금은 0%부터 ${percent(riskMax)}까지입니다.</p>
+  ${risks}
+  <p class="hint">모델마다 ${number.format(count)}개 경로로 수익률 생성 방식을 비교합니다. 결과가 높게 나온 방식이 더 정확하다는 뜻은 아닙니다.</p>`;
+}
 function renderModelStudy(results,validate,count,setup){
  const td=values=>'<tr>'+values.map(value=>`<td>${escape(String(value))}</td>`).join('')+'</tr>';
  if(!validate){
+  results=results.slice().sort((a,b)=>a.order-b.order);
   const db=results[0].checks[0];
-  $('modelCompareInfo').textContent=`${results[0].job.years}년 전망 · 모델당 ${number.format(count)}개 경로 · DB 유지 ${won(db.median)} · 추정 자료 ${DATA.dates[setup.first]} ~ ${DATA.dates[setup.last]}`;
+  const show=i=>drawStudyChart(results,i,count);
+  $('studyDC').onclick=()=>show(1);
+  $('studyMixed').onclick=()=>show(2);
+  show($('studyMixed').getAttribute('aria-pressed')==='true'?2:1);
+  $('modelCompareInfo').textContent=`${results[0].job.years}년 전망 · ${shockLabel()} · 모델당 ${number.format(count)}개 경로 · DB 유지 ${compact(db.median)} · 추정 자료 ${DATA.dates[setup.first]} ~ ${DATA.dates[setup.last]}`;
   $('modelCompareBody').innerHTML=results.flatMap(({label,checks})=>checks.slice(1).map(row=>
    td([label,row.name,compact(row.low),compact(row.median),compact(row.high),percent(row.below)]))).join('');
   $('modelCompareResults').hidden=false;
@@ -3412,39 +3487,60 @@ function renderModelStudy(results,validate,count,setup){
  $('walkForwardBody').innerHTML=detail.join('');
  $('walkForwardResults').hidden=false;
 }
-function runModelStudy(validate){
+function runModelStudy(validate,base=null){
  if(futureWorker)return;
  const status=$('modelStudyStatus'),progress=$('modelStudyProgress');
  $(validate?'walkForwardResults':'modelCompareResults').hidden=true;
- const fail=message=>{finishFuture();status.textContent=message;};
+ const report=message=>{
+  status.textContent=message;
+  if(base)$('futureStatus').textContent='기본 계산 완료 · '+message;
+ };
+ const fail=message=>{finishFuture();report(message);};
  try{
-  const setup=readFutureSetup();
-  const {config,assumptions}=futureCashInputs(setup);
-  const count=validate?1000:Number($('futurePaths').value);
-  const queue=studyJobs(setup,config,assumptions,validate).flatMap(job=>studyModels.map(model=>({job,...model})));
+  const setup=base?.setup??readFutureSetup();
+  const {config,assumptions}=base??futureCashInputs(setup);
+  const count=base?.count??(validate?1000:Number($('futurePaths').value));
+  const jobs=studyJobs(setup,config,assumptions,validate);
+  const scenario=validate?{}:marketShock(jobs[0].years);
+  const queue=jobs.flatMap(job=>studyModels.map((model,order)=>({job,order,...model})));
   const results=[];
+  if(!validate){
+   $('studyJump').hidden=false;
+   $('studyMixed').setAttribute('aria-pressed','false');
+  }
+  if(base){
+   const i=queue.findIndex(m=>m.model===setup.model&&(m.model==='gbm'||m.block===setup.block));
+   if(i>=0){
+    const done=queue.splice(i,1)[0];
+    results.push({...done,checks:base.checks});
+    renderModelStudy(results,false,count,setup);
+   }
+  }
+  const reused=results.length;
   const worker=createFutureWorker();
   futureWorker=worker;
   disableFutureRuns();
   $('modelStudyStop').hidden=false;
+  $('stopExtra').hidden=!base;
   progress.max=queue.length*count;
   progress.value=0;
   progress.hidden=false;
   function next(){
-   const {job,model,block,label}=queue[results.length];
-   status.textContent=`${results.length+1}/${queue.length} · ${label} · ${job.years}년 경로 계산 중…`;
-   worker.postMessage({...setup,...job,config,assumptions,count,model,block,summaryOnly:true});
+   const {job,model,block,label}=queue[results.length-reused];
+   report(`${validate?'과거 검증':'모델 비교'} ${results.length+1}/${queue.length+reused} · ${label} · ${job.years}년 경로 계산 중…`);
+   worker.postMessage({...setup,...job,...scenario,config,assumptions,count,model,block,summaryOnly:true});
   }
   worker.onerror=()=>{if(futureWorker===worker)fail('백그라운드 계산을 계속할 수 없습니다.');};
   worker.onmessage=({data})=>{
    if(futureWorker!==worker)return;
    if(data.error){fail(data.error);return;}
-   if(data.done!==undefined){progress.value=results.length*count+data.done;return;}
-   results.push({...queue[results.length],checks:data.checks});
-   if(results.length<queue.length){next();return;}
-   renderModelStudy(results,validate,count,setup);
+   if(data.done!==undefined){progress.value=(results.length-reused)*count+data.done;return;}
+   results.push({...queue[results.length-reused],checks:data.checks});
+   const more=results.length-reused<queue.length;
+   if(!validate||!more)renderModelStudy(results,validate,count,setup);
+   if(more){next();return;}
    finishFuture();
-   status.textContent=validate?'과거 시점별 검증 완료':'미래 모델 비교 완료';
+   report(validate?'과거 시점별 검증 완료':'미래 모델 비교 완료');
   };
   next();
  }catch(error){fail(error.message);}
@@ -4400,9 +4496,12 @@ function init(){
  $('futureRun').onclick=()=>runFuture();
  $('modelCompareRun').onclick=()=>runModelStudy(false);
  $('walkForwardRun').onclick=()=>runModelStudy(true);
- $('modelStudyStop').onclick=()=>{
+ $('stopExtra').onclick=$('modelStudyStop').onclick=()=>{
   finishFuture();
   $('modelStudyStatus').textContent='계산을 중단했습니다.';
+  if(!$('futureResults').hidden)$('futureStatus').textContent='기본 결과는 유지됩니다. 추가 계산을 중단했습니다.';
+  if(!$('modelCompareResults').hidden&&!$('studyChart').querySelector('.study-leads'))
+   $('studyChart').querySelector('.hint').textContent='중단 전까지 완료한 방식만 표시합니다.';
  };
  $('validation20Run').onclick=()=>runFuture(true);
  $('validation20Stop').onclick=()=>{
