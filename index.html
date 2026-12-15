@@ -754,7 +754,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .sf-money{font-size:clamp(1.35rem,4vw,2.1rem);font-weight:850;margin:8px 0;overflow-wrap:anywhere}
 #safeProgress{width:100%}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.3</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -823,7 +823,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 </div></div>
 
 <fieldset class="stock-weights full" aria-describedby="weightTotal">
- <legend>일반 주식을 어떻게 나눌까요?</legend>
+ <legend>위험자산 내 주식 비중</legend>
  <div class="weight-row">
   <label for="weightQqq"><strong>QQQ</strong><small>TIGER 미국나스닥100 대용 (133690)</small></label>
   <button type="button" class="help-button" data-ticker="QQQ" aria-label="QQQ 설명" aria-haspopup="dialog">?</button>
@@ -841,7 +841,6 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  </div>
  <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p>
  <p id="activeChipData" class="hint">SOX 가격 지수 · 배당 제외</p>
- <button id="openAdditionalHoldings" class="btn" type="button">추가 종목으로 과거 수익률 비교</button>
 </fieldset>
 <div class="field full">
  <label for="equityData">백테스트에 어떤 가격을 쓸까요?</label>
@@ -1055,7 +1054,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <p class="hint">두 계산은 같은 과거 대용 가격, 환율 설정, 시작금, 입금 일정, 월 매수 방식과 비용을 사용합니다. 통계를 추출한 기간과 검증 기간이 같으므로 미래 예측력을 확인하려면 별도 기간이 필요합니다. 실제 시장 수익률이 어떤 순서로 나타났는지에 따라 백테스트 금액은 모의 중앙값과 달라질 수 있습니다.</p>
  </section>
   <details class="card section disclosure reference-zone"><summary>미래 경로는 어떻게 만드나요?</summary>
-   <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3·6·12개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·SPY·SOX 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
+   <p>기본 방식(GBM)은 과거 월별 수익률에서 연평균 성장률, 변동성, 자산 간 상관관계를 구합니다. 성장률은 복리 기준입니다. 변동성은 월별 로그 수익률의 흔들림을 연 단위로 바꾼 값입니다. 함께 오르내린 정도를 반영해 매달 새로운 수익률을 뽑습니다. 다른 방식인 복원추출은 과거의 연속된 3·6·12개월을 한 묶음으로 뽑아 이어 붙입니다. 미래 경로에는 긴 과거 기록을 쓰기 위해 QQQ·SOX·S&amp;P 500 등 해외 대용 자료를 사용합니다. 반도체 파일을 직접 가져온 경우 그 파일을 사용합니다. 매 경로에 같은 입금 일정, 비용, 안전자산 기준을 적용합니다. DB는 임금 가정을 사용하므로 모든 경로에서 같습니다.</p>
    <p>난수의 시작값을 2026으로 고정해, 같은 설정과 경로 수로 다시 계산하면 같은 결과가 나옵니다. 경로 수를 바꿔도 기간이나 수익률을 뽑는 방식은 같습니다. 선택한 시장 충격만 추가로 적용합니다. 물가는 현재 구매력에만 반영하고 세금은 제외합니다.</p>
   </details>
 </div>
@@ -1199,7 +1198,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 <details class="disclosure section"><summary>월급이 오르는 비율별로 비교</summary><div class="card section"><div class="title-row"><h2>월급이 더 오르거나 덜 오르면?</h2><button class="btn" id="planSensitivity">연 0~8% 비교</button></div><p class="subtitle">급여상승률은 확정값이 아닙니다. DC 기본 부담금은 선택한 증가 방식, 성과금은 별도 증가율을 적용합니다.</p><div class="scroll"><table><thead><tr><th>임금상승률</th><th>DB 합계</th><th>DC + 성과금</th><th>혼합형</th></tr></thead><tbody id="planSensitivityBody"></tbody></table></div></div></details>
 <details class="disclosure section"><summary>입력한 금액으로 계산 기준</summary><div class="card section"><h2>제도 비교의 계산 기준</h2><ul class="note-list"><li>DB 급여 근사 = 기준 월평균임금 × (1+임금상승률)<sup>경과년수</sup> × (현재 근속연수+경과년수). 기본값은 현재 퇴직금과 일치하도록 월평균임금을 역산합니다.</li><li>DC 전환은 현재 퇴직금 전액을 DC로 옮기고, 이후 기본 DC 부담금과 선택한 성과금을 추가합니다.</li><li>혼합형은 현재 퇴직금의 99%를 DB로, 1%를 DC로 놓습니다. 이후 기본 DC 부담금은 전액의 1%만 DC에 넣고, 성과금 DC 적립분은 전체를 넣습니다.</li><li>혼합형의 DB 급여는 DC 계좌의 안전자산 한도 계산에 합산하지 않습니다. 각 DC 계좌 안에서 안전자산 한도를 적용합니다.</li><li>세전 월급, 연간 임금총액÷12, DB 산정 월평균임금은 서로 다를 수 있습니다. 실제 연부담금과 평균임금을 알면 직접 지정해 주세요.</li><li>원금 이전 시점·임금피크제·승진·휴직·실제 회사 규약·세금은 별도 확인이 필요합니다. 이 비교만으로 제도 변경을 확정하는 도구는 아닙니다.</li><li>산정 참고: <a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener">고용노동부 퇴직금 계산 안내</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000319102" target="_blank" rel="noopener">DC 부담금·납입주기 안내</a></li></ul></div></details></div>
 <div id="optPanel" class="tab-panel" hidden><div class="card section"><div data-asset-guide></div></div><div class="card section input-zone"><div class="title-row"><h2>투자 비율 탐색 조건 입력</h2><button class="btn primary" id="optRun">여러 비율로 계산하기</button></div><p class="subtitle">기간, 넣는 돈, 이자와 반도체 비율은 그대로 두고 QQQ·S&amp;P 500 및 안전자산 안의 배분을 비교합니다. 원하는 경우 처음 정한 비율로 얼마나 자주 되돌릴지도 함께 비교합니다.</p><div class="fields plan-fields"><div class="field"><label for="optTarget">어느 계좌를 비교할까요?</label><select id="optTarget"><option value="investment">왼쪽에서 정한 투자 계좌</option><option value="dc">DC 전환 계좌와 성과금</option><option value="mixed">혼합형에서 직접 투자하는 DC 부분</option></select></div><div class="field"><label for="optObjective">어떤 결과를 찾을까요?</label><select id="optObjective"><option value="final">마지막에 가장 많은 돈이 남는 비율</option><option value="limited">정한 하락 폭 안에서 가장 많은 돈이 남는 비율</option></select></div><div class="field"><label for="optMaxMdd">월말 기준으로 어디까지 떨어져도 괜찮나요? (%)</label><input id="optMaxMdd" type="number" min="0" max="100" value="25" step="1"></div><div class="field"><label for="optRiskStep">QQQ·S&amp;P 500 비율을 몇 %씩 바꿔 볼까요?</label><select id="optRiskStep"><option value="5">5%</option><option value="10" selected>10%</option><option value="20">20%</option><option value="25">25%</option><option value="50">50%</option></select></div><div class="field"><label for="optSafeStep">TDF·국채혼합 비율을 몇 %씩 바꿔 볼까요?</label><select id="optSafeStep"><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option><option value="25" selected>25%</option><option value="50">50%</option><option value="100">100%</option></select></div><div class="field"><label for="optTrain">앞부분 몇 %로 투자 비율을 고를까요?</label><select id="optTrain"><option value="50">전체 기간의 50%</option><option value="60">60%</option><option value="70" selected>70%</option><option value="80">80%</option></select></div><div class="field"><label class="check" style="margin-top:27px"><input id="optFrequency" type="checkbox">매달·3개월마다·1년마다 비율을 맞추는 방법도 비교</label></div></div><p class="hint">낙폭 제한은 과거 결과를 거르는 조건이며 미래 손실을 제한하는 장치가 아닙니다. TDF 내부 주식 비중은 공통 설정값으로 고정합니다.</p><div class="buttons" style="margin-top:13px"><button class="btn" id="optCancel" disabled>계산 멈추기</button><button class="btn" id="optApply" disabled>과거 결과가 가장 좋았던 비율 사용</button><button class="btn" id="optExport">비교 결과 받기 (JSON)</button></div><div id="optStatus" class="status" role="status" aria-live="polite"></div></div>
-<section class="output-zone zone-block" aria-labelledby="optOutputTitle"><h2 id="optOutputTitle" class="zone-title">투자 비율 탐색 결과</h2><div id="optSummary" class="summary-strip">과거 전체를 보고 고른 비율과, 앞부분만 보고 고른 비율의 뒷부분 성적을 따로 보여 줍니다.</div><div class="card section"><h2>과거 전체 기간에서 결과가 좋았던 비율</h2><div class="scroll"><table><thead><tr><th>순위</th><th>QQQ·S&amp;P 500·반도체 실제 배분</th><th>안전자산 TDF : 국채혼합</th><th>복원 주기</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="optBody"></tbody></table></div></div>
+<section class="output-zone zone-block" aria-labelledby="optOutputTitle"><h2 id="optOutputTitle" class="zone-title">투자 비율 탐색 결과</h2><div id="optSummary" class="summary-strip">과거 전체를 보고 고른 비율과, 앞부분만 보고 고른 비율의 뒷부분 성적을 따로 보여 줍니다.</div><div class="card section"><h2>과거 전체 기간에서 결과가 좋았던 비율</h2><div class="scroll"><table><thead><tr><th>순위</th><th>QQQ·SOX·S&amp;P 500 배분</th><th>안전자산 TDF : 국채혼합</th><th>복원 주기</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="optBody"></tbody></table></div></div>
 <div class="card section"><h2>앞부분에서 고른 비율을 뒷부분에서 시험</h2><p class="subtitle">앞부분의 기록만 보고 투자 비율을 고릅니다. 뒷부분을 시작할 때 현재 방법으로 모은 현금과 투자금은 그대로 두고, 투자 비율만 바꿔 성적을 비교합니다.</p><div id="validationSummary" class="summary-strip"></div><div class="scroll"><table><thead><tr><th>뒷부분 투자 방법</th><th>마지막 계좌 금액</th><th>뒷부분 연 수익률 (XIRR)</th><th>뒷부분 최대 하락 폭 (월말)</th></tr></thead><tbody id="validationBody"></tbody></table></div><p class="table-note">후반 XIRR는 이월 평가액을 시작 원금으로 계산합니다. 원래 월 매수액과 성과금·기본부담금 일정을 유지합니다. 한 번의 기간 분리 검증도 미래 성과를 보장하지 않습니다.</p></div></section></div>
 
 <div id="resultPanel" class="tab-panel output-zone zone-block" hidden>
@@ -1223,7 +1222,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 <details class="disclosure section"><summary>달마다 들어오고 나간 돈</summary><div class="card section"><div class="title-row"><h2>월별 자금 흐름</h2><div class="buttons"><button class="btn" id="exportMonthly">월별 CSV</button><button class="btn" id="exportLedger">사고판 기록 받기 (CSV)</button></div></div><div class="scroll"><table><thead><tr><th>회차 / 날짜</th><th>계좌에 더 들어오는 돈</th><th>현금→ETF</th><th>월 현금이자</th><th>대기 잔액</th><th>안전자산 비중</th></tr></thead><tbody id="monthlyBody"></tbody></table></div><div class="pager"><button class="btn" id="prevPage">이전 12개월</button><span id="pageLabel"></span><button class="btn" id="nextPage">다음 12개월</button></div></div></details>
 </div>
 <div id="comparePanel" class="tab-panel" hidden><div class="card section"><div data-asset-guide></div></div><div class="card section zone-split"><div class="zone-actions"><div class="title-row"><h2>같은 돈으로 투자 방법만 바꿔 보기</h2><button class="btn primary" id="compareRun">투자 방법별로 계산하기</button></div><p class="subtitle">현재 화면의 기간·비용·입금 조건을 유지하고 투자 방식만 바꿉니다.</p></div><section class="zone-data"><h3 class="zone-title">투자 방법 비교 결과</h3><div class="scroll"><table><thead><tr><th>전략</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th><th>남은 현금</th></tr></thead><tbody id="compareBody"><tr><td colspan="5" class="empty">비교 실행 후 결과가 표시됩니다.</td></tr></tbody></table></div><div class="chart-wrap"><canvas id="compareChart" aria-label="전략별 평가액 비교"></canvas></div><div id="compareLegend" class="legend"></div></section></div>
-<div class="card section zone-split"><div class="zone-actions"><div class="title-row"><h2>반도체 비율을 유지하고 QQQ와 S&amp;P 500 비교하기</h2><button class="btn primary" id="gridRun">비율을 5%씩 바꿔 계산</button></div><p class="subtitle">전체 과거 기간을 본 뒤 비교한 결과입니다. 가장 높았던 비중을 미래 최적 비중으로 해석하지 마세요.</p></div><section class="zone-data"><h3 class="zone-title">종목 비중 비교 결과</h3><div id="gridSummary" class="summary-strip">기간을 나누어 확인하면 우세한 비중이 달라질 수 있습니다.</div><div class="scroll"><table><thead><tr><th>QQQ·S&amp;P 500·반도체 실제 배분</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="gridBody"></tbody></table></div><button class="btn" id="exportGrid" style="margin-top:12px">비중 비교 CSV</button></section></div>
+<div class="card section zone-split"><div class="zone-actions"><div class="title-row"><h2>반도체 비율을 유지하고 QQQ와 S&amp;P 500 비교하기</h2><button class="btn primary" id="gridRun">비율을 5%씩 바꿔 계산</button></div><p class="subtitle">전체 과거 기간을 본 뒤 비교한 결과입니다. 가장 높았던 비중을 미래 최적 비중으로 해석하지 마세요.</p></div><section class="zone-data"><h3 class="zone-title">종목 비중 비교 결과</h3><div id="gridSummary" class="summary-strip">기간을 나누어 확인하면 우세한 비중이 달라질 수 있습니다.</div><div class="scroll"><table><thead><tr><th>QQQ·SOX·S&amp;P 500 배분</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="gridBody"></tbody></table></div><button class="btn" id="exportGrid" style="margin-top:12px">비중 비교 CSV</button></section></div>
 <div class="card section zone-split"><div class="zone-actions"><div class="title-row"><h2>다른 해에 시작했다면?</h2><div class="buttons"><select id="rollingYears" aria-label="분석 구간 길이" class="select-small"><option value="5">5년 구간</option><option value="10" selected>10년 구간</option><option value="15">15년 구간</option><option value="20">20년 구간</option></select><button class="btn primary" id="rollingRun">시작 연도를 바꿔 계산</button></div></div><p class="subtitle">선택 기간 안에서 시작점을 1년씩 이동합니다. 각 구간은 같은 초기 원금으로 새로 시작하며, 자동 월액은 구간 길이에 맞춰 재계산합니다. 기간이 서로 겹치므로 각 결과가 완전히 별개인 것은 아닙니다.</p></div><section class="zone-data"><h3 class="zone-title">시작 연도별 비교 결과</h3><div id="rollingSummary" class="statline"></div><div class="scroll" style="margin-top:12px"><table><thead><tr><th>과거 구간</th><th>월 계획액</th><th>최종 평가액</th><th>연 수익률 (XIRR)</th><th>가장 크게 떨어진 폭 (월말)</th></tr></thead><tbody id="rollingBody"></tbody></table></div></section></div></div>
 </div>
 <div id="toolsModePanel" role="tabpanel" aria-labelledby="toolsModeTab" hidden>
@@ -2172,12 +2171,11 @@ function stockWeights(chip,sp500){
  return {qqqPercent:100-chip-sp500,semiconductorPercent:chip,sp500Percent:sp500};
 }
 function entryWeights(c){
- // DC entry uses the same column order as the retirement engine.
- return [(100-c.semiconductor-c.sp500)/100,0,c.semiconductor/100,c.sp500/100];
+ return Object.values(stockWeights(c.semiconductor,c.sp500)).map(v=>v/100);
 }
 function stockMix(chip,sp500){
  const nasdaq=100-chip-sp500;
- const ticker=DATA.semiconductor?.source==='tiger'?'TIGER 381180':'반도체';
+ const ticker=DATA.semiconductor?.source==='tiger'?'TIGER 381180':'SOX';
  return `QQQ ${decimal.format(nasdaq)}% · ${ticker} ${decimal.format(chip)}% · S&P 500 ${decimal.format(sp500)}%`;
 }
 function syncPay(){
@@ -2260,7 +2258,7 @@ function equitySourceSummary(r){
  const {config:c,months}=r;
  const start=DATA.dates.indexOf(c.start),end=DATA.dates.indexOf(c.end);
  const {qqqPercent,semiconductorPercent}=stockWeights(c.semiconductor,c.sp500);
- const assets=[['nasdaq','QQQ',qqqPercent],['semiconductor','SOX',semiconductorPercent],['sp500','SPY',c.sp500]];
+ const assets=[['nasdaq','QQQ',qqqPercent],['semiconductor','SOX',semiconductorPercent],['sp500','S&P 500 (SPY)',c.sp500]];
 
  const details=assets.filter(([, ,weight])=>weight>0).map(([key,proxy])=>{
   if(key==='semiconductor'&&!DATA.semiconductor.embedded){
@@ -2310,7 +2308,7 @@ function render(){
  const yearly=r.marks.filter(x=>x.month>0&&(x.month%12===0||x.month===r.months));
  $('yearlyBody').innerHTML=yearly.map(x=>`<tr><td>${(x.month/12).toFixed(x.month%12?1:0)}년 · ${x.date}</td><td><b>${compact(x.value)}</b></td><td>${compact(x.cash)}</td><td>${compact(x.tdf+x.mix)}</td><td>${percent(x.safeRatio)}</td><td>${compact(x.external)}</td></tr>`).join('');
  monthlyTable();
- $('baselineNote').textContent='기본 배분은 QQQ 50%, 반도체 30%, S&P 500 20%입니다.';
+ $('baselineNote').textContent='기본 배분은 QQQ 50%, SOX 30%, S&P 500 20%입니다.';
 }
 function monthlyTable(){
  if(!current)return;const rows=current.marks.slice(1),max=Math.ceil(rows.length/12);page=Math.max(0,Math.min(page,max-1));
@@ -3182,7 +3180,7 @@ function readFutureSetup(validation=false,overrides={}){
 }
 function renderFutureCalibration(setup){
  const {first,last,keys,parameters,model,block,chipSource}=setup;
- const names={nasdaq:'QQQ',sp500:'SPY',ace:aceSafetyLabel+' 원화 추정',world:'IOO',bond:'AGG',mix:'나스닥100·미국 초단기 국채 혼합',
+ const names={nasdaq:'QQQ',sp500:'S&P 500 (SPY)',ace:aceSafetyLabel+' 원화 추정',world:'IOO',bond:'AGG',mix:'나스닥100·미국 초단기 국채 혼합',
   fx:'원·달러 환율',semiconductor:chipSource==='tiger'?'TIGER 381180':'SOX'};
  $('futureCalibrationDates').textContent=`${DATA.dates[first]} ~ ${DATA.dates[last]} · 월 수익률 ${last-first}개 · ${model==='gbm'?'아래 통계값으로 미래 수익률을 뽑습니다.':`이 방식에서는 아래 값은 참고용이며, 실제 과거 ${block}개월 수익률을 뽑습니다.`}`;
  $('futureCalibrationBody').innerHTML=keys.map((key,i)=>`<tr><td>${names[key]}</td><td>${percent(Math.expm1(parameters.means[i]*12))}</td><td>${percent(parameters.deviation[i]*Math.sqrt(12))}</td></tr>`).join('');
@@ -3813,7 +3811,7 @@ function applyEntryCosts(budget,c,dates){
  return budget;
 }
 function dcEntryMarketChanges(prices){
- return prices.slice(1).map((row,i)=>[0,1,4,5,3].map(j=>row[j]/prices[i][j]));
+ return prices.slice(1).map((row,i)=>[0,4,5,3].map(j=>row[j]/prices[i][j]));
 }
 function dcEntryReplayRows(engine,data,config,weights,budget,split){
  const changes=dcEntryMarketChanges(engine.series(data,config).prices);
@@ -4154,6 +4152,7 @@ function initDcEntry(){
    renderDcEntryChart(rows,future,timeline,baseline);
    $('dcEntrySummary').textContent=(future?`미래 ${yearCount}년 · ${number.format(paths)}개 경로 · ${setup.model==='gbm'?'GBM':setup.block+'개월 묶음'} · ${shockLabel()} · 추정 자료 ${DATA.dates[setup.first]} ~ ${DATA.dates[setup.last]}`:`백테스트 · ${config.start} ~ ${config.end}`)+
     (matched?(config.funding==='lump'?' · DC 일시투자':` · DC 전환 월 매수 계획 ${won(monthly)}`):` · 목돈 대기현금 연 ${$('dcEntryRate').value}%`);
+   $('dcEntrySummary').textContent+=' · '+stockMix(config.semiconductor,config.sp500);
    if(config.aceRule)$('dcEntrySummary').textContent+=' · '+aceSafetyLabel;
    status.textContent='';
   }
@@ -4372,12 +4371,6 @@ function init(){
    modeTabs[next].focus();
   };
  }
- $('openAdditionalHoldings').onclick=()=>{
-  selectMode(3);
-  switchPanel('holdingsPanel');
-  $('holdingAdditional').open=true;
-  $('holdingsTitle').focus();
- };
  $('futureYears').oninput=()=>{invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));};
  $('shock').onchange=$('shockMonth').oninput=()=>{syncPay();invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));};
  $('futurePaths').onchange=()=>{
