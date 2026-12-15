@@ -778,7 +778,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #studyJump:not([hidden]){display:inline-block;margin:6px 0 12px}
 #studyChart h3{margin-top:22px}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.7</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.8</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1416,7 +1416,12 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
     월 매수액은 계좌 안에서 ETF를 사는 데 옮기는 돈입니다. 두 방식 모두 해당 달에 가용 현금이 적으면 남은 현금까지만 매수합니다.
   </dd>
   <dt data-ticker-definition="MC-MODEL">미래 수익률을 만드는 두 방법</dt>
-  <dd><strong>GBM · 과거 통계로 새 경로 만들기</strong><br>과거에 얼마나 성장했고, 얼마나 흔들렸고, 주식·채권·환율이 얼마나 함께 움직였는지 계산합니다. 이 특징을 이용해 매달 새 수익률을 뽑습니다. 한 달의 하락이 다음 달 하락으로 이어지는 패턴은 따로 반영하지 않습니다.<br><br>
+  <dd><strong>GBM(기하 브라운 운동)이란?</strong><br>과거 시장의 세 가지 특징을 바탕으로 매달 새로운 수익률을 무작위로 만듭니다.<br><br>
+  <strong>성장률</strong> · 장기적으로 얼마나 올랐나요?<br>
+  <strong>변동성</strong> · 매달 얼마나 크게 오르내렸나요?<br>
+  <strong>상관관계</strong> · 주식·채권·환율이 같은 달에 얼마나 함께 움직였나요? 예를 들어 나스닥과 반도체가 자주 함께 올랐다면 모의 시장에서도 그 경향이 나타납니다.<br><br>
+  <strong>15년을 어떻게 만드나요?</strong><br>100만 원이 첫 달에 10% 오르면 110만 원, 다음 달에 10% 내리면 99만 원입니다. 이렇게 매달 바뀐 금액에 새 수익률을 적용합니다. 180개월이면 한 경로가 완성됩니다. 기본 설정은 이런 경로 1만 개를 비교합니다.<br><br>
+  <strong>어떤 점을 주의할까요?</strong><br>기본 GBM에서는 지난달에 급락해도 이번 달의 급락 확률은 그대로입니다. 실제 위기처럼 큰 변동이 여러 달 이어질 위험을 작게 볼 수 있어 블록 부트스트랩 결과도 함께 보세요.<br><br>
   <strong>블록 부트스트랩 · 과거 기록을 묶어 이어 붙이기</strong><br>‘3개월’이면 과거 기록에서 연속된 3개월을 무작위로 뽑습니다. 최근 3개월의 추세를 따라가지는 않습니다.<br><br>
   <strong>15년(180개월)을 만들려면?</strong><br>3개월씩 60번 · 6개월씩 30번 · 12개월씩 15번 뽑아 이어 붙입니다. 같은 구간이 여러 번 나올 수도 있습니다.<br><br>
   주식·채권·환율은 같은 시기의 기록을 함께 씁니다. 길게 뽑을수록 하락과 반등의 순서가 더 오래 유지되지만, 예측이 더 정확해진다는 뜻은 아닙니다.</dd>
@@ -1427,7 +1432,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <p><strong>‘DC 전환과 같은 조건’을 고르면?</strong> 제도 비교의 DC 전환과 같은 매수 방식·월 계획액·입금 일정·예치 조건을 가져옵니다. 1년 만기 ELB나 예금을 선택했다면 1년치 매수용 현금을 먼저 남기고 나머지를 예치하며, 만기 때 갱신합니다.</p>
   </dd>
   <dt data-ticker-definition="MC-CHECK">모델 비교와 과거 검증 읽는 법</dt>
-  <dd><strong>미래 모델 비교</strong><br>같은 돈과 매수 규칙으로 수익률 생성 방식만 바꿉니다. 예를 들어 12개월 블록은 과거 어느 시점부터든 연속된 12개월을 한 묶음으로 뽑습니다. ‘DB보다 적은 경로’가 10%라면 모의 경로 100개 중 약 10개가 DB 유지보다 적게 끝났다는 뜻입니다.<br><br>
+  <dd><strong>미래 모델 비교</strong><br>같은 돈과 매수 규칙으로 수익률 생성 방식만 바꿉니다. GBM은 과거 성장률·변동성·상관관계를 바탕으로 매달 새 수익률을 만듭니다. 블록 부트스트랩은 과거의 흐름을 그대로 가져옵니다. 예를 들어 12개월 블록은 과거 어느 시점부터든 연속된 12개월을 한 묶음으로 뽑습니다. ‘DB보다 적은 경로’가 10%라면 모의 경로 100개 중 약 10개가 DB 유지보다 적게 끝났다는 뜻입니다.<br><br>
   <strong>과거 시점별 검증</strong><br>예를 들어 2018년 말에서 출발하면 그때까지의 수익률로만 전망을 만든 뒤, 이후 3년간 실제 시장이 보인 결과를 예측 범위와 비교합니다. ‘4/5구간 포함’은 다섯 번 중 네 번 실제 결과가 하위 10% 경계와 상위 10% 경계 사이에 들어왔다는 뜻입니다. 실제 결과가 20번째 백분위라면 모의 경로의 약 20%가 그보다 낮았습니다. 몇 년씩 겹치는 구간이 있어 포함률은 참고용입니다.</dd>
   <dt data-ticker-definition="MC-REPLAY">20년 재현 비교 읽는 법</dt>
   <dd>같은 20년의 수익률로 GBM을 만들고, 그 20년간 시장이 실제로 움직인 순서로 투자한 결과와 비교합니다. 시작금과 월 매수 규칙이 같아도 초반에 하락한 경우와 은퇴 직전에 하락한 경우 결과는 달라질 수 있습니다. 당시까지 알려진 정보로 이후를 예측해 보는 방식은 ‘과거 시점별 검증’에서 확인할 수 있습니다.</dd>
