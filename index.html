@@ -777,8 +777,28 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 [data-theme=dark] #studyChart .study-track i{border-color:#fff}
 #studyJump:not([hidden]){display:inline-block;margin:6px 0 12px}
 #studyChart h3{margin-top:22px}
+
+#replayChart{--actual:#006c60;--sim:#3654ba;--panel:white;font-variant-numeric:tabular-nums}
+[data-theme=dark] #replayChart{--actual:#62ebd1;--sim:#a4bdff;--panel:#15273f}
+.replay-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px);margin:12px 0;word-break:keep-all;overflow-wrap:anywhere}
+.replay-head,.replay-pair,.replay-limits{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px}
+.replay-head{font-size:1.06rem;font-weight:800;margin-bottom:9px}
+.replay-pair{color:var(--actual);font-weight:700;font-size:.9rem}
+.replay-pair b{font-size:clamp(1.1rem,4.6vw,1.42rem);letter-spacing:-.035em}
+.replay-pair.sim{color:var(--sim)}
+.replay-bar{height:10px;border-radius:9px;background:#8094b331;margin:4px 0 10px;overflow:hidden}
+.replay-bar i{display:block;height:100%;border-radius:inherit;background:var(--actual)}
+.replay-bar.sim i{background:var(--sim)}
+.replay-gap{background:#7896ce1a;border-radius:10px;padding:9px 11px;margin:12px 0;font-size:.93rem}
+.replay-gap strong{font-size:1.1rem}
+.replay-limits{font-size:.84rem;color:var(--muted)}
+.replay-rank{position:relative;height:10px;margin:12px 8px 8px;border-radius:8px;background:linear-gradient(to right,#ab855c55 10%,#6098f760 10% 90%,#ab855c55 90%)}
+.replay-rank:before,.replay-rank:after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%);left:50%;width:3px;height:19px;background:var(--sim)}
+.replay-rank:after{left:var(--rank);width:14px;height:14px;border-radius:50%;background:var(--actual);box-shadow:0 0 0 2px var(--panel)}
+.replay-card small{font-size:.84rem;color:var(--muted)}
+.replay-card small b{color:var(--actual)}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V11.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V11.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1079,8 +1099,10 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <progress id="validation20Progress" max="1" value="0" aria-label="과거 20년 검증 진행률" hidden></progress>
   <div id="validation20Results" hidden>
    <p class="summary-strip" id="validation20Period"></p>
+   <div id="replayChart"></div>
+   <details><summary>상세 금액과 차이율 표 보기</summary>
    <div class="scroll"><table><thead><tr><th>제도</th><th>과거 백테스트</th><th>모의 중앙값</th><th>중앙값 차이</th><th>차이율</th><th>모의 가운데 80%</th><th>과거 결과의 위치</th></tr></thead><tbody id="validation20Body"></tbody></table></div>
-   <p class="hint">차이율은 (모의 중앙값 − 과거 백테스트) ÷ 과거 백테스트입니다. 순위는 과거 금액보다 낮은 모의 경로의 비율이며, 같은 금액은 절반만 셉니다.</p>
+   <p class="hint">차이율은 (모의 중앙값 − 과거 백테스트) ÷ 과거 백테스트입니다. 순위는 과거 금액보다 낮은 모의 경로의 비율이며, 같은 금액은 절반만 셉니다.</p></details>
   </div>
   <p class="hint">두 계산은 같은 과거 대용 가격, 환율 설정, 시작금, 입금 일정, 월 매수 방식과 비용을 사용합니다. 통계를 추출한 기간과 검증 기간이 같으므로 미래 예측력을 확인하려면 별도 기간이 필요합니다. 실제 시장 수익률이 어떤 순서로 나타났는지에 따라 백테스트 금액은 모의 중앙값과 달라질 수 있습니다.</p>
  </section>
@@ -3305,6 +3327,25 @@ function createFutureWorker(extraSource=''){
 function disableFutureRuns(){
  for(const id of ['futureRun','validation20Run','modelCompareRun','walkForwardRun'])$(id).disabled=true;
 }
+function renderReplayChart(checks){
+ const max=Math.max(1,...checks.flatMap(r=>[r.total,r.median]));
+ const bar=(label,value,style='')=>`
+  <div class="replay-pair ${style}">${label}<b title="${won(value)}">${compact(value)}</b></div>
+  <div class="replay-bar ${style}" aria-hidden="true"><i style="width:${100*value/max}%"></i></div>`;
+ $('replayChart').innerHTML='<p class="hint">금액 막대는 모두 0원에서 시작하며 같은 눈금을 씁니다.</p>'+checks.map(({name,total,median,low,high,rank},i)=>{
+  const head=`<div class="replay-head">${escape(name)}</div>`;
+  if(i===0&&Math.round(total)===Math.round(median))return `<div class="replay-card">${head}${bar('과거 = 모의 중앙값',total)}<small>입력한 임금 조건이 같아 모든 경로의 DB 금액이 같습니다.</small></div>`;
+  const diff=median-total;
+  const gap=Math.round(Math.abs(diff))===0?'과거와 모의 중앙값이 같습니다.':`모의 중앙값이 과거보다<br><strong>${compact(Math.abs(diff))}${total>0?' ('+percent(Math.abs(diff)/total)+')':''} ${diff>0?'높음':'낮음'}</strong>`;
+  const position=total<low?'하위 10% 미만':total>high?'상위 10% 초과':'가운데 80% 안';
+  return `<div class="replay-card">${head}${bar('과거 백테스트',total)}${bar('모의 중앙값',median,'sim')}
+   <div class="replay-gap">${gap}</div>
+   <div class="replay-limits"><b>모의 가운데 80%</b><span>${compact(low)} ~ ${compact(high)}</span></div>
+   <div class="replay-rank" aria-hidden="true" style="--rank:${rank*100}%"></div>
+   <div class="replay-limits"><span>하위 10%</span><span>중앙값</span><span>상위 10%</span></div>
+   <small><b>● 과거 결과</b> · 아래에서 ${percent(rank)} · ${position}</small></div>`;
+ }).join('');
+}
 function runFuture(validation=false,automatic=false){
  if(futureWorker)return;
  if(!validation){
@@ -3363,6 +3404,7 @@ function runFuture(validation=false,automatic=false){
       <td>${i?compact(low)+' ~ '+compact(high):'모든 경로 동일'}</td>
       <td>${i?position+' · '+percent(rank)+' 순위':'—'}</td></tr>`;
     }).join('');
+    renderReplayChart(data.checks);
     $('validation20Results').hidden=false;
     finishFuture();
     report('과거 20년 검증 완료');
