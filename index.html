@@ -753,7 +753,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #safeWinner{border-left:4px solid #239779;background:#23977912;padding:16px;border-radius:12px}
 .sf-money{font-size:clamp(1.35rem,4vw,2.1rem);font-weight:850;margin:8px 0;overflow-wrap:anywhere}
 #safeProgress{width:100%}
-#modelStudyTitle{scroll-margin-top:16px}
+#modelStudyTitle,#validation20Title{scroll-margin-top:16px}
 #modelCompareResults{--mc:#235cc7;--risk:#b45218;font-variant-numeric:tabular-nums}
 [data-theme=dark] #modelCompareResults{--mc:#86b9ff;--risk:#ffbd78}
 .study-switch,.study-leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -778,7 +778,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #studyJump:not([hidden]){display:inline-block;margin:6px 0 12px}
 #studyChart h3{margin-top:22px}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.9</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V11.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -977,11 +977,11 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <p id="futureGrowthHint" class="hint"></p>
 
 
-  <p class="hint">기본 결과가 나오면 나머지 세 방식도 같은 경로 수로 자동 비교합니다. 비교만 중단해도 기본 결과는 남습니다.</p>
+  <p class="hint">기본 결과가 나오면 네 가지 모델 비교와 과거 20년 재현 비교(GBM)를 차례로 실행합니다. 모두 선택한 경로 수를 사용하며, 중단해도 완료된 결과는 남습니다.</p>
   <div class="buttons"><button id="futureCalibrate" class="btn" type="button" aria-controls="futureCalibration" aria-expanded="false" aria-describedby="futureCalibrationStatus">과거 통계값 확인</button><button id="futureRun" class="btn primary" type="button">미래 결과 범위 계산</button><button id="futureStop" class="btn" type="button" hidden>계산 중단</button></div>
   <p id="futureCalibrationStatus" class="hint calibration-status" role="status"></p>
   <p id="futureStatus" class="status" role="status"></p><progress id="futureProgress" max="1" value="0" aria-label="미래 경로 계산 진행률" hidden></progress>
-  <a href="#modelStudyTitle" class="btn" id="studyJump" hidden>모델 비교 보기 ↓</a> <button type="button" class="btn" id="stopExtra" hidden>추가 비교만 중단</button>
+  <a href="#modelStudyTitle" class="btn" id="studyJump" hidden>모델 비교 보기 ↓</a> <a href="#validation20Title" class="btn" id="replayJump" hidden>20년 재현 비교 보기 ↓</a> <button type="button" class="btn" id="stopExtra" hidden>추가 비교만 중단</button>
   <div id="futureCalibration" class="basic-monthly-note" hidden>
    <h4 id="futureCalibrationHeading" tabindex="-1">과거 시장에서 구한 값</h4>
    <p id="futureCalibrationDates" class="hint"></p>
@@ -2937,6 +2937,7 @@ function invalidateFuture(){
  $('nextPulse').hidden=true;
  $('goal').oninput=$('inflation').oninput=null;
  $('futureResults').hidden=true;
+ $('replayJump').hidden=true;
  $('validation20Results').hidden=true;
  $('validation20Status').textContent='';
  $('modelCompareResults').hidden=true;
@@ -3304,8 +3305,19 @@ function createFutureWorker(extraSource=''){
 function disableFutureRuns(){
  for(const id of ['futureRun','validation20Run','modelCompareRun','walkForwardRun'])$(id).disabled=true;
 }
-function runFuture(validation=false){
+function runFuture(validation=false,automatic=false){
  if(futureWorker)return;
+ if(!validation){
+  $('replayJump').hidden=true;
+  $('validation20Results').hidden=true;
+  $('validation20Status').textContent='';
+ }else{
+  $('replayJump').hidden=false;
+ }
+ const report=text=>{
+  message.textContent=text;
+  if(automatic)$('futureStatus').textContent='모델 비교 완료 · 20년 재현 비교 · '+text;
+ };
  if(!validation){$('nextPulse').hidden=true;$('modelCompareResults').hidden=true;$('studyJump').hidden=true;$('modelStudyStatus').textContent='';}
  const message=$(validation?'validation20Status':'futureStatus'),years=validation?20:$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
  $(validation?'validation20Results':'futureResults').hidden=true;
@@ -3324,19 +3336,20 @@ function runFuture(validation=false){
   const progress=$(validation?'validation20Progress':'futureProgress');
   progress.max=count;progress.value=0;progress.hidden=false;
   disableFutureRuns();
+  if(automatic)$('stopExtra').hidden=false;
   $(validation?'validation20Stop':'futureStop').hidden=false;
-  message.textContent=`${number.format(count)}개 경로 계산을 시작합니다.`;
+  report(`${number.format(count)}개 경로 계산을 시작합니다.`);
   worker.onerror=()=>{
    if(futureWorker!==worker)return;
    finishFuture();
-   message.textContent='백그라운드 계산을 시작하거나 계속할 수 없습니다. 브라우저를 다시 열거나 경로 수를 줄여 시도해 주세요.';
+   report('백그라운드 계산을 시작하거나 계속할 수 없습니다. 브라우저를 다시 열거나 경로 수를 줄여 시도해 주세요.');
   };
   worker.onmessage=({data})=>{
    if(futureWorker!==worker)return;
-   if(data.error){finishFuture();message.textContent=data.error;return;}
+   if(data.error){finishFuture();report(data.error);return;}
    if(data.done!==undefined){
     progress.value=data.done;
-    message.textContent=data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`;
+    report(data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`);
     return;
    }
    if(validation){
@@ -3352,7 +3365,8 @@ function runFuture(validation=false){
     }).join('');
     $('validation20Results').hidden=false;
     finishFuture();
-    message.textContent='과거 20년 검증 완료';
+    report('과거 20년 검증 완료');
+    if(automatic)$('futureStatus').textContent='기본 계산 · 네 가지 모델 비교 · 과거 20년 재현 비교 완료';
     return;
    }
    const {example,years:yearRanges,below,cashMedians,representative,pathTiming}=data;
@@ -3397,12 +3411,12 @@ function runFuture(validation=false){
    drawFutureTrend();
    renderAssetFlow('futureAssetFlow',representative,'제도별 최종 합계가 중앙값에 가장 가까운 모의 경로 한 개의 DC 계좌 구성입니다. 혼합형 대표 경로는 DB를 포함한 최종 합계로 고릅니다.',pathTiming);
    finishFuture();
-   message.textContent='기본 계산 완료 · 다른 방식과 비교 중입니다.';
+   report('기본 계산 완료 · 다른 방식과 비교 중입니다.');
    const checks=ranges.map((r,i)=>({name:example.names[i],low:r[0],median:r[2],high:r[4],below:i?below[i-1]/count:0}));
    runModelStudy(false,{setup,config:c,assumptions,checks,count});
   };
   worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark,...(validation?{}:marketShock(years))});
- }catch(error){finishFuture();message.textContent=error.message;}
+ }catch(error){finishFuture();report(error.message);}
 }
 const studyModels=[
  {model:'gbm',label:'GBM'},
@@ -3552,6 +3566,7 @@ function runModelStudy(validate,base=null){
    if(more){next();return;}
    finishFuture();
    report(validate?'과거 시점별 검증 완료':'미래 모델 비교 완료');
+   if(base)runFuture(true,true);
   };
   next();
  }catch(error){fail(error.message);}
@@ -4508,6 +4523,7 @@ function init(){
  $('modelCompareRun').onclick=()=>runModelStudy(false);
  $('walkForwardRun').onclick=()=>runModelStudy(true);
  $('stopExtra').onclick=$('modelStudyStop').onclick=()=>{
+  if(!$('validation20Stop').hidden)return $('validation20Stop').click();
   finishFuture();
   $('modelStudyStatus').textContent='계산을 중단했습니다.';
   if(!$('futureResults').hidden)$('futureStatus').textContent='기본 결과는 유지됩니다. 추가 계산을 중단했습니다.';
@@ -4516,6 +4532,7 @@ function init(){
  };
  $('validation20Run').onclick=()=>runFuture(true);
  $('validation20Stop').onclick=()=>{
+  if(!$('stopExtra').hidden)$('futureStatus').textContent='20년 재현 비교를 중단했습니다. 기본 결과와 모델 비교는 유지됩니다.';
   finishFuture();
   $('validation20Status').textContent='검증을 중단했습니다.';
  };
