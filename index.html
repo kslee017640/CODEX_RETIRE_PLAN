@@ -798,7 +798,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .replay-card small{font-size:.84rem;color:var(--muted)}
 .replay-card small b{color:var(--actual)}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V11.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V11.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -2389,7 +2389,10 @@ function lines(id,list,dates,band=null,selected=null){
  const cv=canvas(id);if(!cv)return;
  const {ctx,w,h}=cv,L=w<500?49:62,R=13,T=24,B=35,pw=w-L-R,ph=h-T-B;
  if(!list.length){ctx.fillStyle=isDark()?'#dceaff':'#536881';ctx.fillText('비교 실행 후 그래프가 표시됩니다.',L,h/2);return;}
- const peak=Math.max(...list.flatMap(l=>l.values),...(band?.high??[]));
+ // DC backtests mix Float64Array and Array. flatMap only flattens ordinary arrays.
+ let peak=0;
+ for(const line of list)for(const value of line.values)peak=Math.max(peak,value);
+ for(const value of band?.high??[])peak=Math.max(peak,value);
  const {limit,step}=moneyAxis(peak);
  const axis=limit>=1e8?1e8:1e4,unit=limit>=1e8?'억원':'만원';
  const tickText=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
