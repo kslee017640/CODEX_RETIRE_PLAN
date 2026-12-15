@@ -778,7 +778,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #studyJump:not([hidden]){display:inline-block;margin:6px 0 12px}
 #studyChart h3{margin-top:22px}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V10.6</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -949,7 +949,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <div class="field"><label for="shock">시장 충격 가정</label><button class="help-button" type="button" data-ticker="SHOCK" aria-label="시장 충격 가정 설명" aria-haspopup="dialog">?</button><select id="shock"><option value="base">기본 시장</option><option value="early">첫 월말 매수 후 급락 (2개월 차)</option><option value="custom">급락 시점 직접 지정</option><option value="middle">기간 중간 급락</option><option value="late">마지막 달 급락</option><option value="slow">첫 5년 성장 둔화</option><option value="low">전체 기간 성장 둔화</option><option value="vol">주식 변동성 1.5배</option></select>
    <small class="hint">두 미래 계산에서 수익률 모델과 충격을 공유합니다. 급락은 해당 월 매수 전 주식 가격에 −40%를 적용합니다.</small></div>
    <div class="field" id="shockField" hidden><label for="shockMonth">급락할 달 (시작 후 개월)</label><input id="shockMonth" type="number" min="1" max="360" step="1" value="6"><small class="hint">첫 달은 분할매수 전입니다. 1년 뒤 매수분까지 보려면 13을 입력하세요.</small></div>
-   </div><div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000">1만 개</option><option value="50000">5만 개</option><option value="100000" selected>10만 개</option></select></div>
+   </div><div class="field"><label for="futurePaths">몇 가지 투자 경로를 만들어 볼까요?</label><select id="futurePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
   </div>
   <h3>미래 월 매수 계획</h3>
   <div class="fields plan-fields">
@@ -4612,12 +4612,11 @@ function init(){
  $('settingsForm').addEventListener('input',e=>{if(e.target.id!=='configFile')markDirty();});
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
  $('reset').onclick=()=>{
-  for(const id of ['futureModel','futurePaths','futureBuyMode','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','entryRank','entryMetric','shock']){
+  for(const id of ['futureModel','futurePaths','dcEntryPaths','safePaths','futureBuyMode','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','entryRank','entryMetric','shock']){
    const select=$(id);
    select.selectedIndex=Math.max(0,Array.from(select.options).findIndex(option=>option.defaultSelected));
   }
   for(const id of ['goal','inflation','futureYears','futureMonthly','futureWageGrowth','dcEntryRate','dcEntrySplit','dcEntryYears'])$(id).value=$(id).defaultValue;
-  $('dcEntryPaths').selectedIndex=Array.from($('dcEntryPaths').options).findIndex(option=>option.defaultSelected);
   $('futureTrendPlan').value='1';
   updateFutureCashSettings();
   restoreChip();
