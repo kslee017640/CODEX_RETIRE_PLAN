@@ -46,7 +46,7 @@ for i in range(1,len(dates)):
  mid=(ratio(b3)+ratio(b10))/2 if b3[i-1] else 1+long[i-1]/12-5*(long[i]-long[i-1])
  cash=ratio(b1) if b1[i-1] else 1+short[i-1]/12
  def equity(j):
-  base=ratio(a['price'][['nasdaq','tech'][j]])
+  base=ratio(a['price']['nasdaq'])
   return base+sum(v*(ratio(px[t])-base)/50 for t,v in w[j].items() if px[t][i-1] and px[t][i])
  row=[mid,cash,equity(0),equity(1)]
  assert all(.45<x<1.8 for x in row), (i,row)
