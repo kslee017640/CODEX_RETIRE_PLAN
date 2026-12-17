@@ -54,7 +54,8 @@ def main():
     catalog = json.loads(re.search(r'id="holdingsData">(.*?)</script>', html, re.S)[1])
     archive = json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {"series": {}}
     series = archive["series"]
-    codes = sorted({"133690", *(item["code"] for item in catalog if "prices" in item)})
+    candidates = json.loads(re.search(r'id="etfCandidates">(.*?)</script>', html, re.S)[1])
+    codes = sorted({"133690", *(item["code"] for item in candidates), *(item["code"] for item in catalog if "prices" in item)})
     with ThreadPoolExecutor(max_workers=6) as pool:
         downloaded = dict(pool.map(lambda code: closes(code, now), codes))
     previous = encode(series)
