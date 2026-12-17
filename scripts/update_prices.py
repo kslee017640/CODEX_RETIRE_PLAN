@@ -23,17 +23,20 @@ def closes(code, now, count=240):
     if chart is None or chart.get("symbol") != code:
         raise ValueError(f"{code}: unexpected chart response")
     prices = {}
+    volumes = {}
     for row in chart.findall("item"):
-        date, _, _, _, close, _ = row.attrib["data"].split("|")
+        date, _, _, _, close, volume = row.attrib["data"].split("|")
         day = datetime.strptime(date, "%Y%m%d").date()
         value = int(close)
         if value <= 0:
             raise ValueError(f"{code}: invalid closing price on {day}")
         if day < now.date() or (day == now.date() and now.time() >= time(18)):
             prices[day.isoformat()] = value
+            if volume.isdecimal():
+                volumes[day.isoformat()] = int(volume)
     if not prices:
         raise ValueError(f"{code}: no completed trading day")
-    return code, prices
+    return code, (prices, volumes)
 
 
 def encode(data):
@@ -58,7 +61,8 @@ def main():
     codes = sorted({"133690", *(item["code"] for item in candidates), *(item["code"] for item in catalog if "prices" in item)})
     listings = {item["code"]: item["listed"] for item in candidates}
     with ThreadPoolExecutor(max_workers=6) as pool:
-        downloaded = dict(pool.map(lambda code: closes(code, now, 6000 if code in listings else 240), codes))
+        quotes = dict(pool.map(lambda code: closes(code, now, 6000 if code in listings else 240), codes))
+    downloaded = {code: pair[0] for code, pair in quotes.items()}
     # Refresh the starting price too, since the provider can adjust historical prices.
     for code, listed in listings.items():
         if listed not in downloaded[code]:
@@ -66,8 +70,13 @@ def main():
     previous = encode(series)
     for code, prices in downloaded.items():
         series[code] = dict(sorted((series.get(code, {}) | prices).items()))
-    if encode(series) != previous:
+    latest_volumes = {}
+    for code in sorted(listings):
+        day = next(reversed(series[code]))
+        latest_volumes[code] = [day, quotes[code][1].get(day)]
+    if encode(series) != previous or latest_volumes != archive.get("latestVolumes"):
         archive["updatedKst"] = now.isoformat(timespec="minutes")
+    archive["latestVolumes"] = latest_volumes
     archive["series"] = dict(sorted(series.items()))
 
     month = now.strftime("%Y-%m")
@@ -81,6 +90,7 @@ def main():
             saved.update((key, price) for key, price in monthly[item["code"]].items() if key > last_embedded)
     embedded = {
         "updatedKst": archive["updatedKst"],
+        "latestVolumes": latest_volumes,
         "listingCloses": {code: downloaded[code][day] for code, day in listings.items()},
         "latest": {code: list(prices.items())[-1] for code, prices in archive["series"].items()},
         "nasdaqMonths": {key: price for key, price in monthly["133690"].items() if key > "2026-11"},
