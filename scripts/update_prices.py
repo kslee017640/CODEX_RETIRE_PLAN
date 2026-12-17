@@ -15,8 +15,8 @@ PAGE = ROOT / "index.html"
 ARCHIVE = ROOT / "data" / "domestic-daily-prices.json"
 
 
-def closes(code, now):
-    query = urlencode(dict(symbol=code, timeframe="day", count=240, requestType=0))
+def closes(code, now, count=240):
+    query = urlencode(dict(symbol=code, timeframe="day", count=count, requestType=0))
     with urlopen("https://fchart.stock.naver.com/sise.nhn?" + query, timeout=25) as response:
         xml = ElementTree.fromstring(response.read().decode("cp949"))
     chart = xml.find(".//chartdata")
@@ -56,8 +56,13 @@ def main():
     series = archive["series"]
     candidates = json.loads(re.search(r'id="etfCandidates">(.*?)</script>', html, re.S)[1])
     codes = sorted({"133690", *(item["code"] for item in candidates), *(item["code"] for item in catalog if "prices" in item)})
+    listings = {item["code"]: item["listed"] for item in candidates}
     with ThreadPoolExecutor(max_workers=6) as pool:
-        downloaded = dict(pool.map(lambda code: closes(code, now), codes))
+        downloaded = dict(pool.map(lambda code: closes(code, now, 6000 if code in listings else 240), codes))
+    # Refresh the starting price too, since the provider can adjust historical prices.
+    for code, listed in listings.items():
+        if listed not in downloaded[code]:
+            raise ValueError(f"{code}: missing listing close on {listed}")
     previous = encode(series)
     for code, prices in downloaded.items():
         series[code] = dict(sorted((series.get(code, {}) | prices).items()))
@@ -76,6 +81,7 @@ def main():
             saved.update((key, price) for key, price in monthly[item["code"]].items() if key > last_embedded)
     embedded = {
         "updatedKst": archive["updatedKst"],
+        "listingCloses": {code: downloaded[code][day] for code, day in listings.items()},
         "latest": {code: list(prices.items())[-1] for code, prices in archive["series"].items()},
         "nasdaqMonths": {key: price for key, price in monthly["133690"].items() if key > "2026-11"},
     }
