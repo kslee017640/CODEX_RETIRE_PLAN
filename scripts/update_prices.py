@@ -90,6 +90,7 @@ def main():
             saved.update((key, price) for key, price in monthly[item["code"]].items() if key > last_embedded)
     embedded = {
         "updatedKst": archive["updatedKst"],
+        "parkingDaily": {f["code"]: downloaded[f["code"]] for f in candidates if f["group"] == 3},
         "latestVolumes": latest_volumes,
         "listingCloses": {code: downloaded[code][day] for code, day in listings.items()},
         "latest": {code: list(prices.items())[-1] for code, prices in archive["series"].items()},
