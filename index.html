@@ -908,6 +908,9 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .pulse[hidden]+.alloc-view{display:none!important}
 .pulse+.alloc-view{margin:0 0 16px;background:var(--panel);padding:clamp(14px,3vw,24px)}
 .pulse+.alloc-view h3{margin:0}
+.result-reading{margin:10px 0;padding:9px 12px;border-left:3px solid #28ae97;background:rgba(33,163,147,.09);font-size:.9rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.pulse .result-reading{color:#f3fbff;background:#ffffff0d;border-color:#60f1ce}
+.result-reading b{color:inherit}
 .pulse .dc-hero{display:block;color:white;font-size:clamp(28px,7.6vw,46px);font-weight:850;line-height:1.28;letter-spacing:-.04em}
 .pulse .dc-gap{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:6px 0;font-size:.88rem}
 .pulse .dc-gap .difference{font-size:clamp(15px,4.3vw,21px);letter-spacing:-.02em}
@@ -931,7 +934,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.6</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -3106,6 +3109,34 @@ function initDisplay(){
  for(const id of ['pastPulse','futureResults','dcEntryResults','historicalModePanel','toolsModePanel','futurePanel','safePanel','etfPanel'])observer.observe($(id),{attributes:true,attributeFilter:['hidden']});
  update();
 }
+// Compare final values at won precision. Do not infer path probabilities from medians.
+function resultReading(names,amounts,future,context,skipGap=false){
+ const values=amounts.map(v=>Math.round(v));
+ const best=Math.max(...values);
+ const winners=names.filter((_,i)=>values[i]===best);
+ const second=Math.max(...values.filter(v=>v<best));
+ const label=future?'최종 중앙값':'최종 금액';
+ const title=winners.length===names.length?label+' 모두 동일':
+  escape(winners.join(' · '))+' '+label+' '+(winners.length>1?'공동 1위':'1위');
+ const gap=winners.length===1&&!skipGap?' · '+escape(names.filter((_,i)=>values[i]===second).join(' · '))+' 대비 +'+compact(best-second):'';
+ return '<div class="result-reading"><b>'+title+'</b>'+gap+'<br>'+escape(context)+'</div>';
+}
+function downsideReading(names,values,future){
+ // Drawdowns are signed, so the largest value is the smallest loss.
+ const scores=values.map(v=>Math.round(v*(future?1:10000)));
+ const best=Math.max(...scores);
+ const group=names.filter((_,i)=>scores[i]===best);
+ const metric=future?'하위 10% 경계':'최대 낙폭';
+ const label=group.length===names.length?'모두 동일':group.join(' · ')+(future?' 최고':' 최소');
+ return metric+' '+label+' ('+(future?compact(best):percent(best/10000))+')';
+}
+function planReading(last,future,risk){
+ const gap=future?Math.round(risk.low)-Math.round(last[0]):0;
+ const context=future?'DC 하위 10% 경계는 DB'+(gap===0?'와 같습니다.':'보다 '+compact(Math.abs(gap))+(gap>0?' 높습니다.':' 낮습니다.')):
+  risk.dd<0&&risk.dd>-1?'DC가 최대 낙폭을 만회하려면 저점에서 '+percent(-risk.dd/(1+risk.dd))+' 상승해야 합니다.':
+  risk.dd===0?'월말 기준 DC 하락이 없었습니다.':'전액 손실은 수익률만으로 회복할 수 없습니다.';
+ return resultReading(['DB','DC','혼합형'],last,future,context,Math.min(last[0],last[1])>last[2]);
+}
 function relativeGap(value,reference){
  const diff=value-reference,sign=diff>0?'+':'';
  return sign+compact(diff)+(reference>0?' ('+sign+percent(diff/reference)+')':'');
@@ -3146,6 +3177,7 @@ function drawPulse(id,c,dates,settings,paths,monthly,risk,extra=''){
  <div><svg tabindex="0" aria-label="세 제도별 평가액 추이, 좌우 방향키로 시점 선택" role="slider" aria-valuemin="0" aria-valuemax="${paths.length-1}" aria-valuenow="${paths.length-1}" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${graph}<path class="cursor" d="M0 5V145" stroke="#fff" stroke-dasharray="3 4" opacity="0"/></svg>
  <div class="pulse-axis"><span>시작</span><span class="inspection">시점별 금액 보기</span><button disabled type="button">${durationLabel(months)} 후 ↗</button></div></div></div>
  <div class="pulse-stats">${labels.map((v,i)=>`<div><span style="color:${inks[i]}">●</span> ${v}<b title="${won(last[i])}">${compact(last[i])}</b></div>`).join('')}</div>
+ ${planReading(last,future,risk)}
  <details class="hero-more"><summary>상세 수치와 그래프 도구</summary>
  ${future?'<p>DC 월 매수 계획 '+won(monthly)+' · 각 시점의 중앙값을 연결한 그래프입니다.</p>':'<p>최대 낙폭은 입금 효과를 제외하고 월말 고점에서 가장 많이 하락한 비율입니다.</p>'}
  <div class="pulse-tools"><button type="button">그래프 확대</button><button type="button">비교 고정</button><button type="button">추이 CSV</button></div>
@@ -4662,10 +4694,14 @@ function drawDcEntryChart(rows,future){
  const dbAmount=rows.find(row=>row.baseline).middle;
  const strategies=rows.filter(row=>!row.baseline);
  const highest=Math.max(...strategies.map(row=>row.middle));
- const leaders=strategies.filter(row=>highest-row.middle<.01);
+ const leaders=strategies.filter(row=>Math.round(highest)===Math.round(row.middle));
  const lead=$('entryLead');
  lead.innerHTML='<span>표시된 DC 전략 중 '+(future?'최종 중앙값':'최종 평가액')+' 최고</span><h3>'+leaders.map(r=>escape(r.name)).join(' · ')+'</h3><strong>'+compact(highest)+'</strong><div>DB 대비 '+relativeGap(highest,dbAmount)+'</div>'+
   (leaders.length===1?'<div>최대 낙폭'+(future?' 중앙값':'')+' '+percent(leaders[0].drawdown)+'</div>':'');
+ const comparison=document.createElement('div');
+ comparison.className='result-reading';
+ comparison.textContent=downsideReading(strategies.map(r=>r.name),strategies.map(r=>future?r.low:r.drawdown),future);
+ lead.append(comparison);
  const {position,labels}=moneyAxis(Math.max(...rows.map(row=>row.high)));
  $('dcEntryChartTitle').textContent=future?'최종 평가액 범위':'최종 평가액 비교';
  $('dcEntryChartKey').textContent=future?'막대는 하위 10%~상위 10% 경계, 점은 중앙값입니다.':'막대가 길수록 기간 끝의 평가액이 큽니다.';
@@ -5044,10 +5080,11 @@ function allocationChart(rows,mc){
  rows.forEach(({trend},i)=>{
   svg+='<polyline stroke="'+colors[i]+'" stroke-width="2.2" stroke-linejoin="round" fill="none" points="'+trend.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/><circle cx="310" cy="'+y(trend[n])+'" r="3" fill="'+colors[i]+'"/>';
  });
- const best=Math.max(...rows.map(r=>r.mid)),leaders=allocations.filter((a,i)=>rows[i].mid===best);
- const cells=(name,format,tag='div')=>'<small>'+name+'</small>'+rows.map((r,i)=>'<'+tag+(tag==='strong'&&r.mid===best&&name.startsWith('최종')?' class="leader"':'')+'>'+format(r,i)+'</'+tag+'>').join('');
+ const best=Math.max(...rows.map(r=>Math.round(r.mid))),names=allocations.map(a=>a.name);
+ const cells=(name,format,tag='div')=>'<small>'+name+'</small>'+rows.map((r,i)=>'<'+tag+(tag==='strong'&&Math.round(r.mid)===best&&name.startsWith('최종')?' class="leader"':'')+'>'+format(r,i)+'</'+tag+'>').join('');
  const money=v=>compact(v).split(' ').map(s=>'<span>'+s+'</span>').join(' ');
- return '<h3>DC 전환 · 세 배분안 비교</h3><p class="hint">'+(selected<0?'직접 설정한 비중은 세 고정안과 다릅니다.':'✓ 현재 선택 · '+allocations[selected].name)+'</p><p class="hint">'+(mc?'연도별 평가액 중앙값':'월말 평가액')+' ('+(unit===1e8?'억원':'만원')+') · 최종 '+(mc?'중앙값':'금액')+' 최고 <b>'+leaders.map(a=>a.name).join(' · ')+'</b></p>'+
+ return '<h3>DC 전환 · 세 배분안 비교</h3><p class="hint">'+(selected<0?'직접 설정한 비중은 세 고정안과 다릅니다.':'✓ 현재 선택 · '+allocations[selected].name)+'</p><p class="hint">'+(mc?'연도별 평가액 중앙값':'월말 평가액')+' ('+(unit===1e8?'억원':'만원')+')</p>'+
+  resultReading(names,rows.map(r=>r.mid),mc,downsideReading(names,rows.map(r=>mc?r.low:r.dd),mc))+
   svg+'</svg><div class="alloc-grid">'+allocations.map((a,i)=>'<b style="--series:'+colors[i]+'">'+a.name+'<em>'+(i===selected?'✓ ':'')+'타미당 '+a.weights[3]+'%</em></b>').join('')+
   cells(mc?'최종 평가액 중앙값':'최종 평가액',r=>money(r.mid),'strong')+
   (mc?cells('세 안 중 1위 비율',r=>percent(r.win),'strong'):cells('최대 낙폭',r=>percent(r.dd)))+'</div>'+

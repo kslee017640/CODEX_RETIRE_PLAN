@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),vm=require('node:vm');
+const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8');
+const ctx={compact:v=>v+'원',percent:v=>Math.round(v*100)+'%',escape:String};
+vm.runInNewContext(html.slice(html.indexOf('function resultReading('),html.indexOf('function relativeGap(')),ctx);
+const {planReading,downsideReading}=ctx;
+assert.match(planReading([200,100,180],true,{low:60}),/DB 최종 중앙값 1위.*혼합형 대비 \+20원.*DB보다 140원 낮습니다/);
+assert.match(planReading([100,200,100],true,{low:160}),/DB보다 60원 높습니다/);
+assert.match(planReading([100,100,100],true,{low:100}),/모두 동일.*DB와 같습니다/);
+assert.match(planReading([100,200,200.1],false,{dd:-.2}),/공동 1위.*25%/);
+assert.match(downsideReading(['A','B'],[-.28,-.13],false),/B 최소/);
+assert.match(downsideReading(['A','B'],[100,150],true),/B 최고/);
