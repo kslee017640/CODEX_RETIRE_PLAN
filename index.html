@@ -934,7 +934,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.6</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.7</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1158,10 +1158,13 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  <div id="safeHistory"><button type="button" class="link-btn" id="safeOnlyActual">다섯 종목 모두 실제 가격이 있는 기간 선택</button></div>
  <div class="fields" id="safeFuture" hidden>
  <label class="check full"><input type="checkbox" id="safeLink" checked>몬테카를로 기간과 경로 수 사용</label>
+ <div class="hint full" id="safeShared"></div>
  <div class="field"><label for="safeYears">미래 비교 기간 (년)</label><input type="number" min="1" max="30" value="15" id="safeYears"></div>
  <div class="field"><label for="safePaths">모의 경로 수</label><select id="safePaths"><option value="1000">1,000개</option><option value="5000">5,000개</option><option value="10000" selected>1만 개</option><option value="50000">5만 개</option><option value="100000">10만 개</option></select></div>
  </div>
  <div class="fields">
+ <label class="check full"><input id="safeAuto" type="checkbox" checked>예상퇴직금의 30%로 비교</label>
+ <div class="full amount-preview" id="safeBase"></div>
  <div class="field"><label for="safeMoney">한 번에 투자할 금액 (원)</label><input type="number" min="1" max="1000000000000" id="safeMoney" step="1"><small id="safeReadable" class="amount-preview"></small></div>
  <div class="field"><label for="safeStepSize">비중 검색 간격</label><select id="safeStepSize"><option value="25">25%씩 · 70개 조합</option><option value="10">10%씩 · 1,001개 조합</option></select></div>
  <div class="field full"><label for="safeGoal">어떤 결과를 우선할까요?</label><select id="safeGoal"><option value="gain">최종 금액이 큰 조합</option><option value="defense">최대 낙폭이 작은 조합</option></select></div>
@@ -2366,7 +2369,7 @@ function initSafe(selectMode){
  $('safeFunds').innerHTML=safeNames.map((name,j)=>`<div class="sf-row"><button class="link-btn" type="button" data-fund="${j}" title="이 종목 100%로 설정">${name}<small>${safeCodes[j]} · ${['미국 초단기국채','국내 3~10년 국채','국내 단기채','국내 3~10년 국채','미국 10년 국채'][j]}</small></button><input type="number" inputmode="decimal" min="0" max="100" step="any" aria-label="${name} 비중 (%)" id="safeW${j}">%</div>`).join('');
  $('safeConstituents').textContent=DATA.safe.weights.map((w,i)=>(i?'테크TOP10 (2026.11.30)':'TIME (2026.12.11)')+' · ETF 전체 대비 '+Object.entries(w).map(([t,v])=>t+' '+v+'%').join(', ')).join(' / ');
  setSafe();
- let mc=false,worker=null,customAmount=false;
+ let mc=false,worker=null;
  const period=$('historyPeriodSettings'),place=document.createComment('period');
  period.before(place);
  function stop(){
@@ -2374,7 +2377,6 @@ function initSafe(selectMode){
  }
  function clear(){
   stop();$('safeResults').hidden=true;$('safeStatus').textContent='';
-  $('safeReadable').textContent=$('safeMoney').value?preciseMonthly(Number($('safeMoney').value)):'';
  }
  function mode(v){
   mc=v;clear();
@@ -2393,7 +2395,17 @@ function initSafe(selectMode){
  };
  $('safeBack').onclick=()=>mode(false);$('safeMonte').onclick=()=>mode(true);
  $('safeStop').onclick=()=>{stop();$('safeStatus').textContent='계산을 중단했습니다.';};
- $('safeMoney').oninput=()=>customAmount=true;
+ $('safeAuto').oninput=()=>{if(!$('safeAuto').checked&&!$('safeMoney').value)$('safeMoney').value=safeBaseAmount();};
+ $('safeLink').oninput=()=>{
+  for(const id of ['safeYears','safePaths']){
+   const field=$(id);
+   if($('safeLink').checked){
+    if(field.value&&field.validity.valid)field.dataset.own=field.value;
+    else delete field.dataset.own;
+   }
+   else if(field.dataset.own!==undefined)field.value=field.dataset.own;
+  }
+ };
  $('schdTax').addEventListener('change',clear);
  $('safeLink').addEventListener('input',syncSafeForecast);
  $('safePanel').oninput=clear;period.addEventListener('input',()=>{if(!$('safePanel').hidden)markDirty();});
@@ -2407,8 +2419,8 @@ function initSafe(selectMode){
  $('safeRun').onclick=()=>{
   clear();
   try{
-   const selected=E.checkSafe(safeInputs()),money=$('safeMoney').valueAsNumber;
-   if(!Number.isFinite(money)||!$('safeMoney').validity.valid)throw Error('투자금을 1원 이상 올바르게 입력해 주세요.');
+   const selected=E.checkSafe(safeInputs()),money=$('safeAuto').checked?safeBaseAmount():$('safeMoney').valueAsNumber;
+   if(!Number.isFinite(money)||money<1||(!$('safeAuto').checked&&!$('safeMoney').validity.valid))throw Error('투자금을 1원 이상 올바르게 입력해 주세요.');
    const a=DATA.dates.indexOf($('start').value),b=DATA.dates.indexOf($('end').value);
    const months=mc?$('safeYears').valueAsNumber*12:b-a,count=mc?Number($('safePaths').value):0;
    if(!mc&&(a<0||a>=b))throw Error('시작 달을 끝나는 달보다 앞서게 선택하세요.');
@@ -2420,7 +2432,7 @@ function initSafe(selectMode){
    const job=worker=new Worker(url);URL.revokeObjectURL(url);
    $('safeRun').disabled=true;$('safeStop').hidden=$('safeProgress').hidden=false;
    $('safeProgress').value=0;$('safeStatus').textContent='같은 조건으로 모든 조합을 비교하고 있습니다.';
-   job.onerror=()=>{stop();$('safeStatus').textContent='계산을 완료하지 못했습니다. 경로 수를 줄여 다시 시도하세요.';};
+   job.onerror=()=>{if(worker!==job)return;stop();$('safeStatus').textContent='계산을 완료하지 못했습니다. 경로 수를 줄여 다시 시도하세요.';};
    job.onmessage=({data})=>{
     if(worker!==job)return;
     if(data.progress){$('safeProgress').value=data.progress;return;}
@@ -2428,7 +2440,7 @@ function initSafe(selectMode){
     const {top,current,single,size}=data,best=top[0],metric=defense&&mc?'low':'mid';
     const amount=v=>won(Math.round(v*money));
     const details=r=>mc?`가운데 80% ${compact(r.low*money)} ~ ${compact(r.high*money)} · 원금 미달 ${percent(r.loss)} · 최대 낙폭 중앙값 ${percent(r.dd)}`:`누적 ${percent(r.mid-1)} · 연복리 ${percent(r.mid**(12/months)-1)} · 최대 낙폭 ${percent(r.dd)}`;
-    $('safeStatus').textContent=(mc?months/12+'년 · '+number.format(count)+'개 공통 경로':DATA.dates[a]+' ~ '+DATA.dates[b])+' · '+size+'개 조합 · '+(cfg.safeIndex?'지수 대용':'공개 편입 비중 반영');
+    $('safeStatus').textContent=(mc?months/12+'년 · '+number.format(count)+'개 공통 경로':DATA.dates[a]+' ~ '+DATA.dates[b])+' · 원금 '+preciseMonthly(money)+' · '+size+'개 조합 · '+(cfg.safeIndex?'지수 대용':'공개 편입 비중 반영');
     $('safeHeading').textContent=$('safeGoal').selectedOptions[0].text+' · 1위';
     $('safeWinner').innerHTML=`<strong>${safeLabel(best.w)}</strong><div class="sf-money">${amount(best[metric])}</div><p>${mc?'중앙값 '+amount(best.mid)+' · ':''}${details(best)}</p>`;
     $('safeCoverage').textContent=mc?'현재 50:50 구성의 추정치입니다. 모의 경로에서 손실이 없었어도 실제 손실은 가능합니다.':safeSource({...cfg,start:DATA.dates[a],end:DATA.dates[b],safeWeights:[20,20,20,20,20]}).replaceAll(' 20%','');
@@ -2450,7 +2462,7 @@ function initSafe(selectMode){
  return active=>{
   $('openSafe').hidden=active;
   if(active){
-   mode(mc);if(!customAmount)$('safeMoney').value=Math.round((Number($('planInitial').value)||170000000)*.3);
+   mode(mc);
    $('safeMount').append($('safeBox'));$('safeHistory').prepend(period);
   }else{
    $('safeHome').append($('safeBox'));place.after(period);
@@ -2479,9 +2491,17 @@ function compact(value){
  if(!hundredMillions)return sign+number.format(tenThousands)+'만원';
  return sign+number.format(hundredMillions)+(remainder?'억 '+number.format(remainder)+'만원':'억원');
 }
+function safeBaseAmount(){return Math.round($('planInitial').valueAsNumber*.3);}
 function syncSafeForecast(){
+ const auto=$('safeAuto').checked,base=safeBaseAmount();
+ $('safeMoney').closest('.field').hidden=auto;
+ $('safeReadable').textContent=$('safeMoney').value?preciseMonthly(Number($('safeMoney').value)):'';
+ $('safeBase').hidden=!auto;
+ $('safeBase').textContent=base>=1?'비교 원금 '+preciseMonthly(base)+' · 예상퇴직금 '+compact($('planInitial').valueAsNumber)+' 기준':'기본 정보에서 예상퇴직금을 확인하세요.';
+ $('safeShared').hidden=!$('safeLink').checked;
+ $('safeShared').textContent=$('futureYears').value&&$('futureYears').validity.valid?$('futureYears').value+'년 · '+number.format(Number($('futurePaths').value))+'개 경로':'몬테카를로 탭에서 기간을 확인하세요.';
  for(const [key,source] of [['safeYears','futureYears'],['safePaths','futurePaths']]){
-  $(key).disabled=$('safeLink').checked;
+  $(key).closest('.field').hidden=$(key).disabled=$('safeLink').checked;
   if($(key).disabled&&$(key).value!==$(source).value)$(key).value=$(source).value;
  }
 }
@@ -5504,9 +5524,11 @@ function init(){
  $('settingsForm').addEventListener('change',e=>{if(e.target.id!=='configFile')markDirty();});
  $('reset').onclick=()=>{
   if(!confirm('기본 정보와 투자 조건을 초기화하고 고정한 비교 결과를 해제할까요?'))return;
-  $('safeLink').checked=true;
+  $('safeLink').checked=$('safeAuto').checked=true;
+  $('safeMoney').value='';
+  for(const id of ['safeYears','safePaths'])delete $(id).dataset.own;
   entryCustomized=false;
-  for(const id of ['futureModel','futurePaths','dcEntryPaths','safePaths','futureBuyMode','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','entryRank','entryMetric','shock']){
+  for(const id of ['futureModel','futurePaths','dcEntryPaths','safePaths','safeGoal','safeStepSize','futureBuyMode','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','entryRank','entryMetric','shock']){
    const select=$(id);
    select.selectedIndex=Math.max(0,Array.from(select.options).findIndex(option=>option.defaultSelected));
   }
@@ -5523,14 +5545,26 @@ function init(){
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{if(modeIndex===4){const i=DATA.dates.indexOf($('end').value);$('start').value=DATA.dates[Math.max(0,i-12*Number(el.dataset.years))];$('start').dispatchEvent(new Event('input',{bubbles:true}));return;}const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
  document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
  $('prevPage').onclick=()=>{page--;monthlyTable();};$('nextPage').onclick=()=>{page++;monthlyTable();};
- const savedModeInputs=['safeYears','shockMonth','goal','inflation','shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
+ const savedModeInputs=['safeYears','safePaths','safeStepSize','safeGoal','safeMoney','shockMonth','goal','inflation','shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
+ function savedModes(){
+  const values={};
+  for(const id of savedModeInputs){
+   const field=$(id);
+   if(id==='safeMoney'&&$('safeAuto').checked&&(!field.value||!field.validity.valid))continue;
+   if((id==='safeYears'||id==='safePaths')&&$('safeLink').checked){
+    if(field.dataset.own!==undefined)values[id]=field.dataset.own;
+   }else values[id]=field.value;
+  }
+  return values;
+ }
  const fileStatus=$('settingsFileStatus');
- $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:2,entryCustomized,safeLinked:$('safeLink').checked,config:cfg,plan:planAssumptions(),search:optSearch(),ownDeposits:$('ownDeposits').checked,payLinked:$('payLink').checked,modeInputs:Object.fromEntries(savedModeInputs.map(id=>[id,$(id).value])),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
+ $('saveConfig').onclick=()=>{try{const cfg=read();download('retirement_lab_settings.json',JSON.stringify({app:'retirement-lab',version:2,entryCustomized,safeAuto:$('safeAuto').checked,safeLinked:$('safeLink').checked,config:cfg,plan:planAssumptions(),search:optSearch(),ownDeposits:$('ownDeposits').checked,payLinked:$('payLink').checked,modeInputs:savedModes(),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]},null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
  $('loadConfig').onclick=()=>$('configFile').click();
  $('configFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertFile(file.size<1000000);const parsed=JSON.parse(await file.text());
   const nextModes=Object.entries(parsed.modeInputs??{}).filter(([id])=>savedModeInputs.includes(id));
   for(const [id,value] of nextModes){
    const sample=$(id).cloneNode(true);
+   sample.disabled=false;
    if(id==='dcEntrySplit')sample.max=360;
    sample.value=value;
    if(!sample.value||!sample.validity.valid)throw Error('계산 방식별 설정값을 확인해 주세요.');
@@ -5544,10 +5578,18 @@ function init(){
   if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
   $('goal').value=$('goal').defaultValue;$('inflation').value=$('inflation').defaultValue;
   $('shock').value='base';$('shockMonth').value='6';
+  $('safeAuto').checked=parsed.safeAuto??true;
+  $('safeMoney').value='';
+  for(const id of ['safeGoal','safeStepSize'])$(id).selectedIndex=0;
   for(const [id,value] of nextModes)$(id).value=value;
+  for(const id of ['safeYears','safePaths']){
+   delete $(id).dataset.own;
+   if(parsed.safeLinked&&parsed.modeInputs?.[id]!==undefined&&parsed.safeAuto!==undefined)$(id).dataset.own=$(id).value;
+  }
   $('payLink').checked=parsed.payLinked??(Number(cfg.wageGrowth)===Number($('futureWageGrowth').value)&&$('planDcGrowthMode').value===$('futureDcGrowth').value);
   entryCustomized=parsed.entryCustomized??Boolean(parsed.modeInputs?.dcEntryYears||parsed.modeInputs?.dcEntryRate);
   $('safeLink').checked=parsed.safeLinked??false;
+  if(!parsed.modeInputs?.safePaths)$('safePaths').value=$('futurePaths').value;
   $('ownDeposits').checked=parsed.ownDeposits??true;
   initializedDeposits=$('ownDeposits').checked;
   set(cfg);
