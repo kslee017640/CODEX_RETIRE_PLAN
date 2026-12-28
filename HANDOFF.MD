@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V11.7 인수인계
+# 퇴직연금 투자 실험실 V11.8 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V11.7.html](versions/retirement_backtest_lab_V11.7.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V11.8, V11.9 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V11.8.html](versions/retirement_backtest_lab_V11.8.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V11.9, V12.0 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V11.8 변경
+
+- 타미당 비중이 양수일 때만 상장 전 자료를 선택합니다. 기본 actual은 15년 재현을 유지합니다. vig는 Yahoo Finance VIG 달러 수정종가를 사용한 다른 지수의 대용 시나리오입니다. tr은 개인이 제공한 DJUSDIVT 월말 달러 수준을 사용합니다. 공식 상장 전 지수와 Testfolio 데이터는 배포본에 포함하지 않습니다.
+- 2006년 11월~2011년 10월 60개 월말값을 SCHD 첫 월말에 맞추고 59개월의 수익률만 연결합니다. TR에만 연 0.06% 비용을 반영합니다. 이후 SCHD와 타미당의 선택 규칙은 유지합니다. 업로드한 TR은 세션 한정이며 설정 파일로 저장하지 않습니다. 별도 보유 종목 비교는 이전과 같습니다.
+- 배당 ETF 검증은 node tests/dividend.cjs로 실행합니다. TR 검증용 숫자는 인위적인 테스트 자료이며 실적이 아닙니다.
 
 ## V11.7 변경
 
