@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V12.3 인수인계
+# 퇴직연금 투자 실험실 V12.4 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V12.3.html](versions/retirement_backtest_lab_V12.3.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.4, V12.5 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V12.4.html](versions/retirement_backtest_lab_V12.4.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.5, V12.6 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V12.4 변경
+
+- 기본 정보, 현금 운용, 안전자산과 직접 입력 비중은 요약을 기본으로 표시합니다. 백테스트 본문 계산 버튼을 하나로 줄이고 임금상승률 빠른 선택과 주요 원화 입력의 천 단위 구분 표시를 추가했습니다. 목표액과 물가는 몬테카를로 기본 정보 옆에서 바꾸며 모의 경로를 다시 만들지 않습니다.
+- DC 목돈 비교 기본값은 DC 전환과 같은 조건입니다. 미래 기간과 경로 수 입력을 공유합니다. 별도 조건은 최초 선택 시 공통 기간과 경로 수, 0% 이상 대기금리를 복사하고 이후 별도로 보존합니다. 만기 예치와 대기현금은 구분합니다. 안전자산 미래 기간과 경로 수도 기본 연동하며 해제할 수 있습니다.
+- 계산 엔진과 자료는 유지했습니다. tests/shared_inputs_ui.cjs와 tests/forecast_ui.cjs는 Chromium과 Playwright 환경에서 확인합니다. 기본 조건과 별도 설정 전환, 파일 복원, 자동 비교, 모바일 표시를 검증합니다.
 
 ## V12.3 변경
 
