@@ -18,11 +18,17 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         with:
           ref: main
       - name: Archive closing prices and update completed months
+        run: python3 scripts/update_prices.py
+      - name: Refresh parking ETF quotes, returns and net assets
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: python3 scripts/update_parking.py
+      - name: Publish successful updates
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |
-          python3 scripts/update_prices.py
           git add index.html data/domestic-daily-prices.json data/holdings-snapshot.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update domestic ETF prices'
