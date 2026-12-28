@@ -873,7 +873,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .alloc-grid .leader{background:#34ba991c;border-radius:8px}
 .alloc-grid span{display:inline-block}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.3</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -985,10 +985,10 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <p class="hint">DC 안에서 배당을 다시 투자합니다. 15%라면 배당 10만원 중 8만 5천원을 재투자합니다. 국내 일반계좌의 15.4%를 추가로 떼지 않습니다. 인출세는 제외합니다.</p>
   <p class="hint">SCHD 대용 구간과 미래 추정에 적용하며 SOL 혼합형의 SCHD 부분에도 같습니다. 국내 ETF 실제 수정주가에는 추가 차감하지 않습니다. 다른 종목과 SCHD 상장 전 대용 자료는 별도 세금 조정이 없습니다.</p>
  </details>
- <div id="schdOptions" hidden>
+ <details id="schdOptions"><summary>미래 추정 기간 · SCHD 상장 전 자료</summary><p class="hint">미래 전망은 타미당 비중이 0%일 때도 같은 기간을 기준으로 합니다. 실제 SCHD를 선택하면 2011년 10월부터, 상장 전 대용 자료를 선택하면 최대 20년을 사용합니다. 실제 투자 비중은 입력한 값 그대로입니다. 과거 재현은 보유 종목의 기록을 기준으로 합니다.</p>
   <label for="schdHistory">SCHD 상장 전 자료</label>
   <select id="schdHistory">
-   <option value="actual">실제 SCHD부터 · 재현 15년</option>
+   <option value="actual">실제 SCHD부터 · 약 15년</option>
    <option value="vig">VIG로 추정 · 재현 20년</option>
    <option value="tr">DJUSDIVT 월말 CSV · 재현 20년</option>
   </select>
@@ -999,7 +999,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <p class="hint">첫 줄은 Date,DJUSDIVT_USD · 2006-11부터 2011-10까지 월별 1행씩 60개가 필요합니다. 날짜는 YYYY-MM 또는 YYYY-MM-DD로 입력하세요. <button type="button" class="btn" id="trTemplate">빈 양식 저장</button></p>
    <p class="hint" id="trStatus" role="status">이 창에서만 사용하며 설정 파일에 저장하지 않습니다.</p>
   </div>
- </div>
+ </details>
  <p id="activeChipData" class="hint">SOX 가격 지수 · 배당 제외</p>
 </fieldset>
 <div class="field full">
@@ -1183,15 +1183,16 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 </section>
 
    <p class="summary-strip" id="futurePeriod"></p>
-   <section aria-labelledby="futureSummaryTitle">
+   <details><summary>제도별 월 매수액과 결과 범위</summary><section aria-labelledby="futureSummaryTitle">
     <h3 id="futureSummaryTitle" class="future-summary-title">기간이 끝날 때 모인 금액</h3>
     <p class="hint">인출세 차감 전 금액입니다. DC와 혼합형은 모의 경로의 중앙값과 결과 범위를 보여 줍니다.</p>
     <div id="futureSummaryCards" class="plan-totals"></div>
-   </section>
+   </section></details>
 
+   <details><summary>추정 자료 · 납입액 · 대기현금</summary>
    <p id="futureAssumptions" class="hint"></p>
    <p id="futurePayments" class="hint"></p>
-   <p id="futureCashRule" class="hint"></p>
+   <p id="futureCashRule" class="hint"></p></details>
    <figure class="future-range-chart">
     <figcaption><strong>기간이 끝났을 때 모인 금액 비교</strong></figcaption>
     <ul class="future-range-key">
@@ -1216,9 +1217,9 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
     <p id="futureTrendReadout" class="hint" aria-live="polite"></p>
     <p class="hint">각 해의 모든 모의 경로에서 구한 범위입니다. 중앙값을 이은 선은 한 계좌의 투자 경로와 다를 수 있습니다.</p>
    </figure>
-   <div id="futureAssetFlow"></div>
+   <details><summary>연도별 계좌 구성과 제도별 상세 수치</summary><div id="futureAssetFlow"></div>
    <div class="scroll"><table><thead><tr><th>제도</th><th>하위 10% 경계</th><th>하위 30% 경계</th><th>중앙값</th><th>상위 30% 경계</th><th>상위 10% 경계</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
-   <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 세전·명목 금액입니다.</p>
+   <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 인출세 차감 전 명목 금액입니다.</p></details>
  </section>
  <section class="card section output-zone" aria-labelledby="modelStudyTitle">
   <h2 id="modelStudyTitle" class="zone-title">모델 비교와 과거 예측 검증 <button type="button" class="help-button" data-ticker="MC-CHECK" aria-label="모델 비교와 과거 예측 검증 설명" aria-haspopup="dialog">?</button></h2>
@@ -2495,7 +2496,7 @@ function labels(){
  }
  $('safeTdfValue').textContent=$('safeTdf').value+'%';
  $('taxLabel').textContent=$('schdTax').value+'%';
- $('schdOptions').hidden=!($('weightSchd').valueAsNumber>0||$('start').value.slice(0,7)<'2011-10');
+
  $('trImport').hidden=$('schdHistory').value!=='tr';
  $('schdMethod').textContent=({actual:'2011년 10월부터 사용합니다.',vig:'2006년 11월~2011년 10월은 VIG 배당 재투자 추정입니다. SCHD와 지수와 종목 구성이 다릅니다.',tr:'직접 제공한 총수익지수에 연 0.06% 비용을 반영합니다. 지수 출시 전은 소급 계산입니다.'})[$('schdHistory').value];
  $('schdNote').hidden=!($('weightSchd').valueAsNumber>0);
@@ -2524,12 +2525,12 @@ function labels(){
  $('planElbRate').disabled=$('planElb').value==='none';
  $('planDbMonthly').disabled=$('planDbMode').value!=='manual';$('planDcAnnual').disabled=$('planDcMode').value!=='manual';
 }
-function markDirty(){$('pastAllocation').hidden=true;clearAllocation();syncPay();$('pastPulse').hidden=true;$('historicalApplied').textContent='변경한 조건을 적용하려면 다시 계산하세요.';$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));invalidateFuture();dirty=true;$('planPending').hidden=false;optCancelled=true;labels();status('설정을 바꾸셨습니다. 다시 계산을 눌러 적용해 주세요.');$('runSummary').classList.add('pending');}
+function markDirty(){$('planOutputTitle').parentElement.hidden=true;$('pastAllocation').hidden=true;syncPay();$('pastPulse').hidden=true;$('historicalApplied').textContent='변경한 조건을 적용하려면 다시 계산하세요.';$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));invalidateFuture();dirty=true;$('planPending').hidden=false;optCancelled=true;labels();status('설정을 바꾸셨습니다. 다시 계산을 눌러 적용해 주세요.');$('runSummary').classList.add('pending');}
 function run(elbRate){$('pastPulse').hidden=true;
  invalidateFuture();
  try{
   status('계산 중입니다…');const cfg=read();current=E.run(DATA,cfg,true,{elbRate});$('historicalApplied').textContent=`적용 기간 ${cfg.start} ~ ${cfg.end}`;dirty=false;page=0;comparison=[];gridRows=[];rollingRows=[];
-  render();syncPlanInputs();calculatePlans();$('profileForm').closest('main').classList.remove('awaiting-profile');$('profileStatus').textContent='';$('planPending').hidden=true;$('runSummary').classList.remove('pending');status('완료 · 현금·거래·보유단위·손익 계산 확인');
+  render();syncPlanInputs();$('planOutputTitle').parentElement.hidden=false;calculatePlans();$('profileForm').closest('main').classList.remove('awaiting-profile');$('profileStatus').textContent='';$('planPending').hidden=true;$('runSummary').classList.remove('pending');status('완료 · 현금·거래·보유단위·손익 계산 확인');
   $('compareBody').innerHTML='<tr><td colspan="5" class="empty">변경한 조건으로 비교 실행을 눌러 주세요.</td></tr>';
   $('gridBody').innerHTML='';$('rollingBody').innerHTML='';$('compareLegend').innerHTML='';$('rollingSummary').textContent='';
   $('gridSummary').textContent='기간을 나누어 확인하면 우세한 비중이 달라질 수 있습니다.';
@@ -3033,8 +3034,9 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  <p>${monthly===null?'가용 현금 일시투자':'DC 월 매수 계획 <b>'+won(monthly)+'</b>'} · 세전</p></div>
  <div><svg tabindex="0" aria-label="세 제도별 평가액 추이, 좌우 방향키로 시점 선택" role="slider" aria-valuemin="0" aria-valuemax="${paths.length-1}" aria-valuenow="${paths.length-1}" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${graph}<path class="cursor" d="M0 5V145" stroke="#fff" stroke-dasharray="3 4" opacity="0"/></svg>
  <div class="pulse-axis"><span>시작</span><span class="inspection">그래프에서 시점 선택</span><button disabled type="button">${durationLabel(months)} 후 ↗</button></div></div></div>
+ <div class="pulse-date">DC · ${allocations[selectedAllocation()]?.name??'직접 설정'}${future?' · 추정 자료 '+c.start.slice(0,7)+' ~ '+c.end.slice(0,7):''}</div>
  <div class="pulse-stats">${labels.map((v,i)=>`<div><span style="color:${inks[i]}">●</span> ${v}<b title="${won(last[i])}">${compact(last[i])}</b></div>`).join('')}</div>
- <div class="pulse-tools"><button type="button">그래프 확대</button><button type="button">비교 고정</button><button type="button">추이 CSV</button></div>
+ <details><summary>그래프 확대 · 비교 고정 · CSV</summary><div class="pulse-tools"><button type="button">그래프 확대</button><button type="button">비교 고정</button><button type="button">추이 CSV</button></div></details>
  <div class="saved-view" aria-live="polite"></div>
  ${extra}
  <details><summary>DB와 같아지는 DC 계좌 수익률　${percent(rates.rate)}</summary>
@@ -3067,7 +3069,7 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  }
  pin.onclick=()=>{
   if(pinned.has(id))pinned.delete(id);
-  else pinned.set(id,{caption:title+' · '+timeline[0].slice(0,7)+' ~ '+timeline.at(-1).slice(0,7)+' · 임금 연 '+wage+'% · DC 부담금 '+(settings.dcGrowthMode==='wage'?'임금 연동':'고정')+' · '+stockMix(c.semiconductor,c.sp500,c.schd)+' · '+(monthly===null?'일시투자':'월 '+won(monthly))+' · '+(settings.elb==='elb'?'예치 연 '+settings.elbRate+'%':'대기현금 연 '+c.cashRate+'%')+(future?' · '+$('futureModel').selectedOptions[0].text:''),values:last.slice()});
+  else pinned.set(id,{caption:title+' · '+(allocations[selectedAllocation()]?.name??stockMix(c.semiconductor,c.sp500,c.schd))+' · '+timeline[0].slice(0,7)+' ~ '+timeline.at(-1).slice(0,7)+' · 임금 연 '+wage+'% · DC 부담금 '+(settings.dcGrowthMode==='wage'?'임금 연동':'고정')+' · '+stockMix(c.semiconductor,c.sp500,c.schd)+' · '+(monthly===null?'일시투자':'월 '+won(monthly))+' · '+(settings.elb==='elb'?'예치 연 '+settings.elbRate+'%':'대기현금 연 '+c.cashRate+'%')+(future?' · '+$('futureModel').selectedOptions[0].text:''),values:last.slice()});
   showPin();
  };
  showPin();
@@ -3200,6 +3202,7 @@ function invalidateFuture(){
  $('nextPulse').hidden=true;
  $('goal').oninput=$('inflation').oninput=null;
  $('futureResults').hidden=true;
+ $('futureDividendNote').replaceChildren();
  $('replayJump').hidden=true;
  $('validation20Results').hidden=true;
  $('validation20Status').textContent='';
@@ -3496,8 +3499,11 @@ function marketShock(years){
 function readFutureSetup(validation=false,overrides={}){
  const chip=Number(overrides.semiconductor??$('weightSox').value)>0?DATA.semiconductor:null;
  const last=validation?DATA.dates.length-1:(chip?.last??DATA.dates.length-1);
- const hasSchd=(overrides.schd??$('weightSchd').valueAsNumber)>0;
- const shortHistory=hasSchd&&$('schdHistory').value==='actual';
+ // Include the same return columns, in the same order, even for the zero-SCHD preset.
+ // Historical replay keeps the selected plan's own available history.
+ const ownsDividend=(overrides.schd??$('weightSchd').valueAsNumber)>0;
+ const shortHistory=(!validation||ownsDividend)&&$('schdHistory').value==='actual';
+ const hasSchd=ownsDividend||(!validation&&($('schdHistory').value!=='tr'||Boolean(DATA.dividendTR)));
  const first=validation?last-(shortHistory?180:240):Math.max(chip?.first??0,shortHistory?DATA.price.schd.findIndex(v=>v>0):0);
  if(validation&&(first<0||(chip&&(chip.first>first||chip.last<last)))){
   throw Error('과거 재현에 필요한 월말 가격이 부족합니다. 반도체 자료의 기간을 확인해 주세요.');
@@ -3509,8 +3515,8 @@ function readFutureSetup(validation=false,overrides={}){
  if(last-first<requiredMonths)throw Error(`선택한 방식에는 서로 겹치는 가격 기록이 최소 ${requiredMonths+1}개월 필요합니다.`);
  const useFuture=!$('futurePanel').hidden||(!$('dcEntryPanel').hidden&&$('dcEntryMode').value==='future');
  const config=read({...overrides,...(useFuture?{wageGrowth:$('futureWageGrowth').valueAsNumber}:{}),start:DATA.dates[first],end:DATA.dates[last]});
- const keys=['nasdaq','world','bond',config.aceRule?'ace':'mix','fx',...(config.semiconductor?['semiconductor']:[]),...(config.sp500?['sp500']:[]),...(config.schd?['schd']:[])];
- const history={...DATA.price,schd:E.dividendPrices(DATA,config),fx:DATA.fx,semiconductor:chip?.prices};
+ const keys=['nasdaq','world','bond',config.aceRule?'ace':'mix','fx',...(config.semiconductor?['semiconductor']:[]),...(config.sp500?['sp500']:[]),...(hasSchd?['schd']:[])];
+ const history={...DATA.price,schd:E.dividendPrices(DATA,hasSchd&&!config.schd?{...config,schd:1}:config),fx:DATA.fx,semiconductor:chip?.prices};
  if(config.aceRule)history.ace=E.safeSeries(DATA,{...config,equityData:'proxy'});
  const changes=Array.from({length:last-first},(_,i)=>keys.map(key=>history[key][first+i+1]/history[key][first+i]));
  const parameters=estimateFutureParameters(changes);
@@ -3621,6 +3627,7 @@ function runFuture(validation=false,automatic=false){
  if(futureWorker)return;
  if(!validation){
   clearAllocation();
+  $('futureAllocation').replaceChildren();
   $('replayJump').hidden=true;
   $('validation20Results').hidden=true;
   $('validation20Status').textContent='';
@@ -3721,8 +3728,8 @@ function runFuture(validation=false,automatic=false){
     <p>${scenario} · DC가 DB를 웃돈 경로 <b>${percent(data.above/count)}</b> · 밑돈 경로 <b>${percent(below[0]/count)}</b></p>
     <details><summary>경로 수에 따른 DC 중앙값 변화</summary><p>같은 모의 경로를 앞에서부터 늘려 본 결과입니다. 변화가 작아도 미래 예측의 정확성을 보장하지 않습니다.</p><div class="pulse-table"><div>경로 수</div><div>DC 중앙값</div><div>직전 대비</div>${convergence}</div></details>`);
    goalResults(data.finalSamples,years,ranges);
-   $('futureDividendNote').innerHTML=dividendExplanation(c.schdTax);
-   autoAllocation(true);
+   $('futureDividendNote').innerHTML=c.schd?dividendExplanation(c.schdTax):'';
+   autoAllocation(true,selectedAllocation()>=0?{setup,config:c,assumptions}:null);
    $('futureResults').hidden=false;
    drawFutureTrend();
    renderAssetFlow('futureAssetFlow',representative,'제도별 최종 합계가 중앙값에 가장 가까운 모의 경로 한 개의 DC 계좌 구성입니다. 혼합형 대표 경로는 DB를 포함한 최종 합계로 고릅니다.',pathTiming);
@@ -4901,10 +4908,11 @@ const allocColors=['#6287e7','#ae82e3','#e9ac44','#2fb895'];
 let allocWorker=null,autoAllocation=()=>{},activeComparison=null;
 function dividendExplanation(rate){
  const net=Number(rate)===0?'세금 차감 전 배당금 전액':('배당금에서 '+Number(rate)+'%를 뺀 나머지 전액');
- return '<div class="dividend-info"><strong>타미당 · 과거 배당성장과 재투자 효과 포함</strong>'+
-  'SCHD의 과거 총수익률에는 배당금의 증감과 '+net+'을 재투자한 복리 효과가 담겨 있습니다. 미래 배당성장률은 따로 예측하지 않습니다.</div>';
+ return '<details><summary>타미당 · 배당성장과 재투자 반영 방식</summary><div class="dividend-info">'+
+  'SCHD의 과거 총수익률에는 배당금의 증감과 '+net+'을 재투자한 복리 효과가 담겨 있습니다. 미래 배당성장률은 따로 예측하지 않습니다.</div></details>';
 }
 function allocationChart(rows,mc){
+ const selected=selectedAllocation();
  const colors=['#6287e7','#db9829','#20b795'];
  const top=Math.max(1,...rows.flatMap(r=>r.trend));
  const unit=top>=1e8?1e8:1e4,step=top/unit/4;
@@ -4925,20 +4933,26 @@ function allocationChart(rows,mc){
  const best=Math.max(...rows.map(r=>r.mid)),leaders=allocations.filter((a,i)=>rows[i].mid===best);
  const cells=(name,format,tag='div')=>'<small>'+name+'</small>'+rows.map((r,i)=>'<'+tag+(tag==='strong'&&r.mid===best&&name.startsWith('최종')?' class="leader"':'')+'>'+format(r,i)+'</'+tag+'>').join('');
  const money=v=>compact(v).split(' ').map(s=>'<span>'+s+'</span>').join(' ');
- return '<h3>DC 전환 · 세 배분안 비교</h3><p class="hint">'+(mc?'연도별 평가액 중앙값':'월말 평가액')+' ('+(unit===1e8?'억원':'만원')+') · 최종 '+(mc?'중앙값':'금액')+' 최고 <b>'+leaders.map(a=>a.name).join(' · ')+'</b></p>'+
-  svg+'</svg><div class="alloc-grid">'+allocations.map((a,i)=>'<b style="--series:'+colors[i]+'">'+a.name+'<em>타미당 '+a.weights[3]+'%</em></b>').join('')+
+ return '<h3>DC 전환 · 세 배분안 비교</h3><p class="hint">'+(selected<0?'직접 설정한 비중은 세 고정안과 다릅니다.':'✓ 현재 선택 · '+allocations[selected].name)+'</p><p class="hint">'+(mc?'연도별 평가액 중앙값':'월말 평가액')+' ('+(unit===1e8?'억원':'만원')+') · 최종 '+(mc?'중앙값':'금액')+' 최고 <b>'+leaders.map(a=>a.name).join(' · ')+'</b></p>'+
+  svg+'</svg><div class="alloc-grid">'+allocations.map((a,i)=>'<b style="--series:'+colors[i]+'">'+a.name+'<em>'+(i===selected?'✓ ':'')+'타미당 '+a.weights[3]+'%</em></b>').join('')+
   cells(mc?'최종 평가액 중앙값':'최종 평가액',r=>money(r.mid),'strong')+
-  (mc?cells('하위 10% 경계',r=>money(r.low))+cells('상위 10% 경계',r=>money(r.high))+cells('세 안 중 1위 비율',r=>percent(r.win),'strong'):cells('최대 낙폭',r=>percent(r.dd)))+
+  (mc?cells('세 안 중 1위 비율',r=>percent(r.win),'strong'):cells('최대 낙폭',r=>percent(r.dd)))+'</div>'+
+  '<details><summary>'+(mc?'상·하위 10%와 ':'')+'비중 · 계산 조건</summary><div class="alloc-grid">'+
+  allocations.map(a=>'<b>'+a.name+'</b>').join('')+
+  (mc?cells('하위 10% 경계',r=>money(r.low))+cells('상위 10% 경계',r=>money(r.high)):'')+
   cells('QQQ / 반도체 / S&P 500 / 타미당 (%)',(_,i)=>allocations[i].weights.join('/'))+'</div>'+
   '<p class="hint">직접 수정한 비중과 별개로 세 고정안에 같은 납입·안전자산 조건을 적용합니다. '+
-  (mc?'같은 시장 경로에서 최종 금액이 가장 큰 안을 1위로 세고 동률은 나눕니다. 각 시점의 중앙값을 연결한 선입니다. 세 안 모두 타미당 자료에 맞춰 추정하므로 성장형 단독 결과와 다를 수 있습니다.':'최대 낙폭은 입금 효과를 제외하고 월말 고점에서 가장 많이 떨어진 비율입니다.')+'</p>';
+  (mc?'같은 시장 경로에서 최종 금액이 가장 큰 안을 1위로 세고 동률은 나눕니다. 각 시점의 중앙값을 연결한 선입니다. 세 안의 1위 비율은 반올림 전 합계가 100%입니다. 상단에서는 선택한 DC와 DB만 비교합니다.':'최대 낙폭은 입금 효과를 제외하고 월말 고점에서 가장 많이 떨어진 비율입니다.')+'</p></details>';
+}
+function selectedAllocation(){
+ return allocations.findIndex(a=>a.weights.every((v,i)=>$(weightInputs[i]).valueAsNumber===v));
 }
 function reflectAllocation(){
  [...$('allocationPresets').children].forEach((b,i)=>b.setAttribute('aria-pressed',
   String(allocations[i].weights.every((v,j)=>$(weightInputs[j]).valueAsNumber===v))));
 }
 function clearAllocation(){
- if(activeComparison)activeComparison.hidden=true;
+ if(activeComparison){activeComparison.hidden=true;activeComparison.replaceChildren();}
  activeComparison=null;
  allocWorker?.terminate();allocWorker=null;
  $('allocationRun').disabled=false;
@@ -4960,25 +4974,29 @@ function initAllocation(mode){
  reflectAllocation();
  $('allocationStop').onclick=clearAllocation;
  $('allocationRun').onclick=()=>compare(mode()===1,panel);
- autoAllocation=mc=>compare(mc,$(mc?'futureAllocation':'pastAllocation'));
- function compare(mc,target){
+ autoAllocation=(mc,base)=>compare(mc,$(mc?'futureAllocation':'pastAllocation'),base);
+ function compare(mc,target,base){
   clearAllocation();
   const report=t=>{
    target.hidden=false;
    target.textContent=t;
+   if(target===$('futureAllocation')&&allocWorker){
+    const stop=document.createElement('button');stop.type='button';stop.className='btn';stop.textContent='비교 중단';stop.onclick=clearAllocation;target.append(' ',stop);
+   }
   };
   function show(rows,mc,caption){
    activeComparison=null;
    clearAllocation();
-   target.innerHTML=(mc&&target===panel?dividendExplanation($('schdTax').value):'')+allocationChart(rows,mc);
+   target.innerHTML=allocationChart(rows,mc);
+   if(mc&&(target===panel||!$('futureDividendNote').children.length))target.insertAdjacentHTML('beforeend',dividendExplanation($('schdTax').value));
    const note=document.createElement('p');note.className='hint';note.textContent=mc?caption:caption+' · SCHD 배당 '+$('schdTax').value+'% 차감 후 재투자 · 국내 수정주가 추가 차감 없음';
-   target.append(note);
+   target.querySelector('.alloc-grid + details').append(note);
    target.hidden=false;
   }
   try{
    if(!mc){
     if($('start').value.slice(0,7)<'2011-10'&&$('schdHistory').value==='actual'){
-     $('schdOptions').hidden=false;
+     $('schdOptions').open=true;
      throw Error('세 안의 공통 기간은 2011년 10월부터입니다. 15년을 선택하거나 아래에서 SCHD 상장 전 자료를 선택하세요.');
     }
     const cfg=read(variants[1]),settings=planAssumptions();
@@ -4989,11 +5007,12 @@ function initAllocation(mode){
     show(rows,false,'백테스트 · '+cfg.start+' ~ '+cfg.end+dividendSource(cfg)+(cfg.aceRule?' · '+aceSafetyLabel:''));
     return;
    }
-   const setup=readFutureSetup(false,variants[1]),{config,assumptions}=futureCashInputs(setup);
+   const setup=base?.setup??readFutureSetup(false,variants[1]),{config,assumptions}=base??futureCashInputs(setup);
+   if(!setup.keys.includes('schd'))throw Error('배당형 비교를 위해 SCHD 상장 전 자료 설정에서 CSV를 불러오거나 실제 SCHD를 선택하세요.');
    const count=Number($('futurePaths').value),years=$('futureYears').valueAsNumber;
    if(!Number.isInteger(years)||years<1||years>30||!count)throw Error('투자 기간과 경로 수를 확인하세요.');
    const dates=futureDates(years),shock=marketShock(years);
-   const caption='미래 '+years+'년 · '+(setup.model==='gbm'?'GBM':setup.block+'개월 부트스트랩')+' · '+number.format(count)+'개 공통 경로 · '+shockLabel()+' · 추정 '+config.start.slice(0,7)+' ~ '+config.end.slice(0,7)+dividendSource(config)+(config.aceRule?' · '+aceSafetyLabel:'');
+   const caption='미래 '+years+'년 · '+(setup.model==='gbm'?'GBM':setup.block+'개월 부트스트랩')+' · '+number.format(count)+'개 공통 경로 · '+shockLabel()+' · 추정 '+config.start.slice(0,7)+' ~ '+config.end.slice(0,7)+dividendSource({...config,schd:1})+(config.aceRule?' · '+aceSafetyLabel:'');
    const w=allocWorker=createFutureWorker();
    $('allocationRun').disabled=true;$('allocationStop').hidden=false;
    activeComparison=target;
@@ -5004,7 +5023,7 @@ function initAllocation(mode){
     if(w!==allocWorker)return;
     if(data.error)return fail(data.error);
     if(data.results)show(data.results,true,caption);
-    else report('세 안 비교 중 · '+number.format(data.done)+' / '+number.format(count));
+    else target.firstChild.textContent='세 안 비교 중 · '+number.format(data.done)+' / '+number.format(count);
    };
    w.postMessage({...setup,dates,config,assumptions,count,...shock,allocations:variants});
   }catch(e){clearAllocation();report(e.message);}
