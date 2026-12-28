@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V13.2 인수인계
+# 퇴직연금 투자 실험실 V13.3 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V13.2.html](versions/retirement_backtest_lab_V13.2.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.3, V13.4 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V13.3.html](versions/retirement_backtest_lab_V13.3.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.4, V13.5 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V13.3 변경
+
+- 위험자산 세 안의 수정값은 현재 화면에서 안을 바꾸거나 계산해도 유지합니다. 새로고침하면 성장형을 선택하고 세 안의 비중을 초기화합니다.
+- 자동 저장과 이전 버전 자동 복원에서 세 안의 비중을 제외합니다. 설정 파일은 직접 저장하고 불러올 때 세 안을 포함합니다.
+- tests/weight_draft_ui.cjs에서 미완성 입력 전환, 세 안 계산, 새로고침, 이전 버전 저장값 무시 및 퇴직금 복원을 확인합니다.
 
 ## V13.2 변경
 

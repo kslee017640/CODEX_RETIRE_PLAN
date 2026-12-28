@@ -959,7 +959,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.3</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1046,25 +1046,25 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <div class="weight-row">
   <label for="weightQqq"><strong>QQQ</strong><small>TIGER 미국나스닥100 대용 (133690)</small></label>
   <button type="button" class="help-button" data-ticker="QQQ" aria-label="QQQ 설명" aria-haspopup="dialog">?</button>
-  <input id="weightQqq" type="number" min="0" max="100" step="any" inputmode="decimal" value="50"><span aria-hidden="true">%</span>
+  <input id="weightQqq" autocomplete="off" type="number" min="0" max="100" step="any" inputmode="decimal" value="50"><span aria-hidden="true">%</span>
  </div>
  <div class="weight-row">
   <label for="weightSox"><strong id="chipWeightLabel">SOX</strong><small id="chipProductLabel">TIGER 미국필라델피아반도체나스닥 대용 (381180)</small></label>
   <button type="button" class="help-button" data-ticker="SOX" aria-label="SOX 설명" aria-haspopup="dialog">?</button>
-  <input id="weightSox" type="number" min="0" max="100" step="any" inputmode="decimal" value="30"><span aria-hidden="true">%</span>
+  <input id="weightSox" autocomplete="off" type="number" min="0" max="100" step="any" inputmode="decimal" value="30"><span aria-hidden="true">%</span>
  </div>
  <div class="weight-row">
   <label for="weightSp500"><strong>S&amp;P 500</strong><small>TIGER 미국S&amp;P500 (360750)</small></label>
   <button type="button" class="help-button" data-ticker="SPY" aria-label="S&amp;P 500 설명" aria-haspopup="dialog">?</button>
-  <input id="weightSp500" type="number" min="0" max="100" step="any" inputmode="decimal" value="20"><span aria-hidden="true">%</span>
+  <input id="weightSp500" autocomplete="off" type="number" min="0" max="100" step="any" inputmode="decimal" value="20"><span aria-hidden="true">%</span>
  </div>
  <div class="weight-row">
   <label for="weightSchd"><strong>타미당 · SCHD</strong><small>TIGER 미국배당다우존스 (458730) · 위험자산</small></label>
   <button type="button" class="help-button" data-ticker="SCHD" aria-label="타미당과 배당 재투자 설명" aria-haspopup="dialog">?</button>
-  <input id="weightSchd" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"><span aria-hidden="true">%</span>
+  <input id="weightSchd" autocomplete="off" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"><span aria-hidden="true">%</span>
  </div>
  <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p>
- <small class="hint" id="weightDraftNote">계산 전에도 이 탭에 비중을 임시 저장합니다.</small></details>
+ <small class="hint" id="weightDraftNote">각 안의 수정값은 계산 후에도 유지됩니다. 새로고침하면 세 안 모두 기본 비중으로 돌아갑니다.</small></details>
  <p class="hint" id="schdNote" hidden><strong id="schdAllocation"></strong><br>배당 재투자 포함 · 국내 우선은 2023년 7월부터 타미당, 이전은 SCHD입니다. 미래 추정에는 과거 배당성장과 재투자 효과가 담긴 SCHD 총수익률을 씁니다. 미래 배당성장률은 별도로 예측하지 않습니다.</p>
  <details>
   <summary>배당 재투자 · SCHD 원천징수 <span id="taxLabel"></span></summary>
@@ -1558,7 +1558,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
    <p class="hint">기본 정보, 투자 조건, 백테스트·몬테카를로·DC 목돈 비교의 입력값을 JSON 파일로 저장합니다. 종목 비교에서 고른 별도 구성과 계산 결과는 파일에 포함되지 않습니다.</p>
    <div class="buttons"><button class="btn" type="button" id="saveConfig">설정 저장</button><button class="btn" type="button" id="loadConfig">설정 불러오기</button><input id="configFile" type="file" accept=".json,application/json" hidden></div>
    <label class="check"><input type="checkbox" id="rememberSettings">이 브라우저에 입력 조건 자동 저장</label>
-   <p class="hint">퇴직금과 급여도 이 기기에 저장됩니다. 공용 기기에서는 끄세요. 해제하면 저장한 조건을 삭제합니다. 별도 가격 파일은 저장하지 않습니다.</p>
+   <p class="hint">퇴직금과 급여도 이 기기에 저장됩니다. 공용 기기에서는 끄세요. 해제하면 저장한 조건을 삭제합니다. 위험자산 세 안의 비중과 별도 가격 파일은 자동 저장에서 제외됩니다.</p>
    <p id="rememberStatus" role="status" class="hint"></p>
    <p id="settingsFileStatus" class="status" role="status"></p>
   </div>
@@ -2609,7 +2609,6 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function status(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'');}
 const weightInputs=['weightQqq','weightSox','weightSp500','weightSchd'];
 // Store raw strings so clearing a field while editing does not silently become 0%.
-const draftKey='retirement-lab-risk-draft-v1';
 const weightValues=()=>weightInputs.map(id=>$(id).value);
 const validDraft=a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==='string'&&(v===''||Number.isFinite(Number(v))));
 let activePlan=0;
@@ -2627,17 +2626,10 @@ function mixState(){
 function saveWeights(){
  captureMix();
  reflectAllocation();
- try{
-  sessionStorage.setItem(draftKey,JSON.stringify(mixState()));
-  $('weightDraftNote').textContent='각 안의 비중은 계산 전에도 이 탭에 유지됩니다.';
- }catch{
-  $('weightDraftNote').textContent='탭 안에서만 유지됩니다. 새로고침하면 입력값이 사라질 수 있습니다.';
- }
 }
 function forgetWeights(){
  activePlan=0;
  allocations.forEach((plan,i)=>{plan.weights=initialMixes[i].slice();plan.draft=plan.weights.map(String);});
- try{sessionStorage.removeItem(draftKey);}catch{}
 }
 function loadMixes(state){
  if(!Number.isInteger(state?.index)||!allocations[state.index]||!Array.isArray(state.plans)||
@@ -2650,19 +2642,6 @@ function loadMixes(state){
  weightInputs.forEach((id,i)=>$(id).value=allocations[activePlan].draft[i]);
  labels();
  return true;
-}
-function restoreWeights(){
- let draft;
- try{draft=JSON.parse(sessionStorage.getItem(draftKey));}catch{return;}
- if(!loadMixes(draft)){
-  if(!validDraft(draft?.active))return;
-  const index=initialMixes.findIndex(row=>row.every((v,i)=>v===Number(draft.active[i])));
-  activePlan=Math.max(index,0);
-  weightInputs.forEach((id,i)=>$(id).value=draft.active[i]);
-  captureMix();labels();
- }
- $('weightDraftNote').textContent='이 탭에서 입력한 비중을 복원했습니다.';
- if(!weightsReady())$('riskEdit').open=true;
 }
 function weightsReady(){
  const inputs=weightInputs.map(id=>$(id));
@@ -5785,6 +5764,7 @@ function init(){
  }
  $('saveConfig').onclick=()=>{try{download('retirement_lab_settings.json',JSON.stringify(settingsSnapshot(),null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
  $('loadConfig').onclick=()=>$('configFile').click();
+ const allocationKeys=['semiconductor','sp500','schd'];
  function restoreSettings(parsed,startup=false){
   const nextModes=Object.entries(parsed.modeInputs??{}).filter(([id])=>savedModeInputs.includes(id));
   for(const [id,value] of nextModes){
@@ -5796,7 +5776,10 @@ function init(){
   }
   const imported=parsed.config||parsed;
   const migrated=imported.alpha<100&&Number(imported.semiconductor||0)+Number(imported.sp500||0)<100;
-  const cfg=E.config({semiconductor:0,sp500:0,equityData:'proxy',...imported},DATA);
+  // Older automatic saves also contain the selected plan's weights.
+  const configInput={semiconductor:0,sp500:0,equityData:'proxy',...imported};
+  if(startup)for(const key of allocationKeys)delete configInput[key];
+  const cfg=E.config(configInput,DATA);
   if(cfg.semiconductor&&parsed.semiconductorSource&&parsed.semiconductorSource!==DATA.semiconductor.source)throw Error('저장한 설정과 같은 종류의 반도체 가격표를 불러오세요.');
   $('planDcGrowthMode').value='wage';
   if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode',elb:'planElb',elbRate:'planElbRate'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=key==='elb'?E.normalizeElb(parsed.plan[key]):parsed.plan[key];}
@@ -5820,21 +5803,19 @@ function init(){
   if(!parsed.modeInputs?.safePaths)$('safePaths').value=$('futurePaths').value;
   $('ownDeposits').checked=parsed.ownDeposits??true;
   initializedDeposits=$('ownDeposits').checked;
-  if(!startup)forgetWeights();
+  forgetWeights();
   set(cfg);
-  if(!loadMixes(parsed.allocationState)){
+  if(!startup&&!loadMixes(parsed.allocationState)){
    activePlan=Math.max(0,initialMixes.findIndex(row=>row.every((v,i)=>v===Number(weightValues()[i]))));
    captureMix();reflectAllocation();
   }
-  if(startup)restoreWeights();
-  else saveWeights();
   const loaded=weightsReady()&&run();
   if(!weightsReady()){syncPlanInputs(cfg);markDirty();}
   updateFutureCashSettings();
   updateModeInputs();
   $('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
   fileStatus.textContent=loaded?(migrated?'이전 정보기술 ETF 비중을 QQQ에 합쳤습니다. 주식 비율을 확인하세요.':'설정을 불러왔습니다.'):'파일의 계산 설정을 확인해 주세요.';
-  return loaded||startup&&!weightsReady();
+  return loaded;
  }
  const storageKey='retirement-lab-inputs-v1',remember=$('rememberSettings'),savedStatus=$('rememberStatus');
  let saveTimer;
@@ -5849,6 +5830,8 @@ function init(){
     if(!value||(!el.disabled&&!el.validity.valid))throw Error('입력 조건을 확인하세요.');
    }
    if(snapshot.config.schdHistory==='tr'||snapshot.semiconductorSource&&snapshot.semiconductorSource!=='sox')throw Error('외부 자료를 사용하는 설정은 파일로 저장하세요.');
+   delete snapshot.allocationState;
+   for(const key of allocationKeys)delete snapshot.config[key];
    const payload=JSON.stringify(snapshot);
    if(localStorage.getItem(storageKey)!==payload)localStorage.setItem(storageKey,payload);
    savedStatus.textContent='입력 조건을 이 브라우저에 저장했습니다.';
@@ -5971,8 +5954,7 @@ function init(){
   }catch(e){savedStatus.textContent='자동 복원 실패 · '+e.message;}
   $('profileStatus').textContent='저장한 조건을 불러오지 못했습니다. 자료·도구에서 확인하세요.';
  }
- restoreWeights();
- if(weightsReady())run();else{syncPlanInputs(E.defaults);markDirty();}
+ run();
 }
 function assertFile(ok){if(!ok)throw Error('설정 파일 크기가 너무 큽니다.');}
 init();
