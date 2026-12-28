@@ -233,7 +233,7 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .dc-duration-option { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; text-align:left; }
 .dc-duration-option strong { white-space:nowrap; font-variant-numeric:tabular-nums; color:#19356d; }
 .dc-duration-option[aria-pressed="true"] { background:#eef0fa; border-color:#7566ac; box-shadow:inset 3px 0 #7566ac; }
-#dcEntryDurationSelected { display:flex; flex-wrap:wrap; gap:5px 15px; }
+
 .vol-year { display:grid; grid-template-columns:3em minmax(0,1fr) 4.6em; align-items:center; gap:8px; font-size:.85rem; }
 .vol-year .dc-entry-range-bar { left:0; background:#6173af; }
 .vol-peak .dc-entry-range-bar { background:#244a88; }
@@ -753,6 +753,19 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #safeWinner{border-left:4px solid #239779;background:#23977912;padding:16px;border-radius:12px}
 .sf-money{font-size:clamp(1.35rem,4vw,2.1rem);font-weight:850;margin:8px 0;overflow-wrap:anywhere}
 #safeProgress{width:100%}
+#durationPicks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}
+#durationPicks .btn{display:grid;text-align:left;gap:3px;padding:10px;white-space:normal;word-break:keep-all;font-size:.82rem;line-height:1.4}
+#durationPicks .btn b{font-size:1.12rem;color:var(--blue)}
+#durationPicks [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
+#dcEntryDurationSelected{font-size:.88rem;line-height:1.55;word-break:keep-all;padding:6px 0}
+#dcEntryDurationRows{grid-template-columns:1fr;gap:5px}
+#dcEntryDurationRows .btn{display:grid;grid-template-columns:2.7em minmax(0,1fr) 44%;text-align:left;gap:4px 6px;min-height:44px;padding:8px;font-size:.87rem}
+#dcEntryDurationRows strong{text-align:right;white-space:normal;word-break:keep-all}
+#dcEntryDurationRows small{grid-column:1/-1;color:var(--muted);font-size:.92em;font-weight:500}
+.duration-axis{height:12px;position:relative;background:#7993bb22}
+.duration-axis::after{content:"";position:absolute;left:50%;top:-2px;height:16px;border-left:1px solid var(--muted)}
+.duration-axis i{position:absolute;top:2px;height:8px;border-radius:3px;background:var(--blue)}
+.duration-axis i.loss{background:var(--orange)}
 #safeWinner{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 .sf-diff{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
 .sf-diff b{color:var(--green);text-align:right}
@@ -942,7 +955,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.8</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.9</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1389,8 +1402,15 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <p class="hint" id="dcEntryChartKey"></p>
    <div id="rankField" class="field"><label for="entryRank">1위 비율 비교 대상 · DB 제외</label><select id="entryRank"><option value="visible">화면의 네 전략만 비교</option><option value="all">모든 정액 분할 기간 포함</option></select><p class="hint" id="rankNote"></p></div>
    <div class="field" id="dcEntryDurationChoice" hidden>
-    <label for="dcEntryDuration">그래프에 함께 볼 7:3 정액 분할 기간</label>
+    <label for="dcEntryDuration">7:3 정액 분할 기간</label>
+    <div id="durationPicks"></div>
     <select id="dcEntryDuration"></select>
+    <div id="dcEntryDurationSelected" aria-live="polite"></div>
+    <details class="disclosure" id="dcEntryDurationDetails">
+     <summary id="dcEntryDurationCaption"></summary>
+     <p class="hint" id="durationKey"></p>
+     <div id="dcEntryDurationRows" class="dc-duration-list"></div>
+    </details>
    </div>
    <div id="dcEntryChartRows"></div>
    <div class="future-range-axis" id="dcEntryAxis" aria-hidden="true"></div>
@@ -1403,12 +1423,9 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <div class="chart-wrap short"><canvas id="dcEntryTrendChart" aria-label="시간에 따른 전략별 계좌 평가액"></canvas></div>
    <dl class="asset-flow-facts" id="dcEntryTrendValues" aria-live="polite"></dl>
   </figure>
-  </details><details class="disclosure" id="dcEntryDurationDetails">
-   <summary id="dcEntryDurationCaption">7:3 정액 분할 · 전체 기간별 결과</summary>
-   <div id="dcEntryDurationRows" class="dc-duration-list" aria-label="기간별 최종 평가액"></div>
-   <div id="dcEntryDurationSelected" class="summary-strip" aria-live="polite"></div>
   </details>
   <details class="disclosure"><summary>결과를 읽는 방법</summary>
+   <p class="hint">정액 분할의 중앙값 차이는 각 전략의 최종 중앙값을 뺀 값입니다. 일시매수보다 많았던 경로 비율은 같은 시장에서 두 전략을 한 번씩 맞대어 비교합니다. 1위 비율은 선택한 여러 전략을 함께 비교합니다.</p>
    <p class="hint">최대 낙폭은 부담금과 성과금 입금의 영향을 제거한 이전 최고점 대비 하락폭입니다. 미래 비교에서는 모든 전략에 같은 시장 경로를 적용합니다. 공동 1위는 경로 비율을 나눠 셉니다. DB 유지는 비교 기준이며 DC 전략의 최고 경로 비율 집계에서 제외합니다.</p>
   </details>
  </div>
@@ -4687,15 +4704,37 @@ function visibleWinners(rows){
 function renderDcEntryChart(rows,future,dates,baseline){
  const base=rows.slice(0,3),durations=rows.slice(3);
  const picker=$('dcEntryDuration'),list=$('dcEntryDurationRows'),time=$('dcEntryTrendMonth');
- const best=durations.reduce((best,row)=>!best||row.middle>best.middle?row:best,null);
- const period=row=>row.duration%12?`${row.duration}개월`:`${row.duration/12}년`;
+ const lump=base[1],picks=$('durationPicks');
+ const period=row=>durationLabel(row.duration);
+ const endName=future?'최종 중앙값':'최종 금액';
+ const riskName=future?'하위 10% 경계':'최대 낙폭';
+ const riskValue=row=>future?row.low:row.drawdown;
+ const riskText=row=>future?compact(row.low):percent(row.drawdown);
+ const gap=row=>Math.round(row.middle)-Math.round(lump.middle);
+ const signed=v=>v===0?'동일':(v>0?'+':'')+compact(v);
+ const best=durations.reduce((lead,r)=>!lead||r.middle>lead.middle?r:lead,null);
+ const defensive=durations.reduce((lead,r)=>!lead||riskValue(r)>riskValue(lead)?r:lead,null);
  $('dcEntryDurationChoice').hidden=!best;
- $('dcEntryDurationDetails').hidden=!best;
- $('dcEntryDurationCaption').textContent=`7:3 정액 분할 · ${durations.length}개 기간별 결과`;
- picker.replaceChildren(...durations.map(row=>new Option(`${period(row)} · ${compact(row.middle)}`,row.duration)));
+ $('dcEntryDurationDetails').hidden=durations.length<2;
+ $('dcEntryDurationCaption').textContent=durations.length+'개 기간 · 일시매수 대비 차이';
+ $('durationKey').textContent=endName+' 차이입니다. 중앙선 왼쪽은 일시매수보다 적고 오른쪽은 많습니다. 기간을 누르면 아래 그래프에 반영됩니다.';
+ picker.replaceChildren(...durations.map(row=>new Option(period(row)+' · 월 '+preciseMonthly(row.monthlyBudget),row.duration)));
  if(best)picker.value=best.duration;
- list.innerHTML=durations.map(row=>`<button class="btn dc-duration-option" type="button" data-duration="${row.duration}">
-  <span>${period(row)}</span><strong>${compact(row.middle)}</strong></button>`).join('');
+ function shortcut(row,name,format,score){
+  const ties=durations.filter(r=>score(r)===score(row)).length;
+  return `<button type="button" class="btn" data-duration="${row.duration}"><span>${name}</span><b>${period(row)}${ties>1?' 외 '+(ties-1)+'개':''}</b><span>${format(row)}</span></button>`;
+ }
+ picks.innerHTML=durations.length<2?'':
+  shortcut(best,endName+' 최고',r=>compact(r.middle),r=>Math.round(r.middle))+
+  shortcut(defensive,riskName+(future?' 최고':' 최소'),riskText,r=>Math.round(riskValue(r)*(future?1:10000)));
+ picks.hidden=durations.length<2;
+ const scale=Math.max(1,...durations.map(r=>Math.abs(gap(r))));
+ list.innerHTML=durations.map(row=>{
+  const d=gap(row),width=50*Math.abs(d)/scale;
+  return `<button class="btn dc-duration-option" type="button" data-duration="${row.duration}">
+   <span>${period(row)}</span><span class="duration-axis" aria-hidden="true"><i class="${d<0?'loss':''}" style="left:${d<0?50-width:50}%;width:${width}%"></i></span><strong>${signed(d)}</strong>
+   <small>${endName} ${compact(row.middle)}<br>${riskName} ${riskText(row)}</small></button>`;
+ }).join('');
  const trendDates=dates.filter((_,i)=>i%dcEntryTrendStep(dates.length-1,future)===0||i===dates.length-1);
  time.replaceChildren(...trendDates.map((date,i)=>new Option(date.slice(0,7),i)));
  time.selectedIndex=time.options.length-1;
@@ -4704,15 +4743,23 @@ function renderDcEntryChart(rows,future,dates,baseline){
  time.onchange=drawDcEntryTrend;
  function draw(){
   const selected=durations.find(row=>row.duration===Number(picker.value));
-  for(const button of list.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.duration===picker.value));
-  $('dcEntryDurationSelected').innerHTML=selected?`<span><strong>${period(selected)}</strong></span>
-   <span>목돈 월 매수액 <strong>${preciseMonthly(selected.monthlyBudget)}</strong></span>
-   <span>${future?'최대 낙폭 중앙값':'최대 낙폭'} <strong>${percent(selected.drawdown)}</strong></span>
-   ${future?`<span>가운데 80% <strong>${compact(selected.low)} ~ ${compact(selected.high)}</strong></span>`:''}`:'';
+  for(const button of $('dcEntryDurationChoice').querySelectorAll('[data-duration]'))button.setAttribute('aria-pressed',String(button.dataset.duration===picker.value));
+  let paired='';
+  if(future&&selected){
+   let wins=0,ties=0;
+   for(let i=0;i<selected.paths;i++){
+    const diff=selected.finals[i]-lump.finals[i];
+    if(Math.abs(diff)<.01)ties++;
+    else if(diff>0)wins++;
+   }
+   paired='<br>일시매수보다 많았던 경로 <b>'+percent(wins/selected.paths)+'</b>'+(ties?' · 동률 '+percent(ties/selected.paths):'');
+  }
+  $('dcEntryDurationSelected').innerHTML=selected?`일시매수 대비 ${endName} <b>${signed(gap(selected))}</b>${paired}`:'';
   let strategies=selected?[...base,selected]:base;
   const median=future&&$('entryMetric').value==='median',visible=$('entryRank').value==='visible';
   if(future&&visible)strategies=visibleWinners(strategies);
-  $('rankNote').textContent=visible?'공동 1위는 나눠 계산합니다. 네 전략의 합계는 반올림 전 100%입니다.':'총 '+rows.length+'개 전략이 경쟁합니다. 표시된 네 전략의 합은 100%보다 작을 수 있습니다.';
+  $('entryRank').options[0].textContent='화면의 '+strategies.length+'개 전략만 비교';
+  $('rankNote').textContent=visible?'공동 1위는 나눠 계산합니다. '+strategies.length+'개 전략의 합계는 반올림 전 100%입니다.':'총 '+rows.length+'개 전략이 경쟁합니다. 표시된 '+strategies.length+'개 전략의 합은 100%보다 작을 수 있습니다.';
   $('dcEntryTrendNote').textContent=!future?'매수한 자산과 대기현금을 합친 월말 평가액입니다.':median?'각 시점의 중앙값을 연결합니다. '+(base[0].paths>5000?'중간 시점은 처음 5천 경로로 추정하고 최종값은 전체 경로를 사용합니다.':'모든 경로를 사용합니다.'):'모든 경로의 평균입니다. 막대의 중앙값과 다를 수 있습니다.';
   $('dcEntryTrendNote').textContent+=' 점선은 DB 유지 금액입니다.';
   const shown=[...strategies.map(r=>median?{...r,trend:r.medianTrend}:r),baseline];
@@ -4720,7 +4767,7 @@ function renderDcEntryChart(rows,future,dates,baseline){
   dcEntryTrendView={rows:shown,dates:trendDates};
   drawDcEntryTrend();
  }
- list.onclick=event=>{
+ picks.onclick=list.onclick=event=>{
   const button=event.target.closest('button[data-duration]');
   if(!button)return;
   picker.value=button.dataset.duration;
