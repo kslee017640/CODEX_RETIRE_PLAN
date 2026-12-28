@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+ try{
+  const context=await browser.newContext({viewport:{width:390,height:850},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const url='https://retirement.test/',errors=[];
+  await context.route('**/*',r=>r.request().url()===url?r.fulfill({path:__dirname+'/../index.html',contentType:'text/html'}):r.abort());
+  const page=await context.newPage();
+  page.on('pageerror',err=>errors.push(err.message));
+  const values=()=>page.evaluate(()=>[weightQqq,weightSox,weightSp500,weightSchd].map(e=>e.value));
+  const custom=['35','20','20','25'];
+  await page.goto(url);
+  await page.tap('#allocationPresets button:nth-child(2)');
+  await page.tap('#riskEdit summary');
+  await page.fill('#weightQqq','35');
+  await page.reload();
+  assert.deepEqual(await values(),['35','20','20','20']);
+  await page.tap('#run');
+  assert(await page.evaluate(()=>pastPulse.hidden&&riskEdit.open));
+  await page.fill('#weightSchd','');
+  await page.reload();
+  assert.deepEqual(await values(),['35','20','20','']);
+  await page.fill('#weightSchd','25');
+  await page.evaluate(()=>{futureModeTab.click();dcEntryModeTab.click();historicalModeTab.click()});
+  assert.deepEqual(await values(),custom);
+  await page.tap('#allocationPresets button:first-child');
+  await page.tap('#resumeWeights');
+  assert.deepEqual(await values(),custom);
+  await page.tap('#run');
+  assert.deepEqual(await values(),custom);
+  assert(await page.evaluate(()=>!pastPulse.hidden&&RetirementLab.getPlans().dcResult.config.schd===25));
+  await page.tap('#allocationRun');
+  assert.deepEqual(await values(),custom);
+  await page.reload();
+  assert.deepEqual(await values(),custom);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('retirement-lab-inputs-v1')),null);
+  await page.close();
+  const fresh=await context.newPage();
+  await fresh.goto(url);
+  assert.equal(await fresh.inputValue('#weightQqq'),'50');
+  assert.deepEqual(errors,[]);
+  console.log('Mobile weight drafts, calculation, preset recall and fresh session passed');
+ }finally{await browser.close()}
+})();

@@ -959,7 +959,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1035,8 +1035,9 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 <fieldset class="stock-weights full" aria-describedby="weightTotal">
  <legend>위험자산 내 주식 비중</legend>
  <div class="alloc-choices" id="allocationPresets" role="group" aria-label="위험자산 배분안"></div>
+ <button type="button" class="btn wide" id="resumeWeights" hidden></button>
  <div id="compareAllocations">
-  <button class="btn" id="allocationRun" type="button">세 배분안 비교 · 백테스트</button>
+  <button class="btn" id="allocationRun" type="button">기본 3안 비교 · 백테스트</button>
   <button class="btn" id="allocationStop" type="button" hidden>중단</button>
   <div id="allocationResults" aria-live="polite" class="alloc-view" hidden></div>
  </div>
@@ -1062,7 +1063,8 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   <button type="button" class="help-button" data-ticker="SCHD" aria-label="타미당과 배당 재투자 설명" aria-haspopup="dialog">?</button>
   <input id="weightSchd" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"><span aria-hidden="true">%</span>
  </div>
- <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p></details>
+ <p id="weightTotal" class="hint" aria-live="polite">합계 100%</p>
+ <small class="hint" id="weightDraftNote">계산 전에도 이 탭에 비중을 임시 저장합니다.</small></details>
  <p class="hint" id="schdNote" hidden><strong id="schdAllocation"></strong><br>배당 재투자 포함 · 국내 우선은 2023년 7월부터 타미당, 이전은 SCHD입니다. 미래 추정에는 과거 배당성장과 재투자 효과가 담긴 SCHD 총수익률을 씁니다. 미래 배당성장률은 별도로 예측하지 않습니다.</p>
  <details>
   <summary>배당 재투자 · SCHD 원천징수 <span id="taxLabel"></span></summary>
@@ -2606,6 +2608,52 @@ const percent=v=>v===null||!Number.isFinite(v)?'—':(v*100).toFixed(2)+'%';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'');}
 const weightInputs=['weightQqq','weightSox','weightSp500','weightSchd'];
+// Store raw strings so clearing a field while editing does not silently become 0%.
+const draftKey='retirement-lab-risk-draft-v1';
+const weightValues=()=>weightInputs.map(id=>$(id).value);
+const validDraft=a=>Array.isArray(a)&&a.length===4&&a.every(v=>typeof v==='string'&&(v===''||Number.isFinite(Number(v))));
+let lastManual=null;
+function renderResume(){
+ const button=$('resumeWeights');
+ button.hidden=!lastManual||lastManual.every((v,i)=>v===$(weightInputs[i]).value);
+ if(!button.hidden)button.textContent='직접 입력 복원 · '+lastManual.map(v=>v||'–').join(' / ')+' %';
+}
+function saveWeights(manual){
+ const active=weightValues();
+ if(manual)lastManual=active;
+ renderResume();
+ try{
+  sessionStorage.setItem(draftKey,JSON.stringify({active,lastManual}));
+  $('weightDraftNote').textContent='이 탭에 임시 저장됨 · 합계 100%에서 계산할 수 있습니다.';
+ }catch{
+  $('weightDraftNote').textContent='브라우저가 임시 저장을 차단했습니다. 새로고침하면 입력값이 사라질 수 있습니다.';
+ }
+}
+function forgetWeights(){
+ lastManual=null;renderResume();
+ try{sessionStorage.removeItem(draftKey);}catch{}
+ $('weightDraftNote').textContent='계산 전에도 이 탭에 비중을 임시 저장합니다.';
+}
+function restoreWeights(){
+ let draft;
+ try{draft=JSON.parse(sessionStorage.getItem(draftKey));}catch{return;}
+ if(!validDraft(draft?.active))return;
+ lastManual=validDraft(draft.lastManual)?draft.lastManual:null;
+ weightInputs.forEach((id,i)=>$(id).value=draft.active[i]);
+ renderResume();
+ $('weightDraftNote').textContent='이 탭에서 입력한 비중을 복원했습니다.';
+ labels();
+ if(!weightsReady())$('riskEdit').open=true;
+}
+function weightsReady(){
+ const inputs=weightInputs.map(id=>$(id));
+ return inputs.every(el=>el.value!==''&&el.validity.valid)&&Math.abs(inputs.reduce((sum,el)=>sum+el.valueAsNumber,0)-100)<=1e-8;
+}
+function showWeightError(){
+ $('riskEdit').open=true;
+ $('weightTotal').scrollIntoView({block:'center'});
+}
+
 const otherSettings=Object.keys(E.defaults).filter(key=>!['semiconductor','sp500','schd'].includes(key));
 function profileDeposits(c){
  const plan=planAssumptions();
@@ -2624,8 +2672,7 @@ function read(overrides={}){
  if($('planDcMode').value==='manual'&&!$('planDcAnnual').value)throw Error('기본 정보에서 회사의 연간 DC 부담금을 입력해 주세요.');
  const fields=weightInputs.map(id=>$(id));
  const [qqq,sox,sp500,schd]=fields.map(field=>field.valueAsNumber);
- if(fields.some(field=>!Number.isFinite(field.valueAsNumber)||!field.validity.valid)||
-    Math.abs(qqq+sox+sp500+schd-100)>1e-8)
+ if(!weightsReady())
   throw Error('네 종목의 비율을 각각 0~100%로 입력하고 합계를 100%로 맞춰 주세요.');
  const c={};
  for(const key of otherSettings){const field=$(key);c[key]=field.type==='checkbox'?field.checked:field.value;}
@@ -2694,7 +2741,7 @@ function labels(){
  $('schdAllocation').textContent='위험자산 70% 매수 시 타미당은 전체의 '+decimal.format(Number($('weightSchd').value)*.7)+'%';
  const weights=weightInputs.map(id=>$(id));
  const total=weights.reduce((sum,field)=>sum+(Number(field.value)||0),0);
- const ready=weights.every(field=>field.value!==''&&field.validity.valid)&&Math.abs(total-100)<=1e-8;
+ const ready=weightsReady();
  $('weightTotal').textContent=ready?'합계 100%':`합계 ${decimal.format(total)}% · 각 비율을 입력하고 합계를 100%로 맞춰 주세요.`;
  $('weightTotal').classList.toggle('weight-warning',!ready);
  const actualTiger=DATA.semiconductor?.source==='tiger';
@@ -3023,8 +3070,7 @@ function job(button,fn){
 }
 function planAssumptions(){return {dbMode:$('planDbMode').value,dbMonthly:Number($('planDbMonthly').value),dcMode:$('planDcMode').value,dcAnnual:Number($('planDcAnnual').value),
  dcTiming:$('planDcTiming').value,bonusGrowth:Number($('planBonusGrowth').value),outsideBonus:$('planOutside').value,dcSpeed:$('planDcSpeed').value,dcGrowthMode:$('planDcGrowthMode').value,elb:$('planElb').value,elbRate:$('planElbRate').valueAsNumber};}
-function syncPlanInputs(){
- const c=current.config;
+function syncPlanInputs(c=current.config){
  for(const [plan,key] of [['planInitial','initial'],['planSalary','monthlyGross'],['planTenure','serviceYears'],['planWageGrowth','wageGrowth'],['planBonus','bonus'],['planEligibleBonus','annualEligibleBonus']])$(plan).value=(['monthlyGross','bonus'].includes(key)&&c[key]===0&&$(plan).value==='')?'':c[key];
  updateAmountPreviews();syncPay();refreshBriefs();
 }
@@ -3184,6 +3230,7 @@ function initDisplay(){
  dock.children[2].onclick=()=>go($('analysisChoice'));
  dock.children[3].onclick=()=>{
   if(!$('historicalModePanel').hidden){
+   if(!weightsReady()){showWeightError();return;}
    if(!ensure())return;
    if($('planPanel').hidden)document.querySelector('[data-panel="planPanel"]').click();
    go($('pastPulse'));
@@ -3266,7 +3313,7 @@ function drawPulse(id,c,dates,settings,paths,monthly,risk,extra=''){
   '<div>DC 하위 10% 경계<b>'+compact(risk.low)+'</b></div><div>DB를 웃돈 경로<b>'+percent(risk.above)+'</b></div>'+
   '<div>DB 미달 경로<b>'+percent(risk.below)+'</b></div><div>납입 원금 미달<b>'+percent(risk.loss)+'</b></div>':
   '<div>DC 최대 낙폭<b>'+percent(risk.dd)+'</b></div><div>DC 월 매수 계획<b>'+(monthly===null?'일시매수':won(monthly))+'</b></div>'}</div>
- <div class="pulse-date">DC · ${allocations[selectedAllocation()]?.name??'직접 설정'} · 인출세 제외${future?' · '+risk.scenario+' · '+number.format(risk.count)+'경로<br>추정 자료 '+c.start.slice(0,7)+' ~ '+c.end.slice(0,7):''}</div></div>
+ <div class="pulse-date">DC · ${allocations[selectedAllocation()]?.name??('직접 설정 '+weightValues().join('/')+'%')} · 인출세 제외${future?' · '+risk.scenario+' · '+number.format(risk.count)+'경로<br>추정 자료 '+c.start.slice(0,7)+' ~ '+c.end.slice(0,7):''}</div></div>
  <div><svg tabindex="0" aria-label="세 제도별 평가액 추이, 좌우 방향키로 시점 선택" role="slider" aria-valuemin="0" aria-valuemax="${paths.length-1}" aria-valuenow="${paths.length-1}" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${shade}${graph}<path class="cursor" d="M0 5V145" stroke="#fff" stroke-dasharray="3 4" opacity="0"/></svg>
  ${future?'<div class="pulse-date band-note">민트색 음영 · DC 하위 10%~상위 10% 경계</div>':''}
  <div class="pulse-axis"><span>시작</span><span class="inspection">시점별 금액 보기</span><button disabled type="button">${durationLabel(months)} 후 ↗</button></div></div></div>
@@ -5223,7 +5270,7 @@ function allocationChart(rows,mc){
  const best=Math.max(...rows.map(r=>Math.round(r.mid))),names=allocations.map(a=>a.name);
  const cells=(name,format,tag='div')=>'<small>'+name+'</small>'+rows.map((r,i)=>'<'+tag+(tag==='strong'&&Math.round(r.mid)===best&&name.startsWith('최종')?' class="leader"':'')+'>'+format(r,i)+'</'+tag+'>').join('');
  const money=v=>compact(v).split(' ').map(s=>'<span>'+s+'</span>').join(' ');
- return '<h3>DC 전환 · 세 배분안 비교</h3><p class="hint">'+(selected<0?'직접 설정한 비중은 세 고정안과 다릅니다.':'✓ 현재 선택 · '+allocations[selected].name)+'</p><p class="hint">'+(mc?'연도별 평가액 중앙값':'월말 평가액')+' ('+(unit===1e8?'억원':'만원')+')</p>'+
+ return '<h3>DC 전환 · 세 배분안 비교</h3><p class="hint">'+(selected<0?'세 기본안만 비교합니다. 직접 입력한 비중은 별도로 계산합니다.':'✓ 현재 선택 · '+allocations[selected].name)+'</p><p class="hint">'+(mc?'연도별 평가액 중앙값':'월말 평가액')+' ('+(unit===1e8?'억원':'만원')+')</p>'+
   resultReading(names,rows.map(r=>r.mid),mc,downsideReading(names,rows.map(r=>mc?r.low:r.dd),mc))+
   svg+'</svg><div class="alloc-grid">'+allocations.map((a,i)=>'<b style="--series:'+colors[i]+'">'+a.name+'<em>'+(i===selected?'✓ ':'')+'타미당 '+a.weights[3]+'%</em></b>').join('')+
   cells(mc?'최종 평가액 중앙값':'최종 평가액',r=>money(r.mid),'strong')+
@@ -5258,11 +5305,22 @@ function initAllocation(mode){
   button.innerHTML=name+'<small>타미당 '+weights[3]+'%</small><i aria-hidden="true">'+weights.map((w,i)=>'<span style="background:'+allocColors[i]+';width:'+w+'%"></span>').join('')+'</i>';
   button.onclick=()=>{
    weights.forEach((v,j)=>$(weightInputs[j]).value=v);
+   saveWeights(false);
    markDirty();
   };
   group.append(button);
  });
  reflectAllocation();
+ for(const id of weightInputs){
+  $(id).addEventListener('input',()=>saveWeights(true));
+  $(id).addEventListener('change',()=>saveWeights(true));
+ }
+ $('resumeWeights').onclick=()=>{
+  if(!lastManual)return;
+  weightInputs.forEach((id,i)=>$(id).value=lastManual[i]);
+  $('riskEdit').open=true;
+  saveWeights(true);markDirty();
+ };
  $('allocationStop').onclick=clearAllocation;
  $('allocationRun').onclick=()=>compare(mode()===1,panel);
  autoAllocation=(mc,base)=>compare(mc,$(mc?'futureAllocation':'pastAllocation'),base);
@@ -5382,6 +5440,9 @@ function init(){
    }
   }
   $('profileStatus').textContent='';
+  if(!weightsReady()){
+   event.preventDefault();event.stopImmediatePropagation();showWeightError();return;
+  }
   if(event.currentTarget.id==='dcEntryRun')$('profileEdit').open=false;
  }
  for(const id of ['run','futureRun','dcEntryRun'])$(id).addEventListener('click',checkProfile,true);
@@ -5477,7 +5538,7 @@ function init(){
   if(modeIndex===3)toolsScreen=$('toolsTabs').querySelector('.tab.active')?.dataset.panel??'holdingsPanel';
   if(activeComparison!==$('futureAllocation'))clearAllocation();
   $('compareAllocations').hidden=index>1;
-  $('allocationRun').textContent=index===1?'세 배분안 비교 · 몬테카를로':'세 배분안 비교 · 백테스트';
+  $('allocationRun').textContent=index===1?'기본 3안 비교 · 몬테카를로':'기본 3안 비교 · 백테스트';
   modeIndex=index;placeSafe(index===4);
   $('pastPulse').hidden=index!==0||dirty||!$('pastPulse').children.length;
   $('nextPulse').hidden=index!==1||$('futureResults').hidden;
@@ -5672,7 +5733,7 @@ function init(){
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
   initializedDeposits=false;
   $('ownDeposits').checked=false;
-  independentPay=null;$('payLink').checked=true;$('shockMonth').value='6';pinned.clear();set(E.defaults);run();updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
+  forgetWeights();independentPay=null;$('payLink').checked=true;$('shockMonth').value='6';pinned.clear();set(E.defaults);run();updateModeInputs();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
  };
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{if(modeIndex===4){const i=DATA.dates.indexOf($('end').value);$('start').value=DATA.dates[Math.max(0,i-12*Number(el.dataset.years))];$('start').dispatchEvent(new Event('input',{bubbles:true}));return;}const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
  document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
@@ -5696,7 +5757,7 @@ function init(){
  }
  $('saveConfig').onclick=()=>{try{download('retirement_lab_settings.json',JSON.stringify(settingsSnapshot(),null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
  $('loadConfig').onclick=()=>$('configFile').click();
- function restoreSettings(parsed){
+ function restoreSettings(parsed,startup=false){
   const nextModes=Object.entries(parsed.modeInputs??{}).filter(([id])=>savedModeInputs.includes(id));
   for(const [id,value] of nextModes){
    const sample=$(id).cloneNode(true);
@@ -5732,12 +5793,15 @@ function init(){
   $('ownDeposits').checked=parsed.ownDeposits??true;
   initializedDeposits=$('ownDeposits').checked;
   set(cfg);
-  const loaded=run();
+  if(startup)restoreWeights();
+  else{forgetWeights();saveWeights(selectedAllocation()<0);}
+  const loaded=weightsReady()&&run();
+  if(!weightsReady()){syncPlanInputs(cfg);markDirty();}
   updateFutureCashSettings();
   updateModeInputs();
   $('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));
   fileStatus.textContent=loaded?(migrated?'이전 정보기술 ETF 비중을 QQQ에 합쳤습니다. 주식 비율을 확인하세요.':'설정을 불러왔습니다.'):'파일의 계산 설정을 확인해 주세요.';
-  return loaded;
+  return loaded||startup&&!weightsReady();
  }
  const storageKey='retirement-lab-inputs-v1',remember=$('rememberSettings'),savedStatus=$('rememberStatus');
  let saveTimer;
@@ -5845,7 +5909,7 @@ function init(){
   renderOptimization();$('optStatus').textContent='계산 완료 · 전체 기간 결과와 뒷부분 시험을 따로 확인할 수 있습니다.';
  }finally{$('optCancel').disabled=true;}});
  $('optCancel').onclick=()=>{optCancelled=true;};
- $('optApply').onclick=()=>{if(dirty||!optimization?.best){status('먼저 현재 설정으로 투자 비율 비교를 실행해 주세요.',true);return;}const b=optimization.best,mixed=optimization.retirementContext?.target==='mixed',cfg=mixed?optimization.masterConfig:optimization.config;set({...cfg,sp500:b.sp500,safeTdf:b.safeTdf,frequency:b.frequency});run();switchPanel(mixed?'planPanel':'resultPanel');};
+ $('optApply').onclick=()=>{if(dirty||!optimization?.best){status('먼저 현재 설정으로 투자 비율 비교를 실행해 주세요.',true);return;}const b=optimization.best,mixed=optimization.retirementContext?.target==='mixed',cfg=mixed?optimization.masterConfig:optimization.config;set({...cfg,sp500:b.sp500,safeTdf:b.safeTdf,frequency:b.frequency});saveWeights(selectedAllocation()<0);run();switchPanel(mixed?'planPanel':'resultPanel');};
  $('optExport').onclick=()=>{if(optimization&&!dirty)download('retirement_optimization.json',JSON.stringify({...optimization,semiconductorSource:optimization.config.semiconductor?DATA.semiconductor.source:null,top:optimization.top.map(row=>({...row,...stockWeights(optimization.config.semiconductor,row.sp500,optimization.config.schd)}))},null,2),'application/json');else status('먼저 현재 설정으로 투자 비율 비교를 실행해 주세요.',true);};
  const info=[['내장 기간',DATA.dates[0]+' ~ '+DATA.dates.at(-1)],['관측 수',DATA.dates.length+'개 월말 · 최대 '+(DATA.dates.length-1)+'회 매수'],['원자료 조회일',DATA.metadata.retrieved],['가격 출처',DATA.metadata.source],['금액 표시','원화. 기본 환율은 KRW=X의 해당 월말 값'],['나스닥100 대용','QQQ'],['S&P 500 대용','SPY'],['TDF 대용','IOO 글로벌 대형주 / AGG 미국 종합채권'],['국채혼합 대용','QQQ 50% + BIL 50%, 일별 복원. 초기 SHY 연결']];
  $('dataInfo').innerHTML=info.map(([k,v])=>`<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join('');
@@ -5866,7 +5930,7 @@ function init(){
  if(stored){
   remember.checked=true;
   try{
-   if(restoreSettings(JSON.parse(stored))){
+   if(restoreSettings(JSON.parse(stored),true)){
     savedStatus.textContent='저장해 둔 입력 조건을 적용했습니다.';
     $('profileStatus').textContent='이 브라우저에 저장한 조건을 적용했습니다.';
     return;
@@ -5874,7 +5938,8 @@ function init(){
   }catch(e){savedStatus.textContent='자동 복원 실패 · '+e.message;}
   $('profileStatus').textContent='저장한 조건을 불러오지 못했습니다. 자료·도구에서 확인하세요.';
  }
- run();
+ restoreWeights();
+ if(weightsReady())run();else{syncPlanInputs(E.defaults);markDirty();}
 }
 function assertFile(ok){if(!ok)throw Error('설정 파일 크기가 너무 큽니다.');}
 init();
