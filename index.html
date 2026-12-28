@@ -904,8 +904,34 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #goalEdit{margin-bottom:14px}
 #safeFuture .check{grid-column:1/-1}
 #safeFuture :disabled{opacity:.8}
+
+.pulse[hidden]+.alloc-view{display:none!important}
+.pulse+.alloc-view{margin:0 0 16px;background:var(--panel);padding:clamp(14px,3vw,24px)}
+.pulse+.alloc-view h3{margin:0}
+.pulse .dc-hero{display:block;color:white;font-size:clamp(28px,7.6vw,46px);font-weight:850;line-height:1.28;letter-spacing:-.04em}
+.pulse .dc-gap{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:6px 0;font-size:.88rem}
+.pulse .dc-gap .difference{font-size:clamp(15px,4.3vw,21px);letter-spacing:-.02em}
+.pulse .risk-pair{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;gap:8px;color:#c4daee;font-size:.83rem}
+.risk-pair>div{padding-left:10px;border-left:2px solid #7399c9}
+.risk-pair b{display:block;margin-top:2px;font-size:clamp(15px,4.15vw,20px);letter-spacing:-.03em}
+.pulse .hero-more>summary{min-height:40px;cursor:pointer}
+.pulse .pulse-date{font-size:.8rem;line-height:1.55}
+.pulse .pulse-main>div{min-width:0}
+.pulse .pulse-main h2{font-size:1rem;margin-top:10px}
+.result-fold>summary{min-height:44px;cursor:pointer;font-weight:700}
+.result-fold[open]>summary{margin-bottom:10px}
+#entryLead{padding:16px;border-radius:15px;background:#15866713;color:var(--ink);font-variant-numeric:tabular-nums}
+#entryLead h3{margin:4px 0}
+#entryLead>strong{display:block;font-size:clamp(24px,6.5vw,34px);letter-spacing:-.04em}
+#entryLead>span,#entryLead>div{font-size:.88rem}
+@media(max-width:600px){
+ .pulse{padding:15px}
+ .pulse .pulse-main svg{max-height:104px}
+ .analysis-mode-tab small{display:none}
+ .analysis-mode-tab{min-height:43px!important;padding:8px!important}
+}
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -923,7 +949,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 <section id="entryChoice" aria-label="목돈 비교 방식" class="fields card section input-zone" hidden>   <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
    <div class="field"><label for="dcEntryConditions">전액 분할 계산 기준</label><select id="dcEntryConditions"><option value="matched" selected>DC 전환과 같은 조건</option><option value="custom">목돈 탭에서 따로 설정</option></select></div>
 </section>
-<section class="pulse" id="pastPulse" hidden></section><section class="pulse" id="nextPulse" hidden></section>
+<section class="pulse" id="pastPulse" hidden></section><section id="pastAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section><section class="pulse" id="nextPulse" hidden></section><section id="futureAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <details id="profileEdit" class="edit-group"><summary>기본 정보<span id="profileBrief"></span></summary>
  <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field"><label for="planTenure">근속연수 (년)</label><button class="help-button" type="button" data-ticker="PAY" aria-label="근속연수 (년) 설명" aria-haspopup="dialog">?</button><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field" id="profilePastWage"><label for="planWageGrowth">임금상승률 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="any" inputmode="decimal" value="8"></div>   <div class="field" id="profileFutureWage" hidden><label for="futureWageGrowth">미래 임금상승률 (연 %)</label>
@@ -1210,7 +1236,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   </div>
  </section>
  <section id="futureResults" class="card section output-zone" aria-labelledby="futureResultsTitle" hidden>
-   <h2 id="futureResultsTitle" class="zone-title">미래 시뮬레이션 결과</h2><div id="futureDividendNote"></div><section id="futureAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section><section id="goalBox" class="goal-box">
+   <h2 id="futureResultsTitle" class="zone-title">미래 시뮬레이션 결과</h2><div id="futureDividendNote"></div><section id="goalBox" class="goal-box">
 <h3>퇴직할 때 목표액을 모을 수 있을까요?</h3>
 <button type="button" class="link-btn" id="editGoal">목표액·물가 수정</button>
 <p id="goalContext" class="summary-strip"></p>
@@ -1230,7 +1256,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <p id="futureAssumptions" class="hint"></p>
    <p id="futurePayments" class="hint"></p>
    <p id="futureCashRule" class="hint"></p></details>
-   <figure class="future-range-chart">
+   <details class="result-fold"><summary>제도별 최종 금액 분포</summary><figure class="future-range-chart">
     <figcaption><strong>기간이 끝났을 때 모인 금액 비교</strong></figcaption>
     <ul class="future-range-key">
      <li><i class="range-wide" aria-hidden="true"></i>가운데 80% (하위 10% ~ 상위 10% 경계)</li>
@@ -1240,7 +1266,8 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
     <div id="futureRangeRows"></div>
     <div id="futureRangeAxis" class="future-range-axis" aria-hidden="true"></div>
    </figure>
-   <figure class="future-range-chart plan-trend-chart">
+   </details>
+<details class="result-fold"><summary>연도별 중앙값과 하위·상위 10% 경계</summary><figure class="future-range-chart plan-trend-chart">
     <figcaption><strong>DB·DC·혼합형의 연도별 중앙값 비교</strong></figcaption>
     <div class="fields plan-fields">
      <div class="field"><label for="futureTrendPlan">가운데 80% 범위를 표시할 방식</label><select id="futureTrendPlan"><option value="0">범위 숨기기</option><option value="1" selected>DC 전환 + 성과금</option><option value="2">DB 99% / DC 1% 혼합</option></select></div>
@@ -1254,7 +1281,8 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
     <p id="futureTrendReadout" class="hint" aria-live="polite"></p>
     <p class="hint">각 해의 모든 모의 경로에서 구한 범위입니다. 중앙값을 이은 선은 한 계좌의 투자 경로와 다를 수 있습니다.</p>
    </figure>
-   <details><summary>연도별 계좌 구성과 제도별 상세 수치</summary><div id="futureAssetFlow"></div>
+   </details>
+<details><summary>연도별 계좌 구성과 제도별 상세 수치</summary><div id="futureAssetFlow"></div>
    <div class="scroll"><table><thead><tr><th>제도</th><th>하위 10% 경계</th><th>하위 30% 경계</th><th>중앙값</th><th>상위 30% 경계</th><th>상위 10% 경계</th><th>DB보다 적었던 경로</th></tr></thead><tbody id="futureBody"></tbody></table></div>
    <p class="hint">하위 30% 경계는 모의 경로의 약 30%가 이 금액 이하였다는 뜻입니다. 상위 30% 경계는 약 30%가 이 금액 이상이었다는 뜻입니다. DB 금액은 모든 경로에서 같아 그래프에 중앙값 점으로 표시됩니다. 비율은 이 모의 계산에서 나온 경로의 비율이며, 실제 미래 확률을 보장하지 않습니다. 금액은 인출세 차감 전 명목 금액입니다.</p></details>
  </section>
@@ -1268,7 +1296,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   </div>
   <p class="status" id="modelStudyStatus" role="status"></p>
   <progress id="modelStudyProgress" aria-label="모델 비교 및 검증 진행률" hidden></progress>
-  <div id="modelCompareResults" hidden>
+  <details class="result-fold" id="modelCompareResults" hidden><summary>모델별 결과 비교</summary>
    <h3>미래 모델별 최종 금액</h3>
    <p class="summary-strip" id="modelCompareInfo"></p>
    <div class="study-switch" role="group" aria-label="비교할 제도">
@@ -1278,16 +1306,15 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <div id="studyChart"></div>
    <details><summary>모든 방식의 금액과 비율을 표로 보기</summary>
    <div class="scroll"><table><thead><tr><th>모델</th><th>제도</th><th>하위 10% 경계</th><th>중앙값</th><th>상위 10% 경계</th><th>DB보다 적은 경로</th></tr></thead><tbody id="modelCompareBody"></tbody></table></div></details>
-  </div>
-  <div id="walkForwardResults" hidden>
-   <h3>과거 시점에서 내다본 1·3·5년</h3>
+  </details>
+  <details id="walkForwardResults" hidden><summary>과거 시점별 예측 검증 결과</summary>
    <p class="hint">각 시작일에 알 수 있었던 수익률만 사용합니다. 최소 10년을 추정에 쓰고, 기간별로 최근 최대 5개 시작점을 1년 간격으로 검사합니다. 구간이 겹칠 수 있어 포함률은 참고값입니다. 구간·모델당 1,000개 경로를 사용합니다.</p>
    <div class="scroll"><table><thead><tr><th>기간</th><th>모델</th><th>제도</th><th>가운데 80% 범위에 포함</th></tr></thead><tbody id="walkForwardSummary"></tbody></table></div>
    <details class="disclosure"><summary>구간별 실제 결과와 예측 범위</summary>
     <div class="scroll"><table><thead><tr><th>기간</th><th>예측 시작일</th><th>비교 종료일</th><th>모델</th><th>제도</th><th>실제 시장 경로</th><th>모의 중앙값</th><th>모의 가운데 80%</th><th>실제 결과의 백분위</th></tr></thead><tbody id="walkForwardBody"></tbody></table></div>
    </details>
    <p class="hint">실제 시장 경로는 미래 계산과 같은 해외 대용 자료와 현재 입력한 현금흐름으로 재생합니다. 예측에 쓰인 자료는 시작일까지로 제한합니다.</p>
-  </div>
+  </details>
  </section>
  <section class="card section output-zone" aria-labelledby="validation20Title">
   <h2 id="validation20Title" class="zone-title">과거 재현 비교 <button type="button" class="help-button" data-ticker="MC-REPLAY" aria-label="과거 재현 비교 설명" aria-haspopup="dialog">?</button></h2>
@@ -1295,13 +1322,13 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
   <div class="buttons"><button class="btn primary" id="validation20Run" type="button">과거 재현 비교 실행</button><button class="btn" id="validation20Stop" type="button" hidden>검증 중단</button></div>
   <p class="status" id="validation20Status" role="status"></p>
   <progress id="validation20Progress" max="1" value="0" aria-label="과거 재현 검증 진행률" hidden></progress>
-  <div id="validation20Results" hidden>
+  <details class="result-fold" id="validation20Results" hidden><summary>실제 시장과 모의 결과 비교</summary>
    <p class="summary-strip" id="validation20Period"></p>
    <div id="replayChart"></div>
    <details><summary>상세 금액과 차이율 표 보기</summary>
    <div class="scroll"><table><thead><tr><th>제도</th><th>과거 백테스트</th><th>모의 중앙값</th><th>중앙값 차이</th><th>차이율</th><th>모의 가운데 80%</th><th>과거 결과의 위치</th></tr></thead><tbody id="validation20Body"></tbody></table></div>
    <p class="hint">차이율은 (모의 중앙값 − 과거 백테스트) ÷ 과거 백테스트입니다. 순위는 과거 금액보다 낮은 모의 경로의 비율이며, 같은 금액은 절반만 셉니다.</p></details>
-  </div>
+  </details>
   <p class="hint">두 계산은 같은 과거 대용 가격, 환율 설정, 시작금, 입금 일정, 월 매수 방식과 비용을 사용합니다. 통계를 추출한 기간과 검증 기간이 같으므로 미래 예측력을 확인하려면 별도 기간이 필요합니다. 실제 시장 수익률이 어떤 순서로 나타났는지에 따라 백테스트 금액은 모의 중앙값과 달라질 수 있습니다.</p>
  </section>
   <details class="card section disclosure reference-zone"><summary>미래 경로는 어떻게 만드나요?</summary>
@@ -1342,7 +1369,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  </div>
  <div class="card section output-zone" id="dcEntryResults" hidden>
   <h2>DC 목돈 비교 결과 <button class="help-button" type="button" data-ticker="RISK" aria-label="DC 목돈 비교 결과 설명" aria-haspopup="dialog">?</button></h2>
-  <p class="hint" id="dcEntrySummary"></p>
+  <div id="entryLead"></div><details class="result-fold"><summary>비교 기간과 투자 조건</summary><p class="hint" id="dcEntrySummary"></p></details>
   <figure class="dc-entry-chart" aria-labelledby="dcEntryChartTitle">
    <figcaption id="dcEntryChartTitle"></figcaption>
    <p class="hint" id="dcEntryChartKey"></p>
@@ -1354,7 +1381,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <div id="dcEntryChartRows"></div>
    <div class="future-range-axis" id="dcEntryAxis" aria-hidden="true"></div>
   </figure>
-  <figure class="dc-entry-chart" aria-labelledby="dcEntryTrendTitle">
+  <details class="result-fold"><summary>시간에 따른 계좌 평가액</summary><figure class="dc-entry-chart" aria-labelledby="dcEntryTrendTitle">
    <figcaption id="dcEntryTrendTitle">시간에 따른 계좌 평가액</figcaption>
    <div class="field" id="metricField"><label for="entryMetric">시점별 평가액</label><select id="entryMetric"><option value="median">중앙값</option><option value="mean">평균값</option></select></div>
    <p class="hint" id="dcEntryTrendNote"></p>
@@ -1362,7 +1389,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <div class="chart-wrap short"><canvas id="dcEntryTrendChart" aria-label="시간에 따른 전략별 계좌 평가액"></canvas></div>
    <dl class="asset-flow-facts" id="dcEntryTrendValues" aria-live="polite"></dl>
   </figure>
-  <details class="disclosure" id="dcEntryDurationDetails">
+  </details><details class="disclosure" id="dcEntryDurationDetails">
    <summary id="dcEntryDurationCaption">7:3 정액 분할 · 전체 기간별 결과</summary>
    <div id="dcEntryDurationRows" class="dc-duration-list" aria-label="기간별 최종 평가액"></div>
    <div id="dcEntryDurationSelected" class="summary-strip" aria-live="polite"></div>
@@ -1379,14 +1406,14 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
    <button id="dcEntryReplayStop" class="btn" type="button" hidden>계산 중단</button>
   </div>
   <p id="dcEntryReplayStatus" class="status" role="status"></p>
-  <div id="dcEntryReplayResults" hidden>
+  <details class="result-fold" id="dcEntryReplayResults" hidden><summary>매수 전략별 재현 결과</summary>
    <p id="dcEntryReplayPeriod" class="summary-strip"></p>
    <div class="scroll"><table><thead><tr><th>전략</th><th>과거 결과</th><th>모의 중앙값</th><th>모의 − 과거</th><th>모의 가운데 80%</th><th>과거 결과 위치</th></tr></thead><tbody id="dcEntryReplayRows"></tbody></table></div>
    <details class="disclosure">
     <summary>7:3 정액 분할 · 기간별 재현 결과</summary>
     <div class="scroll"><table><thead><tr><th>분할 기간</th><th>과거 결과</th><th>모의 중앙값</th><th>모의 − 과거</th><th>모의 가운데 80%</th><th>과거 결과 위치</th></tr></thead><tbody id="dcEntryReplayDurationRows"></tbody></table></div>
    </details>
-  </div>
+  </details>
  </section>
 </section>
 <div id="historicalModePanel" role="tabpanel" aria-labelledby="historicalModeTab">
@@ -1414,31 +1441,36 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 </div>
 </div>
 <p id="planDcGrowthApplied" class="summary-strip" aria-live="polite"></p>
-<div id="planAutoExplanation" class="basic-monthly-note" hidden>
+<details class="result-fold"><summary>월 매수액 산정 근거</summary><div id="planAutoExplanation" class="basic-monthly-note" hidden>
  <h4>자동으로 정한 월 매수액은 어떻게 나왔나요?</h4>
  <p id="planAutoBasis"></p>
  <ul id="planAutoInputs"></ul>
  <p class="hint">항목별로 월 매수액에 얼마씩 더해졌는지는 각 결과 카드의 ‘매달 살 금액은 어떻게 나왔나요?’에서 확인할 수 있습니다.</p>
 </div>
 <p id="dcFundingSource" class="hint"></p>
+</details>
 </section>
-<section class="output-zone zone-block" aria-labelledby="planOutputTitle"><h3 id="planOutputTitle" class="zone-title">제도 비교 결과</h3><section id="pastAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section>
-<div class="result-context" aria-label="제도 비교 기간과 계산 기준">
+<section class="output-zone zone-block" aria-labelledby="planOutputTitle"><h3 id="planOutputTitle" class="zone-title">제도 비교 결과</h3>
+<details class="result-fold"><summary>계산 기간과 종목별 자료</summary><div class="result-context" aria-label="제도 비교 기간과 계산 기준">
  <p><strong id="planDates"></strong> <span class="context-tag">미래 예측 아님</span></p>
  <p><strong>DB</strong>는 선택한 기간 동안 월급이 얼마나 오를지 설정한 값으로 계산합니다. <strong>DC</strong>는 지금의 시작자금과 입금 조건을 그때의 시장에 적용합니다. <strong>혼합형</strong>은 DB 계산액과 DC 모의 투자 결과를 더합니다.</p>
  <p id="planEquitySources" class="hint"></p>
  <p class="hint">옆의 ‘과거로 투자해 보기’는 DB·혼합형과 비교하지 않고 투자 계좌 하나의 결과를 자세히 보여 줍니다.</p>
 </div>
-<div id="planTotals" class="plan-totals"></div>
+</details>
+<details class="result-fold"><summary>제도별 월 매수액과 최종 금액</summary><div id="planTotals" class="plan-totals"></div>
 
-<figure class="future-range-chart plan-trend-chart">
+</details>
+<details class="result-fold"><summary>연도별 평가액과 시점 선택</summary><figure class="future-range-chart plan-trend-chart">
  <figcaption><strong>DB·DC·혼합형의 연도별 합계 비교</strong></figcaption>
  <p class="hint">혼합형은 DB와 DC를 합친 금액입니다.</p>
  <div class="field"><label for="planTrendYear">확인할 시점</label><select id="planTrendYear"></select></div>
  <dl id="planTrendReadout" class="asset-flow-facts" aria-live="polite"></dl>
  <div class="chart-wrap"><canvas id="planChart" aria-label="DB 유지, DC 전환, 혼합형의 총금액 추이" aria-describedby="planTrendReadout"></canvas></div>
 </figure>
-<div id="planAssetFlow"></div><details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
+</details>
+<details class="result-fold"><summary>연도별 계좌 구성과 입금 내역</summary><div id="planAssetFlow"></div></details>
+<details class="disclosure"><summary>DB, DC, 혼합형은 무엇이 다른가요?</summary>
 <p><strong>DB 유지</strong> · 회사가 정해진 계산식에 따라 퇴직금을 지급하는 방식입니다.</p>
 <p><strong>DC 전환</strong> · 회사가 내 퇴직연금 계좌에 돈을 넣고, 내가 투자 방법을 정합니다. 투자 결과에 따라 계좌 금액이 달라집니다.</p>
 <p><strong>혼합형</strong> · 이 비교에서는 99%를 DB로 두고 1%를 DC로 옮깁니다. 성과금 중 DC에 넣기로 한 금액은 DC 계좌에 따로 더합니다.</p>
@@ -3074,7 +3106,11 @@ function initDisplay(){
  for(const id of ['pastPulse','futureResults','dcEntryResults','historicalModePanel','toolsModePanel','futurePanel','safePanel','etfPanel'])observer.observe($(id),{attributes:true,attributeFilter:['hidden']});
  update();
 }
-function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
+function relativeGap(value,reference){
+ const diff=value-reference,sign=diff>0?'+':'';
+ return sign+compact(diff)+(reference>0?' ('+sign+percent(diff/reference)+')':'');
+}
+function drawPulse(id,c,dates,settings,paths,monthly,risk,extra=''){
  const future=id==='nextPulse',last=paths.at(-1),[db,dc,mixed]=last;
  const delta=dc-db,max=Math.max(1,...paths.flat()),months=dates.length-1;
  const wage=settings.salaryGrowth??c.wageGrowth;
@@ -3100,21 +3136,26 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  const panel=$(id);
  panel.innerHTML=`<div class="pulse-main"><div>
  <div class="pulse-date">${future?'몬테카를로 · 시점별 중앙값':'백테스트 · 과거 평가액'}　${dates[0].slice(0,7)} – ${dates.at(-1).slice(0,7)}</div>
- <h2>최종 DC 전환액과 DB의 차이</h2>
- <strong class="difference" style="color:${delta<0?'#ffb49f':'#60f1ce'}">${delta>0?'+':''}${compact(delta)}</strong>
- <p>${monthly===null?'가용 현금 일시투자':'DC 월 매수 계획 <b>'+won(monthly)+'</b>'} · 세전</p></div>
+ <h2>${durationLabel(months)} 후 DC 평가액${future?' 중앙값':''}</h2>
+ <strong class="dc-hero" title="${won(dc)}">${compact(dc)}</strong>
+ <div class="dc-gap">DB 대비 <b class="difference" style="color:${delta<0?'#ffb49f':'#60f1ce'}">${relativeGap(dc,db)}</b></div>
+ <div class="risk-pair">${future?
+  '<div>DC 하위 10% 경계<b>'+compact(risk.low)+'</b></div><div>DB를 웃돈 경로<b>'+percent(risk.above)+'</b></div>':
+  '<div>DC 최대 낙폭<b>'+percent(risk.dd)+'</b></div><div>DC 월 매수 계획<b>'+(monthly===null?'일시매수':won(monthly))+'</b></div>'}</div>
+ <div class="pulse-date">DC · ${allocations[selectedAllocation()]?.name??'직접 설정'} · 인출세 제외${future?' · '+risk.scenario+' · '+number.format(risk.count)+'경로<br>추정 자료 '+c.start.slice(0,7)+' ~ '+c.end.slice(0,7):''}</div></div>
  <div><svg tabindex="0" aria-label="세 제도별 평가액 추이, 좌우 방향키로 시점 선택" role="slider" aria-valuemin="0" aria-valuemax="${paths.length-1}" aria-valuenow="${paths.length-1}" viewBox="0 0 506 150"><path d="M4 15H496M4 58H496M4 101H496M4 143H496" stroke="#ffffff25"/>${graph}<path class="cursor" d="M0 5V145" stroke="#fff" stroke-dasharray="3 4" opacity="0"/></svg>
- <div class="pulse-axis"><span>시작</span><span class="inspection">그래프에서 시점 선택</span><button disabled type="button">${durationLabel(months)} 후 ↗</button></div></div></div>
- <div class="pulse-date">DC · ${allocations[selectedAllocation()]?.name??'직접 설정'}${future?' · 추정 자료 '+c.start.slice(0,7)+' ~ '+c.end.slice(0,7):''}</div>
+ <div class="pulse-axis"><span>시작</span><span class="inspection">시점별 금액 보기</span><button disabled type="button">${durationLabel(months)} 후 ↗</button></div></div></div>
  <div class="pulse-stats">${labels.map((v,i)=>`<div><span style="color:${inks[i]}">●</span> ${v}<b title="${won(last[i])}">${compact(last[i])}</b></div>`).join('')}</div>
- <details><summary>그래프 확대 · 비교 고정 · CSV</summary><div class="pulse-tools"><button type="button">그래프 확대</button><button type="button">비교 고정</button><button type="button">추이 CSV</button></div></details>
- <div class="saved-view" aria-live="polite"></div>
+ <details class="hero-more"><summary>상세 수치와 그래프 도구</summary>
+ ${future?'<p>DC 월 매수 계획 '+won(monthly)+' · 각 시점의 중앙값을 연결한 그래프입니다.</p>':'<p>최대 낙폭은 입금 효과를 제외하고 월말 고점에서 가장 많이 하락한 비율입니다.</p>'}
+ <div class="pulse-tools"><button type="button">그래프 확대</button><button type="button">비교 고정</button><button type="button">추이 CSV</button></div>
  ${extra}
  <details><summary>DB와 같아지는 DC 계좌 수익률　${percent(rates.rate)}</summary>
  <p>임금상승률별로 DB 합계에 도달하는 데 필요한 연환산 수익률입니다. 시작금과 실제 납입일을 기준으로 대기현금·예금을 포함한 계좌 전체의 비용 차감 후 수익률을 구합니다. ETF 자체 수익률과 다릅니다. 해가 없으면 — 로 표시합니다.</p>
  <p>기본 부담금은 ${settings.dcGrowthMode==='wage'?'임금과 함께 증가합니다.':'첫해 금액을 유지합니다.'} DB 합계에는 설정에 따라 별도 적립한 성과금이 포함됩니다.</p>
  <div class="pulse-table"><div>임금상승률</div><div>DB 합계</div><div>필요 수익률</div>
- ${targets.map(t=>[t.g+'%',compact(t.end),percent(t.rate)].map(v=>`<div class="${t.g===wage?'chosen':''}">${v}</div>`).join('')).join('')}</div></details>`;
+ ${targets.map(t=>[t.g+'%',compact(t.end),percent(t.rate)].map(v=>`<div class="${t.g===wage?'chosen':''}">${v}</div>`).join('')).join('')}</div></details></details>
+ <div class="saved-view" aria-live="polite"></div>`;
  const svg=panel.querySelector('svg'),cursor=svg.querySelector('.cursor');
  let active=paths.length-1;
  const [expand,pin,save]=panel.querySelectorAll('.pulse-tools button');
@@ -3147,11 +3188,6 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
  function inspect(k){
   active=Math.max(0,Math.min(paths.length-1,k));
   const date=dates[future?active*12:active].slice(0,7);
-  const gap=paths[active][1]-paths[active][0];
-  panel.querySelector('h2').textContent=(active===paths.length-1?'최종':date)+' DC 전환액과 DB의 차이';
-  const amount=panel.querySelector('.difference');
-  amount.textContent=(gap>0?'+':'')+compact(gap);
-  amount.style.color=gap<0?'#ffb49f':'#60f1ce';
   panel.querySelector('.pulse-axis button').disabled=active===paths.length-1;
   panel.querySelectorAll('svg circle').forEach((dot,j)=>{
    dot.setAttribute('cx',4+492*active/(paths.length-1));
@@ -3159,7 +3195,8 @@ function drawPulse(id,c,dates,settings,paths,monthly,extra=''){
   });
   svg.setAttribute('aria-valuenow',active);
   svg.setAttribute('aria-valuetext',date);
-  panel.querySelector('.inspection').textContent=date+' 평가액';
+  panel.querySelector('.inspection').textContent=date+(future?' 중앙값':' 평가액');
+  svg.setAttribute('aria-valuetext',date+' '+labels.map((label,i)=>label+' '+compact(paths[active][i])).join(', '));
   cursor.setAttribute('transform','translate('+(4+492*active/(paths.length-1))+' 0)');
   cursor.setAttribute('opacity',.8);
   panel.querySelectorAll('.pulse-stats b').forEach((el,i)=>{
@@ -3239,7 +3276,7 @@ function calculatePlans(){
   </details>`;
   return `<div class="plan-total"><span>${escape(x.name)}</span><b title="${won(x.total)}">${compact(x.total)}</b>${i?monthlyBuyResult({monthly:account.monthly,shortfalls:account.shortfalls,unfilled:account.unfilled,initial:account.marks[0].spent},current.config.funding==='lump'):''}${funding}${elb}${i&&account.config.aceRule?`<p class="hint">${aceSafetyLabel} 첫 매수 <strong>${account.firstAceTrade?account.firstAceTrade.date.slice(0,7):'없음'}</strong> · 안전자산만 매수한 달 <strong>${account.aceOnlyMonths}개월</strong></p>`: ''}${breakdown}</div>`;
  }).join('');
- drawPulse('pastPulse',current.config,p.marks.map(m=>m.date),p.assumptions,p.marks.map(m=>[m.dbTotal,m.dc,m.mixedTotal]),current.config.funding==='lump'?null:p.dcResult.monthly);
+ drawPulse('pastPulse',current.config,p.marks.map(m=>m.date),p.assumptions,p.marks.map(m=>[m.dbTotal,m.dc,m.mixedTotal]),current.config.funding==='lump'?null:p.dcResult.monthly,{dd:p.dcResult.mdd});
  $('planBody').innerHTML=p.rows.map(x=>`<tr><td><b>${escape(x.name)}</b></td><td>${compact(x.db)}</td><td>${compact(x.dc)}</td><td>${compact(x.outside)}</td><td><b>${compact(x.total)}</b></td><td>${x.monthly?compact(x.monthly):'—'}</td></tr>`).join('');
  const impliedGap=Math.abs(p.dbInitialImplied-p.enteredCurrentPension)/p.enteredCurrentPension;
  $('planSummary').textContent=`현재 퇴직금 ${compact(current.config.initial)} · ${p.salaryEstimated?'월급 미입력: 계산용 임시 근사 ': '입력 세전 월급 '}${compact(p.monthlyGrossUsed)} · DB 기준 월평균 ${compact(p.dbMonthlyUsed)} · 기본 DC 연액 ${compact(p.dcAnnualUsed)}.${impliedGap>.05?' DB 평균임금으로 환산한 현재 급여가 입력 퇴직금과 5% 넘게 다릅니다. 보정 기준을 확인해 주세요.':''}`;
@@ -3795,8 +3832,8 @@ function runFuture(validation=false,automatic=false){
    const scenario=shockLabel();
    $('futurePeriod').textContent+=' · '+scenario;
    const convergence=data.checkpoints.map(([n,v],i,a)=>`<div>${number.format(n)}개</div><div>${compact(v)}</div><div>${i&&a[i-1][1]?percent(v/a[i-1][1]-1):'—'}</div>`).join('');
-   drawPulse('nextPulse',c,dates,assumptions,yearRanges.map(r=>r.map(a=>a[2])),example.dcMonthly,`
-    <p>${scenario} · DC가 DB를 웃돈 경로 <b>${percent(data.above/count)}</b> · 밑돈 경로 <b>${percent(below[0]/count)}</b></p>
+   drawPulse('nextPulse',c,dates,assumptions,yearRanges.map(r=>r.map(a=>a[2])),example.dcMonthly,{low:ranges[1][0],above:data.above/count,count,scenario},`
+    <details><summary>DB와 비교한 전체 경로</summary><p>DC가 DB보다 많음 ${percent(data.above/count)} · 적음 ${percent(below[0]/count)} · 같음 ${percent((count-data.above-below[0])/count)}</p><p>하위 10% 경계는 모의 경로 10개 중 약 1개가 이 금액보다 낮게 끝났다는 뜻입니다. 손실의 한도나 보장 금액이 아닙니다.</p></details>
     <details><summary>경로 수에 따른 DC 중앙값 변화</summary><p>같은 모의 경로를 앞에서부터 늘려 본 결과입니다. 변화가 작아도 미래 예측의 정확성을 보장하지 않습니다.</p><div class="pulse-table"><div>경로 수</div><div>DC 중앙값</div><div>직전 대비</div>${convergence}</div></details>`);
    goalResults(data.finalSamples,years,ranges);
    $('futureDividendNote').innerHTML=c.schd?dividendExplanation(c.schdTax):'';
@@ -4623,6 +4660,12 @@ function showDcEntryWinner(row){
 }
 function drawDcEntryChart(rows,future){
  const dbAmount=rows.find(row=>row.baseline).middle;
+ const strategies=rows.filter(row=>!row.baseline);
+ const highest=Math.max(...strategies.map(row=>row.middle));
+ const leaders=strategies.filter(row=>highest-row.middle<.01);
+ const lead=$('entryLead');
+ lead.innerHTML='<span>표시된 DC 전략 중 '+(future?'최종 중앙값':'최종 평가액')+' 최고</span><h3>'+leaders.map(r=>escape(r.name)).join(' · ')+'</h3><strong>'+compact(highest)+'</strong><div>DB 대비 '+relativeGap(highest,dbAmount)+'</div>'+
+  (leaders.length===1?'<div>최대 낙폭'+(future?' 중앙값':'')+' '+percent(leaders[0].drawdown)+'</div>':'');
  const {position,labels}=moneyAxis(Math.max(...rows.map(row=>row.high)));
  $('dcEntryChartTitle').textContent=future?'최종 평가액 범위':'최종 평가액 비교';
  $('dcEntryChartKey').textContent=future?'막대는 하위 10%~상위 10% 경계, 점은 중앙값입니다.':'막대가 길수록 기간 끝의 평가액이 큽니다.';
@@ -5121,6 +5164,9 @@ function init(){
  initVolatility();
  initDcEntry();
  initHoldings();
+ for(const [link,box] of [['studyJump','modelCompareResults'],['replayJump','validation20Results']]){
+  $(link).addEventListener('click',()=>$(box).open=true);
+ }
  $('futureTrendYear').oninput=drawFutureTrend;
  $('futureTrendPlan').onchange=drawFutureTrend;
  const modeTabs=[$('historicalModeTab'),$('futureModeTab'),$('dcEntryModeTab'),$('toolsModeTab'),$('safeTab'),$('etfTab')];

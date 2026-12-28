@@ -25,6 +25,8 @@ const {chromium}=require('playwright');
     const amounts=[...futureAllocation.querySelectorAll('.alloc-grid strong')].slice(0,3).map(el=>el.textContent);
     return {dc,amounts,caption:nextPulse.textContent,folded,expanded:futureAllocation.innerText.includes('하위 10%'),width:document.body.scrollWidth};
    });
+   assert.equal(await page.locator('#nextPulse .dc-hero').textContent(),result.dc);
+   assert.match(await page.locator('#nextPulse .risk-pair').textContent(),/하위 10% 경계.*DB를 웃돈 경로/s);
    if(choice<3)assert.equal(result.dc,result.amounts[choice]);
    else assert.match(result.caption,/직접 설정/);
    assert(result.caption.includes(history==='vig'?'2006-11':'2011-10'));
