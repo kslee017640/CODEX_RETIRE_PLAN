@@ -10,7 +10,7 @@ const E=self.RetirementEngine=ctx.RetirementEngine;
 const allocations=vm.runInNewContext(html.slice(html.indexOf('const allocations=['),html.indexOf('const allocColors'))+'allocations.map(({weights:[,semiconductor,sp500,schd]})=>({semiconductor,sp500,schd}))',ctx);
 const config={...E.defaults,...allocations[1],safeWeights:[0,0,0,0,100],equityData:'proxy'};
 const dates=d.dates.slice(-181),count=3;
-const history={...d.price,fx:d.fx,semiconductor:d.semiconductor.prices,ace:E.safeSeries(d,config)};
+const history={...d.price,schd:E.dividendPrices(d,config),fx:d.fx,semiconductor:d.semiconductor.prices,ace:E.safeSeries(d,config)};
 const keys=['nasdaq','world','bond','ace','fx','semiconductor','sp500','schd'];
 const changes=dates.slice(1).map((date,i)=>keys.map(k=>history[k][i+61]/history[k][i+60]));
 let results;

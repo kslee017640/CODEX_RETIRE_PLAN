@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V12.0 인수인계
+# 퇴직연금 투자 실험실 V12.1 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V12.0.html](versions/retirement_backtest_lab_V12.0.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.1, V12.2 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V12.1.html](versions/retirement_backtest_lab_V12.1.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.2, V12.3 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V12.1 변경
+
+- DC 계좌의 SCHD 대용 구간은 배당 원천징수 가정 15%가 기본입니다. 0% 또는 비교용 15.4%로 전환할 수 있습니다. 일반계좌 배당세를 추가 차감하지 않으며 인출세와 시기별 외국납부세액 환급·공제는 제외합니다.
+- marketData.schdDistributions는 Yahoo Finance SCHD 일별 자료의 2011년 12월~2026년 11월 배당 60건입니다. 월별로 배당락일, 분할 조정 주당 배당액, 직전 종가를 저장합니다. 월말 수정주가 비율에 (1 − 세율 × 주당 배당액 ÷ 직전 종가)를 곱합니다. 내장 시계열 연장 시 해당 월의 배당도 갱신해야 합니다.
+- 타미당과 SOL 혼합형의 SCHD 부분에 적용합니다. 미래 추정 전에 한 번만 반영합니다. 국내 실제 수정주가, VIG·DJUSDIVT 등 다른 자료와 별도 보유종목 비교에는 추가 차감하지 않습니다.
+- tests/dividend.cjs에서 60건의 조정 및 국내 실제 구간을, tests/allocations.cjs에서 공통 경로 재현을 확인합니다.
 
 ## V12.0 변경
 
