@@ -61,12 +61,14 @@ def main():
     codes = sorted({"133690", *(item["code"] for item in candidates), *(item["code"] for item in catalog if "prices" in item)})
     listings = {item["code"]: item["listed"] for item in candidates}
     with ThreadPoolExecutor(max_workers=6) as pool:
-        quotes = dict(pool.map(lambda code: closes(code, now, 6000 if code in listings else 240), codes))
+        quotes = dict(pool.map(lambda code: closes(code, now, 6000 if code in listings or code == "458730" else 240), codes))
     downloaded = {code: pair[0] for code, pair in quotes.items()}
     # Refresh the starting price too, since the provider can adjust historical prices.
     for code, listed in listings.items():
         if listed not in downloaded[code]:
             raise ValueError(f"{code}: missing listing close on {listed}")
+    if "2023-06-20" not in downloaded["458730"]:
+        raise ValueError("458730: incomplete adjusted history")
     previous = encode(series)
     for code, prices in downloaded.items():
         series[code] = dict(sorted((series.get(code, {}) | prices).items()))
@@ -86,6 +88,10 @@ def main():
     for item in catalog:
         if "prices" in item:
             saved = item["prices"]
+            # Rebase all dividend-adjusted months together, including the listing month.
+            if item["code"] == "458730":
+                saved.update(monthly["458730"])
+                continue
             last_embedded = max(saved)
             saved.update((key, price) for key, price in monthly[item["code"]].items() if key > last_embedded)
     embedded = {
