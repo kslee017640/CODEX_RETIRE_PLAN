@@ -52,4 +52,11 @@ assert.throws(()=>E.checkSafe([40,60,0,0,1]));
 for(let i=0;i<proxy.length;i++)close(proxy[i][4],fixed[i][4]*data.fx[i+1]/data.fx[i]);
 assert.deepEqual(run(proxy,100,10,true,24),sim);
 assert(sim.top.every((r,i)=>r.low<=r.mid&&r.mid<=r.high&&(!i||r.low<=sim.top[i-1].low)));
+const up=run(Array.from({length:12},()=>[1.02,1,1,1]),100,25,false);
+assert.deepEqual([up.ahead,up.behind],[100,0]);
+const tie=run(Array.from({length:12},()=>[1,1,1,1]),100,25,false);
+assert.deepEqual([tie.ahead,tie.behind],[0,0]);
+// A defense winner can finish with less money than the current allocation.
+const defensive=run(Array.from({length:10},(_,i)=>[i===0?.9:i===9?1.1:1,1,1,1]),100,25,true,6);
+assert.deepEqual([defensive.ahead>0,defensive.behind>0],[true,true]);
 console.log('Safe portfolio checks passed');

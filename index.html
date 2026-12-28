@@ -753,6 +753,14 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #safeWinner{border-left:4px solid #239779;background:#23977912;padding:16px;border-radius:12px}
 .sf-money{font-size:clamp(1.35rem,4vw,2.1rem);font-weight:850;margin:8px 0;overflow-wrap:anywhere}
 #safeProgress{width:100%}
+#safeWinner{font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.sf-diff{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
+.sf-diff b{color:var(--green);text-align:right}
+.sf-diff b.worse{color:#a44019}
+[data-theme=dark] .sf-diff b.worse{color:#ffb18c}
+.sf-diff small{grid-column:1/-1;color:var(--muted);font-size:.85rem}
+#safeResults details{margin-top:14px}
+#safeWinner .btn{margin-top:10px;width:100%}
 #modelStudyTitle,#validation20Title{scroll-margin-top:16px}
 #modelCompareResults{--mc:#235cc7;--risk:#b45218;font-variant-numeric:tabular-nums}
 [data-theme=dark] #modelCompareResults{--mc:#86b9ff;--risk:#ffbd78}
@@ -934,7 +942,7 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.7</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V12.8</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1177,10 +1185,10 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 <section class="card section output-zone" id="safeResults" hidden>
  <h2 class="zone-title" id="safeHeading"></h2>
  <div id="safeWinner"></div>
- <p id="safeCoverage" class="hint"></p>
- <h3>현재 배분과 단일 상품 비교</h3><div id="safeBars"></div>
- <h3>상위 5개 조합</h3><div id="safeRanks"></div>
- <p class="hint">선택한 기간과 검색 간격 안에서 비교한 순위입니다. 최대 낙폭은 월말 고점에서 이후 저점까지의 하락률입니다. 짧은 기간의 손실이나 실제 장중 하락폭은 더 클 수 있습니다. 퇴직연금 분류상 안전자산도 원금 손실이 가능합니다.</p>
+ <details><summary>단일 상품 5종과 비교</summary><div id="safeBars"></div></details>
+ <details><summary>상위 5개 조합과 비중 적용</summary><div id="safeRanks"></div></details>
+ <details><summary>사용한 자료와 계산 방법</summary><p id="safeCoverage" class="hint"></p></details>
+ <p class="hint">선택한 기간과 검색 간격 안에서 비교한 순위입니다. 최대 낙폭은 월말 고점에서 이후 저점까지 가장 크게 하락한 비율입니다. 짧은 기간의 손실이나 실제 장중 하락폭은 더 클 수 있습니다. 퇴직연금 분류상 안전자산도 원금 손실이 가능합니다.</p>
 </section>
 </div>
 <div id="futurePanel" class="tab-panel" role="tabpanel" aria-labelledby="futureModeTab" hidden>
@@ -2324,7 +2332,7 @@ function safeWorker(){
   }
   enumerate([],100);
   const paths=count||1;
-  // Reuse the same block starts across all portfolios, and retain only one portfolio's samples.
+  // Reuse the same block starts across all portfolios.
   const blocks=Math.ceil(months/6),starts=new Uint16Array(paths*blocks);
   let seed=2026;
   for(let i=0;i<starts.length;i++){
@@ -2336,7 +2344,7 @@ function safeWorker(){
    const p=f*(a.length-1),i=Math.floor(p);
    return a[i]+(a[Math.ceil(p)]-a[i])*(p-i);
   }
-  function calc(w){
+  function calc(w,raw=false){
    const factors=Float64Array.from(rows,row=>row.reduce((s,x,i)=>s+x*w[i],0)/100);
    let loss=0;
    for(let p=0;p<paths;p++){
@@ -2350,6 +2358,7 @@ function safeWorker(){
     }
     values[p]=v;drops[p]=mdd;if(v<1)loss++;
    }
+   if(raw)return values.slice();
    values.sort();drops.sort();
    return {w,mid:q(values,.5),low:q(values,.1),high:q(values,.9),dd:q(drops,.5),loss:loss/paths};
   }
@@ -2362,7 +2371,17 @@ function safeWorker(){
   const rank=(a,b)=>defense?(count?b.low-a.low:b.dd-a.dd)||b.mid-a.mid:b.mid-a.mid||b.dd-a.dd;
   if(!result.some(r=>r.w.every((v,j)=>v===selected[j])))result.push(current);
   result.sort(rank);
-  postMessage({current,single,top:result.slice(0,5),size:result.length});
+  // Compare matching paths before percentile sorting destroys the order.
+  let ahead=0,behind=0;
+  if(count&&result[0]!==current){
+   const base=calc(selected,true),winner=calc(result[0].w,true);
+   for(let i=0;i<paths;i++){
+    const gap=winner[i]-base[i];
+    if(gap>1e-10)ahead++;
+    else if(gap< -1e-10)behind++;
+   }
+  }
+  postMessage({current,single,top:result.slice(0,5),size:result.length,ahead,behind});
  };
 }
 function initSafe(selectMode){
@@ -2437,17 +2456,39 @@ function initSafe(selectMode){
     if(worker!==job)return;
     if(data.progress){$('safeProgress').value=data.progress;return;}
     stop();
-    const {top,current,single,size}=data,best=top[0],metric=defense&&mc?'low':'mid';
+    const {top,current,single,size,ahead,behind}=data,best=top[0];
+    const same=best.w.every((v,i)=>v===current.w[i]);
     const amount=v=>won(Math.round(v*money));
+    const label=mc?'최종 중앙값':'최종 금액';
+    const metrics=[['mid',label],...(mc?[['low','하위 10% 경계']]:[]),['dd',mc?'최대 낙폭 중앙값':'최대 낙폭']];
+    if(defense)metrics.unshift(metrics.splice(1,1)[0]);
+    const [metric,title]=metrics[0];
+    const format=(r,key)=>key==='dd'?percent(r.dd):amount(r[key]);
+    const diff=([key,name])=>{
+     const drop=key==='dd',scale=drop?10000:money;
+     const delta=Math.round(best[key]*scale)-Math.round(current[key]*scale);
+     const text=!delta?'동일':drop?(Math.abs(delta)/100).toFixed(2)+'%p '+(delta>0?'완화':'확대'):(delta>0?'+':'')+compact(delta);
+     return `<div class="sf-diff"><span>${name}</span><b class="${delta<0?'worse':''}">${text}</b><small>현재 ${format(current,key)} → 1위 ${format(best,key)}</small></div>`;
+    };
     const details=r=>mc?`가운데 80% ${compact(r.low*money)} ~ ${compact(r.high*money)} · 원금 미달 ${percent(r.loss)} · 최대 낙폭 중앙값 ${percent(r.dd)}`:`누적 ${percent(r.mid-1)} · 연복리 ${percent(r.mid**(12/months)-1)} · 최대 낙폭 ${percent(r.dd)}`;
     $('safeStatus').textContent=(mc?months/12+'년 · '+number.format(count)+'개 공통 경로':DATA.dates[a]+' ~ '+DATA.dates[b])+' · 원금 '+preciseMonthly(money)+' · '+size+'개 조합 · '+(cfg.safeIndex?'지수 대용':'공개 편입 비중 반영');
-    $('safeHeading').textContent=$('safeGoal').selectedOptions[0].text+' · 1위';
-    $('safeWinner').innerHTML=`<strong>${safeLabel(best.w)}</strong><div class="sf-money">${amount(best[metric])}</div><p>${mc?'중앙값 '+amount(best.mid)+' · ':''}${details(best)}</p>`;
-    $('safeCoverage').textContent=mc?'현재 50:50 구성의 추정치입니다. 모의 경로에서 손실이 없었어도 실제 손실은 가능합니다.':safeSource({...cfg,start:DATA.dates[a],end:DATA.dates[b],safeWeights:[20,20,20,20,20]}).replaceAll(' 20%','');
-    const list=[best,current,...single],max=Math.max(...list.map(r=>r[metric]));
-    $('safeBars').innerHTML='<p class="hint">'+(mc?(defense?'하위 10% 경계':'최종 중앙값'):'최종 평가금액')+' 기준으로 막대 길이를 비교하세요.</p>'+list.map((r,i)=>`<div class="sf-result"><div class="title-row"><b>${['1위','현재 배분',...shortSafe][i]}</b><strong>${amount(r[metric])}</strong></div><div class="sf-line"><div style="width:${100*r[metric]/max}%;background:${i===0?'#239779':'#6386d6'}"></div></div><small>${details(r)}</small></div>`).join('');
-    $('safeRanks').innerHTML=top.map((r,i)=>`<div class="sf-result"><b>${i+1}위 · ${safeLabel(r.w)}</b><p>${mc?'중앙값 ':'최종 '}${amount(r.mid)} · ${details(r)}</p><button class="btn" data-pick="${i}">이 조합 적용</button></div>`).join('');
-    $('safeRanks').onclick=e=>{
+    $('safeHeading').textContent=title+(metric==='dd'?' 최소':' 최고')+' · 검색 결과';
+    const paired=mc&&!same?`<p class="hint">같은 경로에서 1위 조합의 최종 금액이 현재 배분보다 큰 경우 ${percent(ahead/count)} · 작은 경우 ${percent(behind/count)} · 동일 ${percent((count-ahead-behind)/count)}</p>`:'';
+    $('safeWinner').innerHTML=`<strong>${safeLabel(best.w)}</strong><div class="sf-money">${format(best,metric)}</div>`+
+     (same?'<b>현재 배분이 1위입니다.</b><p>'+metrics.slice(1).map(([k,n])=>n+' '+format(best,k)).join(' · ')+'</p>':
+      '<p class="hint">현재 배분 · '+safeLabel(current.w)+'</p>'+metrics.map(diff).join('')+paired+'<button class="btn primary" type="button" data-pick="0">1위 조합 적용</button>');
+    $('safeCoverage').textContent=mc?'현재 구성 비중을 가정합니다. 과거 수익률을 연속 6개월씩 무작위로 뽑아 모든 조합에 같은 순서로 적용합니다. 표시한 비율은 1위를 고른 모의 경로에서 계산했습니다. 다른 기간이나 실제 투자에서는 달라질 수 있습니다.':safeSource({...cfg,start:DATA.dates[a],end:DATA.dates[b],safeWeights:[20,20,20,20,20]}).replaceAll(' 20%','');
+    const list=[];
+    for(const [i,row] of [best,current,...single].entries()){
+     const name=['1위','현재 배분',...shortSafe][i];
+     const existing=list.find(item=>item.row.w.every((w,j)=>w===row.w[j]));
+     if(existing)existing.name+=' · '+name;
+     else list.push({row,name});
+    }
+    const max=Math.max(1e-12,...list.map(({row})=>Math.abs(row[metric])));
+    $('safeBars').innerHTML='<p class="hint">'+title+(metric==='dd'?' · 막대가 짧을수록 하락 폭이 작습니다.':' · 막대가 길수록 금액이 큽니다.')+'</p>'+list.map(({row:r,name},i)=>`<div class="sf-result"><div class="title-row"><b>${name}</b><strong>${format(r,metric)}</strong></div><div class="sf-line"><div style="width:${100*Math.abs(r[metric])/max}%;background:${i===0?'#239779':'#6386d6'}"></div></div><small>${label} ${amount(r.mid)} · ${details(r)}</small></div>`).join('');
+    $('safeRanks').innerHTML=top.map((r,i)=>`<div class="sf-result"><b>${i+1}위 · ${safeLabel(r.w)}</b><p>${label} ${amount(r.mid)} · ${details(r)}</p>${r.w.every((w,j)=>w===current.w[j])?'현재 배분':'<button type="button" class="btn" data-pick="'+i+'">이 조합 적용</button>'}</div>`).join('');
+    $('safeResults').onclick=e=>{
      const pick=e.target.closest('[data-pick]');if(!pick)return;
      setSafe(top[Number(pick.dataset.pick)].w,cfg.safeIndex);$('aceRule').checked=true;markDirty();clear();
      $('safeStatus').textContent=aceSafetyLabel+' 적용 완료 · 다른 탭에서 다시 계산하세요.';

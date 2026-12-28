@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V12.7 인수인계
+# 퇴직연금 투자 실험실 V12.8 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V12.7.html](versions/retirement_backtest_lab_V12.7.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.8, V12.9 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V12.8.html](versions/retirement_backtest_lab_V12.8.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.9, V13.0 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V12.8 변경
+
+- 안전자산 조합에서 현재 배분과 검색 1위의 최종 금액, 최대 낙폭, 미래 하위 10% 경계를 비교합니다. 선택한 기준을 먼저 보여주며 과거 낙폭 기준에서는 막대가 짧을수록 낙폭이 작습니다.
+- 몬테카를로는 동일한 6개월 블록 순서로 현재 배분과 1위의 경로별 최종 금액을 다시 비교합니다. 순위 계산에 쓴 표본 내 비교이며 미래 성과를 보장하지 않습니다. 기존 순위와 수익률 계산은 유지했습니다.
+- 단일 상품, 상위 5개 조합, 자료 설명은 접어 두고 동일 비중의 막대를 합쳤습니다. tests/safe_portfolio.cjs와 tests/shared_inputs_ui.cjs에서 경로별 비교, 1위 배분 적용과 재계산을 확인합니다.
 
 ## V12.7 변경
 
