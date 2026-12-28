@@ -1,11 +1,17 @@
-# 퇴직연금 투자 실험실 V11.9 인수인계
+# 퇴직연금 투자 실험실 V12.0 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V11.9.html](versions/retirement_backtest_lab_V11.9.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.0, V12.1 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V12.0.html](versions/retirement_backtest_lab_V12.0.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V12.1, V12.2 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V12.0 변경
+
+- 백테스트와 몬테카를로 기본 계산 후 DC 성장형, 균형형, 배당 강화형의 결과를 자동으로 비교합니다. 입력 영역에서도 기존 버튼으로 비교만 실행할 수 있습니다.
+- 같은 축에 백테스트 월말 평가액 또는 모의 경로별 평가액의 연도별 중앙값을 표시합니다. 비교표에는 최종 금액과 과거 최대 낙폭 또는 미래 10·90백분위 및 공동 1위 분할 비율이 나옵니다. 공통 추정 기간은 SCHD 자료 설정에 따릅니다.
+- tests/allocations.cjs에서 동일 경로의 매년 평가액과 최종 중앙값을 검산합니다.
 
 ## V11.9 변경
 

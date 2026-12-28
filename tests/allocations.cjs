@@ -20,8 +20,12 @@ vm.runInNewContext(html.slice(html.indexOf('function futureWorkerMain()'),html.i
 const data={dates,changes,keys,config,allocations,assumptions:{},block:180,model:'bootstrap',count,chipSource:'sox'};
 self.onmessage({data});
 assert.equal(results.length,3);
-results.forEach(({mid,low,high},i)=>{
- const expected=E.plans(d,{...config,...allocations[i]}).dcResult.final;
+results.forEach(({mid,low,high,trend},i)=>{
+ const dc=E.plans(d,{...config,...allocations[i]}).dcResult;
+ const expected=dc.final;
+ assert.equal(trend.length,16);
+ trend.forEach((value,year)=>assert(Math.abs(value-dc.marks[year*12].value)<.01));
+ assert.equal(trend.at(-1),mid);
  assert(Math.abs(mid-expected)<.01);
  assert.equal(low,high);
 });
