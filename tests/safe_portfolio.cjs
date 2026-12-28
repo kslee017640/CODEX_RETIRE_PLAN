@@ -45,7 +45,11 @@ assert.equal(run(sample,0,25,false).size,36); // includes off-grid selection
 const actual=run(hist.slice(start),0,10,false);
 close(actual.current.mid,prices.at(-1)[3]/prices[0][3]);
 const sim=run(proxy,100,10,true,24);
-assert.equal(sim.size,286);
+assert.equal(sim.size,1001);
+assert.equal(sim.single.length,5);
+assert.equal(E.checkSafe([40,60,0,0])[4],0);
+assert.throws(()=>E.checkSafe([40,60,0,0,1]));
+for(let i=0;i<proxy.length;i++)close(proxy[i][4],fixed[i][4]*data.fx[i+1]/data.fx[i]);
 assert.deepEqual(run(proxy,100,10,true,24),sim);
 assert(sim.top.every((r,i)=>r.low<=r.mid&&r.mid<=r.high&&(!i||r.low<=sim.top[i-1].low)));
 console.log('Safe portfolio checks passed');

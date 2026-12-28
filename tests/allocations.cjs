@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict'),vm=require('node:vm');
+const html=require('node:fs').readFileSync(__dirname+'/../index.html','utf8');
+const block=id=>html.split('id="'+id+'">')[1].split('</script>')[0];
+const d=JSON.parse(block('marketData')),funds=JSON.parse(block('etfCandidates'));
+assert.deepEqual(funds.filter(f=>f.group===4).map(f=>f.code),['458730','402970','446720','489250']);
+assert.equal(funds.filter(f=>f.group===2).length,5);
+const self={},ctx={self};
+vm.runInNewContext(block('retirementEngine'),ctx);
+const E=self.RetirementEngine=ctx.RetirementEngine;
+const allocations=vm.runInNewContext(html.slice(html.indexOf('const allocations=['),html.indexOf('const allocColors'))+'allocations.map(({weights:[,semiconductor,sp500,schd]})=>({semiconductor,sp500,schd}))',ctx);
+const config={...E.defaults,...allocations[1],safeWeights:[0,0,0,0,100],equityData:'proxy'};
+const dates=d.dates.slice(-181),count=3;
+const history={...d.price,fx:d.fx,semiconductor:d.semiconductor.prices,ace:E.safeSeries(d,config)};
+const keys=['nasdaq','world','bond','ace','fx','semiconductor','sp500','schd'];
+const changes=dates.slice(1).map((date,i)=>keys.map(k=>history[k][i+61]/history[k][i+60]));
+let results;
+self.postMessage=r=>{if(r.error)throw Error(r.error);if(r.results)results=r.results};
+vm.runInNewContext(html.slice(html.indexOf('function futureWorkerMain()'),html.indexOf('function estimateFutureParameters('))+';futureWorkerMain()',ctx);
+// A full-length block must reproduce the same USD/FX paths as an individual run.
+const data={dates,changes,keys,config,allocations,assumptions:{},block:180,model:'bootstrap',count,chipSource:'sox'};
+self.onmessage({data});
+assert.equal(results.length,3);
+results.forEach(({mid,low,high},i)=>{
+ const expected=E.plans(d,{...config,...allocations[i]}).dcResult.final;
+ assert(Math.abs(mid-expected)<.01);
+ assert.equal(low,high);
+});
+assert.equal(results.reduce((s,x)=>s+x.win,0),1);
+self.onmessage({data:{...data,allocations:allocations.map(()=>allocations[0])}});
+assert(results.every(x=>Math.abs(x.win-1/3)<1e-8));
+console.log('Allocation comparison checks passed');
