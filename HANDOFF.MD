@@ -1,11 +1,15 @@
-# 퇴직연금 투자 실험실 V13.8 인수인계
+# 퇴직연금 투자 실험실 V13.9 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V13.8.html](versions/retirement_backtest_lab_V13.8.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.9, V13.10 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V13.9.html](versions/retirement_backtest_lab_V13.9.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.10, V13.11 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V13.9 변경
+
+- 파킹 비교에서 휴장일을 다음 예상 거래일로 이연하며 ETF 인출액은 기본 2거래일 전 매도합니다. 매도 당일 재사용도 선택 가능합니다. 과거는 공통 종가 날짜, 미래는 holidays 0.111의 XKRX 2019~2059년 예상 일정입니다. 임시 휴장과 금융사별 결제 차이는 확인이 필요합니다. DC 본 계산은 월 단위이며 우체국 만기 가용일만 거래일을 반영합니다. DC와 파킹 비교의 미래 ETF 금리는 기본적으로 13~36개월에 최근 18~36개월 연복리로 점진 전환합니다. 자료가 부족하면 첫해 기준을 유지합니다. tests/calendar.cjs 및 scripts/build_krx_calendar.py 참고.
 
 ## V13.8 변경
 

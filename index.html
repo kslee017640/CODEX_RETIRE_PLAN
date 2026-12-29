@@ -987,7 +987,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.8</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.9</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1156,7 +1156,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 <div class="fields plan-fields"><div class="field"><label for="cashRate">대기현금 이율 (연 %)</label><button class="help-button" type="button" data-ticker="CASH" aria-label="대기현금 이율 (연 %) 설명" aria-haspopup="dialog">?</button><input id="cashRate" type="number" value="3" min="-20" max="100" step="0.1"></div>
  <div class="field"><label for="planElb">DB에서 넘어온 퇴직금은 어디에 둘까요?</label><select id="planElb"><option value="none">월 매수에 사용</option><option value="elb" selected>1년치 매수 현금을 남기고 ELB나 예금에 예치</option><option value="post">우체국 예금 · 만기 분산</option><optgroup id="reserveOptions" label="파킹형 ETF"></optgroup></select></div>
  <label id="dcBufferField" class="check" hidden><input type="checkbox" checked id="dcBuffer">우체국 만기 다음 달부터 매수에 사용</label>
- <div class="field" id="reserveShiftField" hidden><label for="reserveShift">2년 차부터 연수익률 변화 (%p)</label><input type="number" id="reserveShift" min="-20" max="20" step="any" value="0"></div>
+ <div class="field" id="reserveShiftField" hidden><label class="check"><input type="checkbox" id="reserveBlend" checked>2~3년 차에 장기 평균으로 전환</label><label for="reserveShift">2년 차부터 연수익률 변화 (%p)</label><input type="number" id="reserveShift" min="-20" max="20" step="any" value="0"></div>
  <div class="field"><label for="planElbRate">ELB나 예금 가정 금리 (연 %)</label><input id="planElbRate" type="number" min="0" max="100" step="0.01" value="3" inputmode="decimal"></div>
 </div>
 <p class="hint" id="reserveLimits" hidden>DC·혼합형의 월 매수 전 잔액과 같은 조건의 목돈 전액 분할에 적용됩니다. 월 매수 계획은 대기현금 금리로 정하고 실제 수익에 따라 마지막 매수액과 잔액이 달라집니다. 파킹 ETF는 매수 한도상 현금처럼 취급하며 거래비용과 결제 지연은 제외합니다. 계좌별 매매 가능 여부를 확인하세요.</p>
@@ -1187,7 +1187,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <button class="btn primary" type="button" id="postCompare">분할매수 자금 자동 배분 · ETF와 비교</button>
  <details><summary>금리 출처와 이자 계산</summary>
  <p><a target="_blank" rel="noopener noreferrer" href="https://mall.epostbank.go.kr/IPDGDI0000.do?gds_cd=210000100101">우체국 일반형 공시 ↗</a> · 평일 18시 17분 갱신 예약. 삼성증권 판매 여부와 실제 약정금리는 가입 화면에서 확인하세요.</p>
- <p><span id="postStart"></span> 가입 가정 · 원금 × 연금리 × 실제 예치일수 ÷ 365로 계산한 단리 추정액입니다. 만기에 한 번 지급하며 중도해지 시 금리가 낮아질 수 있습니다. 휴일과 결제 지연은 반영하지 않습니다.</p></details>
+ <p><span id="postStart"></span> 가입 가정 · 원금 × 연금리 × 실제 예치일수 ÷ 365로 계산한 단리 추정액입니다. 만기에 한 번 지급하며 중도해지 시 금리가 낮아질 수 있습니다. 약정일까지 이자를 계산하며 휴일 연장분 이자는 제외합니다.</p></details>
  </section>
  <details id="parkCalc"><summary>선택한 유형과 고정금리 비교</summary>
  <div class="buttons"><button type="button" id="parkHistory" aria-pressed="true" class="btn primary">과거 비교</button><button type="button" id="parkScenario" class="btn" aria-pressed="false">금리·환율 가정</button></div>
@@ -1197,17 +1197,22 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   <div class="field"><label for="parkRate">대기현금 고정금리 (연 %)</label><input id="parkRate" type="number" step="any" min="-20" max="100" placeholder="대기현금 이율 사용"></div>
   <div class="field"><label for="parkBuy">매월 매수에 쓸 금액 (원)</label><input id="parkBuy" type="number" min="0" max="10000000000000" placeholder="0 · 전액 보관"><small id="parkBuyHint"></small></div>
  </div>
+ <details id="settlementOptions"><summary>ETF 매도일과 결제 일정</summary>
+ <label class="check"><input type="checkbox" id="parkSettle" checked>매수 2거래일 전에 필요한 만큼 매도</label>
+ <p class="hint">매도대금이 두 거래일 뒤에 들어온다고 가정합니다. 매도한 금액은 결제일까지 이자가 없습니다. 매도 당일 다시 투자할 수 있다면 선택을 해제하세요. 과거는 공통 시세가 있는 날, 미래는 한국거래소 예상 거래일을 사용합니다. 이 선택은 파킹형 비교에만 적용됩니다.</p>
+ <div id="sellDates"></div></details>
  <div id="postControls" hidden>
  <label class="check"><input id="postEqual" type="checkbox" checked>대기자금 원금을 매월 균등 매수</label>
  <label class="check"><input id="postBuffer" type="checkbox">예금 만기 다음 달부터 매수에 사용</label>
  <div id="postSplit" class="parkRow" aria-live="polite"></div>
  <details><summary>월별 매수 후 잔액 그래프와 일정</summary><div id="postChart"></div><div id="postSchedule"></div></details>
  <details><summary>예금 만기를 어떻게 나누나요?</summary>
- <p>오늘 한 번에 예치합니다. 매월 가입일과 같은 날(해당 날짜가 없으면 말일)에 만기금을 받은 뒤 매수합니다. 다음 달 사용을 선택하면 만기 당월 매수액은 미리 현금으로 확보합니다. 실제 휴장일이나 결제일은 반영하지 않습니다. 각 매수일까지 만기가 오는 선택 예금과 현금 중 이자가 가장 많은 방식에 필요한 원금을 배정합니다. 남는 원금은 마지막 달을 기준으로 배정합니다.</p>
+ <p>첫 거래일에 한 번에 예치합니다. 매월 가입일과 같은 날(해당 날짜가 없으면 말일)에 만기금을 받은 뒤 매수합니다. 다음 달 사용을 선택하면 만기 당월 매수액은 미리 현금으로 확보합니다. 주말과 한국거래소 예상 휴장일은 다음 거래일로 넘깁니다. 임시 휴장과 증권사별 처리 시간은 달라질 수 있습니다. 각 매수일까지 만기가 오는 선택 예금과 현금 중 이자가 가장 많은 방식에 필요한 원금을 배정합니다. 남는 원금은 마지막 달을 기준으로 배정합니다.</p>
  <p>만기 후에는 대기현금 이율로 운용합니다. 자동 재예치와 중도해지는 가정하지 않습니다. 균등 매수 시 원금을 기간으로 나누고 이자는 잔액으로 남깁니다. 이 비교는 DC 본 계산을 바꾸지 않습니다.</p></details>
  </div>
  <div id="parkAssume" hidden>
- <p class="hint">현지 통화 기준 비용 차감 후 연수익률을 입력하세요. 초기값은 원화 상품의 최근 1년 수익률과 달러 상품의 환율 효과를 제거한 최근 공통 월말 1년 수익률입니다. 자료가 부족하면 예시 3%를 씁니다. 향후 수익은 달라질 수 있습니다.</p>
+ <label class="check" id="blendLabel"><input type="checkbox" id="parkBlend" checked>2~3년 차에 장기 평균으로 전환</label>
+ <p class="hint">현지 통화 기준 비용 차감 후 연수익률을 입력하세요. 초기값은 원화 상품의 최근 1년 수익률과 달러 상품의 환율 효과를 제거한 최근 공통 월말 1년 수익률입니다. 첫해 자료가 부족하면 예시 3%를 씁니다. 장기 전환을 켜면 첫해 입력값에서 최근 18~36개월 연복리로 24개월에 걸쳐 이동합니다. 18개월 미만이면 첫해 값을 유지합니다. 향후 수익은 달라질 수 있습니다.</p>
  <div class="field"><label for="parkFx">기간 전체 원·달러 환율 변화 (%)</label><input id="parkFx" min="-99" max="300" step="any" type="number" value="0"></div>
  <div id="parkRates" class="fields"></div></div>
  <p id="postHistoryNote" class="hint">과거 비교에는 현재 우체국 금리를 소급하지 않습니다. 예금 비교는 금리·환율 가정에서 확인하세요.</p>
@@ -1215,7 +1220,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <details><summary>손익과 환율은 어떻게 계산하나요?</summary>
  <p>각 상품과 고정금리에 같은 목돈을 넣고 매달 매수할 금액을 인출합니다. 잔액이 모자라면 가능한 만큼만 인출합니다. 손익은 남은 돈과 누적 인출액을 합쳐 처음 넣은 원금을 뺀 금액입니다. 매수한 자산의 이후 수익, 추가 입금, 세금과 거래 수수료는 제외합니다.</p>
  <p>과거 비교는 최근 공통 거래일부터 한 달씩 거슬러 같은 날짜의 종가를 사용합니다. 휴장일은 직전 공통 거래일을 씁니다. 네이버 금융 원화 수정주가에 환율이나 분배금, 보수를 다시 적용하지 않습니다. 고정금리는 365일 기준으로 실제 경과 일수에 따라 복리 계산합니다.</p>
- <p>가정 계산은 ETF와 대기현금에 고정 연수익률을 일수에 맞춰 복리로 적용하고 환율은 매월 같은 비율로 변한다고 봅니다. 환율이 +5%면 기간 말 달러 가치가 원화 대비 5% 오른 경우입니다. 달러 노출 상품에만 환율 변화를 적용합니다. 이 비교는 기존 퇴직연금 계산 설정을 변경하지 않습니다.</p></details></details>
+ <p>가정 계산은 ETF와 대기현금에 해당 기간의 연수익률을 일수에 맞춰 복리로 적용하고 환율은 매월 같은 비율로 변한다고 봅니다. 환율이 +5%면 기간 말 달러 가치가 원화 대비 5% 오른 경우입니다. 달러 노출 상품에만 환율 변화를 적용합니다. 이 비교는 기존 퇴직연금 계산 설정을 변경하지 않습니다.</p></details></details>
 </section>
 
  <details hidden id="legacyParking"><summary>기타 3종의 편입 비중과 비용 상세 · 2026년 12월 자료</summary></details><div id="etfDetails">
@@ -1861,6 +1866,21 @@ const defaults={start:'2011-11-30',end:'2026-11-30',initial:170000000,bonus:1000
  bonusTiming:'cycle12',bonusMonth:2,baseTiming:'monthly',cashRate:3,budgetMode:'fixed',monthly:1800000,flush:true,
  semiconductor:30,schd:0,schdTax:15,schdHistory:'actual',sp500:20,minSafe:30,safeTdf:100,tdfStock:80,policy:'cashFirst',frequency:1,funding:'monthly',extraFee:0,
  commission:0,slippage:0,fxMode:'actual',equityData:'domestic',aceRule:true};
+// Expected XKRX closures 2019–2059. Regenerate via scripts/build_krx_calendar.py.
+const krxClosed=new Set(["2019-01-01","2019-02-04","2019-02-05","2019-02-06","2019-03-01","2019-05-01","2019-05-06","2019-06-06","2019-08-15","2019-09-12","2019-09-13","2019-10-03","2019-10-09","2019-12-25","2019-12-31","2020-01-01","2020-01-24","2020-01-27","2020-04-15","2020-04-30","2020-05-01","2020-05-05","2020-08-17","2020-09-30","2020-10-01","2020-10-02","2020-10-09","2020-12-25","2020-12-31","2021-01-01","2021-02-11","2021-02-12","2021-03-01","2021-05-05","2021-05-19","2021-08-16","2021-09-20","2021-09-21","2021-09-22","2021-10-04","2021-10-11","2021-12-31","2022-01-31","2022-02-01","2022-02-02","2022-03-01","2022-03-09","2022-05-05","2022-06-01","2022-06-06","2022-08-15","2022-09-09","2022-09-12","2022-10-03","2022-10-10","2022-12-30","2023-01-23","2023-01-24","2023-03-01","2023-05-01","2023-05-05","2023-05-29","2023-06-06","2023-08-15","2023-09-28","2023-09-29","2023-10-02","2023-10-03","2023-10-09","2023-12-25","2023-12-29","2024-01-01","2024-02-09","2024-02-12","2024-03-01","2024-04-10","2024-05-01","2024-05-06","2024-05-15","2024-06-06","2024-08-15","2024-09-16","2024-09-17","2024-09-18","2024-10-01","2024-10-03","2024-10-09","2024-12-25","2024-12-31","2025-01-01","2025-01-27","2025-01-28","2025-01-29","2025-01-30","2025-03-03","2025-05-01","2025-05-05","2025-05-06","2025-06-03","2025-06-06","2025-08-15","2025-10-03","2025-10-06","2025-10-07","2025-10-08","2025-10-09","2025-12-25","2025-12-31","2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-03-02","2026-05-01","2026-05-05","2026-05-25","2026-06-03","2026-07-17","2026-08-17","2026-09-24","2026-09-25","2026-10-05","2026-10-09","2026-12-25","2026-12-31","2027-01-01","2027-02-08","2027-02-09","2027-03-01","2027-05-03","2027-05-05","2027-05-13","2027-07-19","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-27","2027-12-31","2028-01-26","2028-01-27","2028-01-28","2028-03-01","2028-04-12","2028-05-01","2028-05-02","2028-05-05","2028-06-06","2028-07-17","2028-08-15","2028-10-02","2028-10-03","2028-10-04","2028-10-05","2028-10-09","2028-12-25","2028-12-29","2029-01-01","2029-02-12","2029-02-13","2029-02-14","2029-03-01","2029-05-01","2029-05-07","2029-05-21","2029-06-06","2029-07-17","2029-08-15","2029-09-21","2029-09-24","2029-10-03","2029-10-09","2029-12-25","2029-12-31","2030-01-01","2030-02-04","2030-02-05","2030-03-01","2030-03-27","2030-05-01","2030-05-06","2030-05-09","2030-06-06","2030-06-12","2030-07-17","2030-08-15","2030-09-11","2030-09-12","2030-09-13","2030-10-03","2030-10-09","2030-12-25","2030-12-31","2031-01-01","2031-01-22","2031-01-23","2031-01-24","2031-03-03","2031-05-01","2031-05-05","2031-05-28","2031-06-06","2031-07-17","2031-08-15","2031-09-30","2031-10-01","2031-10-02","2031-10-03","2031-10-09","2031-12-25","2031-12-31","2032-01-01","2032-02-10","2032-02-11","2032-02-12","2032-03-01","2032-04-14","2032-05-03","2032-05-05","2032-05-17","2032-07-19","2032-08-16","2032-09-20","2032-09-21","2032-10-04","2032-10-11","2032-12-27","2032-12-31","2033-01-31","2033-02-01","2033-02-02","2033-03-01","2033-05-02","2033-05-05","2033-05-06","2033-06-06","2033-07-18","2033-08-15","2033-09-07","2033-09-08","2033-09-09","2033-10-03","2033-10-10","2033-12-26","2033-12-30","2034-02-20","2034-02-21","2034-03-01","2034-05-01","2034-05-05","2034-05-25","2034-05-31","2034-06-06","2034-07-17","2034-08-15","2034-09-26","2034-09-27","2034-09-28","2034-10-03","2034-10-09","2034-12-25","2034-12-29","2035-01-01","2035-02-07","2035-02-08","2035-02-09","2035-03-01","2035-03-28","2035-05-01","2035-05-07","2035-05-15","2035-06-06","2035-07-17","2035-08-15","2035-09-17","2035-09-18","2035-10-03","2035-10-09","2035-12-25","2035-12-31","2036-01-01","2036-01-28","2036-01-29","2036-01-30","2036-03-03","2036-04-09","2036-05-01","2036-05-05","2036-05-06","2036-06-06","2036-07-17","2036-08-15","2036-10-03","2036-10-06","2036-10-07","2036-10-09","2036-12-25","2036-12-31","2037-01-01","2037-02-16","2037-02-17","2037-03-02","2037-05-01","2037-05-05","2037-05-22","2037-07-17","2037-08-17","2037-09-23","2037-09-24","2037-09-25","2037-10-05","2037-10-09","2037-12-25","2037-12-31","2038-01-01","2038-02-03","2038-02-04","2038-02-05","2038-03-01","2038-05-03","2038-05-05","2038-05-11","2038-06-02","2038-07-19","2038-08-16","2038-09-13","2038-09-14","2038-09-15","2038-10-04","2038-10-11","2038-12-27","2038-12-31","2039-01-24","2039-01-25","2039-01-26","2039-03-01","2039-05-02","2039-05-03","2039-05-05","2039-06-06","2039-07-18","2039-08-15","2039-10-03","2039-10-04","2039-10-05","2039-10-10","2039-12-26","2039-12-30","2040-02-13","2040-02-14","2040-03-01","2040-03-28","2040-04-11","2040-05-01","2040-05-07","2040-05-18","2040-06-06","2040-07-17","2040-08-15","2040-09-20","2040-09-21","2040-10-03","2040-10-09","2040-12-25","2040-12-31","2041-01-01","2041-01-31","2041-02-01","2041-03-01","2041-05-01","2041-05-06","2041-05-07","2041-06-06","2041-07-17","2041-08-15","2041-09-09","2041-09-10","2041-09-11","2041-10-03","2041-10-09","2041-12-25","2041-12-31","2042-01-01","2042-01-21","2042-01-22","2042-01-23","2042-03-03","2042-05-01","2042-05-05","2042-05-26","2042-06-04","2042-06-06","2042-07-17","2042-08-15","2042-09-29","2042-09-30","2042-10-03","2042-10-09","2042-12-25","2042-12-31","2043-01-01","2043-02-09","2043-02-10","2043-02-11","2043-03-02","2043-05-01","2043-05-05","2043-05-18","2043-07-17","2043-08-17","2043-09-16","2043-09-17","2043-09-18","2043-10-05","2043-10-09","2043-12-25","2043-12-31","2044-01-01","2044-01-29","2044-02-01","2044-03-01","2044-04-13","2044-05-02","2044-05-05","2044-05-06","2044-06-06","2044-07-18","2044-08-15","2044-10-03","2044-10-04","2044-10-05","2044-10-06","2044-10-10","2044-12-26","2044-12-30","2045-02-16","2045-02-17","2045-03-01","2045-03-29","2045-05-01","2045-05-05","2045-05-24","2045-06-06","2045-07-17","2045-08-15","2045-09-25","2045-09-26","2045-09-27","2045-10-03","2045-10-09","2045-12-25","2045-12-29","2046-01-01","2046-02-05","2046-02-06","2046-02-07","2046-03-01","2046-05-01","2046-05-07","2046-05-14","2046-06-06","2046-06-13","2046-07-17","2046-08-15","2046-09-14","2046-09-17","2046-10-03","2046-10-09","2046-12-25","2046-12-31","2047-01-01","2047-01-25","2047-01-28","2047-03-01","2047-05-01","2047-05-02","2047-05-06","2047-06-06","2047-07-17","2047-08-15","2047-10-03","2047-10-04","2047-10-07","2047-10-09","2047-12-25","2047-12-31","2048-01-01","2048-02-13","2048-02-14","2048-03-02","2048-04-15","2048-05-01","2048-05-05","2048-05-20","2048-07-17","2048-08-17","2048-09-21","2048-09-22","2048-09-23","2048-10-05","2048-10-09","2048-12-25","2048-12-31","2049-01-01","2049-02-01","2049-02-02","2049-02-03","2049-03-01","2049-05-03","2049-05-05","2049-05-10","2049-07-19","2049-08-16","2049-09-10","2049-09-13","2049-10-04","2049-10-11","2049-12-27","2049-12-31","2050-01-24","2050-01-25","2050-03-01","2050-03-30","2050-05-02","2050-05-05","2050-05-30","2050-06-01","2050-06-06","2050-07-18","2050-08-15","2050-09-29","2050-09-30","2050-10-03","2050-10-10","2050-12-26","2050-12-30","2051-02-10","2051-02-13","2051-03-01","2051-05-01","2051-05-05","2051-05-17","2051-06-06","2051-07-17","2051-08-15","2051-09-18","2051-09-19","2051-09-20","2051-10-03","2051-10-09","2051-12-25","2051-12-29","2052-01-01","2052-01-31","2052-02-01","2052-02-02","2052-03-01","2052-04-10","2052-05-01","2052-05-06","2052-05-07","2052-06-06","2052-07-17","2052-08-15","2052-09-06","2052-09-09","2052-10-03","2052-10-09","2052-12-25","2052-12-31","2053-01-01","2053-02-18","2053-02-19","2053-02-20","2053-03-03","2053-05-01","2053-05-05","2053-05-26","2053-06-06","2053-07-17","2053-08-15","2053-09-25","2053-09-26","2053-10-03","2053-10-09","2053-12-25","2053-12-31","2054-01-01","2054-02-09","2054-02-10","2054-03-02","2054-05-01","2054-05-05","2054-05-15","2054-06-03","2054-07-17","2054-08-17","2054-09-15","2054-09-16","2054-09-17","2054-10-05","2054-10-09","2054-12-25","2054-12-31","2055-01-01","2055-01-27","2055-01-28","2055-01-29","2055-03-01","2055-03-31","2055-05-03","2055-05-04","2055-05-05","2055-07-19","2055-08-16","2055-10-04","2055-10-05","2055-10-06","2055-10-07","2055-10-11","2055-12-27","2055-12-31","2056-02-14","2056-02-15","2056-02-16","2056-03-01","2056-04-12","2056-05-01","2056-05-05","2056-05-22","2056-06-06","2056-07-17","2056-08-15","2056-09-25","2056-09-26","2056-10-03","2056-10-09","2056-12-25","2056-12-29","2057-01-01","2057-02-05","2057-02-06","2057-03-01","2057-05-01","2057-05-07","2057-05-11","2057-06-06","2057-07-17","2057-08-15","2057-09-12","2057-09-13","2057-09-14","2057-10-03","2057-10-09","2057-12-25","2057-12-31","2058-01-01","2058-01-23","2058-01-24","2058-01-25","2058-03-01","2058-04-30","2058-05-01","2058-05-06","2058-06-06","2058-06-12","2058-07-17","2058-08-15","2058-10-01","2058-10-02","2058-10-03","2058-10-04","2058-10-09","2058-12-25","2058-12-31","2059-01-01","2059-02-11","2059-02-12","2059-02-13","2059-03-03","2059-05-01","2059-05-05","2059-05-19","2059-06-06","2059-07-17","2059-08-15","2059-09-22","2059-09-23","2059-10-03","2059-10-09","2059-12-25","2059-12-31"]);
+function krxDay(ms,offset=0){
+ if(!Number.isFinite(ms))throw Error('거래일을 확인해 주세요.');
+ const open=t=>{const d=new Date(t);return d.getUTCDay()%6!==0&&!krxClosed.has(d.toISOString().slice(0,10));};
+ while(!open(ms))ms+=DAY;
+ for(let i=0;i<Math.abs(offset);i++){
+  do{ms+=Math.sign(offset)*DAY;}while(!open(ms));
+ }
+ return ms;
+}
+function parkingApr(first,target,month){
+ const weight=Math.min(1,Math.max(0,(month-12)/24));
+ return first+((target??first)-first)*weight;
+}
 function dateMs(d){return Date.parse(d+'T00:00:00Z');}
 function years(a,b){return (dateMs(b)-dateMs(a))/DAY/YEAR;}
 function sum(a){return a.reduce((s,x)=>s+x,0);}
@@ -2050,7 +2070,8 @@ function depositSchedule(dates,start,amount,monthly,flows,rate,rates,buffer){
   const y=base.getUTCFullYear(),m=base.getUTCMonth()+term;
   const due=Date.UTC(y,m,Math.min(base.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate()));
   let at=start+term;
-  while(at<=end&&dateMs(dates[at])<due)at++;
+  const available=krxDay(due);
+  while(at<=end&&krxDay(dateMs(dates[at]))<available)at++;
   if(at+buffer>end)continue;
   groups.push({at,term,principal:0,factor:1+apr/100*(due-dateMs(dates[start]))/DAY/365});
  }
@@ -2207,7 +2228,7 @@ function run(data,input={},detail=true,options={}){
   let factor=(1+c.cashRate/100)**dt;
   if(n&&reserve?.kind==='etf'){
    if(forecast){
-    factor=(1+Math.max(-99,reserve.apr+(n>12?reserve.shift:0))/100)**dt;
+    factor=(1+Math.max(-99,parkingApr(reserve.apr,reserve.target,n)+(n>12?reserve.shift:0))/100)**dt;
     if(reserve.usd&&c.fxMode==='actual')factor*=data.fx[n]/data.fx[n-1];
     reserveMonths++;
    }else{
@@ -2437,7 +2458,7 @@ function assetFlow(result,basicFlows=[],bonusFlows=[],dcShare=1){
    safe:row.tdf+row.mix,value:row.value,stockExposure:row.stockExposure};
  })};
 }
-const API={parseDividendTR,dividendPrices,safeSeries,safeRows,checkSafe,dbProjection,dcCashFlows,assetFlow,normalizeElb,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
+const API={krxDay,parkingApr,parseDividendTR,dividendPrices,safeSeries,safeRows,checkSafe,dbProjection,dcCashFlows,assetFlow,normalizeElb,defaults,validateData,config,localPrices,series,budget,run,compare,grid,rolling,optimize,plans,irr};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.RetirementEngine=API;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>(function(){
@@ -3205,13 +3226,28 @@ function localYield(f){
  }
  return null;
 }
+// Use complete, overlapping calendar months only. Never compound KRW FX twice.
+function longYield(f){
+ const prices=f.monthly||{};
+ for(let i=DATA.dates.length-1;i>=18;i--){
+  const close=prices[DATA.dates[i].slice(0,7)];
+  if(!close)continue;
+  for(let m=Math.min(36,i);m>=18;m--){
+   const base=prices[DATA.dates[i-m].slice(0,7)];
+   if(!base)continue;
+   const ratio=close/base*(f.usd?DATA.fx[i-m]/DATA.fx[i]:1);
+   return {months:m,apr:100*(ratio**(12/m)-1)};
+  }
+ }
+ return null;
+}
 function reserveSettings(){
  const id=$('planElb').value;
  if(id==='post')return {kind:id,rates:depositData.rates,history:depositHistory,buffer:+$('dcBuffer').checked};
  const f=parkingFunds.find(f=>f.code===id);
  if(!f)return null;
- const apr=localYield(f);
- return {kind:'etf',code:id,name:f.name,usd:f.usd,monthly:f.monthly,apr:apr??3,shift:Number($('reserveShift').value)||0};
+ const apr=localYield(f),long=$('reserveBlend').checked?longYield(f):null;
+ return {kind:'etf',target:long?.apr,sample:long?.months,code:id,name:f.name,usd:f.usd,monthly:f.monthly,apr:apr??3,shift:Number($('reserveShift').value)||0};
 }
 function reserveHint(){
  const r=reserveSettings();
@@ -3220,7 +3256,7 @@ function reserveHint(){
  $('dcBufferField').hidden=r?.kind!=='post';
  if(!r)return '';
  if(r.kind==='post')return '우체국 일반형 6개 만기 가정 · 과거는 2019년 1월부터 당시 금리, 미래는 '+depositData.effective+' 공시 기준입니다. 대기금리를 웃도는 만기가 있는 첫 시점에 한 번만 예치하며 그 전과 만기 후에는 대기현금 이율을 씁니다. 실제 판매 만기는 증권사에서 확인하세요.';
- return '과거는 '+Object.keys(r.monthly).sort()[0]+'부터 월말 수정종가를 사용하고 이전에는 대기현금 이율을 씁니다. 미래는 '+(r.usd?'환율을 제외한 달러':'원화')+' 연 '+r.apr.toFixed(2)+'%를 기준으로 합니다. '+(r.usd?'환율 설정에 따라 달러 변동을 반영합니다.':'')+' 원금 손실이 가능합니다.';
+ return '과거는 '+Object.keys(r.monthly).sort()[0]+'부터 월말 수정종가를 사용하고 이전에는 대기현금 이율을 씁니다. 미래는 '+(r.usd?'환율을 제외한 달러':'원화')+' 연 '+r.apr.toFixed(2)+'%로 시작합니다. '+(r.sample?'2~3년 차에 '+r.sample+'개월 연복리 '+r.target.toFixed(2)+'%로 점진 전환합니다. ':'첫해 기준을 유지합니다. ')+(r.shift?'2년 차부터 '+r.shift+'%p를 추가 적용합니다. ':'')+(r.usd?'환율 설정에 따라 달러 변동을 반영합니다.':'')+' 원금 손실이 가능합니다.';
 }
 function planAssumptions(){
  const selected=reserveSettings();
@@ -4472,11 +4508,11 @@ function postDays(start,months){
   return (Date.UTC(y,m+i,Math.min(d.getUTCDate(),last))-d.getTime())/86400000;
  });
 }
-function postLadder({amount,buy,months,rate,terms,days,buffer=0,start}){
+function postLadder({amount,buy,months,rate,terms,days,contract=days,buffer=0,start}){
  const cash=n=>(1+rate/100)**(n/365);
  const buckets=[{term:0,principal:0,factor:1}];
  for(const [term,apr] of terms){
-  if(term<=months)buckets.push({term,principal:0,factor:1+apr/100*days[term]/365});
+  if(term<=months)buckets.push({term,principal:0,factor:1+apr/100*contract[term]/365});
  }
  // Reserve the cheapest available principal for each payment. Buy deposits only once.
  const value=(b,i)=>b.factor*cash(days[i]-days[b.term]);
@@ -4501,9 +4537,10 @@ function postLadder({amount,buy,months,rate,terms,days,buffer=0,start}){
  }
  return {schedule,name:'우체국 예금 + 대기현금',balance,withdrawn,gain:balance+withdrawn-amount,buckets:buckets.filter(b=>b.principal)};
 }
-function parkingComparison({days,funds,daily,amount,buy,rate,months,scenario,fx,returns}){
+function parkingComparison({days,start,funds,daily,amount,buy,rate,months,scenario,fx,returns,settle=false,blend=false}){
  const codes=funds.map(f=>f.code);
- const dates=[];
+ const dates=[],sales=[null];
+ const iso=ms=>new Date(ms).toISOString().slice(0,10);
  if(!scenario){
   const common=Object.keys(daily?.[codes[0]]??{}).filter(day=>codes.every(code=>daily[code]?.[day]>0)).sort();
   if(!common.length)throw Error('공통 거래일 자료가 없습니다.');
@@ -4511,35 +4548,53 @@ function parkingComparison({days,funds,daily,amount,buy,rate,months,scenario,fx,
   for(let i=months;i>=0;i--){
    const target=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-i+1,0));
    target.setUTCDate(Math.min(end.getUTCDate(),target.getUTCDate()));
-   const limit=target.toISOString().slice(0,10);
+   const limit=iso(target);
    const date=common.findLast(day=>day<=limit);
    if(!date||date<=dates.at(-1))throw Error('공통 가격 자료가 부족합니다. 기간을 줄여 주세요.');
+   if(dates.length){
+    const sell=settle&&buy?common[common.indexOf(date)-2]:date;
+    if(!sell||sell<dates.at(-1))throw Error('결제에 필요한 매도일 자료가 부족합니다.');
+    sales.push(sell);
+   }
    dates.push(date);
   }
+ }else{
+  for(let i=0;i<=months;i++){
+   const ms=Date.parse(start)+days[i]*86400000;
+   dates.push(iso(ms));
+   if(i)sales.push(iso(E.krxDay(ms,settle&&buy?-2:0)));
+  }
  }
- const results=[{code:null,name:'고정금리'},...funds].map(({code,name,usd})=>{
+ const results=[{code:null,name:'고정금리'},...funds].map(f=>{
+  const {code,name,usd}=f;
   let balance=amount,withdrawn=0;
+  const target=code&&scenario&&blend?longYield(f)?.apr:null;
   for(let i=1;i<=months;i++){
-   const years=scenario?(days[i]-days[i-1])/365:(Date.parse(dates[i])-Date.parse(dates[i-1]))/(365*86400000);
-   let factor;
-   if(!code)factor=(1+rate/100)**years;
-   else if(scenario)factor=(1+returns[code]/100)**years*(usd?(1+fx/100)**(1/months):1);
-   else factor=daily[code][dates[i]]/daily[code][dates[i-1]];
-   balance*=factor;
-   const take=Math.min(balance,buy);
-   balance-=take;
+   const span=Date.parse(dates[i])-Date.parse(dates[i-1]);
+   const years=span/(365*86400000);
+   const factor=!code?(1+rate/100)**years:scenario?
+    (1+E.parkingApr(returns[code],target,i)/100)**years*(usd?(1+fx/100)**(1/months):1):
+    daily[code][dates[i]]/daily[code][dates[i-1]];
+   // Sell only the requested amount early. The remainder stays invested through purchase day.
+   const before=!code||sales[i]===dates[i]?factor:scenario?
+    factor**((Date.parse(sales[i])-Date.parse(dates[i-1]))/span):
+    daily[code][sales[i]]/daily[code][dates[i-1]];
+   const take=Math.min(balance*before,buy);
+   balance=(balance*before-take)*(factor/before);
    withdrawn+=take;
   }
   return {name,balance,withdrawn,gain:balance+withdrawn-amount};
  });
- return {dates,results};
+ return {dates,sales,results};
 }
 function initParking(){
  const post=JSON.parse($('postData').textContent);
  const terms=Object.entries(post.rates).map(([m,r])=>[Number(m),r]);
  const label=m=>m>=12?m/12+'년':m+'개월';
- const start=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
- const days=postDays(start,60);
+ const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+ const start=new Date(E.krxDay(Date.parse(today))).toISOString().slice(0,10);
+ const contract=postDays(start,60);
+ const days=contract.map(n=>(E.krxDay(Date.parse(start)+n*86400000)-Date.parse(start))/86400000);
  $('postStamp').textContent=(post.failed||Date.parse(start)-Date.parse(post.checked)>4*86400000||start.slice(0,7)!==post.checked.slice(0,7)?'최신 금리 확인 필요 · ':'')+post.effective+' 적용 · '+post.checked+' 조회';
  $('postTerms').innerHTML=terms.map(([m,r])=>`<tr><th scope="row"><label><input type="checkbox" checked id="postUse${m}"> ${label(m)}</label></th><td>${r.toFixed(2)}%</td><td id="postInt${m}"></td></tr>`).join('');
  $('postStart').textContent=start;
@@ -4549,7 +4604,7 @@ function initParking(){
   $('parkCalc').scrollIntoView({block:'start'});
  };
  function updatePost(amount){
-  for(const [m,r] of terms)$('postInt'+m).textContent=amount?won(Math.round(amount*r/100*days[m]/365)):'—';
+  for(const [m,r] of terms)$('postInt'+m).textContent=amount?won(Math.round(amount*r/100*contract[m]/365)):'—';
  }
  function changeMode(){
   const period=$('parkMonths');
@@ -4629,6 +4684,10 @@ function initParking(){
     const div=document.createElement('div');
     div.className='field';
     div.innerHTML=`<label for="park${f.code}">${escape(f.name)} · ${f.usd?'달러':'원화'} (%)</label><input id="park${f.code}" type="number" min="-99" max="100" step="any" value="${(localYield(f)??3).toFixed(2)}">`;
+    const long=longYield(f),hint=document.createElement('small');
+    hint.className='long-apr';
+    hint.textContent=long?long.months+'개월 연복리 '+long.apr.toFixed(2)+'%':'18개월 자료 부족 · 첫해 유지';
+    div.append(hint);
     inputs.set(f.code,div);
    }
    return inputs.get(f.code);
@@ -4650,6 +4709,7 @@ function initParking(){
    return el.valueAsNumber;
   };
   for(const id of ['parkDecision','postChart','postSchedule'])$(id).replaceChildren();
+  $('sellDates').replaceChildren();
   changeMode();$('parkBuy').parentElement.hidden=$('parkBuy').disabled;updatePost(null);$('postSplit').textContent='';$('postHistoryNote').hidden=scenario;
   $('parkCaption').textContent=$('parkBase').textContent=$('parkBuyHint').textContent='';
   try{
@@ -4660,17 +4720,22 @@ function initParking(){
    $('parkBuyHint').textContent=buy?'월 '+won(Math.round(buy)):'인출 없이 보관';
    const fx=scenario&&funds.some(f=>f.usd)?read('parkFx'):0;
    const returns=scenario?Object.fromEntries(funds.map(f=>[f.code,read('park'+f.code)])):{};
-   const {dates,results}=parkingComparison({days,funds,daily,amount,buy,rate,months,scenario,fx,returns});
+   const blend=months>12&&$('parkBlend').checked,settle=$('parkSettle').checked;
+   $('blendLabel').hidden=months<=12;
+   for(const el of $('parkRates').querySelectorAll('.long-apr'))el.hidden=!blend;
+   $('settlementOptions').hidden=!buy;
+   const {dates,sales,results}=parkingComparison({start,days,funds,daily,amount,buy,rate,months,scenario,fx,returns,settle,blend});
+   if(buy)$('sellDates').innerHTML=dates.slice(1).map((d,i)=>`<div class="parkInfo">매도 ${sales[i+1]} → 매수 ${d}</div>`).join('');
    if(scenario){
     const selected=terms.filter(([m])=>$('postUse'+m).checked);
-    const plan=postLadder({amount,buy,months,rate,days,terms:selected,buffer:+$('postBuffer').checked,start});
+    const plan=postLadder({amount,buy,months,rate,days,contract,terms:selected,buffer:+$('postBuffer').checked,start});
     schedule(plan,amount);
     results.splice(1,0,plan);
     $('postSplit').innerHTML='<b>초기 배분 · '+(buy?'월 '+won(Math.round(buy))+' 매수':'전액 보관')+'</b>'+
      plan.buckets.map(b=>'<div class="pair"><span>'+(b.term?label(b.term)+' 예금':'대기현금')+'</span><strong>'+won(b.principal)+'</strong></div>').join('')+
      (plan.buckets.every(b=>!b.term)?'<small>매수 시점과 금리 조건상 선택한 예금을 쓰지 않습니다.</small>':'');
    }
-   $('parkCaption').textContent=(scenario?months+'개월'+(funds.some(f=>f.usd)?' · 환율 '+fx+'% 변화':''):dates[0]+' ~ '+dates.at(-1))+' · 고정 연 '+rate+'% · 세전';
+   $('parkCaption').textContent=(scenario?months+'개월 · '+dates[0]+' ~ '+dates.at(-1)+(funds.some(f=>f.usd)?' · 환율 '+fx+'% 변화':''):dates[0]+' ~ '+dates.at(-1))+' · 고정 연 '+rate+'% · 세전'+(buy?(settle?' · ETF 2거래일 전 매도':' · ETF 당일 매도'):'');
    summary(results,amount,buy,months);
    const max=Math.max(1,...results.map(r=>Math.abs(r.gain)));
    $('parkResults').innerHTML=results.map(({name,gain,balance,withdrawn},i)=>{
@@ -6065,7 +6130,7 @@ function init(){
   $('futureTrendPlan').value='1';
   updateFutureCashSettings();
   restoreChip();
-  $('dcBuffer').checked=true;$('reserveShift').value=0;
+  $('reserveBlend').checked=true;$('dcBuffer').checked=true;$('reserveShift').value=0;
   const extra={planDbMode:'calibrated',planDbMonthly:9886209,planDcMode:'salary',planDcAnnual:9886209,planDcTiming:'cycle12',planBonusGrowth:0,planOutside:'cash',planDcSpeed:'auto',planDcGrowthMode:'wage',planElb:'elb',planElbRate:3,
    optTarget:'investment',optObjective:'final',optMaxMdd:25,optRiskStep:10,optSafeStep:25,optTrain:70};for(const [id,value] of Object.entries(extra))$(id).value=value;$('optFrequency').checked=false;
   initializedDeposits=false;
@@ -6092,7 +6157,7 @@ function init(){
   const cfg=read({},auto);
   const plan=planAssumptions();
   delete plan.reserve;
-  return {app:'retirement-lab',version:2,reserveId:$('planElb').value,buffer:$('dcBuffer').checked,shift:$('reserveShift').value,allocationState:mixState(),entryCustomized,safeAuto:$('safeAuto').checked,safeLinked:$('safeLink').checked,config:cfg,plan,search:optSearch(),ownDeposits:$('ownDeposits').checked,payLinked:$('payLink').checked,independentPay,modeInputs:savedModes(),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]};
+  return {app:'retirement-lab',version:2,reserveId:$('planElb').value,buffer:$('dcBuffer').checked,blend:$('reserveBlend').checked,shift:$('reserveShift').value,allocationState:mixState(),entryCustomized,safeAuto:$('safeAuto').checked,safeLinked:$('safeLink').checked,config:cfg,plan,search:optSearch(),ownDeposits:$('ownDeposits').checked,payLinked:$('payLink').checked,independentPay,modeInputs:savedModes(),semiconductorSource:cfg.semiconductor?DATA.semiconductor.source:null,dataPeriod:[DATA.dates[0],DATA.dates.at(-1)]};
  }
  $('saveConfig').onclick=()=>{try{download('retirement_lab_settings.json',JSON.stringify(settingsSnapshot(),null,2),'application/json');fileStatus.textContent='설정 파일을 저장했습니다.';}catch(e){fileStatus.textContent=e.message;}};
  $('loadConfig').onclick=()=>$('configFile').click();
@@ -6116,7 +6181,7 @@ function init(){
   $('planDcGrowthMode').value='wage';
   if(parsed.plan){const mapping={dbMode:'planDbMode',dbMonthly:'planDbMonthly',dcMode:'planDcMode',dcAnnual:'planDcAnnual',dcTiming:'planDcTiming',bonusGrowth:'planBonusGrowth',outsideBonus:'planOutside',dcSpeed:'planDcSpeed',dcGrowthMode:'planDcGrowthMode',elb:'planElb',elbRate:'planElbRate'};for(const [key,id] of Object.entries(mapping))if(parsed.plan[key]!==undefined)$(id).value=key==='elb'?E.normalizeElb(parsed.plan[key]):parsed.plan[key];}
   if(Array.from($('planElb').options).some(o=>o.value===parsed.reserveId))$('planElb').value=parsed.reserveId;
-  $('dcBuffer').checked=parsed.buffer!==false;$('reserveShift').value=parsed.shift??0;
+  $('reserveBlend').checked=parsed.blend!==false;$('dcBuffer').checked=parsed.buffer!==false;$('reserveShift').value=parsed.shift??0;
   if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
   $('goal').value=$('goal').defaultValue;$('inflation').value=$('inflation').defaultValue;
   $('shock').value='base';$('shockMonth').value='6';
@@ -6212,7 +6277,7 @@ function init(){
   $('planElbRate').disabled=$('planElb').value==='none';
   $('elbProjection').textContent=$('planElb').value==='none'?'대기현금으로 두고 매수합니다.':'1년치 매수 현금을 먼저 남긴 뒤 나머지를 예치합니다.';
  });
- for(const id of ['dcBuffer','reserveShift','planDcGrowthMode','planDcSpeed','planElb','planElbRate','cashRate'])$(id).addEventListener('change',()=>{
+ for(const id of ['reserveBlend','dcBuffer','reserveShift','planDcGrowthMode','planDcSpeed','planElb','planElbRate','cashRate'])$(id).addEventListener('change',()=>{
   markDirty();updateFutureCashSettings();if(modeIndex===0)run();
  });
  for(const id of ['reserveShift','cashRate','planElbRate','planDcAnnual','planDbMonthly','planBonusGrowth'])$(id).addEventListener('input',markDirty);
