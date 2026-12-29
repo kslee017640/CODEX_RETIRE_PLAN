@@ -939,6 +939,8 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #futureAllocation .score-note,#modelAlert{padding:10px;border-radius:10px;line-height:1.6;color:var(--ink);word-break:keep-all;background:#799bc31c}
 #allocationPresets button[data-invalid=true],#modelAlert{box-shadow:inset 0 0 0 2px #df902a}
 #modelAlert{background:#edab2820;font-size:.9rem}
+#scenarioOutput .recovery{border:0;padding:0 0 10px;color:var(--muted)}
+#scenarioOutput .alloc-grid>small:not(.recovery){font-weight:bold;color:var(--ink)}
 #shortage,#rankModels{display:contents}
 .decision details{border-top:1px solid var(--line);padding:12px 0;margin-top:6px}
 .decision summary{font-weight:750;cursor:pointer;word-break:keep-all}
@@ -1012,7 +1014,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.12</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.13</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -3836,6 +3838,16 @@ function futureWorkerMain(){
       else column[m]*=(1-.03*w)**(Math.min(m,shock==='slow'?60:lastMonth)/12);
      }
     });
+    if(data.fxDelta){
+     // Safe series already contains KRW returns. Only shock its USD share once.
+     const w=config.safeWeights??[100,0,0,0,0];
+     const usd=(w[0]+w[4]+.5*(w[1]+w[2]+w[3]))/100;
+     for(let m=1;m<=lastMonth;m++){
+      const ratio=(1+data.fxDelta)**(m/lastMonth);
+      fx[m]*=ratio;
+      if(price.ace)price.ace[m]*=1+usd*(ratio-1);
+     }
+    }
     return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
    }
    function allocationSamples(weights){
@@ -3949,6 +3961,7 @@ function futureWorkerMain(){
     return;
    }
    if(data.benchmark||data.summaryOnly){
+    const recoveries=[],underwater=[];
     const plans=data.studyPlans?allocationSamples(data.studyPlans):null;
     const actual=data.benchmark;
     const samples=Array.from({length:3},()=>new Float64Array(count));
@@ -3957,6 +3970,21 @@ function futureWorkerMain(){
     for(let path=0;path<count;path++){
      const result=simulate();
      plans?.add(path,result.dcResult);
+     if(data.trackRecovery){
+      const marks=result.dcResult.marks;
+      let longest=0,peakMonth=0;
+      for(let m=1;m<=lastMonth;m++){
+       if(marks[m].drawdown>=-1e-10)peakMonth=m;
+       else longest=Math.max(longest,m-peakMonth);
+      }
+      underwater.push(longest);
+      if(hit){
+       const before=marks[hit-1].nav??1;
+       for(let m=hit;m<=lastMonth;m++){
+        if(marks[m].nav>=before){recoveries.push(m-hit);break;}
+       }
+      }
+     }
      if(!names){
       names=result.rows.map(row=>row.name);
       db=result.rows[0].total;
@@ -3984,7 +4012,12 @@ function futureWorkerMain(){
      return {...summary,...actual[i],rank:rank/count};
     });
     const medians=plans?.finish().map(r=>r.mid);
-    self.postMessage({checks,medians,aboveRate:samples[1].reduce((n,x)=>n+(x>db),0)/count});
+    const recovery=data.trackRecovery?{
+     longest:percentile(underwater.sort((a,b)=>a-b),.5),
+     months:recoveries.length?percentile(recoveries.sort((a,b)=>a-b),.5):null,
+     missed:1-recoveries.length/count
+    }:null;
+    self.postMessage({checks,medians,recovery,aboveRate:samples[1].reduce((n,x)=>n+(x>db),0)/count});
     return;
    }
    const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
@@ -5795,11 +5828,17 @@ function initDecision(input,data){
  <details><summary>예측 방식이 달라도 같은 안이 유리할까?</summary>
  <p class="hint">각 방식의 최종 중앙값 · 행마다 가장 높은 금액에 밑줄을 표시합니다.</p>
  <div class="alloc-grid">${names}<section id="rankModels"><small>모델 비교가 끝나면 표시됩니다.</small></section></div></details>
- <details><summary>수익률과 임금이 바뀌면?</summary>
+ <details><summary>수익률·임금·환율과 은퇴 전 급락</summary>
  <p class="hint">선택한 ${allocations[input.selectedPlan].name} · 같은 시장 1,000개에서 한 조건씩 변경합니다. 기준은 시장 충격을 제외한 기본 시장입니다. 본 계산과 경로 수가 다를 수 있습니다.</p>
  <p class="hint">보수적 가정은 매년 주식의 성장 배수에 0.97을 곱하고 혼합 자산은 주식 비율만큼 조정합니다. 임금은 DB와 임금 연동을 선택한 DC 부담금에 반영합니다.</p>
+ <p class="hint">${input.config.fxMode==='actual'?'원/달러 환율은 기본 경로보다 은퇴 시점에 15% 낮거나 높도록 점진 조정합니다. 혼합 ETF는 추정 달러 비중만 반영합니다.':'환율 고정 설정에서는 환율 비교를 생략합니다.'} 주식 40% 급락은 비교 기간 안에 있는 시점만 계산합니다.</p>
  <button type="button" class="btn" id="scenarioRun">조건별 비교 실행</button><p role="status" id="scenarioStatus"></p><div id="scenarioOutput"></div></details>`;
  const scenarios=[{title:'기본 시장'},{title:'보수적 수익률',shock:'conservative'},...[3,5,8].map(wage=>({title:'임금 연 '+wage+'%',wage}))];
+ if(input.config.fxMode==='actual')scenarios.push({title:'원화 강세 · 환율 −15%',fxDelta:-.15},{title:'원화 약세 · 환율 +15%',fxDelta:.15});
+ for(const y of [5,3,1,0]){
+  const month=(input.years-y)*12;
+  if(month>0)scenarios.push({title:(y?'은퇴 '+y+'년 전':'은퇴 마지막 달')+' 급락',shock:'custom',month});
+ }
  const button=$('scenarioRun'),status=$('scenarioStatus');
  const finish=msg=>{stopScenarios();button.textContent='조건별 비교 실행';status.textContent=msg;};
  button.onclick=()=>{
@@ -5812,7 +5851,7 @@ function initDecision(input,data){
    const item=scenarios[reports.length];
    status.textContent=(reports.length+1)+' / '+scenarios.length+' · '+item.title+' 계산 중…';
    const wage=item.wage??input.assumptions.salaryGrowth;
-   worker.postMessage({...input,count:1000,summaryOnly:true,shock:item.shock||'base',config:{...input.config,wageGrowth:wage},assumptions:{...input.assumptions,salaryGrowth:wage}});
+   worker.postMessage({...input,count:1000,summaryOnly:true,trackRecovery:true,shock:item.shock||'base',shockMonth:item.month,fxDelta:item.fxDelta,config:{...input.config,wageGrowth:wage},assumptions:{...input.assumptions,salaryGrowth:wage}});
   }
   worker.onerror=()=>{if(worker===scenarioWorker)finish('비교 계산을 시작하지 못했습니다.');};
   worker.onmessage=({data:result})=>{
@@ -5821,8 +5860,11 @@ function initDecision(input,data){
    if(!result.checks)return;
    const item=scenarios[reports.length], [base,dc]=result.checks;
    reports.push('<small>'+item.title+'</small><div>'+compact(base.median)+'</div><div>'+compact(dc.median)+'</div><div>'+percent(result.aboveRate)+'</div>');
+   const rec=result.recovery;
+   const note=item.month?'급락 직전까지 회복 '+(rec.months===null?'사례 없음':rec.months+'개월')+' · 미회복 '+percent(rec.missed):'';
+   reports.push('<small class="recovery">최장 고점 미달 '+rec.longest+'개월'+(note?'<br>'+note:'')+'</small>');
    if(reports.length<scenarios.length)return next();
-   $('scenarioOutput').innerHTML='<div class="alloc-grid"><b>DB</b><b>DC 중앙값</b><b>DB 초과</b>'+reports.join('')+'</div>';
+   $('scenarioOutput').innerHTML='<div class="alloc-grid"><b>DB</b><b>DC 중앙값</b><b>DB 초과</b>'+reports.join('')+'</div><p class="hint">입금 효과를 뺀 월말 수익률 기준입니다. 최장 고점 미달은 과거 최고점 아래에 연속으로 머문 최장 기간의 중앙값입니다. 급락 직전 수준까지 회복한 경로의 중앙 개월 수와 은퇴까지 회복하지 못한 비율을 함께 표시합니다. 0개월은 급락한 달에 이미 회복했다는 뜻입니다.</p>';
    finish('조건별 비교 완료');
   };
   next();

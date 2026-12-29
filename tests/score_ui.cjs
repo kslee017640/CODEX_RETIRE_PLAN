@@ -18,7 +18,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   assert.equal(await p.locator('#rankModels div').count(),12);
   await p.evaluate(()=>scenarioRun.click());
   await p.waitForFunction(()=>scenarioOutput.children.length||scenarioStatus.textContent.includes('오류'));
-  assert(await p.evaluate(()=>scenarioOutput.querySelectorAll('small').length>=5&&!scenarioOutput.textContent.includes('NaN')));
+  assert(await p.evaluate(()=>scenarioOutput.querySelectorAll('small').length>=5&&scenarioOutput.textContent.includes("미회복")&&!scenarioOutput.textContent.includes('NaN')));
   const info=await p.evaluate(()=>{
    const rates=()=>[...futureAllocation.querySelectorAll('[data-goal]')].map(e=>parseFloat(e.textContent));
    const before=rates();
