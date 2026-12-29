@@ -17,6 +17,15 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
    assert(f.nav&&f.fee>=0&&f.daily[f.date]===f.price&&Number.isFinite(f.one));
    if(f.group==='sofr')assert(Number.isFinite(f.three));
   }
+  assert.equal(await p.locator('#postTerms tr:visible').count(),6);
+  await ev(()=>{postCompare.click();parkMonths.value=60;parkMonths.dispatchEvent(new Event('input',{bubbles:true}))});
+  assert(await ev(()=>postSplit.textContent.includes('초기 배분')&&parkBuy.disabled&&parkCalc.open));
+  assert(await ev(()=>postTable.offsetWidth<=parkingBox.clientWidth));
+  await ev(()=>{for(const c of postTerms.querySelectorAll('input'))c.click()});
+  assert(await ev(()=>postSplit.textContent.includes('대기현금')&&!postSplit.textContent.includes('개월 예금')));
+  await ev(()=>{postEqual.click();postUse12.click();parkMonths.value=12;parkRate.value=0;parkBuy.value=0;parkBuy.dispatchEvent(new Event('input',{bubbles:true}))});
+  assert(await ev(()=>postSplit.textContent.includes('1년 예금')&&parkResults.children[1].querySelector('strong').textContent.replace('+','')===postInt12.textContent));
+  await ev(()=>{parkRate.value=3;postEqual.click()});
   for(let i=0;i<5;i++){
    await p.evaluate(j=>{parkTypes.children[j].click();parkHistory.click()},i);
    const count=i===4?3:5;
@@ -31,7 +40,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
     parkFx.value=-10;parkFx.dispatchEvent(new Event('input',{bubbles:true}));
     return gains().map((v,j)=>v!==before[j]);
    });
-   assert.deepEqual(changes,[false,...rows.filter(f=>f.group===['cd','mm','kofr','sofr','other'][i]).map(f=>f.usd)]);
+   assert.deepEqual(changes,[false,false,...rows.filter(f=>f.group===['cd','mm','kofr','sofr','other'][i]).map(f=>f.usd)]);
   }
   await ev(()=>etfGroups.children[0].click());
   assert.equal(await p.locator('#etfQuick a:visible').count(),4);

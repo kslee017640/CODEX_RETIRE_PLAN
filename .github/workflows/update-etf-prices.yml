@@ -26,6 +26,9 @@ jobs:
       - name: Refresh parking ETF quotes, returns and net assets
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: python3 scripts/update_parking.py
+      - name: Refresh Korea Post retirement rates
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: python3 scripts/update_post.py
       - name: Publish successful updates
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |
