@@ -1,11 +1,15 @@
-# 퇴직연금 투자 실험실 V13.5 인수인계
+# 퇴직연금 투자 실험실 V13.6 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V13.5.html](versions/retirement_backtest_lab_V13.5.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.6, V13.7 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V13.6.html](versions/retirement_backtest_lab_V13.6.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.7, V13.8 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V13.6 변경
+
+- 미래 계산의 공통 가격 기간과 난수 열을 고정했습니다. 비중과 무관한 설정 자동 저장, 현재 안 재선택, 미입력 표시 및 파킹 비교 기간 전환을 수정했습니다.
 
 ## V13.5 변경
 
