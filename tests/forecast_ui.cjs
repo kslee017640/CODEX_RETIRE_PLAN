@@ -33,7 +33,7 @@ const {chromium}=require('playwright');
    else assert.match(result.caption,/직접 설정/);
    assert(result.caption.includes(history==='vig'?'2006-11':'2011-10'));
    assert(result.folded&&result.expanded&&result.width<=360);
-   assert(await page.evaluate(()=>{allocationPresets.children[0].click();return futureResults.hidden&&nextPulse.hidden&&planOutputTitle.parentElement.hidden}));
+   assert(await page.evaluate(()=>{const selected=allocationPresets.querySelector('[aria-pressed="true"]');selected.click();if(futureResults.hidden)return false;[...allocationPresets.children].find(b=>b!==selected).click();return futureResults.hidden&&nextPulse.hidden&&planOutputTitle.parentElement.hidden}));
    console.log(choice,model,history,result.dc);
   }
   assert.deepEqual(errors,[]);

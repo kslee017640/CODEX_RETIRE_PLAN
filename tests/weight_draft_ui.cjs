@@ -82,6 +82,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await checkDefaults();
   await page.evaluate(()=>{riskEdit.open=true;profileEdit.open=true;rememberSettings.click()});
   await fill(dividend);
+  await page.fill('#weightSchd','');
+  assert.match(await page.textContent('#weightTotal'),/미입력/);
   await page.fill('#planInitial','210000000');
   const key='retirement-lab-inputs-v1';
   await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.config.initial===210000000,key,{timeout:5000});

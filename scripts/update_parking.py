@@ -42,6 +42,7 @@ def refresh(row, now):
             raise ValueError("stale or incomplete history")
         result.update(date=last, price=prices[last], volume=volumes.get(last),
                       listed=first, one=trailing(prices, end, 1), three=trailing(prices, end, 3),
+                      monthly={day[:7]: prices[day] for day in sorted(prices)},
                       daily={day: prices[day] for day in sorted(prices)[-280:]})
     except Exception as exc:
         errors.append(f"{code} prices: {exc}")

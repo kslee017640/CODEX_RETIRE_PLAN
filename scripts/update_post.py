@@ -53,5 +53,11 @@ if __name__ == "__main__":
     except Exception:
         PAGE.write_text(replace_script(html, "postData", dict(previous, failed=True)))
         raise
+    history = json.loads(re.search(r'id="postHistory">(.*?)</script>', html)[1])
+    dates = json.loads(re.search(r'id="marketData">(.*?)</script>', html, re.S)[1])["dates"]
+    for day in dates[-2:]:
+        if day not in history:
+            history[day] = fetch(datetime.fromisoformat(day).date())["rates"]
+    html = replace_script(html, "postHistory", history)
     PAGE.write_text(replace_script(html, "postData", data))
     print(data)
