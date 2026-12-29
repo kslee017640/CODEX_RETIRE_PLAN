@@ -19,7 +19,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   });
   assert(await ev(()=>!mcBusy.hidden&&futureRun.disabled&&allocationRun.disabled&&mcTitle.innerText.includes('세 배분안')&&mcBar.max===1000));
   assert(await ev(()=>{mcCancel.click();return mcBusy.hidden&&nextPulse.hidden&&futureAllocation.hidden&&futureResults.hidden&&!futureRun.disabled}));
-  await ev(()=>{allocationRun.click();futureRun.scrollIntoView({block:'center'})});
+  await ev(()=>{if(!allocationRun.hidden)throw Error("duplicate button");futureRun.click();futureRun.scrollIntoView({block:'center'})});
   await p.waitForFunction(()=>mcBar.value>0||!futureResults.hidden);
   if(process.env.CHECK_SHOT)await p.screenshot({path:'/tmp/progress.png'});
   await p.waitForFunction(()=>!futureResults.hidden);

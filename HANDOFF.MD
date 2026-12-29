@@ -1,11 +1,15 @@
-# 퇴직연금 투자 실험실 V13.10 인수인계
+# 퇴직연금 투자 실험실 V13.11 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V13.10.html](versions/retirement_backtest_lab_V13.10.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.11, V13.12 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V13.11.html](versions/retirement_backtest_lab_V13.11.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V13.12, V13.13 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V13.11 변경
+
+- 몬테카를로 세 배분안의 중앙값, 하위 10% 경계, DB 초과 확률, 목표 달성률, 최대 낙폭 중앙값, 1위 비율을 상단에서 비교합니다. 퇴직 시 금액 또는 오늘 돈 기준 목표를 선택하며 저장된 경로로 즉시 재집계합니다. 선택한 안의 모델별 최고 중앙값이 최저보다 20% 넘게 높거나 DB 미달 확률 차이가 10%p 이상이면 주의를 표시합니다. 세 안 계산과 후속 분석은 총 5단계로 표시합니다. tests/score_ui.cjs에서 확인합니다.
 
 ## V13.10 변경
 

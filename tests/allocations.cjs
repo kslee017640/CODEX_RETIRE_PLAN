@@ -23,6 +23,8 @@ assert.equal(results.length,3);
 results.forEach(({mid,low,high,trend},i)=>{
  const dc=E.plans(d,{...config,...allocations[i]}).dcResult;
  const expected=dc.final;
+ assert(Math.abs(results[i].dd-dc.mdd)<1e-9);
+ assert(results[i].samples.every(x=>Math.abs(x-expected)<.01));
  assert.equal(trend.length,16);
  trend.forEach((value,year)=>assert(Math.abs(value-dc.marks[year*12].value)<.01));
  assert.equal(trend.at(-1),mid);
