@@ -19,6 +19,11 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   await p.evaluate(()=>scenarioRun.click());
   await p.waitForFunction(()=>scenarioOutput.children.length||scenarioStatus.textContent.includes('오류'));
   assert(await p.evaluate(()=>scenarioOutput.querySelectorAll('small').length>=5&&scenarioOutput.textContent.includes("미회복")&&!scenarioOutput.textContent.includes('NaN')));
+  await p.evaluate(()=>{income.open=true;ret_pension.value=120;ret_delay.value=5;spendRun.click()});
+  await p.waitForFunction(()=>spendOutput.children.length||spendStatus.textContent.includes('실패'));
+  assert.equal(await p.locator('.income-row').count(),5);
+  if(process.env.CHECK_SHOT)await p.locator('#income').screenshot({path:'/tmp/income14.png'});
+  assert(await p.evaluate(()=>{ret_tax.value=10;ret_tax.dispatchEvent(new Event('input',{bubbles:true}));return !spendOutput.children.length&&!futureResults.hidden;}));
   const info=await p.evaluate(()=>{
    const rates=()=>[...futureAllocation.querySelectorAll('[data-goal]')].map(e=>parseFloat(e.textContent));
    const before=rates();

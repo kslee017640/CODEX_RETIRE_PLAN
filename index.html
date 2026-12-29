@@ -941,6 +941,17 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #modelAlert{background:#edab2820;font-size:.9rem}
 #scenarioOutput .recovery{border:0;padding:0 0 10px;color:var(--muted)}
 #scenarioOutput .alloc-grid>small:not(.recovery){font-weight:bold;color:var(--ink)}
+#futureAllocation[hidden]+#income{display:none}
+#income{margin:14px 0}
+#income summary{font-weight:750;cursor:pointer}
+.income-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:12px 0}
+.income-fields label{display:flex;flex-direction:column;justify-content:space-between;font-size:.88rem}
+.income-fields input{min-width:0;width:100%;text-align:right;font-size:16px;margin-top:6px}
+.income-row{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.income-row i,.income-row small{grid-column:1/-1}
+.income-row i{background:#809abc33;border-radius:8px;overflow:hidden}
+.income-row span{display:block;background:#329d89;height:10px;border-radius:8px}
+.income-row small{color:var(--muted)}
 #shortage,#rankModels{display:contents}
 .decision details{border-top:1px solid var(--line);padding:12px 0;margin-top:6px}
 .decision summary{font-weight:750;cursor:pointer;word-break:keep-all}
@@ -1014,7 +1025,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.13</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1032,7 +1043,20 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 <section id="entryChoice" aria-label="목돈 비교 방식" class="fields card section input-zone" hidden>   <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
    <div class="field"><label for="dcEntryConditions">전액 분할 계산 기준</label><select id="dcEntryConditions"><option value="matched" selected>DC 전환과 같은 조건</option><option value="custom">목돈 탭에서 따로 설정</option></select></div>
 </section>
-<section class="pulse" id="pastPulse" hidden></section><section id="pastAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section><section id="futureAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section><section class="pulse" id="nextPulse" hidden></section>
+<section class="pulse" id="pastPulse" hidden></section><section id="pastAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section><section id="futureAllocation" class="alloc-view" hidden aria-label="DC 세 배분안 비교"></section><details id="income" class="card section edit-group">
+ <summary>은퇴 후 월 생활비와 자산 고갈 확률</summary>
+ <p id="spendHint" class="hint"></p>
+ <div class="income-fields"><label>월 생활비 (만원)<input type="number" id="ret_spend" required value="300" step="any" min="1" max="100000"></label><label>은퇴 기간 (년)<input type="number" id="ret_span" required value="30" step="1" min="1" max="60"></label><label>세후 국민연금 (만원/월)<input type="number" id="ret_pension" required value="0" step="any" min="0" max="10000"></label><label>은퇴 후 수령 대기 (년)<input type="number" id="ret_delay" required value="0" step="1" min="0" max="60"></label><label>인출 실효세율 (%)<input type="number" id="ret_tax" required value="5" step="any" min="0" max="90"></label><label>운용수익률 (연 %)<input type="number" id="ret_growth" required value="4" step="any" min="-30" max="40"></label><label>변동성 (연 %)<input type="number" id="ret_vol" required value="8" step="any" min="0" max="60"></label></div>
+ <p class="hint">예시값입니다. 국민연금은 예상 세후 월액을 오늘 돈으로 입력하세요. 생활비와 연금은 ‘퇴직 목표와 물가’의 물가율로 매년 같은 비율만큼 오릅니다. <button type="button" class="btn" id="editInflation">물가 설정</button></p>
+ <button type="button" class="btn primary" id="spendRun">은퇴 생활비 계산</button>
+ <p id="spendStatus" role="status"></p><div id="spendOutput"></div>
+ <details><summary>인출과 고갈 확률 계산 방법</summary>
+ <p>은퇴 전 모의 경로별 최종 금액을 모두 은퇴 계좌로 옮긴다고 가정합니다. DB의 별도 성과금도 포함하며 혼합형은 선택한 안을 따릅니다. 각 제도에 같은 은퇴 후 운용 조건을 적용합니다.</p>
+ <p>매월 초 생활비에서 국민연금을 뺀 부족분을 인출합니다. 연금은 대기 기간 다음 달부터 받고 남으면 따로 저축하지 않습니다. 물가는 월 복리로 환산합니다. 실제 세액은 퇴직소득세와 인출 재원 등에 따라 다릅니다. 모든 인출에 적용할 평균 세율을 입력하세요. 기본 5%는 계산 예시입니다.</p>
+ <p>운용수익률은 비용 차감 후 연 복리 성장률 가정입니다. 월 로그수익률을 서로 독립인 정규분포로 뽑습니다. 은퇴 전 시장과 독립이며 변동성 0%이면 고정 수익률입니다.</p>
+ <p>고갈은 기간 내 잔액이 0원이 되는 경우입니다. 마지막 인출로 잔액이 정확히 0원이 되어도 생활비 충당에는 성공할 수 있습니다. 90% 충당 가능 월 생활비는 국민연금을 포함해 모의 경로의 최소 90%에서 끝까지 쓸 수 있는 오늘 돈 기준 금액입니다. 실제 지급을 보장하지 않습니다.</p>
+ </details></details>
+<section class="pulse" id="nextPulse" hidden></section>
 <form id="profileForm" class="card section profile input-zone" novalidate>
  <details id="profileEdit" class="edit-group"><summary>기본 정보<span id="profileBrief"></span></summary>
  <div class="fields profile-fields"><div class="field"><label for="planInitial">현시점 예상퇴직금 (원)</label><input id="planInitial" type="number" inputmode="numeric" min="1" step="10000" aria-describedby="planInitialReadable"><small class="amount-preview" id="planInitialReadable"></small></div><div class="field"><label for="planSalary">세전 월급 (원)</label><input id="planSalary" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="planSalaryReadable"><small class="amount-preview" id="planSalaryReadable"></small></div><div class="field"><label for="planTenure">근속연수 (년)</label><button class="help-button" type="button" data-ticker="PAY" aria-label="근속연수 (년) 설명" aria-haspopup="dialog">?</button><input id="planTenure" type="number" min="0.01" max="60" step="0.01" value="17.83"></div><div class="field" id="profilePastWage"><label for="planWageGrowth">임금상승률 (연 %)</label><input id="planWageGrowth" type="number" min="-90" max="100" step="any" inputmode="decimal" value="8"></div>   <div class="field" id="profileFutureWage" hidden><label for="futureWageGrowth">미래 임금상승률 (연 %)</label>
@@ -3755,6 +3779,7 @@ function stopScenarios(){
  scenarioWorker=null;
 }
 function invalidateFuture(){
+ resetSpend();spendBase=null;
  stopScenarios();
  clearAllocation();
  $('futureAllocation').hidden=true;
@@ -5806,7 +5831,102 @@ function dividendExplanation(rate){
  return '<details><summary>타미당 · 배당성장과 재투자 반영 방식</summary><div class="dividend-info">'+
   'SCHD의 과거 총수익률에는 배당금의 증감과 '+net+'을 재투자한 복리 효과가 담겨 있습니다. 미래 배당성장률은 따로 예측하지 않습니다.</div></details>';
 }
+// Work in today's won. Discount each beginning-of-month withdrawal back to retirement.
+// Shared independent retirement returns are paired with sorted initial wealth samples.
+function spendSimulation(c,assets,notify){
+ const n=assets[1].length,months=12*c.span,delay=Math.min(months,c.delay*12);
+ const taxFactor=1-c.tax/100,inflation=1+c.inflation/100,scale=inflation**c.years;
+ const drift=(Math.log1p(c.growth/100)-Math.log(inflation))/12,sigma=c.vol/100/Math.sqrt(12);
+ const rows=assets.map(()=>({short:0,empty:0,limits:new Float64Array(n),end:new Float64Array(n),survival:new Uint32Array(c.span)}));
+ let seed=173295;
+ function random(){
+  seed=(seed+0x6D2B79F5)>>>0;
+  let t=Math.imul(seed^(seed>>>15),seed|1);
+  t^=t+Math.imul(t^(t>>>7),t|61);
+  return ((t^(t>>>14))>>>0)/4294967296;
+ }
+ const annual=new Float64Array(c.span),gap=Math.max(0,c.spend-c.pension);
+ for(let k=0;k<n;k++){
+  let discount=1,before=0,after=0;
+  for(let m=0;m<months;m++){
+   if(m<delay)before+=discount;else after+=discount;
+   if(m%12===11)annual[(m-11)/12]=before*c.spend+after*gap;
+   const z=sigma?Math.sqrt(-2*Math.log(1-random()))*Math.cos(2*Math.PI*random()):0;
+   discount*=Math.exp(-drift-sigma*z);
+  }
+  for(let j=0;j<assets.length;j++){
+   const a=assets[j],r=rows[j],pot=a[a.length===1?0:k]/scale*taxFactor;
+   // Pension surplus is not reinvested. The bridge can constrain spending by itself.
+   r.limits[k]=Math.min(before?pot/before:Infinity,(pot+after*c.pension)/(before+after));
+   const left=pot-annual[c.span-1],tol=Math.max(1,pot)*1e-10;
+   if(left < -tol)r.short++;
+   if(left<=tol)r.empty++;
+   r.end[k]=Math.max(0,left)/discount/taxFactor;
+   for(let y=0;y<c.span;y++)if(pot+tol>=annual[y])r.survival[y]++;
+  }
+  if(k%512===0)notify(k+1);
+ }
+ return rows.map(r=>{
+  r.end.sort();r.limits.sort();
+  return {empty:r.empty/n,short:r.short/n,monthly:r.limits[Math.floor(.1*n)],end:(r.end[Math.floor((n-1)/2)]+r.end[Math.floor(n/2)])/2,survival:Array.from(r.survival,x=>x/n)};
+ });
+}
+const spendIds=['spend','span','pension','delay','tax','growth','vol'];
+let spendWorker=null,spendBase=null;
+function resetSpend(){
+ spendWorker?.terminate();spendWorker=null;
+ $('spendOutput').replaceChildren();
+ $('spendStatus').textContent='';
+ $('spendRun').textContent='은퇴 생활비 계산';
+}
+function initSpend(data,years){
+ resetSpend();
+ spendBase={years,assets:[[data.example.db],...data.allocationRows.map(r=>r.samples),data.finalSamples[2]]};
+ $('spendHint').textContent=years+'년 후 은퇴 · '+number.format(spendBase.assets[1].length)+'개 경로 · 오늘 돈 기준';
+}
+function computeSpend(){
+ if(spendWorker){resetSpend();$('spendStatus').textContent='생활비 계산을 중단했습니다.';return;}
+ if(!spendBase)return;
+ const c={years:spendBase.years};
+ for(const id of [...spendIds,'inflation']){
+  const el=$(id==='inflation'?id:'ret_'+id);
+  if(!Number.isFinite(el.valueAsNumber)||!el.validity.valid){
+   if(id==='inflation')$('goalEdit').open=true;
+   el.focus();el.reportValidity();$('spendStatus').textContent='입력 범위를 확인해 주세요.';return;
+  }
+  c[id]=el.valueAsNumber;
+ }
+ c.spend*=10000;c.pension*=10000;
+ resetSpend();
+ const source=spendSimulation.toString()+';onmessage=({data})=>postMessage({rows:spendSimulation(data.c,data.assets,done=>postMessage({done}))})';
+ const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+ let worker;
+ try{worker=spendWorker=new Worker(url);}catch{ $('spendStatus').textContent='계산을 시작하지 못했습니다.';return; }finally{URL.revokeObjectURL(url);}
+ $('spendRun').textContent='생활비 계산 중단';
+ $('spendStatus').textContent='은퇴 후 월별 인출 계산 중…';
+ worker.onerror=()=>{if(worker===spendWorker){resetSpend();$('spendStatus').textContent='계산에 실패했습니다. 입력을 확인해 주세요.';}};
+ worker.onmessage=({data})=>{
+  if(worker!==spendWorker)return;
+  if(data.done){$('spendStatus').textContent='생활비 계산 중 · '+number.format(data.done)+' / '+number.format(spendBase.assets[1].length);return;}
+  resetSpend();
+  const labels=['DB 유지',...allocations.map(a=>a.name),'혼합형'],list=data.rows;
+  const won=v=>number.format(Math.round(v))+'원';
+  const take=amount=>won(amount/(1-c.tax/100));
+  $('spendStatus').textContent='월 세전 인출액 · '+(c.delay?'연금 전 '+take(c.spend)+' · ':'')+(c.delay>=c.span?'기간 내 연금 없음':'연금 수령 중 '+take(Math.max(0,c.spend-c.pension)))+' (오늘 돈)';
+  const selected=activePlan+1;
+  $('spendOutput').innerHTML=`<p class="result-reading"><b>${labels[selected]} · ${c.span}년간 월 ${won(c.spend)} 충당 ${percent(1-list[selected].short)}</b><br>연 물가 ${c.inflation}% 반영 · 은퇴 첫 달 생활비 ${won(c.spend*(1+c.inflation/100)**c.years)}</p>
+   <h4>생활비를 끝까지 충당한 비율</h4>
+   ${list.map((r,i)=>`<div class="income-row"><b>${labels[i]}</b><strong>${percent(1-r.short)}</strong><i><span style="width:${100*(1-r.short)}%"></span></i>
+   <small>계좌 고갈 ${percent(r.empty)} · 90% 충당 가능 월 생활비 ${won(Math.floor(r.monthly))}</small></div>`).join('')}
+   <details><summary>기간별 충당률과 마지막 잔액</summary>
+   <p class="hint">각 시점까지 한 달도 부족하지 않았던 비율입니다. 마지막 잔액은 오늘 돈으로 환산한 인출 전 계좌 잔액의 중앙값입니다.</p>
+   ${list.map((r,i)=>'<p><b>'+labels[i]+' · '+compact(r.end)+'</b><br>'+r.survival.map((v,y)=>(y+1)%5===0||y===c.span-1?(y+1)+'년 '+percent(v):'').filter(Boolean).join(' · ')+'</p>').join('')}</details>`;
+ };
+ worker.postMessage({c,assets:spendBase.assets});
+}
+
 function initDecision(input,data){
+ initSpend(data,input.years);
  const host=document.createElement('div');
  host.className='decision';
  $('futureAllocation').append(host);
@@ -6351,6 +6471,7 @@ function init(){
    const select=$(id);
    select.selectedIndex=Math.max(0,Array.from(select.options).findIndex(option=>option.defaultSelected));
   }
+  for(const id of spendIds)$('ret_'+id).value=$('ret_'+id).defaultValue;
   $('goalBasis').value='future';
   for(const id of ['goal','inflation','futureYears','futureMonthly','futureWageGrowth','dcEntryRate','dcEntrySplit','dcEntryYears'])$(id).value=$(id).defaultValue;
   $('futureTrendPlan').value='1';
@@ -6366,7 +6487,10 @@ function init(){
  document.querySelectorAll('[data-years]').forEach(el=>el.onclick=()=>{if(modeIndex===4){const i=DATA.dates.indexOf($('end').value);$('start').value=DATA.dates[Math.max(0,i-12*Number(el.dataset.years))];$('start').dispatchEvent(new Event('input',{bubbles:true}));return;}const e=DATA.dates.indexOf($('end').value);const s=Math.max(0,e-Number(el.dataset.years)*12);$('start').value=DATA.dates[s];markDirty();run();});
  document.querySelectorAll('[data-panel]').forEach(el=>el.onclick=()=>switchPanel(el.dataset.panel));
  $('prevPage').onclick=()=>{page--;monthlyTable();};$('nextPage').onclick=()=>{page++;monthlyTable();};
- const savedModeInputs=['safeYears','safePaths','safeStepSize','safeGoal','safeMoney','shockMonth','goal','goalBasis','inflation','shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
+ $('spendRun').onclick=computeSpend;
+ $('editInflation').onclick=()=>{$('goalEdit').open=true;$('inflation').focus();};
+ for(const id of [...spendIds.map(x=>'ret_'+x),'inflation'])$(id).addEventListener('input',resetSpend);
+ const savedModeInputs=[...spendIds.map(x=>'ret_'+x),'safeYears','safePaths','safeStepSize','safeGoal','safeMoney','shockMonth','goal','goalBasis','inflation','shock','futureYears','futureModel','futurePaths','futureBuyMode','futureMonthly','futureWageGrowth','futureDcGrowth','dcEntryMode','dcEntryConditions','dcEntrySplitMode','dcEntrySplit','dcEntryRate','dcEntryYears','dcEntryPaths'];
  function savedModes(){
   const values={};
   for(const id of savedModeInputs){
@@ -6409,6 +6533,7 @@ function init(){
   if(Array.from($('planElb').options).some(o=>o.value===parsed.reserveId))$('planElb').value=parsed.reserveId;
   $('reserveBlend').checked=parsed.blend!==false;$('dcBuffer').checked=parsed.buffer!==false;$('reserveShift').value=parsed.shift??0;
   if(parsed.search){const mapping={target:'optTarget',objective:'optObjective',maxMdd:'optMaxMdd',riskStep:'optRiskStep',safeStep:'optSafeStep',trainPercent:'optTrain'};for(const [key,id] of Object.entries(mapping))if(parsed.search[key]!==undefined)$(id).value=parsed.search[key];$('optFrequency').checked=Boolean(parsed.search.frequency);}
+  for(const id of spendIds)$('ret_'+id).value=$('ret_'+id).defaultValue;
   $('goalBasis').value='future';
   $('goal').value=$('goal').defaultValue;$('inflation').value=$('inflation').defaultValue;
   $('shock').value='base';$('shockMonth').value='6';
