@@ -939,6 +939,12 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #futureAllocation .score-note,#modelAlert{padding:10px;border-radius:10px;line-height:1.6;color:var(--ink);word-break:keep-all;background:#799bc31c}
 #allocationPresets button[data-invalid=true],#modelAlert{box-shadow:inset 0 0 0 2px #df902a}
 #modelAlert{background:#edab2820;font-size:.9rem}
+#shortage,#rankModels{display:contents}
+.decision details{border-top:1px solid var(--line);padding:12px 0;margin-top:6px}
+.decision summary{font-weight:750;cursor:pointer;word-break:keep-all}
+.decision .alloc-grid{margin-top:10px}
+.decision .alloc-grid>b{--series:#6199ce}
+.decision .alloc-grid div{overflow-wrap:anywhere;padding:5px 0}
 #goalBasis{margin-bottom:10px;width:100%}
 
 #profileForm{display:block}
@@ -1006,7 +1012,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.11</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.12</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -3361,6 +3367,10 @@ function goalResults(samples,years,ranges,rows){
    cell.textContent=target?percent(rates[i]):'—';
    cell.classList.toggle('leader',!!target&&rates[i]===Math.max(...rates)&&Math.min(...rates)!==rates[i]);
   });
+  $('shortage').innerHTML=rows.map(row=>{
+   const missed=target?row.samples.filter(x=>x<target):[];
+   return '<div>'+(missed.length?compact(missed.reduce((sum,x)=>sum+target-x,0)/missed.length):'—')+'</div>';
+  }).join('');
   $('scoreGoal').textContent=target?'목표 달성 · 퇴직 시 '+compact(target)+' 이상':'목표액과 물가 입력 확인';
  };
 
@@ -3737,7 +3747,13 @@ function setFutureCalibrationVisible(visible){
  $('futureCalibrate').setAttribute('aria-expanded',String(visible));
  $('futureCalibrate').textContent=visible?'과거 통계값 접기':'과거 통계값 확인';
 }
+let scenarioWorker=null;
+function stopScenarios(){
+ scenarioWorker?.terminate();
+ scenarioWorker=null;
+}
 function invalidateFuture(){
+ stopScenarios();
  clearAllocation();
  $('futureAllocation').hidden=true;
  $('futureRun').textContent='세 배분안 함께 계산';
@@ -3933,12 +3949,14 @@ function futureWorkerMain(){
     return;
    }
    if(data.benchmark||data.summaryOnly){
+    const plans=data.studyPlans?allocationSamples(data.studyPlans):null;
     const actual=data.benchmark;
     const samples=Array.from({length:3},()=>new Float64Array(count));
     let names, db;
     const below=[0,0,0];
     for(let path=0;path<count;path++){
      const result=simulate();
+     plans?.add(path,result.dcResult);
      if(!names){
       names=result.rows.map(row=>row.name);
       db=result.rows[0].total;
@@ -3965,7 +3983,8 @@ function futureWorkerMain(){
      }
      return {...summary,...actual[i],rank:rank/count};
     });
-    self.postMessage({checks});
+    const medians=plans?.finish().map(r=>r.mid);
+    self.postMessage({checks,medians,aboveRate:samples[1].reduce((n,x)=>n+(x>db),0)/count});
     return;
    }
    const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
@@ -4188,7 +4207,7 @@ function runFuture(validation=false,automatic=false){
  if(!validation){
   clearAllocation();
   $('futureAllocation').hidden=true;
-  $('futureAllocation').replaceChildren();
+   stopScenarios();$('futureAllocation').replaceChildren();
   $('walkForwardResults').hidden=true;
   $('replayJump').hidden=true;
   $('validation20Results').hidden=true;
@@ -4307,6 +4326,7 @@ function runFuture(validation=false,automatic=false){
 
    $('futureDividendNote').innerHTML=c.schd?dividendExplanation(c.schdTax):'';
    autoAllocation(true,{setup,config:c,assumptions,rows:data.allocationRows,variants:comparePlans,db:example.db});
+   initDecision({ ...setup,config:c,assumptions,dates,count,years,comparePlans,selectedPlan:activePlan,...marketShock(years)},data);
    goalResults(data.finalSamples,years,ranges,data.allocationRows);
    $('futureResults').hidden=false;
    $('futureRun').textContent='계산한 결과 보기';
@@ -4315,7 +4335,7 @@ function runFuture(validation=false,automatic=false){
    finishFuture();
    report('기본 계산 완료 · 다른 방식과 비교 중입니다.');
    const checks=ranges.map((r,i)=>({name:example.names[i],low:r[0],median:r[2],high:r[4],below:i?below[i-1]/count:0}));
-   runModelStudy(false,{setup,config:c,assumptions,checks,count});
+   runModelStudy(false,{setup,config:c,assumptions,checks,count,comparePlans,selected:activePlan,medians:data.allocationRows.map(r=>r.mid)});
   };
   worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark,comparePlans,selectedPlan:activePlan,...(validation?{}:marketShock(years))});
  }catch(error){finishFuture();report(error.message);}
@@ -4389,6 +4409,12 @@ function renderModelStudy(results,validate,count,setup){
   const db=results[0].checks[0];
   const spread=$('modelSpread');
   if(spread&&results.length===studyModels.length){
+   if($('rankModels')&&results.every(r=>r.medians)){
+    $('rankModels').innerHTML=results.map(({label,medians})=>{
+     const peak=Math.max(...medians);
+     return '<small>'+label+'</small>'+medians.map(x=>'<div class="'+(x===peak?'leader':'')+'">'+compact(x)+'</div>').join('');
+    }).join('');
+   }
    const amounts=results.map(r=>r.checks[1].median),miss=results.map(r=>r.checks[1].below);
    spread.textContent='GBM과 3·6·12개월 부트스트랩 비교 · DC 중앙값 '+compact(Math.min(...amounts))+' ~ '+compact(Math.max(...amounts))+
     ' · DB 미달 비율 '+percent(Math.min(...miss))+' ~ '+percent(Math.max(...miss))+' (모델별 결과의 최솟값과 최댓값)';
@@ -4456,7 +4482,7 @@ function runModelStudy(validate,base=null){
    const i=queue.findIndex(m=>m.model===setup.model&&(m.model==='gbm'||m.block===setup.block));
    if(i>=0){
     const done=queue.splice(i,1)[0];
-    results.push({...done,checks:base.checks});
+    results.push({...done,checks:base.checks,medians:base.medians});
     // Publish all model comparisons together after the remaining paths finish.
    }
   }
@@ -4477,7 +4503,7 @@ function runModelStudy(validate,base=null){
    const {job,model,block,label}=queue[results.length-reused];
    updateProgress(0,false);
    report(`${validate?'과거 검증':'모델 비교'} ${results.length+1}/${queue.length+reused} · ${label} · ${job.years}년 경로 계산 중…`);
-   worker.postMessage({...setup,...job,...scenario,config,assumptions,count,model,block,summaryOnly:true});
+   worker.postMessage({...setup,...job,...scenario,config,assumptions,count,model,block,summaryOnly:true,studyPlans:base?.comparePlans,selectedPlan:base?.selected});
   }
   worker.onerror=()=>{if(futureWorker===worker)fail('백그라운드 계산을 계속할 수 없습니다.');};
   worker.onmessage=({data})=>{
@@ -4487,7 +4513,7 @@ function runModelStudy(validate,base=null){
     progress.value=(results.length-reused)*count+data.done;
     updateProgress(data.done,data.sorting);return;
    }
-   results.push({...queue[results.length-reused],checks:data.checks});
+   results.push({...queue[results.length-reused],checks:data.checks,medians:data.medians});
    const more=results.length-reused<queue.length;
    if(!more)renderModelStudy(results,validate,count,setup);
    if(more){next();return;}
@@ -5746,6 +5772,61 @@ function dividendExplanation(rate){
  const net=Number(rate)===0?'세금 차감 전 배당금 전액':('배당금에서 '+Number(rate)+'%를 뺀 나머지 전액');
  return '<details><summary>타미당 · 배당성장과 재투자 반영 방식</summary><div class="dividend-info">'+
   'SCHD의 과거 총수익률에는 배당금의 증감과 '+net+'을 재투자한 복리 효과가 담겨 있습니다. 미래 배당성장률은 따로 예측하지 않습니다.</div></details>';
+}
+function initDecision(input,data){
+ const host=document.createElement('div');
+ host.className='decision';
+ $('futureAllocation').append(host);
+ const names=allocations.map(a=>'<b>'+a.name+'</b>').join('');
+ const db=data.example.db;
+ const gaps=data.allocationRows.map(({samples})=>{
+  let plus=0,minus=0,n=0,m=0;
+  for(const v of samples){
+   if(v>db){plus+=v-db;n++;}
+   if(v<db){minus+=db-v;m++;}
+  }
+  return [n?compact(plus/n):'—',percent(m/samples.length),m?compact(minus/m):'—'];
+ });
+ const metric=(label,j)=>'<small>'+label+'</small>'+gaps.map(g=>'<div>'+g[j]+'</div>').join('');
+ host.innerHTML=`<details><summary>DB보다 얼마나 더 받거나 덜 받을까?</summary>
+ <p class="hint">DB 유지 ${compact(db)} 기준 · 각 경우에 해당하는 경로끼리 평균을 냅니다. 해당 경로가 없으면 —로 표시합니다.</p>
+ <div class="alloc-grid">${names}${metric('DB 초과 시 평균 추가액',0)}${metric('DB 미달 확률',1)}${metric('DB 미달 시 평균 부족액',2)}
+ <small>내 퇴직 목표 미달 시 평균 부족액</small><section id="shortage"></section></div></details>
+ <details><summary>예측 방식이 달라도 같은 안이 유리할까?</summary>
+ <p class="hint">각 방식의 최종 중앙값 · 행마다 가장 높은 금액에 밑줄을 표시합니다.</p>
+ <div class="alloc-grid">${names}<section id="rankModels"><small>모델 비교가 끝나면 표시됩니다.</small></section></div></details>
+ <details><summary>수익률과 임금이 바뀌면?</summary>
+ <p class="hint">선택한 ${allocations[input.selectedPlan].name} · 같은 시장 1,000개에서 한 조건씩 변경합니다. 기준은 시장 충격을 제외한 기본 시장입니다. 본 계산과 경로 수가 다를 수 있습니다.</p>
+ <p class="hint">보수적 가정은 매년 주식의 성장 배수에 0.97을 곱하고 혼합 자산은 주식 비율만큼 조정합니다. 임금은 DB와 임금 연동을 선택한 DC 부담금에 반영합니다.</p>
+ <button type="button" class="btn" id="scenarioRun">조건별 비교 실행</button><p role="status" id="scenarioStatus"></p><div id="scenarioOutput"></div></details>`;
+ const scenarios=[{title:'기본 시장'},{title:'보수적 수익률',shock:'conservative'},...[3,5,8].map(wage=>({title:'임금 연 '+wage+'%',wage}))];
+ const button=$('scenarioRun'),status=$('scenarioStatus');
+ const finish=msg=>{stopScenarios();button.textContent='조건별 비교 실행';status.textContent=msg;};
+ button.onclick=()=>{
+  if(scenarioWorker)return finish('조건 비교를 중단했습니다.');
+  $('scenarioOutput').replaceChildren();
+  const worker=scenarioWorker=createFutureWorker();
+  const reports=[];
+  button.textContent='조건 비교 중단';
+  function next(){
+   const item=scenarios[reports.length];
+   status.textContent=(reports.length+1)+' / '+scenarios.length+' · '+item.title+' 계산 중…';
+   const wage=item.wage??input.assumptions.salaryGrowth;
+   worker.postMessage({...input,count:1000,summaryOnly:true,shock:item.shock||'base',config:{...input.config,wageGrowth:wage},assumptions:{...input.assumptions,salaryGrowth:wage}});
+  }
+  worker.onerror=()=>{if(worker===scenarioWorker)finish('비교 계산을 시작하지 못했습니다.');};
+  worker.onmessage=({data:result})=>{
+   if(worker!==scenarioWorker)return;
+   if(result.error)return finish(result.error);
+   if(!result.checks)return;
+   const item=scenarios[reports.length], [base,dc]=result.checks;
+   reports.push('<small>'+item.title+'</small><div>'+compact(base.median)+'</div><div>'+compact(dc.median)+'</div><div>'+percent(result.aboveRate)+'</div>');
+   if(reports.length<scenarios.length)return next();
+   $('scenarioOutput').innerHTML='<div class="alloc-grid"><b>DB</b><b>DC 중앙값</b><b>DB 초과</b>'+reports.join('')+'</div>';
+   finish('조건별 비교 완료');
+  };
+  next();
+ };
 }
 function allocationScore(rows,names){
  function leaders(key){
