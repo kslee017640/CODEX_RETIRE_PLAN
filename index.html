@@ -857,7 +857,12 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #postTable label{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer}
 #postTable input{width:18px;height:18px;margin:0;accent-color:var(--accent-etf)}
 #postTable td:last-child{font-weight:750}
-#postSplit{margin-bottom:12px}#postSplit .pair{display:flex;justify-content:space-between;flex-wrap:wrap}
+#postChart{margin:12px 0}
+#postChart svg{display:block;width:100%;max-height:220px}
+#parkDecision{padding:16px;margin:12px 0;border-left:4px solid var(--accent-etf);background:#35bb9910}
+#parkDecision strong{font-size:1.5rem}
+#parkDecision p{margin-bottom:0}
+#postSplit{margin-bottom:12px}#postSchedule .pair,#postSplit .pair{display:flex;justify-content:space-between;flex-wrap:wrap}
 #parkingBox{margin-bottom:22px}
 #parkingBox .fields{margin-top:12px}
 #parkResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
@@ -982,7 +987,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.7</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.8</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1194,9 +1199,11 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  </div>
  <div id="postControls" hidden>
  <label class="check"><input id="postEqual" type="checkbox" checked>대기자금 원금을 매월 균등 매수</label>
+ <label class="check"><input id="postBuffer" type="checkbox">예금 만기 다음 달부터 매수에 사용</label>
  <div id="postSplit" class="parkRow" aria-live="polite"></div>
+ <details><summary>월별 매수 후 잔액 그래프와 일정</summary><div id="postChart"></div><div id="postSchedule"></div></details>
  <details><summary>예금 만기를 어떻게 나누나요?</summary>
- <p>오늘 한 번에 예치합니다. 매월 가입일과 같은 날(해당 날짜가 없으면 말일)에 만기금을 받은 뒤 매수합니다. 각 매수일까지 만기가 오는 선택 예금과 현금 중 이자가 가장 많은 방식에 필요한 원금을 배정합니다. 남는 원금은 마지막 달을 기준으로 배정합니다.</p>
+ <p>오늘 한 번에 예치합니다. 매월 가입일과 같은 날(해당 날짜가 없으면 말일)에 만기금을 받은 뒤 매수합니다. 다음 달 사용을 선택하면 만기 당월 매수액은 미리 현금으로 확보합니다. 실제 휴장일이나 결제일은 반영하지 않습니다. 각 매수일까지 만기가 오는 선택 예금과 현금 중 이자가 가장 많은 방식에 필요한 원금을 배정합니다. 남는 원금은 마지막 달을 기준으로 배정합니다.</p>
  <p>만기 후에는 대기현금 이율로 운용합니다. 자동 재예치와 중도해지는 가정하지 않습니다. 균등 매수 시 원금을 기간으로 나누고 이자는 잔액으로 남깁니다. 이 비교는 DC 본 계산을 바꾸지 않습니다.</p></details>
  </div>
  <div id="parkAssume" hidden>
@@ -1204,7 +1211,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <div class="field"><label for="parkFx">기간 전체 원·달러 환율 변화 (%)</label><input id="parkFx" min="-99" max="300" step="any" type="number" value="0"></div>
  <div id="parkRates" class="fields"></div></div>
  <p id="postHistoryNote" class="hint">과거 비교에는 현재 우체국 금리를 소급하지 않습니다. 예금 비교는 금리·환율 가정에서 확인하세요.</p>
- <p id="parkCaption"></p><div id="parkResults" aria-live="polite"></div>
+ <p id="parkCaption"></p><div class="parkRow" id="parkDecision" aria-live="polite"></div><div id="parkResults" aria-live="polite"></div>
  <details><summary>손익과 환율은 어떻게 계산하나요?</summary>
  <p>각 상품과 고정금리에 같은 목돈을 넣고 매달 매수할 금액을 인출합니다. 잔액이 모자라면 가능한 만큼만 인출합니다. 손익은 남은 돈과 누적 인출액을 합쳐 처음 넣은 원금을 뺀 금액입니다. 매수한 자산의 이후 수익, 추가 입금, 세금과 거래 수수료는 제외합니다.</p>
  <p>과거 비교는 최근 공통 거래일부터 한 달씩 거슬러 같은 날짜의 종가를 사용합니다. 휴장일은 직전 공통 거래일을 씁니다. 네이버 금융 원화 수정주가에 환율이나 분배금, 보수를 다시 적용하지 않습니다. 고정금리는 365일 기준으로 실제 경과 일수에 따라 복리 계산합니다.</p>
@@ -4465,7 +4472,7 @@ function postDays(start,months){
   return (Date.UTC(y,m+i,Math.min(d.getUTCDate(),last))-d.getTime())/86400000;
  });
 }
-function postLadder({amount,buy,months,rate,terms,days}){
+function postLadder({amount,buy,months,rate,terms,days,buffer=0,start}){
  const cash=n=>(1+rate/100)**(n/365);
  const buckets=[{term:0,principal:0,factor:1}];
  for(const [term,apr] of terms){
@@ -4475,19 +4482,24 @@ function postLadder({amount,buy,months,rate,terms,days}){
  const value=(b,i)=>b.factor*cash(days[i]-days[b.term]);
  let left=amount;
  for(let i=1;i<=months&&left>0;i++){
-  const best=buckets.reduce((a,b)=>b.term<=i&&value(b,i)>value(a,i)+1e-12?b:a);
+  const best=buckets.reduce((a,b)=>b.term+buffer<=i&&value(b,i)>value(a,i)+1e-12?b:a);
   const principal=i===months?left:Math.min(left,Math.ceil(buy/value(best,i)));
   best.principal+=principal;
   left-=principal;
  }
- let balance=buckets[0].principal,withdrawn=0;
+ let balance=buckets[0].principal,withdrawn=0,locked=amount-balance;
+ const schedule=[{cash:balance,locked}];
  for(let i=1;i<=months;i++){
   balance*=cash(days[i]-days[i-1]);
-  for(const b of buckets)if(b.term===i)balance+=b.principal*b.factor;
+  let matured=0;
+  for(const b of buckets)if(b.term===i){matured+=b.principal*b.factor;locked-=b.principal;}
+  balance+=matured;
   const take=Math.min(buy,balance);
   balance-=take;withdrawn+=take;
+  const date=start?new Date(Date.parse(start)+days[i]*86400000).toISOString().slice(0,10):null;
+  schedule.push({date,matured,take,cash:balance,locked:Math.max(0,locked)});
  }
- return {name:'우체국 예금 + 대기현금',balance,withdrawn,gain:balance+withdrawn-amount,buckets:buckets.filter(b=>b.principal)};
+ return {schedule,name:'우체국 예금 + 대기현금',balance,withdrawn,gain:balance+withdrawn-amount,buckets:buckets.filter(b=>b.principal)};
 }
 function parkingComparison({days,funds,daily,amount,buy,rate,months,scenario,fx,returns}){
  const codes=funds.map(f=>f.code);
@@ -4528,7 +4540,7 @@ function initParking(){
  const label=m=>m>=12?m/12+'년':m+'개월';
  const start=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
  const days=postDays(start,60);
- $('postStamp').textContent=(post.failed||start.slice(0,7)!==post.checked.slice(0,7)?'최신 금리 확인 필요 · ':'')+post.effective+' 적용 · '+post.checked+' 조회';
+ $('postStamp').textContent=(post.failed||Date.parse(start)-Date.parse(post.checked)>4*86400000||start.slice(0,7)!==post.checked.slice(0,7)?'최신 금리 확인 필요 · ':'')+post.effective+' 적용 · '+post.checked+' 조회';
  $('postTerms').innerHTML=terms.map(([m,r])=>`<tr><th scope="row"><label><input type="checkbox" checked id="postUse${m}"> ${label(m)}</label></th><td>${r.toFixed(2)}%</td><td id="postInt${m}"></td></tr>`).join('');
  $('postStart').textContent=start;
  $('postCompare').onclick=()=>{
@@ -4558,6 +4570,40 @@ function initParking(){
  const inputs=new Map();
  let funds=[],scenario=false;
  const periods=[12,12];
+ const signed=x=>(Math.round(x)>0?'+':'')+won(Math.round(x));
+ function summary(results,amount,buy,months){
+  const valid=results.filter(r=>r.withdrawn+.5>=buy*months);
+  const best=Math.max(...valid.map(r=>Math.round(r.gain)));
+  const leaders=valid.filter(r=>Math.round(r.gain)===best);
+  const gap=best-Math.round(results[0].gain);
+  const unfilled=results.length-valid.length;
+  $('parkDecision').innerHTML=leaders.length?
+    `<small>${scenario?'입력 가정':'과거 실적'} · ${buy?'매수 자금 충족 상품 중 ':''}운용 손익 1위</small>
+    <div><b>${leaders.map(r=>escape(r.name)).join(' · ')}</b></div><strong>${signed(best)}</strong>
+    <div>${gap?'고정금리 대비 '+signed(gap):'고정금리와 동일'}${unfilled?' · 자금 부족 '+unfilled+'건 제외':''}</div>`:
+    '모든 방식에서 매수 자금이 부족합니다. 월 매수액을 줄여 보세요.';
+  $('parkDecision').insertAdjacentHTML('beforeend','<p class="hint">예금은 만기 전 사용이 제한됩니다. ETF는 손실이 가능하며 달러형은 환율의 영향도 받습니다.</p>');
+ }
+ function schedule(plan,amount){
+  const rows=plan.schedule;
+  const peak=Math.max(amount,...rows.map(r=>r.cash+r.locked));
+  const step=300/rows.length;
+  $('postChart').innerHTML=`<svg role="img" aria-label="월별 매수 후 현금과 미만기 예금 원금" viewBox="0 0 300 126">
+   ${rows.map(({cash,locked},i)=>{
+    const x=i*step,w=step*.84,a=cash/peak*100,b=locked/peak*100;
+    return `<rect x="${x}" width="${w}" y="${101-a}" height="${a}" fill="var(--accent-etf)"/><rect x="${x}" width="${w}" y="${101-a-b}" height="${b}" fill="#849eff"/>`;
+   }).join('')}
+   <path d="M0 102H300" stroke="currentColor" opacity=".4"/>
+   <g fill="currentColor" font-size="11"><text x="0" y="119">시작</text><text x="300" y="119" text-anchor="end">${rows.length-1}개월</text></g></svg>
+   <small><b style="color:var(--accent-etf)">■ 현금</b> · <b style="color:#849eff">■ 예금 원금</b> · 시작 ${compact(amount)}</small>`;
+  $('postSchedule').innerHTML=rows.slice(1).map(({date,matured,take,cash,locked},i)=>
+    `<div class="parkInfo"><b>${i+1}개월 · ${date}</b>
+    ${matured?'<div class="pair"><span>만기 원리금</span><strong>'+won(Math.round(matured))+'</strong></div>':''}
+    <div class="pair"><span>매수</span>${won(Math.round(take))}</div>
+    <div class="pair"><span>남은 현금</span>${won(Math.round(cash))}</div>
+    <div class="pair"><span>남은 예금 원금</span>${won(Math.round(locked))}</div></div>`).join('');
+ }
+
  const tabs=$('parkTypes');
  const gain=v=>v==null?'—':(v>0?'+':'')+v.toFixed(2)+'%';
  function select(key){
@@ -4566,7 +4612,7 @@ function initParking(){
   $('parkIntro').textContent=categories[key][1];
   const dateLabel=field=>new Set(funds.map(f=>f[field])).size===1?funds[0][field]:'종목별 상이';
   const oldest=funds.map(f=>f.date).sort()[0];
-  $('parkDate').textContent=(funds.some(f=>f.failed)||Date.parse(start)-Date.parse(oldest)>4*86400000?'갱신 지연 확인 · ':'')+'종가 '+dateLabel('date')+' · 순자산·총보수 조회 '+dateLabel('checked');
+  $('parkDate').textContent=(funds.some(f=>f.failed||Date.parse(start)-Date.parse(f.checked)>4*86400000)||Date.parse(start)-Date.parse(oldest)>4*86400000?'갱신 지연 확인 · ':'')+'종가 '+dateLabel('date')+' · 순자산·총보수 조회 '+dateLabel('checked');
   $('parkList').innerHTML=funds.map(f=>`
    <tr><th scope="row"><a href="https://finance.naver.com/item/main.naver?code=${f.code}" target="_blank" rel="noopener noreferrer">${escape(f.name).replace('액티브','<wbr>액티브')} ↗</a>
    <small>${f.code} · ${f.usd?'달러 노출':'원화'}${f.failed?' · 갱신 지연':''}</small></th>
@@ -4603,7 +4649,7 @@ function initParking(){
    if(!el.value||!el.validity.valid)throw Error(el.labels[0].textContent+' 값을 확인해 주세요.');
    return el.valueAsNumber;
   };
-  const signed=x=>(Math.round(x)>0?'+':'')+won(Math.round(x));
+  for(const id of ['parkDecision','postChart','postSchedule'])$(id).replaceChildren();
   changeMode();$('parkBuy').parentElement.hidden=$('parkBuy').disabled;updatePost(null);$('postSplit').textContent='';$('postHistoryNote').hidden=scenario;
   $('parkCaption').textContent=$('parkBase').textContent=$('parkBuyHint').textContent='';
   try{
@@ -4617,13 +4663,15 @@ function initParking(){
    const {dates,results}=parkingComparison({days,funds,daily,amount,buy,rate,months,scenario,fx,returns});
    if(scenario){
     const selected=terms.filter(([m])=>$('postUse'+m).checked);
-    const plan=postLadder({amount,buy,months,rate,days,terms:selected});
+    const plan=postLadder({amount,buy,months,rate,days,terms:selected,buffer:+$('postBuffer').checked,start});
+    schedule(plan,amount);
     results.splice(1,0,plan);
     $('postSplit').innerHTML='<b>초기 배분 · '+(buy?'월 '+won(Math.round(buy))+' 매수':'전액 보관')+'</b>'+
      plan.buckets.map(b=>'<div class="pair"><span>'+(b.term?label(b.term)+' 예금':'대기현금')+'</span><strong>'+won(b.principal)+'</strong></div>').join('')+
      (plan.buckets.every(b=>!b.term)?'<small>매수 시점과 금리 조건상 선택한 예금을 쓰지 않습니다.</small>':'');
    }
    $('parkCaption').textContent=(scenario?months+'개월'+(funds.some(f=>f.usd)?' · 환율 '+fx+'% 변화':''):dates[0]+' ~ '+dates.at(-1))+' · 고정 연 '+rate+'% · 세전';
+   summary(results,amount,buy,months);
    const max=Math.max(1,...results.map(r=>Math.abs(r.gain)));
    $('parkResults').innerHTML=results.map(({name,gain,balance,withdrawn},i)=>{
     const label=gain<0?'loss':'profit';

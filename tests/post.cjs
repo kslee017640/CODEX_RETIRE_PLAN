@@ -19,3 +19,10 @@ assert.equal(postLadder({...input,rate:5}).buckets[0].term,0);
 assert.equal(postLadder({...input,terms:[]}).buckets[0].term,0);
 assert.equal(postLadder({...input,buy:input.amount*2}).buckets[0].term,0);
 console.log('Post deposit maturities, simple interest and funding passed');
+
+const safe=postLadder({...input,buy:input.amount/12,buffer:1,start:'2026-12-29'});
+assert(!safe.buckets.some(b=>b.term===12));
+assert.equal(safe.schedule.length,13);
+assert.equal(safe.schedule.at(-1).date,'2027-12-29');
+assert.equal(safe.schedule.at(-1).locked,0);
+assert(Math.abs(safe.withdrawn-input.amount)<.01);

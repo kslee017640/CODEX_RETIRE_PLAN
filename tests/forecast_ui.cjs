@@ -36,6 +36,20 @@ const {chromium}=require('playwright');
    assert(await page.evaluate(()=>{const selected=allocationPresets.querySelector('[aria-pressed="true"]');selected.click();if(futureResults.hidden)return false;[...allocationPresets.children].find(b=>b!==selected).click();return futureResults.hidden&&nextPulse.hidden&&planOutputTitle.parentElement.hidden}));
    console.log(choice,model,history,result.dc);
   }
+  const stable=async()=>{
+   await page.evaluate(()=>{allocationPresets.children[0].click();futureModel.value='gbm';futureRun.click()});
+   await page.waitForFunction(()=>!futureResults.hidden&&futureAllocation.querySelector('svg'));
+   return page.evaluate(()=>{stopExtra.click();return nextPulse.querySelector('.dc-hero').textContent});
+  };
+  const before=await stable();
+  await page.evaluate(()=>{
+   for(const i of [1,2]){
+    allocationPresets.children[i].click();
+    weightQqq.value=60;weightSox.value=20;weightSp500.value=20;weightSchd.value=0;
+    weightSchd.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+  });
+  assert.equal(await stable(),before);
   assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
