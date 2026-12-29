@@ -190,6 +190,19 @@ h2 .help-button { background:#eeecfc; color:#37316c; vertical-align:middle; }
 .plan-primary-settings .summary-strip { margin-bottom:8px; }
 
 #futurePanel .plan-fields { margin:12px 0; }
+#mcBusy:not([hidden]){position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:19;display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;width:min(94vw,460px);box-sizing:border-box;padding:15px 17px;color:#f6fbff;background:#112947;border:1px solid #629df5;border-radius:18px;box-shadow:0 8px 34px #00122e50;line-height:1.4;font-variant-numeric:tabular-nums}
+#mcBusy.secondary:not([hidden]){background:#162d43;padding:10px 14px}
+#mcTitle{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:800}
+#mcTitle:before{content:"";display:inline-block;flex:none;width:14px;height:14px;border:3px solid #5c799b;border-top-color:#65efd7;border-radius:50%;animation:mcSpin .85s linear infinite}
+#mcCount{font-size:.86rem;color:#dbeaff}
+#mcPercent{color:#73f4d9;font-size:1.15rem;font-weight:850;text-align:right}
+#mcBar{grid-column:1/-1;width:100%;height:9px;border:0;border-radius:10px;overflow:hidden;accent-color:#54e6c8;background:#365776}
+#mcBar::-webkit-progress-bar{background:#365776}
+#mcBar::-webkit-progress-value{background:#54e6c8;border-radius:10px}
+#mcCancel{color:white;background:#274868;border:1px solid #7097bb;border-radius:10px;padding:7px 15px;font-weight:700}
+@keyframes mcSpin{to{transform:rotate(360deg)}}
+@media(max-width:760px){#mcBusy:not([hidden]){bottom:calc(72px + env(safe-area-inset-bottom));padding:12px}#mcTitle{font-size:.91rem}}
+@media(prefers-reduced-motion:reduce){#mcTitle:before{animation:none}}
 #futureProgress { width:100%; margin:0 0 10px; accent-color:var(--blue); }
 
 .future-range-chart { margin:14px 0; padding:12px; background:#f4f5fc; border:1px solid var(--line); border-radius:12px; }
@@ -987,7 +1000,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.9</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V13.10</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1066,7 +1079,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 
  <div id="compareAllocations">
   <button class="btn" id="allocationRun" type="button">세 배분안 비교 · 백테스트</button>
-  <button class="btn" id="allocationStop" type="button" hidden>중단</button>
+
   <div id="allocationResults" aria-live="polite" class="alloc-view" hidden></div>
  </div>
 
@@ -1728,6 +1741,11 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 <div class="info-grid"><div class="card section"><h2>매월 계산 순서</h2><ol class="note-list"><li>기존 ETF 평가액과 환율을 월말 값으로 갱신합니다.</li><li>대기자금 이자와 추가 보수 가정을 반영합니다.</li><li>성과금·기본 DC 부담금을 현금으로 추가합니다.</li><li>계획 월액을 가용 현금 이내에서 ETF로 이동합니다.</li><li>설정한 주기로 비중을 복원합니다. 한도는 매월 별도 확인합니다.</li><li>매매비용을 투자금 안에서 차감하고 현금·보유단위·손익을 검산합니다.</li></ol><div class="code">안전자산 ETF 목표액 = max(0, 계좌 평가액 × 최소 안전자산 비중 − 대기자금)</div></div><div class="card section"><h2>결과를 읽는 방법</h2><ul class="note-list"><li><strong>XIRR</strong>: 외부 납입 시점을 반영한 계좌 수익률입니다. 현금→ETF 이동은 계좌에 더 들어오는 돈이 아닙니다.</li><li><strong>최대 낙폭</strong>: 추가로 넣은 돈의 영향을 빼고, 월말마다 비교해 이전 고점보다 가장 많이 떨어졌을 때의 비율을 계산합니다.</li><li><strong>현금 금리</strong>: 입력한 이자율을 기간 내내 사용합니다. 과거 예금 이자의 변동은 반영하지 않습니다.</li><li><strong>환율 고정</strong>: 환율 영향 제거 실험입니다. 실제 환헤지 상품의 성과가 아닙니다.</li><li><strong>투자 단위</strong>: 소수 지수단위의 금액배분 모형입니다. 실제 국내 ETF 정수주 체결을 재현하지 않습니다.</li><li><strong>세금</strong>: 최종 퇴직급여 수령세금과 국내 상품별 과세 차이는 반영하지 않았습니다.</li></ul></div></div>
 <div class="card section"><h2>어떤 자료를 썼고 무엇이 빠졌나요?</h2><ul class="note-list"><li>나스닥100은 QQQ, S&amp;P 500은 SPY로 추정합니다.</li><li>TDF는 IOO 글로벌 대형주 100개와 AGG 미국 투자등급 채권의 고정 비중입니다. 실제 TDF2040·2050·2060이 거둔 수익이나 시간이 지나며 바뀌는 주식 비율과는 차이가 있습니다.</li><li>국채혼합은 QQQ와 BIL 50:50의 일별 비중 복원 모형입니다. BIL이 없는 초반 122개 일별 수익률은 SHY로 연결했습니다. 국내 국고채 혼합 상품의 재현이 아닙니다.</li><li>현재의 적격 상품 분류를 과거에 가상 적용했습니다. 2006년에 해당 국내 상품을 매수할 수 있었다는 뜻은 아닙니다.</li><li>데이터는 이 HTML에 내장되어 있습니다. 실행 시 인터넷에서 자동 갱신하거나 금융계좌에 접근하지 않습니다.</li><li>국내 ETF의 실제 가격, TDF가 은퇴 연도에 맞춰 비율을 바꾸는 과정, 매일의 거래, 예금 만기와 중도해지는 이 계산에 들어 있지 않습니다.</li></ul><div class="buttons"><button class="btn" id="exportResult">현재 계산 결과 받기 (JSON)</button><button class="btn" id="exportData">가격과 환율 자료 받기 (JSON)</button><button class="btn" onclick="window.print()">현재 화면 인쇄</button></div></div></div>
 <footer>RETIREMENT INVESTMENT LAB · 데이터 조회 기준 2026-12-05 · 특정 과거 구간을 재생하는 시나리오 도구입니다.</footer></div></section></div></main>
+<aside id="mcBusy" hidden aria-label="몬테카를로 진행 상황">
+ <div id="mcTitle" role="status"></div><span id="mcPercent"></span>
+ <progress id="mcBar" aria-label="현재 단계 진행률"></progress>
+ <span id="mcCount"></span><button type="button" id="mcCancel">중단</button>
+</aside>
 <nav id="jumpbar" class="jumpbar" aria-label="바로 이동" hidden><button>↑ 상단</button><button>기본 정보</button><button>계산 조건</button><button>결과 보기</button></nav>
 <dialog class="ticker-dialog" id="zoomDialog" aria-labelledby="zoomTitle">
  <div class="title-row"><h2 id="zoomTitle">평가액 추이</h2><form method="dialog"><button class="btn">닫기</button></form></div>
@@ -3415,7 +3433,9 @@ function initDisplay(){
   dock.hidden=scrollY<370||!$('etfPanel').hidden||!$('safePanel').hidden||!$('toolsModePanel').hidden;
   const past=!$('historicalModePanel').hidden;
   const hasResult=past?!dirty&&!$('pastPulse').hidden:!$('futurePanel').hidden?!$('futureResults').hidden:!$('dcEntryResults').hidden;
-  dock.lastElementChild.textContent=hasResult?'결과 보기':'계산하기';
+  const busy=!$('futurePanel').hidden&&!$('mcBusy').hidden&&!hasResult;
+  dock.lastElementChild.disabled=busy;
+  dock.lastElementChild.textContent=busy?'계산 중…':hasResult?'결과 보기':'계산하기';
  }
  const go=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
  dock.children[0].onclick=()=>go(document.body);
@@ -3434,7 +3454,7 @@ function initDisplay(){
  };
  window.addEventListener('scroll',update,{passive:true});
  const observer=new MutationObserver(update);
- for(const id of ['pastPulse','futureResults','dcEntryResults','historicalModePanel','toolsModePanel','futurePanel','safePanel','etfPanel'])observer.observe($(id),{attributes:true,attributeFilter:['hidden']});
+ for(const id of ['mcBusy','pastPulse','futureResults','dcEntryResults','historicalModePanel','toolsModePanel','futurePanel','safePanel','etfPanel'])observer.observe($(id),{attributes:true,attributeFilter:['hidden']});
  update();
 }
 // Compare final values at won precision. Do not infer path probabilities from medians.
@@ -3654,10 +3674,32 @@ function calculatePlans(){
  $('planSummary').textContent=`현재 퇴직금 ${compact(current.config.initial)} · ${p.salaryEstimated?'월급 미입력: 계산용 임시 근사 ': '입력 세전 월급 '}${compact(p.monthlyGrossUsed)} · DB 기준 월평균 ${compact(p.dbMonthlyUsed)} · 기본 DC 연액 ${compact(p.dcAnnualUsed)}.${impliedGap>.05?' DB 평균임금으로 환산한 현재 급여가 입력 퇴직금과 5% 넘게 다릅니다. 보정 기준을 확인해 주세요.':''}`;
  drawAll();
 }
+function mcBusy(title,done=0,total=1,sorting=false){
+ const box=$('mcBusy');
+ box.hidden=$('futurePanel').hidden;
+ box.classList.toggle('secondary',!$('futureResults').hidden);
+ if($('mcTitle').textContent!==title)$('mcTitle').textContent=title;
+ $('mcCount').textContent=sorting?'그래프 준비 중':number.format(done)+' / '+number.format(total)+' 경로';
+ $('mcBar').max=total;
+ $('mcBar').value=done;
+ $('mcPercent').textContent=sorting?'정리 중':Math.min(99,Math.floor(done*100/total))+'%';
+ $('futurePanel').setAttribute('aria-busy','true');
+ $('allocationRun').disabled=true;
+}
+function allocationInputs(){
+ captureMix();
+ const incomplete=allocations.filter(a=>!validMix(a.draft));
+ if(incomplete.length)throw Error(incomplete.map(a=>a.name).join(' · ')+' 비중을 모두 입력하고 각 안의 합계를 100%로 맞춰 주세요.');
+ return allocations.map(({weights:[,semiconductor,sp500,schd]})=>({semiconductor,sp500,schd}));
+}
 let futureWorker=null;
 function finishFuture(){
  futureWorker?.terminate();
  futureWorker=null;
+ $('mcBusy').hidden=true;
+ $('futurePanel').setAttribute('aria-busy','false');
+ $('allocationRun').disabled=false;
+ $('futureRun').textContent=$('futureResults').hidden?'미래 결과 범위 계산':'계산한 결과 보기';
  $('futureRun').disabled=false;
  $('futureStop').hidden=true;
  $('futureProgress').hidden=true;
@@ -3759,31 +3801,40 @@ function futureWorkerMain(){
     });
     return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
    }
-   if(data.allocations){
-    const variants=data.allocations.map(weights=>({...argumentsConfig,...weights}));
+   function allocationSamples(weights){
+    const variants=weights.map(w=>({...argumentsConfig,...w}));
     const finals=variants.map(()=>new Float64Array(count)),wins=variants.map(()=>0);
     const opts={...runOptions,dcOnly:true};
-    // Sample each anniversary on the same paths used for the terminal ranking.
     const annual=variants.map(()=>Array.from({length:Math.ceil(lastMonth/12)},()=>new Float64Array(count)));
+    return {
+     add(path,selected){
+      let best=-Infinity,ties=0;
+      variants.forEach((cfg,i)=>{
+       const dc=selected&&i===data.selectedPlan?selected:engine.plans(simulated,cfg,assumptions,opts).dcResult;
+       annual[i].forEach((sample,y)=>sample[path]=dc.marks[y*12].value);
+       finals[i][path]=dc.final;
+       best=Math.max(best,dc.final);
+      });
+      for(const f of finals)if(best-f[path]<.01)ties++;
+      finals.forEach((f,i)=>{if(best-f[path]<.01)wins[i]+=1/ties;});
+     },
+     finish(){
+      return finals.map((f,i)=>{
+       f.sort();
+       const mid=percentile(f,.5),trend=annual[i].map(sample=>percentile(sample.sort(),.5));
+       return {low:percentile(f,.1),mid,high:percentile(f,.9),win:wins[i]/count,trend:[...trend,mid]};
+      });
+     }
+    };
+   }
+   if(data.allocations){
+    const samples=allocationSamples(data.allocations);
     for(let path=0;path<count;path++){
      simulate(true);
-     let best=-Infinity,ties=0;
-     variants.forEach((cfg,i)=>{
-      const dc=engine.plans(simulated,cfg,assumptions,opts).dcResult;
-      const value=dc.final;
-      annual[i].forEach((sample,y)=>sample[path]=dc.marks[y*12].value);
-      finals[i][path]=value;
-      if(value>best)best=value;
-     });
-     for(const f of finals)if(best-f[path]<.01)ties++;
-     finals.forEach((f,i)=>{if(best-f[path]<.01)wins[i]+=1/ties;});
-     if(path%100===0)self.postMessage({done:path});
+     samples.add(path);
+     if(path%100===0)self.postMessage({done:path+1});
     }
-    self.postMessage({results:finals.map((f,i)=>{
-     f.sort();
-     const mid=percentile(f,.5),trend=annual[i].map(sample=>percentile(sample.sort(),.5));
-     return {low:percentile(f,.1),mid,high:percentile(f,.9),win:wins[i]/count,trend:[...trend,mid]};
-    })});
+    self.postMessage({results:samples.finish()});
     return;
    }
 
@@ -3897,11 +3948,13 @@ function futureWorkerMain(){
    const annual=dates.filter((_,i)=>i%12===0).map(()=>[new Float64Array(count),new Float64Array(count)]);
    const finalCash=[new Float64Array(count),new Float64Array(count)],below=[0,0];
    let dbAnnual;
+   const comparison=data.comparePlans?allocationSamples(data.comparePlans):null;
    const initialSeeds=new Uint32Array(count);
    const purchaseMonths=[new Uint32Array(dates.length),new Uint32Array(dates.length)];
    for(let path=0;path<count;path++){
     initialSeeds[path]=seed;
     const result=simulate();
+    comparison?.add(path,result.dcResult);
     const dcFirst=result.dcResult.firstAceMonth,mixedFirst=result.mixedResult.firstAceMonth;
     if(dcFirst!==null)purchaseMonths[0][dcFirst]++;
     if(mixedFirst!==null)purchaseMonths[1][mixedFirst]++;
@@ -3945,7 +3998,7 @@ function futureWorkerMain(){
     const median=withPurchase?months.findIndex(paths=>(running+=paths)>=withPurchase/2):null;
     return {count,withPurchase,median};
    });
-   self.postMessage({example,years,below,checkpoints,above,underPrincipal,finalSamples:[[example.db],...annual.at(-1)],cashMedians,representative,pathTiming},annual.at(-1).map(a=>a.buffer));
+   self.postMessage({allocationRows:comparison?.finish(),example,years,below,checkpoints,above,underPrincipal,finalSamples:[[example.db],...annual.at(-1)],cashMedians,representative,pathTiming},annual.at(-1).map(a=>a.buffer));
   }catch(error){self.postMessage({error:error.message});}
  };
 }
@@ -4111,7 +4164,9 @@ function runFuture(validation=false,automatic=false){
  if(futureWorker)return;
  if(!validation){
   clearAllocation();
+  $('futureAllocation').hidden=true;
   $('futureAllocation').replaceChildren();
+  $('walkForwardResults').hidden=true;
   $('replayJump').hidden=true;
   $('validation20Results').hidden=true;
   $('validation20Status').textContent='';
@@ -4129,7 +4184,9 @@ function runFuture(validation=false,automatic=false){
   if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년 사이의 정수로 입력해 주세요.');
   if(!Array.from($('futurePaths').options,option=>Number(option.value)).includes(count))throw Error('지원하는 경로 수를 선택해 주세요.');
   if(!validation)marketShock(years);
+  const comparePlans=validation?null:allocationInputs();
   const setup=readFutureSetup(validation);
+  if(comparePlans?.some(v=>v.schd>0)&&!setup.keys.includes('schd'))throw Error('세 안 비교에 필요한 SCHD 자료를 선택하세요.');
   const {config:c,assumptions}=futureCashInputs(setup);
   if(!validation)renderFutureCalibration(setup);
   const {first,last,model}=setup;
@@ -4142,7 +4199,10 @@ function runFuture(validation=false,automatic=false){
   disableFutureRuns();
   if(automatic)$('stopExtra').hidden=false;
   $(validation?'validation20Stop':'futureStop').hidden=false;
-  report(`${number.format(count)}개 경로 계산을 시작합니다.`);
+  const phase=validation?'과거 재현 계산 중':'세 배분안 계산 중';
+  if(!validation)$('futureRun').textContent='세 배분안 계산 중…';
+  mcBusy(phase,0,count);
+  report(validation?'과거 재현 계산 중…':'성장형 · 균형형 · 배당 강화형 계산 중입니다. 세 안이 끝나면 그래프를 함께 표시합니다.');
   worker.onerror=()=>{
    if(futureWorker!==worker)return;
    finishFuture();
@@ -4153,6 +4213,7 @@ function runFuture(validation=false,automatic=false){
    if(data.error){finishFuture();report(data.error);return;}
    if(data.done!==undefined){
     progress.value=data.done;
+    mcBusy(phase,data.done,count,data.sorting);
     report(data.sorting?'경로 계산 완료 · 낮은 쪽, 중앙값, 높은 쪽을 정리하고 있습니다.':`${number.format(data.done)} / ${number.format(count)} 경로 계산 중…`);
     return;
    }
@@ -4173,6 +4234,9 @@ function runFuture(validation=false,automatic=false){
     report('과거 재현 검증 완료');
     if(automatic)$('futureStatus').textContent='기본 계산 · 네 가지 모델 비교 · 과거 재현 비교 완료';
     return;
+   }
+   if(data.allocationRows?.length!==3){
+    finishFuture();report('세 배분안 계산이 완료되지 않았습니다. 다시 계산해 주세요.');return;
    }
    const {example,years:yearRanges,below,cashMedians,representative,pathTiming}=data;
    const ranges=yearRanges.at(-1);
@@ -4217,7 +4281,7 @@ function runFuture(validation=false,automatic=false){
     <details><summary>경로 수에 따른 DC 중앙값 변화</summary><p>같은 모의 경로를 앞에서부터 늘려 본 결과입니다. 변화가 작아도 미래 예측의 정확성을 보장하지 않습니다.</p><div class="pulse-table"><div>경로 수</div><div>DC 중앙값</div><div>직전 대비</div>${convergence}</div></details>`);
    goalResults(data.finalSamples,years,ranges);
    $('futureDividendNote').innerHTML=c.schd?dividendExplanation(c.schdTax):'';
-   autoAllocation(true,{setup,config:c,assumptions});
+   autoAllocation(true,{setup,config:c,assumptions,rows:data.allocationRows,variants:comparePlans});
    $('futureResults').hidden=false;
    $('futureRun').textContent='계산한 결과 보기';
    drawFutureTrend();
@@ -4227,7 +4291,7 @@ function runFuture(validation=false,automatic=false){
    const checks=ranges.map((r,i)=>({name:example.names[i],low:r[0],median:r[2],high:r[4],below:i?below[i-1]/count:0}));
    runModelStudy(false,{setup,config:c,assumptions,checks,count});
   };
-  worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark,...(validation?{}:marketShock(years))});
+  worker.postMessage({...setup,config:c,dates,count,assumptions,benchmark,comparePlans,selectedPlan:activePlan,...(validation?{}:marketShock(years))});
  }catch(error){finishFuture();report(error.message);}
 }
 const studyModels=[
@@ -4358,7 +4422,7 @@ function runModelStudy(validate,base=null){
    if(i>=0){
     const done=queue.splice(i,1)[0];
     results.push({...done,checks:base.checks});
-    renderModelStudy(results,false,count,setup);
+    // Publish all model comparisons together after the remaining paths finish.
    }
   }
   const reused=results.length;
@@ -4372,6 +4436,7 @@ function runModelStudy(validate,base=null){
   progress.hidden=false;
   function next(){
    const {job,model,block,label}=queue[results.length-reused];
+   mcBusy((validate?'과거 검증':'모델 비교')+' 계산 중 · '+(results.length+1)+'/'+(queue.length+reused),0,count);
    report(`${validate?'과거 검증':'모델 비교'} ${results.length+1}/${queue.length+reused} · ${label} · ${job.years}년 경로 계산 중…`);
    worker.postMessage({...setup,...job,...scenario,config,assumptions,count,model,block,summaryOnly:true});
   }
@@ -4379,10 +4444,13 @@ function runModelStudy(validate,base=null){
   worker.onmessage=({data})=>{
    if(futureWorker!==worker)return;
    if(data.error){fail(data.error);return;}
-   if(data.done!==undefined){progress.value=(results.length-reused)*count+data.done;return;}
+   if(data.done!==undefined){
+    progress.value=(results.length-reused)*count+data.done;
+    mcBusy($('mcTitle').textContent,data.done,count,data.sorting);return;
+   }
    results.push({...queue[results.length-reused],checks:data.checks});
    const more=results.length-reused<queue.length;
-   if(!validate||!more)renderModelStudy(results,validate,count,setup);
+   if(!more)renderModelStudy(results,validate,count,setup);
    if(more){next();return;}
    finishFuture();
    report(validate?'과거 시점별 검증 완료':'미래 모델 비교 완료');
@@ -5634,7 +5702,7 @@ const allocations=[
 const allocColors=['#6287e7','#ae82e3','#e9ac44','#2fb895'];
 const initialMixes=allocations.map(a=>a.weights.slice());
 allocations.forEach(a=>a.draft=a.weights.map(String));
-let allocWorker=null,autoAllocation=()=>{},activeComparison=null;
+let autoAllocation=()=>{};
 function dividendExplanation(rate){
  const net=Number(rate)===0?'세금 차감 전 배당금 전액':('배당금에서 '+Number(rate)+'%를 뺀 나머지 전액');
  return '<details><summary>타미당 · 배당성장과 재투자 반영 방식</summary><div class="dividend-info">'+
@@ -5688,11 +5756,7 @@ function reflectAllocation(){
  });
 }
 function clearAllocation(){
- if(activeComparison){activeComparison.hidden=true;activeComparison.replaceChildren();}
- activeComparison=null;
- allocWorker?.terminate();allocWorker=null;
- $('allocationRun').disabled=false;
- $('allocationResults').hidden=$('allocationStop').hidden=true;
+ $('allocationResults').hidden=true;
 }
 function initAllocation(mode){
  const group=$('allocationPresets'),panel=$('allocationResults');
@@ -5713,21 +5777,18 @@ function initAllocation(mode){
   $(id).addEventListener('input',saveWeights);
   $(id).addEventListener('change',saveWeights);
  }
- $('allocationStop').onclick=clearAllocation;
- $('allocationRun').onclick=()=>compare(mode()===1,panel);
+ $('allocationRun').onclick=()=>{
+  if(mode()!==1)return compare(false,panel);
+  if(!$('futureResults').hidden)return $('futureAllocation').scrollIntoView({block:'start'});
+  runFuture();
+  if(!futureWorker)$('futureStatus').scrollIntoView({block:'center'});
+ };
  autoAllocation=(mc,base)=>compare(mc,$(mc?'futureAllocation':'pastAllocation'),base);
  function compare(mc,target,base){
   clearAllocation();
-  const report=t=>{
-   target.hidden=false;
-   target.textContent=t;
-   if(target===$('futureAllocation')&&allocWorker){
-    const stop=document.createElement('button');stop.type='button';stop.className='btn';stop.textContent='비교 중단';stop.onclick=clearAllocation;target.append(' ',stop);
-   }
-  };
+  const report=t=>{target.hidden=false;target.textContent=t;};
   let dividends=false;
   function show(rows,mc,caption){
-   activeComparison=null;
    clearAllocation();
    target.innerHTML=allocationChart(rows,mc);
    if(mc&&dividends&&(target===panel||!$('futureDividendNote').children.length))target.insertAdjacentHTML('beforeend',dividendExplanation($('schdTax').value));
@@ -5736,10 +5797,7 @@ function initAllocation(mode){
    target.hidden=false;
   }
   try{
-   captureMix();
-   const incomplete=allocations.filter(a=>!validMix(a.draft));
-   if(incomplete.length)throw Error(incomplete.map(a=>a.name).join(' · ')+' 비중을 모두 입력하고 각 안의 합계를 100%로 맞춰 주세요.');
-   const variants=allocations.map(({weights:[,semiconductor,sp500,schd]})=>({semiconductor,sp500,schd}));
+   const variants=base?.variants??allocationInputs();
    dividends=variants.some(v=>v.schd>0);
    if(!mc){
     if(dividends&&$('start').value.slice(0,7)<'2011-10'&&$('schdHistory').value==='actual'){
@@ -5754,25 +5812,11 @@ function initAllocation(mode){
     show(rows,false,'백테스트 · '+cfg.start+' ~ '+cfg.end+dividendSource({...cfg,schd:dividends})+(cfg.aceRule?' · '+aceSafetyLabel:''));
     return;
    }
-   const setup=base?.setup??readFutureSetup(),{config,assumptions}=base??futureCashInputs(setup);
-   if(dividends&&!setup.keys.includes('schd'))throw Error('배당형 비교를 위해 SCHD 상장 전 자료 설정에서 CSV를 불러오거나 실제 SCHD를 선택하세요.');
+   const {setup,config}=base;
    const count=Number($('futurePaths').value),years=$('futureYears').valueAsNumber;
-   if(!Number.isInteger(years)||years<1||years>30||!count)throw Error('투자 기간과 경로 수를 확인하세요.');
-   const dates=futureDates(years),shock=marketShock(years);
    const caption='미래 '+years+'년 · '+(setup.model==='gbm'?'GBM':setup.block+'개월 부트스트랩')+' · '+number.format(count)+'개 공통 경로 · '+shockLabel()+' · 추정 '+config.start.slice(0,7)+' ~ '+config.end.slice(0,7)+dividendSource({...config,schd:dividends})+(config.aceRule?' · '+aceSafetyLabel:'');
-   const w=allocWorker=createFutureWorker();
-   $('allocationRun').disabled=true;$('allocationStop').hidden=false;
-   activeComparison=target;
-   report('세 배분안을 같은 시장 경로로 비교하고 있습니다.');
-   const fail=t=>{if(w===allocWorker){clearAllocation();report(t);}};
-   w.onerror=()=>fail('배분안 비교를 완료하지 못했습니다. 경로 수를 줄여 보세요.');
-   w.onmessage=({data})=>{
-    if(w!==allocWorker)return;
-    if(data.error)return fail(data.error);
-    if(data.results)show(data.results,true,caption);
-    else target.firstChild.textContent='세 안 비교 중 · '+number.format(data.done)+' / '+number.format(count);
-   };
-   w.postMessage({...setup,dates,config,assumptions,count,...shock,allocations:variants});
+   show(base.rows,true,caption);
+   target.hidden=$('futurePanel').hidden;
   }catch(e){clearAllocation();report(e.message);}
  };
 }
@@ -5937,12 +5981,14 @@ function init(){
    historicalScreen=$('historicalTabs').querySelector('.tab.active')?.dataset.panel??'planPanel';
   }
   if(modeIndex===3)toolsScreen=$('toolsTabs').querySelector('.tab.active')?.dataset.panel??'holdingsPanel';
-  if(activeComparison!==$('futureAllocation'))clearAllocation();
+  clearAllocation();
   $('compareAllocations').hidden=index>1;
   $('allocationRun').textContent=index===1?'세 배분안 비교 · 몬테카를로':'세 배분안 비교 · 백테스트';
   modeIndex=index;placeSafe(index===4);
   $('pastPulse').hidden=index!==0||dirty||!$('pastPulse').children.length;
   $('nextPulse').hidden=index!==1||$('futureResults').hidden;
+  $('futureAllocation').hidden=$('nextPulse').hidden;
+  $('mcBusy').hidden=index!==1||!futureWorker;
   for(const [i,tab] of modeTabs.entries()){
    tab.setAttribute('aria-selected',String(i===index));
    tab.tabIndex=i===index?0:-1;
@@ -6000,14 +6046,17 @@ function init(){
   finishFuture();
   $('modelStudyStatus').textContent='계산을 중단했습니다.';
   if(!$('futureResults').hidden)$('futureStatus').textContent='기본 결과는 유지됩니다. 추가 계산을 중단했습니다.';
-  if(!$('modelCompareResults').hidden&&!$('studyChart').querySelector('.study-leads'))
-   $('studyChart').querySelector('.hint').textContent='중단 전까지 완료한 방식만 표시합니다.';
  };
  $('validation20Run').onclick=()=>runFuture(true);
  $('validation20Stop').onclick=()=>{
   if(!$('stopExtra').hidden)$('futureStatus').textContent='과거 재현 비교를 중단했습니다. 기본 결과와 모델 비교는 유지됩니다.';
   finishFuture();
   $('validation20Status').textContent='검증을 중단했습니다.';
+ };
+ $('mcCancel').onclick=()=>{
+  if(!$('futureStop').hidden)$('futureStop').click();
+  else if(!$('validation20Stop').hidden)$('validation20Stop').click();
+  else $('modelStudyStop').click();
  };
  $('futureStop').onclick=()=>{
   finishFuture();
