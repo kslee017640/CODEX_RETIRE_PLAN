@@ -1038,7 +1038,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -3840,8 +3840,46 @@ function setFutureCalibrationVisible(visible){
  $('futureCalibrate').setAttribute('aria-expanded',String(visible));
  $('futureCalibrate').textContent=visible?'과거 통계값 접기':'과거 통계값 확인';
 }
+let crisisWorker=null;
+function showCrises(input,host){
+ if(!input.config.aceRule||input.chipSource!=='sox')return;
+ const el=document.createElement('details');host.append(el);
+ el.innerHTML=`<summary>은퇴 직전 과거 위기가 다시 온다면?</summary>
+ <p>기본 시장 1,000개 경로의 마지막 구간을 실제 과거 월별 수익률로 교체합니다. 기간이 짧으면 위기 시작부터 투자 기간만큼 사용합니다. 같은 달의 주식과 환율을 함께 사용합니다. ${input.config.fxMode==='fixed'?'현재 환율은 고정입니다.':''}</p>
+ <button type="button" class="btn" id="crisisRun">4개 위기 비교</button><p role="status" id="crisisStatus"></p><div id="crisisOutput"></div>
+ <details><summary>실제 자료와 대용 자료</summary><p>닷컴 구간은 <a href="https://fred.stlouisfed.org/series/NASDAQ100">나스닥100</a>과 <a href="https://fred.stlouisfed.org/series/DEXKOUS">원/달러</a> 월말값, <a href="https://github.com/datasets/s-and-p-500">S&amp;P 500 월평균</a>을 사용합니다. 반도체는 나스닥100, 배당주는 S&amp;P 500, 채권은 현지 수익률 0%로 대체했습니다. 나머지 위기는 내장 해외 자료와 안전 ETF 대용 조합을 쓰며 SCHD 상장 전은 VIG입니다. 지수·대용 시리즈로 당시 시장을 재현한 가정입니다. 상관계수는 나스닥과 원/달러 월 로그수익률 기준이며 12개 미만은 생략합니다.</p></details>`;
+ const button=$('crisisRun'),status=$('crisisStatus'),output=$('crisisOutput');
+ const finish=text=>{crisisWorker?.terminate();crisisWorker=null;status.textContent=text;button.textContent='4개 위기 비교';};
+ button.onclick=()=>{
+  if(crisisWorker)return finish('위기 비교를 중단했습니다.');
+  output.replaceChildren();
+  try{
+   const cases=crisisWindows(input),worker=crisisWorker=createFutureWorker();
+   const safeRows=E.safeRows(DATA,input.config).slice(input.first,input.last);
+   const reports=[];
+   button.textContent='비교 중단';
+   const next=()=>{
+    const item=cases[reports.length];
+    status.textContent=(reports.length+1)+' / '+cases.length+' · '+item.label+' 계산 중…';
+    worker.postMessage({...input,count:1000,shock:'base',crisis:item.ratios,lab:{step:20,safeRows}});
+   };
+   worker.onerror=()=>{if(worker===crisisWorker)finish('위기 비교 계산 오류');};
+   worker.onmessage=({data:r})=>{
+    if(crisisWorker!==worker)return;
+    if(r.error)return finish(r.error);
+    const item=cases[reports.length];
+    reports.push('<h4>'+item.label+'</h4><p class="hint">'+item.ratios.length+'개월 교체'+(item.ratios.length>=12?' · 주식과 환율 상관 '+item.corr.toFixed(2):'')+'</p><div class="alloc-grid">'+allocations.map(a=>'<b>'+a.name+'</b>').join('')+
+     [['최종 중앙값','mid',compact],['전체 기간 최대 낙폭 중앙값','dd',percent],['DB 초과','above',percent]].map(([name,key,fmt])=>'<small>'+name+'</small>'+r.crisisResult.map(x=>'<div>'+fmt(x[key])+'</div>').join('')).join('')+'</div>');
+    if(reports.length<cases.length)return next();
+    output.innerHTML=reports.join('');finish('위기 비교 완료');
+   };
+   next();
+  }catch(e){finish(e.message);}
+ };
+}
 let scenarioWorker=null;
 function stopScenarios(){
+ crisisWorker?.terminate();crisisWorker=null;
  scenarioWorker?.terminate();
  scenarioWorker=null;
 }
@@ -3962,6 +4000,10 @@ function futureWorkerMain(){
       if(price.ace)price.ace[m]*=1+usd*(ratio-1);
      }
     }
+    if(data.crisis){
+     const start=lastMonth-data.crisis.length;
+     data.crisis.forEach((ratios,i)=>columns.forEach((column,j)=>column[start+i+1]=column[start+i]*ratios[j]));
+    }
     return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
    }
    if(data.lab){
@@ -4063,6 +4105,12 @@ function futureWorkerMain(){
      }
      r.final[k]=prev;r.rate[k]=nav**(1/years)-1;r.drop[k]=dd;r.cost[k]=cost;
      if(prev>db)r.over++;
+    }
+    if(data.crisis){
+     const rows=data.comparePlans.map(({semiconductor:s,sp500:p,schd:h})=>({parts:[100-s-p-h,s,p,h].map(x=>x/100),final:new Float64Array(count),rate:new Float64Array(count),drop:new Float64Array(count),over:0}));
+     for(let k=0;k<count;k++){advance();for(const row of rows)evaluate(row,k);}
+     self.postMessage({crisisResult:rows.map(r=>({mid:percentile(r.final.sort(),.5),dd:percentile(r.drop.sort(),.5),above:r.over/count}))});
+     return;
     }
     if(data.glide){
      const rows=[0,1,2].map(()=>({parts:data.current.map(x=>x/100),final:new Float64Array(count),rate:new Float64Array(count),drop:new Float64Array(count),cost:new Float64Array(count),over:0}));
@@ -6178,6 +6226,46 @@ function computeSpend(){
  worker.postMessage({c,assets:spendBase.assets});
 }
 
+// Monthly closes from FRED NASDAQ100 and DEXKOUS. Shiller S&P 500 monthly averages.
+const dotCom=[["2000-03",4397.84,1442.21,1105.5],["2000-04",3773.18,1461.36,1110.0],["2000-05",3324.08,1418.48,1130.0],["2000-06",3763.79,1461.96,1115.15],["2000-07",3609.35,1473.0,1116.9],["2000-08",4077.59,1485.46,1108.8],["2000-09",3570.61,1468.05,1115.3],["2000-10",3282.3,1390.14,1139.0],["2000-11",2506.54,1378.04,1217.0],["2000-12",2341.7,1330.93,1267.0],["2001-01",2593.0,1335.63,1258.0],["2001-02",1908.32,1305.75,1254.8],["2001-03",1573.25,1185.85,1332.0],["2001-04",1855.15,1189.84,1319.0],["2001-05",1799.89,1270.37,1282.0],["2001-06",1830.19,1238.71,1303.0],["2001-07",1683.61,1204.45,1303.0],["2001-08",1469.7,1178.5,1284.0],["2001-09",1168.37,1044.64,1302.0],["2001-10",1364.78,1076.59,1296.0],["2001-11",1596.05,1129.68,1273.0],["2001-12",1577.05,1144.93,1313.5],["2002-01",1550.17,1140.21,1314.4],["2002-02",1359.22,1100.67,1323.8],["2002-03",1452.81,1153.79,1325.9],["2002-04",1277.07,1111.93,1294.0],["2002-05",1208.36,1079.25,1219.3],["2002-06",1051.41,1014.02,1205.0],["2002-07",962.11,903.59,1183.0],["2002-08",942.38,912.55,1201.9],["2002-09",832.52,867.81,1227.7]];
+function crisisWindows(input){
+ const {config:c,keys}=input;
+ const actual=c.fxMode==='actual',rows=E.safeRows(DATA,{...c,equityData:'proxy'});
+ const schd=E.dividendPrices(DATA,{...c,schd:1,schdHistory:'vig'});
+ const windows=[];
+ const add=(name,months)=>{
+  let series=months.slice(1);
+  if(series.length>input.years*12)series=series.slice(0,input.years*12);
+  if(!series.length)return;
+  const start=months[0].date;
+  const ratios=series.map(o=>keys.map(k=>o[k]??1));
+  if(ratios.some(r=>r.some(x=>!(x>0&&Number.isFinite(x)))))throw Error('위기 구간의 가격을 확인해 주세요.');
+  const logs=series.map(o=>[Math.log(o.nasdaq),Math.log(o.fx)]);
+  const center=j=>logs.reduce((a,r)=>a+r[j],0)/logs.length;
+  const x=center(0),y=center(1);
+  const corr=logs.reduce((a,r)=>a+(r[0]-x)*(r[1]-y),0)/Math.sqrt(logs.reduce((a,r)=>a+(r[0]-x)**2,0)*logs.reduce((a,r)=>a+(r[1]-y)**2,0));
+  windows.push({label:name+' · '+start+' ~ '+series.at(-1).date,ratios,corr});
+ };
+ const w=c.safeWeights;
+ add('닷컴 하락기',dotCom.map(([date,q,p,fx],i)=>{
+  if(!i)return {date};
+  const prev=dotCom[i-1],nasdaq=q/prev[1],sp500=p/prev[2],currency=fx/prev[3],usd=actual?currency:1;
+  const ace=(w[0]*(nasdaq+1)*usd+(w[1]+w[2]+w[3])*(nasdaq*usd+1)+w[4]*(sp500+1)*usd)/200;
+  return {date,nasdaq,sp500,fx:currency,ace,semiconductor:nasdaq,schd:sp500};
+ }));
+ for(const [name,from,to] of [['금융위기','2007-10','2009-02'],['코로나 급락','2020-01','2020-03'],['금리 인상기','2021-12','2022-12']]){
+  const prices=DATA.price;
+  const months=DATA.dates.map((d,i)=>{
+   const date=d.slice(0,7);
+   if(date<from||date>to)return null;
+   if(date===from)return {date};
+   const r=v=>v[i]/v[i-1];
+   return {date,nasdaq:r(prices.nasdaq),sp500:r(prices.sp500),semiconductor:r(DATA.semiconductor.prices),schd:r(schd),fx:r(DATA.fx),ace:rows[i-1].reduce((a,x,j)=>a+x*w[j]/100,0)};
+  }).filter(Boolean);
+  add(name,months);
+ }
+ return windows;
+}
 function initDecision(input,data){
  initSpend(data,input.years);
  const host=document.createElement('div');
@@ -6206,6 +6294,7 @@ function initDecision(input,data){
  <p class="hint">보수적 가정은 매년 주식의 성장 배수에 0.97을 곱하고 혼합 자산은 주식 비율만큼 조정합니다. 임금은 DB와 임금 연동을 선택한 DC 부담금에 반영합니다.</p>
  <p class="hint">${input.config.fxMode==='actual'?'원/달러 환율은 기본 경로보다 은퇴 시점에 15% 낮거나 높도록 점진 조정합니다. 혼합 ETF는 추정 달러 비중만 반영합니다.':'환율 고정 설정에서는 환율 비교를 생략합니다.'} 주식 40% 급락은 비교 기간 안에 있는 시점만 계산합니다.</p>
  <button type="button" class="btn" id="scenarioRun">조건별 비교 실행</button><p role="status" id="scenarioStatus"></p><div id="scenarioOutput"></div></details>`;
+ showCrises(input,host);
  const scenarios=[{title:'기본 시장 · '+$('driftMode').selectedOptions[0].text},
  ...['past','80','60','fade','direct'].filter(mode=>input.drift.mode!==mode&&(!['fade','direct'].includes(mode)||driftIds.every(id=>$(id).validity.valid))).map(mode=>({title:$('driftMode').querySelector('[value="'+mode+'"]').text,drift:{mode,rates:input.drift.rates}})),{title:'보수적 수익률',shock:'conservative'},...[3,5,8].map(wage=>({title:'임금 연 '+wage+'%',wage}))];
  if(input.config.fxMode==='actual')scenarios.push({title:'원화 강세 · 환율 −15%',fxDelta:-.15},{title:'원화 약세 · 환율 +15%',fxDelta:.15});
