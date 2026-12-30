@@ -1035,7 +1035,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.3</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1892,6 +1892,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <figure class="future-range-chart asset-flow">
   <figcaption><strong>연도별 자산 구성과 남은 현금</strong></figcaption>
   <p class="hint" data-flow-note></p>
+  <details data-flow-track><summary>위험자산 한도와 매수 재개</summary><div data-flow-lines></div></details>
   <div class="fields plan-fields">
    <div class="field"><label>계좌<select data-flow-account><option value="0">DC 전환 계좌</option><option value="1">혼합형의 DC 계좌</option></select></label></div>
    <div class="field"><label>확인할 시점<select data-flow-year></select></label></div>
@@ -2347,6 +2348,7 @@ function run(data,input={},detail=true,options={}){
   elb+=elbEarned;elbInterest+=elbEarned;
   const maturity=rollingElb&&n>0&&(n+(carry?.offset??0))%12===0;
   if(maturity){cash+=elb;elb=0;}
+  const riskBeforeOrder=units[0]*p[0]+units[1]*p[1]+units[4]*p[4]+units[5]*p[5];
   const beforeFlow=cash+elb+dot(units,p);nav*=beforeFlow/prev;
   const added=b.flows[n];if(added){cash+=added;external+=added;flows.push([dates[n],-added]);}
   let spent=0,fee=0;
@@ -2385,7 +2387,7 @@ function run(data,input={},detail=true,options={}){
   const grossExposure=(risk+safeTdf*c.tdfStock/100+safeMix*(c.aceRule?aceStockWeight(c,dates[n]):.5))/value;
   const riskBasis=basis[0]+basis[1]+basis[4]+basis[5];
   marks.push({date:dates[n],month:n,value,cash,elb,risk,riskBasis,semiconductor,schd:units[1]*p[1],sp500:sp500Value,tdf:safeTdf,mix:safeMix,safeRatio:ratio,stockExposure:grossExposure,
-    external,interest,elbInterest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
+    riskBuy:Math.max(0,risk-riskBeforeOrder),external,interest,elbInterest,spent,contribution:added,txFee:fee,annualFee:annualThis,nav,drawdown:nav/peak-1});
   events.push({date:dates[n],month:n,contribution:added,spent,cash,value});prev=value;
  }
  const last=marks.at(-1),netFunding=initialReserve+sum(b.flows)+interest+elbInterest-internal-last.cash-last.elb;
@@ -2533,7 +2535,15 @@ function plans(data,input,assumptions={},runOptions={}){
 }
 function assetFlow(result,basicFlows=[],bonusFlows=[],dcShare=1){
  const {marks,config}=result;
- return {firstAceMonth:result.firstAceMonth,firstAceTrade:result.firstAceTrade,monthlyPlan:config.funding==='lump'?null:result.monthly,
+ let limited=0,only=0,waiting=false;
+ const resumed=[];
+ for(const m of marks.slice(1)){
+  if(m.spent<=.01)continue;
+  if(m.riskBuy+.01<m.spent-m.txFee)limited++;
+  if(m.riskBuy<=.01){only++;waiting=true;}
+  else if(waiting){resumed.push(m.date.slice(0,7));waiting=false;}
+ }
+ return {limited,only,resumed,waiting,firstAceMonth:result.firstAceMonth,firstAceTrade:result.firstAceTrade,monthlyPlan:config.funding==='lump'?null:result.monthly,
   initialPurchase:marks[0].spent,aceRule:config.aceRule,riskCap:1-config.minSafe/100,rows:marks.filter((row,i)=>i>0&&(i%12===0||i===marks.length-1)).map(row=>{
   const start=Math.floor((row.month-1)/12)*12;
   const previous=marks[start];
@@ -3235,6 +3245,19 @@ function renderAssetFlow(id,accounts,note,pathTiming=null,onYearChange=null){
   const previousYear=year.selectedIndex;
   const accountIndex=Number(account.value);
   const {rows,firstAceMonth,firstAceTrade,aceRule}=accounts[accountIndex];
+  find('track').hidden=!aceRule;
+  if(aceRule){
+   const {limited,only,resumed,waiting,riskCap}=accounts[accountIndex];
+   const line=(get,color)=>'<circle cx="36" cy="'+(131-120*get(rows[0]))+'" r="3" fill="'+color+'"/><polyline fill="none" stroke-width="2.5" stroke="'+color+'" points="'+rows.map((r,i)=>(36+270*i/Math.max(1,rows.length-1))+','+(131-120*get(r))).join('')+'"/>';
+   const y=131-120*riskCap;
+   find('lines').innerHTML=`<div class="labMetrics"><span>일부 또는 전부 제한<b>${limited}개월</b></span><span>그중 안전 ETF만 매수<b>${only}개월</b></span></div>
+   <p>위험자산 매수 재개 · ${resumed.join(' · ')||'없음'}${waiting?' · 종료 시까지 미재개':''}</p>
+   <p class="hint">각 투자 연도 말 · 파랑 위험 ETF / 주황 혼합 ETF 속 주식까지 포함 / 점선 매수 한도</p>
+   <svg viewBox="0 0 322 158" width="100%" role="img" aria-label="투자 연도별 위험자산과 주식 노출"><g fill="currentColor" font-size="11"><text x="0" y="14">100%</text><text x="3" y="${y+4}">${Math.round(riskCap*100)}%</text><text x="9" y="133">0%</text><text x="36" y="151">${durationLabel(rows[0].month)}</text><text x="304" y="151" text-anchor="end">${rows.length>1?durationLabel(rows.at(-1).month):''}</text></g>
+   <path d="M36 11V131H306" stroke="currentColor" opacity=".4" fill="none"/><path d="M36 ${y}H306" stroke="currentColor" stroke-dasharray="4 4"/>
+   ${line(r=>r.risk/r.value,'#528bec')}${line(r=>r.stockExposure,'#e49b29')}</svg>
+   <p class="hint">매수액이 없는 달은 제한 횟수에서 제외합니다. 안전 ETF만 매수한 뒤 위험 ETF를 다시 산 달을 표시합니다.</p>`;
+  }
   find('safe-label').textContent=aceRule?aceSafetyLabel:'안전자산 ETF';
   const firstBar=firstAceMonth===null?-1:rows.findIndex(row=>row.month>=firstAceMonth);
   const peak=Math.max(...rows.map(row=>row.value),1), magnitude=10**Math.floor(Math.log10(peak/4));
