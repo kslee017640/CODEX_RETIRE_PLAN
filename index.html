@@ -958,6 +958,9 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .decision .alloc-grid{margin-top:10px}
 .decision .alloc-grid>b{--series:#6199ce}
 .decision .alloc-grid div{overflow-wrap:anywhere;padding:5px 0}
+#glideInputs fieldset{border:1px solid var(--line);border-radius:12px;margin:14px 0;min-width:0;padding:10px}
+#glideInputs .income-fields{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+#glideInputs small{font-weight:750}
 #labTab{grid-column:span 2}
 #labPanel .fields{margin:15px 0}
 #labPanel .buttons{margin-top:14px}
@@ -1035,7 +1038,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.3</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.4</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1354,6 +1357,12 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <div class="buttons"><button type="button" class="btn primary" id="labRun">상위 10개 찾기</button><button type="button" class="btn" id="labStop" hidden>중단</button></div>
  <progress id="labProgress" hidden max="3" aria-label="후보 탐색 진행률"></progress><p id="labStatus" role="status"></p>
  </div>
+ <details class="card section edit-group" id="glideBox"><summary>은퇴가 가까워질 때 비중 바꾸기</summary>
+ <p id="glideCurrent"></p>
+ <p class="hint">계좌 전체 목표 비중입니다. 각 단계의 합계에서 남은 부분은 안전 ETF와 대기자금입니다. 기간에 맞춰 종료 연도를 수정할 수 있습니다.</p>
+ <div id="glideInputs"></div>
+ <p class="hint">신규 매수만 바꾸면 기존 비중이 목표를 넘을 수 있습니다. 매도 허용은 단계 전환 첫 달에 투자한 ETF만 조정합니다. 예금은 만기를 유지합니다.</p>
+ <button type="button" id="glideRun" class="btn primary">세 운용 방식 비교</button></details>
  <div id="labOutput" hidden class="card section"></div>
 </section>
 <div id="futurePanel" class="tab-panel" role="tabpanel" aria-labelledby="futureModeTab" hidden>
@@ -4015,6 +4024,57 @@ function futureWorkerMain(){
      r.final[k]=prev;r.rate[k]=nav**(1/years)-1;r.drop[k]=dd;
      if(prev>db)r.over++;
     }
+    // Each phase specifies target percentages of the account. Only the optional
+    // switch variant sells, once when entering a new phase.
+    function staged(r,k,rebalance){
+     let prev=config.initial,nav=1,peak=1,dd=0,phase=-1,cost=0;
+     const held=[0,0,0,0,0],friction=1/net-1;
+     for(let m=1,t=0;m<=lastMonth;m++){
+      const current=data.glide.findIndex(row=>m<=row.end*12);
+      const row=data.glide[current],target=row.risk;
+      const riskShare=target.reduce((x,y)=>x+y,0)/100;
+      const f=cash[m];
+      let old=0;
+      for(let j=0;j<5;j++){held[j]*=path[t++];old+=held[j];}
+      const before=old+f.left+f.spent;
+      let fee=f.spent-f.buy;
+      if(rebalance&&current!==phase&&phase!==-1){
+       const avail=old+f.spent;
+       function targets(invested){
+        const risk=Math.min(invested,(invested+f.left)*riskShare);
+        return [...target.map(x=>riskShare?risk*x/(100*riskShare):0),invested-risk];
+       }
+       let l=0,h=avail;
+       if(friction)for(let it=0;it<48;it++){
+        const mid=(l+h)/2,turnover=targets(mid).reduce((s,x,j)=>s+Math.abs(x-held[j]),0);
+        if(mid+turnover*friction>avail)h=mid;else l=mid;
+       }
+       fee=avail-h;
+       targets(h).forEach((v,j)=>held[j]=v);
+      }else{
+       const risk=old-held[4],buy=Math.min(f.buy,Math.max(0,(before-fee)*riskShare-risk));
+       if(riskShare)for(let j=0;j<4;j++)held[j]+=buy*target[j]/(100*riskShare);
+       held[4]+=f.buy-buy;
+      }
+      cost+=fee;
+      phase=current;
+      nav*=(before-f.flow)/prev*(before-fee)/before;prev=before-fee;
+      peak=Math.max(peak,nav);dd=Math.min(dd,nav/peak-1);
+     }
+     r.final[k]=prev;r.rate[k]=nav**(1/years)-1;r.drop[k]=dd;r.cost[k]=cost;
+     if(prev>db)r.over++;
+    }
+    if(data.glide){
+     const rows=[0,1,2].map(()=>({parts:data.current.map(x=>x/100),final:new Float64Array(count),rate:new Float64Array(count),drop:new Float64Array(count),cost:new Float64Array(count),over:0}));
+     for(let k=0;k<count;k++){
+      advance();evaluate(rows[0],k);
+      rows[0].cost[k]=cash.reduce((s,m)=>s+m.spent-m.buy,0);
+      staged(rows[1],k,false);staged(rows[2],k,true);
+      if(k%32===0&&performance.now()-lastProgress>100){self.postMessage({phase:3,progress:k/count});lastProgress=performance.now();}
+     }
+     self.postMessage({glides:rows.map(r=>({mid:percentile(r.final.sort(),.5),low:percentile(r.final,.1),rate:percentile(r.rate.sort(),.5),dd:percentile(r.drop.sort(),.5),cost:percentile(r.cost.sort(),.5),above:r.over/count}))});
+     return;
+    }
     function batch(groups,n,phase,initialSeed){
      const all=[];
      let done=0;
@@ -6311,21 +6371,50 @@ function initAllocation(mode){
  };
 }
 
+let glideYears=0;
+function buildGlide(){
+ const years=Number($('futureYears').value);
+ $('glideCurrent').textContent='기준 · '+stockMix(Number($('weightSox').value),Number($('weightSp500').value),Number($('weightSchd').value))+' · '+aceSafetyLabel;
+ if(glideYears===years)return;
+ glideYears=years;
+ const ends=[...new Set([1/3,2/3,13/15,1].map(f=>Math.max(1,Math.round(years*f))))];
+ $('glideInputs').innerHTML=ends.map((end,i)=>{
+  const row=[[21,49,0,0],[21,35,14,0],[20,20,15,15],[15,10,15,20]][i];
+  return '<fieldset><legend>'+(i+1)+'단계</legend><div class="income-fields">'+['종료 연차','QQQ %','SOX %','S&P 500 %','타미당 %'].map((name,j)=>'<label>'+name+'<input required type="number" min="'+(j?0:1)+'" max="'+(j?100:years)+'" value="'+[end,...row][j]+'" '+(!j&&i===ends.length-1?'readonly':'')+'></label>').join('')+'</div><small></small></fieldset>';
+ }).join('');
+ updateGlide();
+}
+function updateGlide(){
+ for(const field of $('glideInputs').children){
+  const risk=Array.from(field.querySelectorAll('input')).slice(1).reduce((s,x)=>s+x.valueAsNumber,0);
+  field.querySelector('small').textContent=Number.isFinite(risk)?'위험 '+risk+'% · 안전 '+(100-risk)+'%':'비중을 입력하세요.';
+ }
+}
+function readGlide(cap){
+ let last=0;
+ return Array.from($('glideInputs').children,(field,i)=>{
+  const inputs=Array.from(field.querySelectorAll('input'));
+  const [end,...risk]=inputs.map(x=>x.valueAsNumber);
+  if(inputs.some(x=>!x.validity.valid)||end<=last||risk.reduce((s,x)=>s+x,0)>cap)throw Error((i+1)+'단계 종료 연차와 위험자산 합계(최대 '+cap+'%)를 확인하세요.');
+  last=end;return {end,risk};
+ });
+}
 let labWorker=null;
 function resetLab(message=''){
  labWorker?.terminate();labWorker=null;
- $('labRun').disabled=false;$('labProgress').hidden=$('labStop').hidden=true;
+ $('glideRun').disabled=false;$('labRun').disabled=false;$('labProgress').hidden=$('labStop').hidden=true;
  $('labStatus').textContent=message;
  $('labOutput').hidden=true;
 }
 function labSummary(){
+ buildGlide();
  $('labBrief').textContent=$('futureYears').value+'년 · '+number.format(Number($('futurePaths').value))+'개 경로 · '+$('futureModel').selectedOptions[0].text+' · '+shockLabel()+' · 위험자산 한도 '+Math.min(70,100-Number($('minSafe').value))+'%';
 }
 function labNames(w,safe){
  const describe=(labels,weights)=>labels.flatMap((name,i)=>weights[i]?[name+' '+weights[i]+'%']:[]).join(' · ');
  return '<p>위험 내  '+describe(['QQQ','SOX','S&P 500','타미당'],w)+'</p><p>안전 ETF 내  '+describe(shortSafe,safe)+'</p>';
 }
-function startLab(){
+function startLab(withGlide=false){
  resetLab();
  try{
   const years=$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
@@ -6335,18 +6424,26 @@ function startLab(){
   if(!config.aceRule)throw Error('몬테카를로에서 위험자산 한도에 닿으면 안전자산 매수 옵션을 켜 주세요.');
   if(!setup.keys.includes('schd'))throw Error('SCHD 자료 설정을 확인하세요.');
   const goal=$('labGoal').value,drawLimit=$('labDD').valueAsNumber/100;
-  if(goal==='limit'&&!$('labDD').validity.valid)throw Error('낙폭 한도를 0~100%로 입력하세요.');
+  if(!withGlide&&goal==='limit'&&!$('labDD').validity.valid)throw Error('낙폭 한도를 0~100%로 입력하세요.');
   const safeRows=E.safeRows(DATA,config).slice(setup.first,setup.last);
+  const glide=withGlide?readGlide(Math.min(70,100-config.minSafe)):null;
+  const current=weightInputs.map(id=>$(id).valueAsNumber);
   const worker=labWorker=createFutureWorker(estimateFutureParameters.toString());
-  $('labRun').disabled=true;$('labStop').hidden=$('labProgress').hidden=false;
+  $('glideRun').disabled=true;$('labRun').disabled=true;$('labStop').hidden=$('labProgress').hidden=false;
   $('labProgress').value=0;$('labStatus').textContent='후보 구성 중…';
   worker.onerror=()=>{if(worker===labWorker)resetLab('계산을 계속할 수 없습니다. 경로 수를 줄여 주세요.');};
   worker.onmessage=({data})=>{
    if(worker!==labWorker)return;
    if(data.error)return resetLab(data.error);
    if(data.phase!==undefined){
-    $('labProgress').value=data.phase+data.progress;
-    $('labStatus').textContent=['비중 탐색','80안 비교','16안 최종 검증'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
+    $('labProgress').value=withGlide?data.progress*3:data.phase+data.progress;
+    $('labStatus').textContent=['비중 탐색','80안 비교','16안 최종 검증','생애주기 비교'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
+   }
+   if(data.glides){
+    resetLab('생애주기 비교 완료 · '+number.format(count)+'개 공통 경로');
+    const out=$('labOutput');out.hidden=false;
+    out.innerHTML='<h2>은퇴 전 비중 조정</h2>'+data.glides.map((r,i)=>'<article class="pick"><h3>'+['현재 안 유지','신규 매수만 변경','단계 전환 때 매도 허용'][i]+'</h3><div class="labMetrics"><span>최종 중앙값<b>'+compact(r.mid)+'</b></span><span>연복리 중앙값<b>'+percent(r.rate)+'</b></span><span>하위 10%<b>'+compact(r.low)+'</b></span><span>최대 낙폭 중앙값<b>'+percent(r.dd)+'</b></span><span>DB 초과<b>'+percent(r.above)+'</b></span><span>누적 매매비용 중앙값<b>'+compact(r.cost)+'</b></span></div></article>').join('');
+    out.scrollIntoView({block:'start'});return;
    }
    resetLab('안전 '+number.format(data.safes)+'안 중 '+data.kept+'안 선별 · 총 '+number.format(data.tried)+'개 조합 탐색 완료');
    const out=$('labOutput');out.hidden=false;
@@ -6364,7 +6461,7 @@ function startLab(){
     $('allocationPresets').scrollIntoView({block:'center'});
    });
   };
-  worker.postMessage({...setup,config,assumptions,count,dates:futureDates(years),...marketShock(years),lab:{goal,drawLimit,step:Number($('labStep').value),safeRows}});
+  worker.postMessage({...setup,config,assumptions,count,dates:futureDates(years),...marketShock(years),glide,current,lab:{goal,drawLimit,step:Number($('labStep').value),safeRows}});
  }catch(e){resetLab(e.message);}
 }
 function init(){
@@ -6399,7 +6496,9 @@ function init(){
  $('driftBox').oninput=()=>{refreshDrift();invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));};
  refreshDrift();
  $('labSetup').onclick=()=>{selectMode(1);$('futureYears').focus();};
- $('labRun').onclick=startLab;
+ $('labRun').onclick=()=>startLab();
+ $('glideRun').onclick=()=>{startLab(true);$('labStatus').scrollIntoView({block:'center'});};
+ $('glideInputs').oninput=updateGlide;
  $('labStop').onclick=()=>resetLab('탐색을 중단했습니다.');
  $('labPanel').oninput=()=>{resetLab();$('labDDField').hidden=$('labGoal').value!=='limit';};
  $('openParking').onclick=()=>{selectMode(5);$('parkGroup').click();$('parkCalc').open=true;$('etfTab').scrollIntoView({block:'start'});};
