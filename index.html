@@ -958,6 +958,16 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .decision .alloc-grid{margin-top:10px}
 .decision .alloc-grid>b{--series:#6199ce}
 .decision .alloc-grid div{overflow-wrap:anywhere;padding:5px 0}
+#labTab{grid-column:span 2}
+#labPanel .fields{margin:15px 0}
+#labPanel .buttons{margin-top:14px}
+#labProgress{width:100%;accent-color:#18a88e}
+.pick{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.pick p{margin:6px 0}
+.pick:first-of-type{border-top:4px solid #22b995}
+.labMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.labMetrics span{background:#7399c51c;border-radius:10px;padding:9px;font-size:.85rem}
+.labMetrics b{display:block;font-size:1rem;padding-top:4px}
 #goalBasis{margin-bottom:10px;width:100%}
 
 #profileForm{display:block}
@@ -1025,7 +1035,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V14.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1039,6 +1049,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   <button type="button" id="toolsModeTab" class="analysis-mode-tab" role="tab" aria-controls="toolsModePanel" aria-selected="false" tabindex="-1">자료·도구<small>종목·변동성·설정 파일</small></button>
   <button type="button" id="safeTab" class="analysis-mode-tab" role="tab" aria-controls="safePanel" aria-selected="false" tabindex="-1">안전자산 조합<small>5종 비교 · 최적 비중 찾기</small></button>
   <button type="button" id="etfTab" class="analysis-mode-tab" role="tab" aria-controls="etfPanel" aria-selected="false" tabindex="-1">종목 분석<small>43종 · 수익률과 비용</small></button>
+ <button type="button" id="labTab" class="analysis-mode-tab" role="tab" aria-controls="labPanel" aria-selected="false" tabindex="-1">DC 최적화<small>비중 찾기 · 상위 10안</small></button>
  </div>
 <section id="entryChoice" aria-label="목돈 비교 방식" class="fields card section input-zone" hidden>   <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
    <div class="field"><label for="dcEntryConditions">전액 분할 계산 기준</label><select id="dcEntryConditions"><option value="matched" selected>DC 전환과 같은 조건</option><option value="custom">목돈 탭에서 따로 설정</option></select></div>
@@ -1325,6 +1336,26 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <p class="hint">선택한 기간과 검색 간격 안에서 비교한 순위입니다. 최대 낙폭은 월말 고점에서 이후 저점까지 가장 크게 하락한 비율입니다. 짧은 기간의 손실이나 실제 장중 하락폭은 더 클 수 있습니다. 퇴직연금 분류상 안전자산도 원금 손실이 가능합니다.</p>
 </section>
 </div>
+<section id="labPanel" class="tab-panel" role="tabpanel" aria-labelledby="labTab" hidden>
+ <div class="card section input-zone">
+ <h2>DC 포트폴리오 찾기</h2>
+ <p id="labBrief" class="basic-monthly-note"></p>
+ <button type="button" class="btn" id="labSetup">기간·납입·시장 설정 변경</button>
+ <div class="fields">
+ <label>어떤 결과가 중요한가요?<select id="labGoal">
+ <option value="rate">연복리 수익률 중앙값</option><option value="mid">최종 금액 중앙값</option>
+ <option value="low">하위 10% 금액</option><option value="above">DB 초과 확률</option>
+ <option value="limit">낙폭 제한 안에서 최종 중앙값</option><option value="adjusted">낙폭 대비 연복리 수익률</option></select></label>
+ <label id="labDDField" hidden>최대 낙폭 중앙값 허용치 (%)<input id="labDD" type="number" min="0" max="100" value="25" required></label>
+ <label>비중 탐색 간격<select id="labStep"><option value="20">20%p · 빠르게</option><option value="10" selected>10%p · 기본</option><option value="5">5%p · 촘촘하게</option></select></label>
+ </div>
+ <p>위험자산은 한도까지 우선 매수합니다. 초과 보유분은 팔지 않고 한도가 다시 생길 때까지 안전 ETF를 삽니다.</p>
+ <details><summary>후보를 추리는 방법과 한계</summary><p>안전 ETF 5종의 배분을 과거 성장률과 하락폭 제곱합으로 각각 정렬해 상위 3개씩과 단일 상품 5개를 남깁니다. 여기에 위험자산 4종의 모든 격자 비중을 조합합니다.</p><p>64개 경로로 80안, 512개로 16안을 추린 뒤 별도 난수로 선택한 경로 수만큼 다시 계산합니다. 최종 후보 안에서의 순위이며 전체 최적을 보장하지 않습니다. 위험 대비 지표는 연복리 중앙값을 최대 낙폭 중앙값의 절댓값(최소 0.1%)으로 나눕니다. 낙폭 제한은 최종 검증에서 적용합니다.</p></details>
+ <div class="buttons"><button type="button" class="btn primary" id="labRun">상위 10개 찾기</button><button type="button" class="btn" id="labStop" hidden>중단</button></div>
+ <progress id="labProgress" hidden max="3" aria-label="후보 탐색 진행률"></progress><p id="labStatus" role="status"></p>
+ </div>
+ <div id="labOutput" hidden class="card section"></div>
+</section>
 <div id="futurePanel" class="tab-panel" role="tabpanel" aria-labelledby="futureModeTab" hidden>
  <section class="card section input-zone" aria-labelledby="futureInputTitle">
   <h2 id="futureInputTitle" class="zone-title">미래 시뮬레이션 입력</h2>
@@ -3486,7 +3517,7 @@ function initDisplay(){
  actions.children[1].onclick=()=>entryChart(true);
  const dock=$('jumpbar');
  function update(){
-  dock.hidden=scrollY<370||!$('etfPanel').hidden||!$('safePanel').hidden||!$('toolsModePanel').hidden;
+  dock.hidden=scrollY<370||!$('labPanel').hidden||!$('etfPanel').hidden||!$('safePanel').hidden||!$('toolsModePanel').hidden;
   const past=!$('historicalModePanel').hidden;
   const hasResult=past?!dirty&&!$('pastPulse').hidden:!$('futurePanel').hidden?!$('futureResults').hidden:!$('dcEntryResults').hidden;
   const busy=!$('futurePanel').hidden&&!$('mcBusy').hidden&&!hasResult;
@@ -3779,6 +3810,7 @@ function stopScenarios(){
  scenarioWorker=null;
 }
 function invalidateFuture(){
+ resetLab();
  resetSpend();spendBase=null;
  stopScenarios();
  clearAllocation();
@@ -3874,6 +3906,106 @@ function futureWorkerMain(){
      }
     }
     return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+   }
+   if(data.lab){
+    const {step,goal,drawLimit,safeRows}=data.lab;
+    const grid=(n,parts=[],left=100)=>{
+     if(parts.length===n-1)return [[...parts,left]];
+     const rows=[];
+     for(let x=0;x<=left;x+=step)rows.push(...grid(n,[...parts,x],left-x));
+     return rows;
+    };
+    const risks=grid(4),safes=grid(5),ace=data.keys.indexOf('ace');
+    const weighted=(w,row)=>(w[0]*row[0]+w[1]*row[1]+w[2]*row[2]+w[3]*row[3]+w[4]*row[4])/100;
+    // Keep all pure funds plus the strongest historical mixes by growth and downside.
+    const screened=safes.map(w=>{
+     let log=0,loss=0;
+     for(const row of safeRows){const x=Math.log(weighted(w,row));log+=x;loss+=Math.min(0,x)**2;}
+     return {w,log,loss};
+    });
+    const keep=new Map();
+    function include(w){keep.set(w.join(','),w);}
+    safes.filter(w=>w.includes(100)).forEach(include);
+    for(const key of ['log','loss']){
+     screened.sort((a,b)=>key==='log'?b.log-a.log:a.loss-b.loss);
+     screened.slice(0,3).forEach(r=>include(r.w));
+    }
+    const years=(Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000/365.2425;
+    const limit=1-Math.max(.3,config.minSafe/100),net=1/(1+(config.commission+config.slippage)/10000);
+    const fees=dates.map((date,m)=>m?Math.exp(-config.extraFee/100*(Date.parse(date)-Date.parse(dates[m-1]))/86400000/365.2425):1);
+    const path=new Float64Array(lastMonth*5);
+    let cash,db;
+    function advance(){
+     simulate(true);
+     if(!cash||assumptions.reserve?.usd){
+      const ref=engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+      db=ref.rows[0].total;
+      cash=ref.dcResult.marks.map(m=>({left:m.cash+m.elb,flow:m.contribution,spent:m.spent,buy:m.spent*net}));
+     }
+     for(let m=1,t=0;m<=lastMonth;m++){
+      const fxStep=config.fxMode==='actual'?fx[m]/fx[m-1]:1;
+      const factor=fees[m]*fxStep;
+      path[t++]=price.nasdaq[m]/price.nasdaq[m-1]*factor;
+      path[t++]=semiconductor[m]/semiconductor[m-1]*fees[m]*(chipSource==='sox'?fxStep:1);
+      path[t++]=price.sp500[m]/price.sp500[m-1]*factor;
+      path[t++]=price.schd[m]/price.schd[m-1]*factor;
+      path[t++]=price.ace[m]/price.ace[m-1]*fees[m];
+     }
+    }
+    function evaluate(r,k){
+     const [q,s,p,h]=r.parts;
+     let a=0,b=0,c=0,d=0,e=0,prev=config.initial,nav=1,peak=1,dd=0;
+     for(let m=1,t=0;m<=lastMonth;m++){
+      a*=path[t++];b*=path[t++];c*=path[t++];d*=path[t++];e*=path[t++];
+      const f=cash[m],risk=a+b+c+d,total=risk+e+f.left+f.buy;
+      const buy=Math.max(0,Math.min(f.buy,total*limit-risk));
+      a+=q*buy;b+=s*buy;c+=p*buy;d+=h*buy;e+=f.buy-buy;
+      const gross=total+f.spent-f.buy;
+      nav*=(gross-f.flow)/prev*total/gross;prev=total;
+      peak=Math.max(peak,nav);dd=Math.min(dd,nav/peak-1);
+     }
+     r.final[k]=prev;r.rate[k]=nav**(1/years)-1;r.drop[k]=dd;
+     if(prev>db)r.over++;
+    }
+    function batch(groups,n,phase,initialSeed){
+     const all=[];
+     let done=0;
+     for(const {safe,list} of groups){
+      seed=initialSeed;
+      changes.forEach((row,i)=>row[ace]=weighted(safe,safeRows[i]));
+      Object.assign(parameters,estimateFutureParameters(changes));
+      if(centers.length)centers[ace]=parameters.means[ace];
+      const work=list.map(w=>({w,parts:w.map(x=>x/100),final:new Float64Array(n),rate:new Float64Array(n),drop:new Float64Array(n),over:0}));
+      for(let k=0;k<n;k++){
+       advance();
+       for(const r of work)evaluate(r,k);
+       if(k%16===0&&performance.now()-lastProgress>120){
+        self.postMessage({phase,progress:(done+k/n)/groups.length});lastProgress=performance.now();
+       }
+      }
+      done++;
+      for(const r of work){
+       const mid=percentile(r.final.sort(),.5),low=percentile(r.final,.1),dd=percentile(r.drop.sort(),.5),rate=percentile(r.rate.sort(),.5),above=r.over/n;
+       const score={mid,low,above,rate,limit:mid,adjusted:rate/Math.max(.001,-dd)}[goal];
+       all.push({w:r.w,safe,mid,low,dd,rate,above,score});
+      }
+     }
+     return all.sort((a,b)=>(goal==='limit'?Number(b.dd>=-drawLimit)-Number(a.dd>=-drawLimit):0)||b.score-a.score||b.mid-a.mid);
+    }
+    function regroup(rows){
+     const groups=new Map();
+     for(const {safe,w} of rows){
+      const key=safe.join();
+      if(!groups.has(key))groups.set(key,{safe,list:[]});
+      groups.get(key).list.push(w);
+     }
+     return [...groups.values()];
+    }
+    const first=batch([...keep.values()].map(safe=>({safe,list:risks})),64,0,2817);
+    const second=batch(regroup(first.slice(0,80)),512,1,7183);
+    const final=batch(regroup(second.slice(0,16)),count,2,2026);
+    self.postMessage({picks:final.filter(r=>goal!=='limit'||r.dd>=-drawLimit).slice(0,10),tried:first.length,safes:safes.length,kept:keep.size,db});
+    return;
    }
    function allocationSamples(weights){
     const variants=weights.map(w=>({...argumentsConfig,...w}));
@@ -6117,6 +6249,62 @@ function initAllocation(mode){
  };
 }
 
+let labWorker=null;
+function resetLab(message=''){
+ labWorker?.terminate();labWorker=null;
+ $('labRun').disabled=false;$('labProgress').hidden=$('labStop').hidden=true;
+ $('labStatus').textContent=message;
+ $('labOutput').hidden=true;
+}
+function labSummary(){
+ $('labBrief').textContent=$('futureYears').value+'년 · '+number.format(Number($('futurePaths').value))+'개 경로 · '+$('futureModel').selectedOptions[0].text+' · '+shockLabel()+' · 위험자산 한도 '+Math.min(70,100-Number($('minSafe').value))+'%';
+}
+function labNames(w,safe){
+ const describe=(labels,weights)=>labels.flatMap((name,i)=>weights[i]?[name+' '+weights[i]+'%']:[]).join(' · ');
+ return '<p>위험 내  '+describe(['QQQ','SOX','S&P 500','타미당'],w)+'</p><p>안전 ETF 내  '+describe(shortSafe,safe)+'</p>';
+}
+function startLab(){
+ resetLab();
+ try{
+  const years=$('futureYears').valueAsNumber,count=Number($('futurePaths').value);
+  if(!Number.isInteger(years)||years<1||years>30)throw Error('기간을 1~30년으로 설정하세요.');
+  const setup=readFutureSetup(false,{wageGrowth:$('futureWageGrowth').valueAsNumber});
+  const {config,assumptions}=futureCashInputs(setup);
+  if(!config.aceRule)throw Error('몬테카를로에서 위험자산 한도에 닿으면 안전자산 매수 옵션을 켜 주세요.');
+  if(!setup.keys.includes('schd'))throw Error('SCHD 자료 설정을 확인하세요.');
+  const goal=$('labGoal').value,drawLimit=$('labDD').valueAsNumber/100;
+  if(goal==='limit'&&!$('labDD').validity.valid)throw Error('낙폭 한도를 0~100%로 입력하세요.');
+  const safeRows=E.safeRows(DATA,config).slice(setup.first,setup.last);
+  const worker=labWorker=createFutureWorker(estimateFutureParameters.toString());
+  $('labRun').disabled=true;$('labStop').hidden=$('labProgress').hidden=false;
+  $('labProgress').value=0;$('labStatus').textContent='후보 구성 중…';
+  worker.onerror=()=>{if(worker===labWorker)resetLab('계산을 계속할 수 없습니다. 경로 수를 줄여 주세요.');};
+  worker.onmessage=({data})=>{
+   if(worker!==labWorker)return;
+   if(data.error)return resetLab(data.error);
+   if(data.phase!==undefined){
+    $('labProgress').value=data.phase+data.progress;
+    $('labStatus').textContent=['비중 탐색','80안 비교','16안 최종 검증'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
+   }
+   resetLab('안전 '+number.format(data.safes)+'안 중 '+data.kept+'안 선별 · 총 '+number.format(data.tried)+'개 조합 탐색 완료');
+   const out=$('labOutput');out.hidden=false;
+   if(!data.picks.length){out.textContent='최종 검증 후보 중 낙폭 조건을 만족한 안이 없습니다.';return;}
+   out.innerHTML='<h2>상위 '+data.picks.length+'개 배분안</h2><p class="hint">DB '+compact(data.db)+' · 적용하면 현재 선택한 안과 공통 안전 ETF 비중이 바뀝니다.</p>'+
+    data.picks.map((r,i)=>'<article class="pick"><h3>'+(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
+    '<div class="labMetrics"><span>연복리 중앙값<b>'+percent(r.rate)+'</b></span><span>하위 10%<b>'+compact(r.low)+'</b></span><span>최대 낙폭 중앙값<b>'+percent(r.dd)+'</b></span><span>DB 초과<b>'+percent(r.above)+'</b></span></div>'+
+    (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></article>').join('');
+   out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>{
+    const r=data.picks[i];
+    setSafe(r.safe,$('safeIndex').checked);
+    weightInputs.forEach((id,j)=>$(id).value=r.w[j]);
+    saveWeights();labels();markDirty();$('futureModeTab').click();
+    $('futureStatus').textContent='탐색 결과를 적용했습니다. 세 배분안을 함께 계산해 확인하세요.';
+    $('allocationPresets').scrollIntoView({block:'center'});
+   });
+  };
+  worker.postMessage({...setup,config,assumptions,count,dates:futureDates(years),...marketShock(years),lab:{goal,drawLimit,step:Number($('labStep').value),safeRows}});
+ }catch(e){resetLab(e.message);}
+}
 function init(){
  for(const f of parkingFunds.filter(f=>f.group!=='other')){
   $('reserveOptions').append(new Option(f.name,f.code));
@@ -6145,7 +6333,11 @@ function init(){
  }
  $('futureTrendYear').oninput=drawFutureTrend;
  $('futureTrendPlan').onchange=drawFutureTrend;
- const modeTabs=[$('historicalModeTab'),$('futureModeTab'),$('dcEntryModeTab'),$('toolsModeTab'),$('safeTab'),$('etfTab')];
+ const modeTabs=[$('historicalModeTab'),$('futureModeTab'),$('dcEntryModeTab'),$('toolsModeTab'),$('safeTab'),$('etfTab'),$('labTab')];
+ $('labSetup').onclick=()=>{selectMode(1);$('futureYears').focus();};
+ $('labRun').onclick=startLab;
+ $('labStop').onclick=()=>resetLab('탐색을 중단했습니다.');
+ $('labPanel').oninput=()=>{resetLab();$('labDDField').hidden=$('labGoal').value!=='limit';};
  $('openParking').onclick=()=>{selectMode(5);$('parkGroup').click();$('parkCalc').open=true;$('etfTab').scrollIntoView({block:'start'});};
  const placeSafe=initSafe(selectMode);
  for(const id of moneyFields){
@@ -6292,7 +6484,8 @@ function init(){
   $('historicalModePanel').hidden=index!==0;
   $('toolsModePanel').hidden=index!==3;
   updateModeInputs();
-  switchPanel([historicalScreen,'futurePanel','dcEntryPanel',toolsScreen,'safePanel','etfPanel'][index]);
+  switchPanel([historicalScreen,'futurePanel','dcEntryPanel',toolsScreen,'safePanel','etfPanel','labPanel'][index]);
+  if(index===6)labSummary();
   if(index===2)$('dcEntryPanel').dispatchEvent(new Event('dc-entry-opened'));
  }
  for(const [i,tab] of modeTabs.entries()){
