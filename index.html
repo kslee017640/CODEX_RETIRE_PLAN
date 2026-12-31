@@ -973,6 +973,10 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .labScene>*:nth-child(3n+1){text-align:left}
 #labPanel .buttons{margin-top:14px}
 #labProgress{width:100%;accent-color:#18a88e}
+.pick>summary{font-size:.94rem;line-height:1.6}
+#labOutput details{margin:10px 0}
+#labOutput{scroll-margin-top:12px}
+#labPanel[aria-busy=true] #labStatus{border-left:4px solid var(--blue);padding:14px;background:#649af51a;font-weight:800}
 .pick{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .pick p{margin:6px 0}
 .pick:first-of-type{border-top:4px solid #22b995}
@@ -1046,7 +1050,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.8</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.9</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1368,7 +1372,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <label id="labDDField" hidden>최대 낙폭 중앙값 허용치 (%)<input id="labDD" type="number" min="0" max="100" value="25" required></label>
  <label>비중 탐색 간격<select id="labStep"><option value="20">20%p · 빠르게</option><option value="10" selected>10%p · 기본</option><option value="5">5%p · 촘촘하게</option></select></label>
  </div>
- <p>위험자산은 한도까지 우선 매수합니다. 초과 보유분은 팔지 않고 한도가 다시 생길 때까지 안전 ETF를 삽니다.</p>
+ <p class="hint">한도까지 위험자산을 먼저 삽니다. 시세 상승으로 한도를 넘으면 매도 없이 안전 ETF만 삽니다.</p>
  <label>탐색 방식<select id="labDepth"><option value="fast">빠른 탐색</option><option value="deep">정밀 탐색 · 주변 비중 추가 검증</option></select></label>
  <details><summary>후보를 추리는 방법과 한계</summary><p>안전 ETF 단일 상품과 과거 성장률 상위·하락폭 제곱합 하위 각 3개 조합을 시험합니다. 빠른 탐색은 128경로 → 상위 80안 512경로 → 16안 순서입니다.</p>
  <p>정밀 탐색은 각 7개 조합을 포함해 384경로로 시작합니다. 상위 160안과 선두 5안의 주변 비중을 1,536경로로 비교한 뒤 24안을 남깁니다. 주변 탐색은 한 번에 두 종목 사이에서 설정 간격의 절반(소수점 버림)을 옮깁니다.</p>
@@ -6699,6 +6703,7 @@ function readGlide(cap){
 let labWorker=null;
 function resetLab(message=''){
  labWorker?.terminate();labWorker=null;
+ $('labPanel').setAttribute('aria-busy','false');$('labRun').textContent='상위 10개 찾기';
  $('glideRun').disabled=false;$('labRun').disabled=false;$('labProgress').hidden=$('labStop').hidden=true;
  $('labStatus').textContent=message;
  $('labOutput').hidden=true;
@@ -6789,6 +6794,8 @@ function startLab(withGlide=false){
   const current=weightInputs.map(id=>$(id).valueAsNumber);
   const worker=labWorker=createFutureWorker(estimateFutureParameters.toString());
   $('glideRun').disabled=true;$('labRun').disabled=true;$('labStop').hidden=$('labProgress').hidden=false;
+  $('labRun').textContent=withGlide?'비교 계산 중…':'비중 탐색 중…';
+  $('labPanel').setAttribute('aria-busy','true');
   $('labProgress').value=0;$('labStatus').textContent='후보 구성 중…';
   worker.onerror=()=>{if(worker===labWorker)resetLab('계산을 계속할 수 없습니다. 경로 수를 줄여 주세요.');};
   worker.onmessage=({data})=>{
@@ -6810,7 +6817,7 @@ function startLab(withGlide=false){
    out.innerHTML='<h2>상위 '+data.picks.length+'개 배분안</h2><p class="hint">DB '+compact(data.db)+' · 적용하면 현재 선택한 안과 공통 안전 ETF 비중이 바뀝니다.</p>'+
     '<details><summary>현재 안 · '+compact(data.reference.mid)+'</summary>'+labNames(data.reference.w,data.reference.safe)+
     '<p>연복리 '+percent(data.reference.rate)+' · 최대 낙폭 '+percent(data.reference.dd)+' · 하위 10% '+compact(data.reference.low)+'</p></details>'+
-    riskPlot(data)+data.picks.map((r,i)=>'<article class="pick"><h3>'+(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
+    riskPlot(data)+data.picks.map((r,i)=>'<details class="pick"><summary>'+ (i+1)+'위 · 연복리 '+percent(r.rate)+' · '+compact(r.mid)+'</summary><h3>' +(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
     '<div class="labMetrics"><span>연복리 중앙값<b>'+percent(r.rate)+'</b></span><span>하위 10%<b>'+compact(r.low)+'</b></span><span>최대 낙폭 중앙값<b>'+percent(r.dd)+'</b></span><span>DB 초과<b>'+percent(r.above)+'</b></span></div>'+
     '<p>현재 안 대비 중앙값 <b>'+labGap(r.mid,data.reference.mid)+'</b></p>'+
     (i&&Math.abs(r.score-data.picks[0].score)<=Math.abs(data.picks[0].score)*.005?'<p>선두와 점수 차이 0.5% 이내 · 근소한 차이</p>':'')+
@@ -6823,8 +6830,9 @@ function startLab(withGlide=false){
     ${r.stress.map((v,j)=>'<p>'+['기존 유지','새 매수만 조정','전환 시 매도 허용'][j]+' · <b>'+compact(v)+'</b></p>').join('')}
     <p class="hint">동일한 ${data.scenarioN}개 경로의 최종 중앙값입니다. 전환 전에 보유한 ETF가 없으면 매도 효과도 없습니다.</p></details>`+
     labScenarios(r,data)+lookThrough(r,Math.min(.7,1-config.minSafe/100))+
-    (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></article>').join('');
+    (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></details>').join('');
    bindRiskPlot(out,data);
+   out.scrollIntoView({block:'start'});
    out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>{
     const r=data.picks[i];
     setSafe(r.safe,$('safeIndex').checked);
