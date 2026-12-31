@@ -1038,7 +1038,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1365,7 +1365,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <p>정밀 탐색은 각 7개 조합을 포함해 384경로로 시작합니다. 상위 160안과 선두 5안의 주변 비중을 1,536경로로 비교한 뒤 24안을 남깁니다. 주변 탐색은 한 번에 두 종목 사이에서 설정 간격의 절반(소수점 버림)을 옮깁니다.</p>
  <p>최종 후보는 몬테카를로에서 선택한 횟수로 다시 계산합니다. 일부 후보를 먼저 거르므로 전체 최고값을 보장하지 않습니다. 안전 ETF는 공통 시장 경로를 만든 뒤 생성해 기존 버전과 같은 설정에서도 표본 결과가 달라질 수 있습니다.</p></details>
  <div class="buttons"><button type="button" class="btn primary" id="labRun">상위 10개 찾기</button><button type="button" class="btn" id="labStop" hidden>중단</button></div>
- <progress id="labProgress" hidden max="3" aria-label="후보 탐색 진행률"></progress><p id="labStatus" role="status"></p>
+ <progress id="labProgress" hidden max="4" aria-label="후보 탐색 진행률"></progress><p id="labStatus" role="status"></p>
  </div>
  <details class="card section edit-group" id="glideBox"><summary>은퇴가 가까워질 때 비중 바꾸기</summary>
  <p id="glideCurrent"></p>
@@ -4138,7 +4138,7 @@ function futureWorkerMain(){
      self.postMessage({glides:rows.map(r=>({mid:percentile(r.final.sort(),.5),low:percentile(r.final,.1),rate:percentile(r.rate.sort(),.5),dd:percentile(r.drop.sort(),.5),cost:percentile(r.cost.sort(),.5),above:r.over/count}))});
      return;
     }
-    function batch(groups,n,phase,initialSeed){
+    function batch(groups,n,phase,initialSeed,offset=0,steps=1){
      const all=[];
      let done=0;
      for(const {safe,list} of groups){
@@ -4152,14 +4152,15 @@ function futureWorkerMain(){
        advance();
        for(const r of work)evaluate(r,k);
        if(k%16===0&&performance.now()-lastProgress>120){
-        self.postMessage({phase,progress:(done+k/n)/groups.length});lastProgress=performance.now();
+        self.postMessage({phase,progress:(offset+(done+k/n)/groups.length)/steps});lastProgress=performance.now();
        }
       }
       done++;
       for(const r of work){
+       const values=phase===4?r.final.slice():null;
        const mid=percentile(r.final.sort(),.5),low=percentile(r.final,.1),dd=percentile(r.drop.sort(),.5),rate=percentile(r.rate.sort(),.5),above=r.over/n;
        const score={mid,low,above,rate,limit:mid,adjusted:rate/Math.max(.001,-dd)}[goal];
-       all.push({w:r.w,safe,mid,low,dd,rate,above,score});
+       all.push({w:r.w,safe,mid,low,dd,rate,above,score,values});
       }
      }
      return all.sort((a,b)=>(goal==='limit'?Number(b.dd>=-drawLimit)-Number(a.dd>=-drawLimit):0)||b.score-a.score||b.mid-a.mid);
@@ -4193,7 +4194,29 @@ function futureWorkerMain(){
     const second=batch(regroup([...shortlist.values()]),deep?1536:512,1,7183);
     const final=batch(regroup(second.slice(0,deep?24:16)),count,2,2026);
     const eligible=final.filter(r=>goal!=='limit'||r.dd>=-drawLimit);
-    self.postMessage({picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
+    const currentPlan={w:data.current,safe:config.safeWeights};
+    const unique=rows=>[...new Map(rows.map(r=>[id(r),r])).values()];
+    const group=regroup(unique([...eligible,currentPlan]));
+    const trials=deep?10:5, sample=deep?1024:256;
+    const indexed=rows=>new Map(rows.map(r=>[id(r),r]));
+    for(const r of eligible)Object.assign(r,{rank:0,win:0,top:0,beat:0});
+    for(let t=0;t<trials&&eligible.length;t++){
+     const rows=batch(group,sample,4,8791+7919*t,t,trials),byId=indexed(rows);
+     const ref=byId.get(id(currentPlan));
+     const rivals=eligible.map(r=>byId.get(id(r)));
+     for(const r of eligible){
+      const x=byId.get(id(r));
+      const better=rivals.filter(y=>rows.indexOf(y)<rows.indexOf(x)&&y.score!==x.score).length;
+      const tied=rivals.filter(y=>y.score===x.score).length;
+      r.rank+=(better+(1+tied)/2)/trials;
+      if(!better)r.win+=1/tied/trials;
+      r.top+=Math.max(0,Math.min(tied,5-better))/tied/trials;
+      let won=0;
+      for(let k=0;k<sample;k++)if(x.values[k]>ref.values[k])won++;
+      r.beat+=won/sample/trials;
+     }
+    }
+    self.postMessage({trials,sample,picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
     return;
    }
    function allocationSamples(weights){
@@ -6651,8 +6674,8 @@ function startLab(withGlide=false){
    if(worker!==labWorker)return;
    if(data.error)return resetLab(data.error);
    if(data.phase!==undefined){
-    $('labProgress').value=withGlide?data.progress*3:data.phase+data.progress;
-    $('labStatus').textContent=['비중 탐색','상위 후보 재검증','최종 후보 검증','생애주기 비교'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
+    $('labProgress').value=withGlide?data.progress*4:(data.phase===4?3:data.phase)+data.progress;
+    $('labStatus').textContent=['비중 탐색','상위 후보 재검증','최종 후보 검증','생애주기 비교','반복 검증'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
    }
    if(data.glides){
     resetLab('생애주기 비교 완료 · '+number.format(count)+'개 공통 경로');
@@ -6666,6 +6689,9 @@ function startLab(withGlide=false){
    out.innerHTML='<h2>상위 '+data.picks.length+'개 배분안</h2><p class="hint">DB '+compact(data.db)+' · 적용하면 현재 선택한 안과 공통 안전 ETF 비중이 바뀝니다.</p>'+
     data.picks.map((r,i)=>'<article class="pick"><h3>'+(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
     '<div class="labMetrics"><span>연복리 중앙값<b>'+percent(r.rate)+'</b></span><span>하위 10%<b>'+compact(r.low)+'</b></span><span>최대 낙폭 중앙값<b>'+percent(r.dd)+'</b></span><span>DB 초과<b>'+percent(r.above)+'</b></span></div>'+
+    (i&&Math.abs(r.score-data.picks[0].score)<=Math.abs(data.picks[0].score)*.005?'<p>선두와 점수 차이 0.5% 이내 · 근소한 차이</p>':'')+
+    `<details><summary>반복 검증 · 평균 ${r.rank.toFixed(1)}위</summary><p>1위 ${percent(r.win)} · 5위 이내 ${percent(r.top)} · 현재 안보다 최종 금액이 큰 경로 ${percent(r.beat)}</p>
+    <p class="hint">최종 조건 통과 후보끼리 난수를 바꿔 ${data.trials}회 × ${data.sample}경로로 비교했습니다. 동점은 순위를 나눕니다. 근소한 차이는 선두 점수 대비 표시 기준이며 통계적 유의성 검정은 하지 않습니다.</p></details>`+
     (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></article>').join('');
    out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>{
     const r=data.picks[i];
