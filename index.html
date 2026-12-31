@@ -1041,7 +1041,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.5</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.6</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -3952,7 +3952,7 @@ function futureWorkerMain(){
    };
    const normals=new Float64Array(columns.length);
    let shock=data.shock||'base';const lastMonth=dates.length-1;
-   const hit={early:2,custom:data.shockMonth,middle:Math.ceil(lastMonth/2),late:lastMonth}[shock];
+   let hit={early:2,custom:data.shockMonth,middle:Math.ceil(lastMonth/2),late:lastMonth}[shock];
    const exposures=data.keys.map(k=>['fx','bond'].includes(k)?0:k==='ace'?.5:k==='mix'?.3:1);
    const centers=shock==='vol'?columns.map((_,j)=>changes.reduce((s,r)=>s+Math.log(r[j]),0)/changes.length):[];
    function driftFactors(safe){
@@ -4159,9 +4159,22 @@ function futureWorkerMain(){
       const work=list.map(w=>({w,parts:w.map(x=>x/100),
        history:phase===2?Array.from({length:lastMonth/12},()=>({risk:new Float64Array(Math.min(n,2048)),equity:new Float64Array(Math.min(n,2048)),cash:new Float64Array(Math.min(n,2048))})):null,
        final:new Float64Array(n),rate:new Float64Array(n),drop:new Float64Array(n),over:0}));
+      const stress=phase===5&&shock==='late';
+      const end=lastMonth/12,start=Math.max(0,end-3);
+      const target=(w,weight)=>w.map(x=>x*weight);
+      if(stress)for(const r of work){
+       r.stages=[{end:start,risk:target(r.w,limit)},{end,risk:target(r.w,Math.max(0,limit-.2))}];
+       r.variants=[false,true].map(()=>({final:new Float64Array(n),rate:new Float64Array(n),drop:new Float64Array(n),cost:new Float64Array(n)}));
+      }
       for(let k=0;k<n;k++){
        advance();
-       for(const r of work)evaluate(r,k);
+       for(const r of work){
+        evaluate(r,k);
+        if(stress){
+         data.glide=r.stages;
+         staged(r.variants[0],k,false);staged(r.variants[1],k,true);
+        }
+       }
        if(k%16===0&&performance.now()-lastProgress>120){
         self.postMessage({phase,progress:(offset+(done+k/n)/groups.length)/steps});lastProgress=performance.now();
        }
@@ -4171,7 +4184,7 @@ function futureWorkerMain(){
        const values=phase===4?r.final.slice():null;
        const mid=percentile(r.final.sort(),.5),low=percentile(r.final,.1),dd=percentile(r.drop.sort(),.5),rate=percentile(r.rate.sort(),.5),above=r.over/n;
        const score={mid,low,above,rate,limit:mid,adjusted:rate/Math.max(.001,-dd)}[goal];
-       all.push({w:r.w,safe,mid,low,dd,rate,above,score,values,history:r.history?.map(row=>Object.values(row).map(a=>percentile(a.sort(),.5)))});
+       all.push({w:r.w,safe,mid,low,dd,rate,above,score,values,alternatives:r.variants?.map(v=>percentile(v.final.sort(),.5)),history:r.history?.map(row=>Object.values(row).map(a=>percentile(a.sort(),.5)))});
       }
      }
      return all.sort((a,b)=>(goal==='limit'?Number(b.dd>=-drawLimit)-Number(a.dd>=-drawLimit):0)||b.score-a.score||b.mid-a.mid);
@@ -4230,6 +4243,7 @@ function futureWorkerMain(){
     const scenarios=[['과거 유지','past'],['성장 80%','80'],['성장 60%','60'],['10년 수렴','fade'],
       ...[3,6,12].filter(n=>n<=changes.length).map(n=>[n+'개월 블록','past',n])];
     const scenarioN=deep?1024:384;
+    scenarios.push(['은퇴 직전 급락','past']);
     // Rank across identical environments. Keep the selected base run untouched.
     const shortlistResults=eligible.slice();
     for(const r of shortlistResults){r.scenes=[];r.meanRank=0;}
@@ -4238,12 +4252,15 @@ function futureWorkerMain(){
      const [label,mode,size]=scenarios[i];
      model=size?'bootstrap':'gbm';block=size||3;
      data.drift.mode=mode;
+     const stress=i===scenarios.length-1;
+     if(stress){shock='late';hit=lastMonth;}
      const scored=batch(group,scenarioN,5,5917,i,scenarios.length);
      const map=indexed(scored);
      for(const r of shortlistResults){
       const {rate,mid,low,dd}=map.get(id(r));
       const rank=1+shortlistResults.filter(x=>map.get(id(x)).rate>rate).length;
       r.meanRank+=rank/scenarios.length;
+      if(stress)r.stress=[mid,...map.get(id(r)).alternatives];
       r.scenes.push({label,rate,mid,low,dd,rank});
      }
     }
@@ -6687,7 +6704,7 @@ function labNames(w,safe){
 }
 function labScenarios(r,data){
  return `<details><summary>시장 종합 ${r.robustRank}위 · 평균 ${r.meanRank.toFixed(1)}위</summary>
- <p class="hint">최종 조건을 통과한 후보끼리 환경별 연복리 순위를 동일하게 반영합니다. 각 ${data.scenarioN}개 경로로 가정을 비교합니다. 별도 충격은 제외하고 성장률 실험은 GBM, 블록은 원래 과거 수익률을 사용합니다.</p>
+ <p class="hint">최종 조건을 통과한 후보끼리 환경별 연복리 순위를 동일하게 반영합니다. 각 ${data.scenarioN}개 경로로 가정을 비교합니다. 시장별 비교는 기본 시장에서 시작합니다. 성장률 실험과 마지막 달 급락은 GBM, 블록은 원래 과거 수익률을 사용합니다.</p>
  <div class="labScene"><b>시장</b><b>연복리</b><b>최종 중앙값</b>${r.scenes.map(x=>`<span>${x.label} · ${x.rank}위</span><span>${percent(x.rate)}</span><span>${compact(x.mid)}</span>`).join('')}</div></details>`;
 }
 function lookThrough(r,cap){
@@ -6758,6 +6775,10 @@ function startLab(withGlide=false){
     <p class="hint">최종 조건 통과 후보끼리 난수를 바꿔 ${data.trials}회 × ${data.sample}경로로 비교했습니다. 동점은 순위를 나눕니다. 근소한 차이는 선두 점수 대비 표시 기준이며 통계적 유의성 검정은 하지 않습니다.</p></details>`+
     `<details><summary>연도별 실제 투자 비중 추정</summary><p class="hint">첫 최대 2,048개 경로에서 구한 연말 중앙값입니다. 주식은 혼합 ETF의 50%를 포함합니다. 대기금에는 예금도 포함됩니다.</p>
     <div class="labScene"><b>연도 · 대기금</b><b>위험자산</b><b>주식 노출</b>${r.history.map(([risk,stock,cash],j)=>`<span>${j+1}년 · ${percent(cash)}</span><span>${percent(risk)}</span><span>${percent(stock)}</span>`).join('')}</div></details>`+
+    `<details><summary>은퇴 직전 급락에 대비하기</summary>
+    <p class="hint">과거 성장률 GBM에서 마지막 달 주식 −40%, 혼합 ETF −20% 충격을 더한 실험입니다. 마지막 ${Math.min(3,years)}년 동안 위험자산 목표를 ${percent(Math.max(0,Math.min(.7,1-config.minSafe/100)-.2))}로 낮춘 경우와 비교합니다. 매도는 전환 시 한 번만 허용합니다. 예금은 유지합니다.</p>
+    ${r.stress.map((v,j)=>'<p>'+['기존 유지','새 매수만 조정','전환 시 매도 허용'][j]+' · <b>'+compact(v)+'</b></p>').join('')}
+    <p class="hint">동일한 ${data.scenarioN}개 경로의 최종 중앙값입니다. 전환 전에 보유한 ETF가 없으면 매도 효과도 없습니다.</p></details>`+
     labScenarios(r,data)+lookThrough(r,Math.min(.7,1-config.minSafe/100))+
     (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></article>').join('');
    out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>{
