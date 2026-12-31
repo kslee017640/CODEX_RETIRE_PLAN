@@ -963,6 +963,20 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #glideInputs small{font-weight:750}
 #labTab{grid-column:span 2}
 #labPanel .fields{margin:15px 0}
+#labChoice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#849db721;border-radius:14px;padding:4px}
+#labChoice button{min-height:46px;line-height:1.25;color:inherit;border:0;border-radius:10px;background:transparent;font:inherit;font-size:clamp(.76rem,3.3vw,.94rem);font-weight:750;padding:6px 1px;word-break:keep-all}
+#labChoice [aria-pressed=true]{background:#2456be;color:white}
+#labLead{background:linear-gradient(145deg,#408aff13,#18cba30e);padding:15px;border-radius:16px;margin:12px 0;font-variant-numeric:tabular-nums}
+#labLead>strong{display:block;font-size:clamp(1.45rem,6vw,2rem);line-height:1.4;color:var(--green);margin:3px 0 6px}
+#labLead p{margin:6px 0;overflow-wrap:anywhere}
+#labLead button{width:100%;margin:8px 0}
+.labBars{margin:18px 0;padding:12px 0;border-block:1px solid var(--line)}
+.labBars>div{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:.89rem}
+.labBars>div+div{margin-top:12px}
+.labBars>div>div{grid-column:1/-1;background:#809aba30;border-radius:9px}
+.labBars i{display:block;height:9px;border-radius:9px;background:#7587b1}
+.labBars>div:nth-child(2) i{background:var(--green)}
+.labBars>div:last-child i{background:#a678d1}
 .pointTabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
 .pointTabs button{border:1px solid var(--line);background:transparent;color:inherit;padding:6px;min-width:36px;min-height:40px;border-radius:10px}
 .pointTabs [aria-pressed=true]{color:white;background:#2455bf}
@@ -1050,7 +1064,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.9</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V16.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1064,7 +1078,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   <button type="button" id="toolsModeTab" class="analysis-mode-tab" role="tab" aria-controls="toolsModePanel" aria-selected="false" tabindex="-1">자료·도구<small>종목·변동성·설정 파일</small></button>
   <button type="button" id="safeTab" class="analysis-mode-tab" role="tab" aria-controls="safePanel" aria-selected="false" tabindex="-1">안전자산 조합<small>5종 비교 · 최적 비중 찾기</small></button>
   <button type="button" id="etfTab" class="analysis-mode-tab" role="tab" aria-controls="etfPanel" aria-selected="false" tabindex="-1">종목 분석<small>43종 · 수익률과 비용</small></button>
- <button type="button" id="labTab" class="analysis-mode-tab" role="tab" aria-controls="labPanel" aria-selected="false" tabindex="-1">DC 최적화<small>비중 찾기 · 상위 10안</small></button>
+ <button type="button" id="labTab" class="analysis-mode-tab" role="tab" aria-controls="labPanel" aria-selected="false" tabindex="-1">DC 최적화<small>내 비중과 비교</small></button>
  </div>
 <section id="entryChoice" aria-label="목돈 비교 방식" class="fields card section input-zone" hidden>   <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
    <div class="field"><label for="dcEntryConditions">전액 분할 계산 기준</label><select id="dcEntryConditions"><option value="matched" selected>DC 전환과 같은 조건</option><option value="custom">목돈 탭에서 따로 설정</option></select></div>
@@ -1376,7 +1390,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <label>탐색 방식<select id="labDepth"><option value="fast">빠른 탐색</option><option value="deep">정밀 탐색 · 주변 비중 추가 검증</option></select></label>
  <details><summary>후보를 추리는 방법과 한계</summary><p>안전 ETF 단일 상품과 과거 성장률 상위·하락폭 제곱합 하위 각 3개 조합을 시험합니다. 빠른 탐색은 128경로 → 상위 80안 512경로 → 16안 순서입니다.</p>
  <p>정밀 탐색은 각 7개 조합을 포함해 384경로로 시작합니다. 상위 160안과 선두 5안의 주변 비중을 1,536경로로 비교한 뒤 24안을 남깁니다. 주변 탐색은 한 번에 두 종목 사이에서 설정 간격의 절반(소수점 버림)을 옮깁니다.</p>
- <p>최종 후보는 몬테카를로에서 선택한 횟수로 다시 계산합니다. 일부 후보를 먼저 거르므로 전체 최고값을 보장하지 않습니다. 안전 ETF는 공통 시장 경로를 만든 뒤 생성해 기존 버전과 같은 설정에서도 표본 결과가 달라질 수 있습니다.</p></details>
+ <p>단계마다 수익·낙폭·하위 10%와 분산 투자 기준의 우수 후보도 추가합니다. 최종 후보는 몬테카를로에서 선택한 횟수로 다시 계산합니다. 일부 후보를 먼저 거르므로 전체 최고값을 보장하지 않습니다. 안전 ETF는 공통 시장 경로를 만든 뒤 생성해 기존 버전과 같은 설정에서도 표본 결과가 달라질 수 있습니다.</p></details>
  <div class="buttons"><button type="button" class="btn primary" id="labRun">상위 10개 찾기</button><button type="button" class="btn" id="labStop" hidden>중단</button></div>
  <progress id="labProgress" hidden max="5" aria-label="후보 탐색 진행률"></progress><p id="labStatus" role="status"></p>
  </div>
@@ -4209,7 +4223,24 @@ function futureWorkerMain(){
     }
     const id=r=>r.w.join()+"/"+r.safe.join();
     const first=batch([...keep.values()].map(safe=>({safe,list:risks})),deep?384:128,0,2817);
-    const shortlist=new Map(first.slice(0,deep?160:80).map(r=>[id(r),r]));
+    // Keep alternative objectives alive even when sorting by return.
+    function diversify(rows,n){
+     const kept=new Map(rows.slice(0,n).map(r=>[id(r),r]));
+     const top=(set,fn,take=1)=>{
+      const ordered=set.slice().sort((a,b)=>fn(b)-fn(a));
+      for(const r of ordered.slice(0,take))kept.set(id(r),r);
+     };
+     top(rows,r=>r.rate,2);
+     top(rows,r=>r.low,2);
+     top(rows,r=>r.dd,2);
+     top(rows,r=>r.rate/Math.max(.001,-r.dd),2);
+     const spread=rows.filter(r=>Math.max(...r.w)<=50);
+     for(const set of [spread,rows.filter(r=>r.w[3]>=40),rows.filter(r=>r.w[1]<=20)]){
+      top(set,r=>r.low);top(set,r=>r.dd);top(set,r=>r.rate);
+     }
+     return kept;
+    }
+    const shortlist=diversify(first,deep?160:80);
     let added=0;
     if(deep){
      const delta=Math.floor(step/2),seen=new Set(first.map(id));
@@ -4226,7 +4257,7 @@ function futureWorkerMain(){
     }
     const second=batch(regroup([...shortlist.values()]),deep?1536:512,1,7183);
     const benchmark={w:data.current,safe:config.safeWeights};
-    const finalists=second.slice(0,deep?24:16);
+    const finalists=[...diversify(second,deep?24:16).values()];
     const measures=batch(regroup(finalists.some(r=>id(r)===id(benchmark))?finalists:[...finalists,benchmark]),count,2,2026);
     const reference=measures.find(r=>id(r)===id(benchmark));
     const final=measures.filter(r=>finalists.some(x=>id(r)===id(x)));
@@ -4279,7 +4310,7 @@ function futureWorkerMain(){
     }
     const robust=shortlistResults.slice().sort((a,b)=>a.meanRank-b.meanRank||b.low-a.low);
     for(const [i,r] of robust.entries())r.robustRank=i+1;
-    self.postMessage({reference,trials,sample,scenarioN,picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
+    self.postMessage({reference,trials,sample,scenarioN,eligible,picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
     return;
    }
    function allocationSamples(weights){
@@ -6716,6 +6747,40 @@ function labNames(w,safe){
  const describe=(labels,weights)=>labels.flatMap((name,i)=>weights[i]?[name+' '+weights[i]+'%']:[]).join(' · ');
  return '<p>위험 내  '+describe(['QQQ','SOX','S&P 500','타미당'],w)+'</p><p>안전 ETF 내  '+describe(shortSafe,safe)+'</p>';
 }
+function decisionLab(data,years,config,apply){
+ const pool=data.eligible,ref=data.reference;
+ const best=fn=>pool.slice().sort(fn)[0];
+ const resilient=pool.filter(r=>r.low>=ref.low);
+ const defense=resilient.length?resilient.sort((a,b)=>b.dd-a.dd||b.low-a.low)[0]:best((a,b)=>b.low-a.low||b.dd-a.dd);
+ const choices=[pool[0],best((a,b)=>b.rate-a.rate),best((a,b)=>a.robustRank-b.robustRank),defense];
+ const why=[$('labGoal').selectedOptions[0].text+' 기준 1위','연복리 중앙값이 가장 높은 안','시장별 연복리 평균 순위가 가장 높은 안',resilient.length?'하위 10% 금액이 현재 안 이상인 후보 중 최대 낙폭 중앙값이 가장 작은 안':'현재 안의 하위 10% 경계를 충족한 후보가 없어 하위 10% 금액이 가장 큰 안을 표시합니다.'];
+ const names=['선택 기준','수익형','균형형','방어형'];
+ const cap=Math.min(.7,1-config.minSafe/100);
+ function select(i){
+  const r=choices[i],earlier=choices.indexOf(r),rows=[['현재 안',ref.mid],[names[i],r.mid],['DB 유지',data.db]];
+  const max=Math.max(...rows.map(x=>x[1]),1);
+  $('labChoice').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('labLead').innerHTML=`
+   <p class="hint">${why[i]}${earlier<i?' · '+names[earlier]+'과 동일':''}</p>
+   <b>${years}년 후 DC 중앙값</b><strong>${compact(r.mid)}</strong>
+   <b>현재 안 대비 ${labGap(r.mid,ref.mid)}</b>
+   <div class="labBars">${rows.map(([name,x])=>`<div><span>${name}</span><b>${compact(x)}</b><div><i style="width:${x/max*100}%"></i></div></div>`).join('')}</div>
+   ${labNames(r.w,r.safe)}
+   ${Math.max(...r.w)>=80?'<p class="hint"><b>집중 투자</b> · 위험자산 중 한 종목이 '+Math.max(...r.w)+'%입니다.</p>':''}
+   <div class="labMetrics"><span>연복리 중앙값<b>${percent(r.rate)}</b></span><span>DB 초과 비율<b>${percent(r.above)}</b></span><span>하위 10% 경계<b>${compact(r.low)}</b></span><span>최대 낙폭 중앙값<b>${percent(r.dd)}</b></span></div>
+   <p class="hint">현재 안의 하위 10% ${compact(ref.low)} · 낙폭 ${percent(ref.dd)}</p>
+   <p>현재 안보다 많이 모은 경로 <b>${percent(r.beat)}</b></p>
+   <p class="hint">반복 검증 ${data.trials}회 × ${data.sample}경로 · 동점은 승리에서 제외</p>
+   <button type="button" class="btn primary" id="leadApply">이 비중 적용하기</button>
+   <details><summary>시장별 순위와 종목 노출</summary>
+   <p>후보 ${pool.length}개 중 선택 기준 ${pool.indexOf(r)+1}위 · 시장 종합 ${r.robustRank}위</p>
+   ${labScenarios(r,data)}${lookThrough(r,cap)}</details>`;
+  $('leadApply').onclick=()=>apply(r);
+ }
+ $('labChoice').innerHTML=names.map((name,i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('');
+ $('labChoice').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>select(i));
+ select(0);
+}
 function riskPlot(data){
  const points=[data.reference,...data.picks];
  const x=points.map(r=>-r.dd*100),y=points.map(r=>r.rate*100);
@@ -6814,16 +6879,17 @@ function startLab(withGlide=false){
    resetLab('안전 '+number.format(data.safes)+'안 중 '+data.kept+'안 선별 · 총 '+number.format(data.tried)+'개 조합 탐색 완료');
    const out=$('labOutput');out.hidden=false;
    if(!data.picks.length){out.textContent='최종 검증 후보 중 낙폭 조건을 만족한 안이 없습니다.';return;}
-   out.innerHTML='<h2>상위 '+data.picks.length+'개 배분안</h2><p class="hint">DB '+compact(data.db)+' · 적용하면 현재 선택한 안과 공통 안전 ETF 비중이 바뀝니다.</p>'+
+   out.innerHTML='<h2>내 포트폴리오와 비교</h2><div id="labChoice" role="group" aria-label="비교할 배분안"></div><div id="labLead" aria-live="polite"></div>'+
+    '<p class="hint">최종 후보 '+data.eligible.length+'개 내 비교 · 적용 시 현재 안의 주식 비중과 공통 안전 ETF가 바뀝니다. 세전 모의 결과입니다.</p>'+
     '<details><summary>현재 안 · '+compact(data.reference.mid)+'</summary>'+labNames(data.reference.w,data.reference.safe)+
     '<p>연복리 '+percent(data.reference.rate)+' · 최대 낙폭 '+percent(data.reference.dd)+' · 하위 10% '+compact(data.reference.low)+'</p></details>'+
-    riskPlot(data)+data.picks.map((r,i)=>'<details class="pick"><summary>'+ (i+1)+'위 · 연복리 '+percent(r.rate)+' · '+compact(r.mid)+'</summary><h3>' +(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
+    riskPlot(data)+'<h2>상위 '+data.picks.length+'안 · '+$('labGoal').selectedOptions[0].text+'</h2>'+data.picks.map((r,i)=>'<details class="pick"><summary>'+ (i+1)+'위 · 연복리 '+percent(r.rate)+' · '+compact(r.mid)+'</summary><h3>' +(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
     '<div class="labMetrics"><span>연복리 중앙값<b>'+percent(r.rate)+'</b></span><span>하위 10%<b>'+compact(r.low)+'</b></span><span>최대 낙폭 중앙값<b>'+percent(r.dd)+'</b></span><span>DB 초과<b>'+percent(r.above)+'</b></span></div>'+
     '<p>현재 안 대비 중앙값 <b>'+labGap(r.mid,data.reference.mid)+'</b></p>'+
     (i&&Math.abs(r.score-data.picks[0].score)<=Math.abs(data.picks[0].score)*.005?'<p>선두와 점수 차이 0.5% 이내 · 근소한 차이</p>':'')+
     `<details><summary>반복 검증 · 평균 ${r.rank.toFixed(1)}위</summary><p>1위 ${percent(r.win)} · 5위 이내 ${percent(r.top)} · 현재 안보다 최종 금액이 큰 경로 ${percent(r.beat)}</p>
     <p class="hint">최종 조건 통과 후보끼리 난수를 바꿔 ${data.trials}회 × ${data.sample}경로로 비교했습니다. 동점은 순위를 나눕니다. 근소한 차이는 선두 점수 대비 표시 기준이며 통계적 유의성 검정은 하지 않습니다.</p></details>`+
-    `<details><summary>연도별 실제 투자 비중 추정</summary><p class="hint">첫 최대 2,048개 경로에서 구한 연말 중앙값입니다. 주식은 혼합 ETF의 50%를 포함합니다. 대기금에는 예금도 포함됩니다.</p>
+    `<details><summary>연도별 실제 투자 비중 추정</summary><p class="hint">최대 2,048개 경로의 연말 중앙값입니다. 가격 상승으로 위험자산이 한도를 넘으면 추가 매수를 멈춥니다. 주식은 혼합 ETF의 50%를 포함합니다. 대기금에는 예금도 포함됩니다.</p>
     <div class="labScene"><b>연도 · 대기금</b><b>위험자산</b><b>주식 노출</b>${r.history.map(([risk,stock,cash],j)=>`<span>${j+1}년 · ${percent(cash)}</span><span>${percent(risk)}</span><span>${percent(stock)}</span>`).join('')}</div></details>`+
     `<details><summary>은퇴 직전 급락에 대비하기</summary>
     <p class="hint">과거 성장률 GBM에서 마지막 달 주식 −40%, 혼합 ETF −20% 충격을 더한 실험입니다. 마지막 ${Math.min(3,years)}년 동안 위험자산 목표를 ${percent(Math.max(0,Math.min(.7,1-config.minSafe/100)-.2))}로 낮춘 경우와 비교합니다. 매도는 전환 시 한 번만 허용합니다. 예금은 유지합니다.</p>
@@ -6832,15 +6898,15 @@ function startLab(withGlide=false){
     labScenarios(r,data)+lookThrough(r,Math.min(.7,1-config.minSafe/100))+
     (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></details>').join('');
    bindRiskPlot(out,data);
-   out.scrollIntoView({block:'start'});
-   out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>{
-    const r=data.picks[i];
+   function apply(r){
     setSafe(r.safe,$('safeIndex').checked);
     weightInputs.forEach((id,j)=>$(id).value=r.w[j]);
     saveWeights();labels();markDirty();$('futureModeTab').click();
     $('futureStatus').textContent='탐색 결과를 적용했습니다. 세 배분안을 함께 계산해 확인하세요.';
     $('allocationPresets').scrollIntoView({block:'center'});
-   });
+   }
+   out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>apply(data.picks[i]));
+   decisionLab(data,years,config,apply);out.scrollIntoView({block:'start'});
   };
   worker.postMessage({...setup,config,assumptions,count,dates:futureDates(years),...marketShock(years),glide,current,lab:{goal,drawLimit,deep:$('labDepth').value==='deep',step:Number($('labStep').value),safeRows}});
  }catch(e){resetLab(e.message);}
