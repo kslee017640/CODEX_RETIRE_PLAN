@@ -1041,7 +1041,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.6</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.7</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -4216,9 +4216,13 @@ function futureWorkerMain(){
      }
     }
     const second=batch(regroup([...shortlist.values()]),deep?1536:512,1,7183);
-    const final=batch(regroup(second.slice(0,deep?24:16)),count,2,2026);
+    const benchmark={w:data.current,safe:config.safeWeights};
+    const finalists=second.slice(0,deep?24:16);
+    const measures=batch(regroup(finalists.some(r=>id(r)===id(benchmark))?finalists:[...finalists,benchmark]),count,2,2026);
+    const reference=measures.find(r=>id(r)===id(benchmark));
+    const final=measures.filter(r=>finalists.some(x=>id(r)===id(x)));
     const eligible=final.filter(r=>goal!=='limit'||r.dd>=-drawLimit);
-    const currentPlan={w:data.current,safe:config.safeWeights};
+    const currentPlan=benchmark;
     const unique=rows=>[...new Map(rows.map(r=>[id(r),r])).values()];
     const group=regroup(unique([...eligible,currentPlan]));
     const trials=deep?10:5, sample=deep?1024:256;
@@ -4266,7 +4270,7 @@ function futureWorkerMain(){
     }
     const robust=shortlistResults.slice().sort((a,b)=>a.meanRank-b.meanRank||b.low-a.low);
     for(const [i,r] of robust.entries())r.robustRank=i+1;
-    self.postMessage({trials,sample,scenarioN,picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
+    self.postMessage({reference,trials,sample,scenarioN,picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
     return;
    }
    function allocationSamples(weights){
@@ -6702,6 +6706,9 @@ function labNames(w,safe){
  const describe=(labels,weights)=>labels.flatMap((name,i)=>weights[i]?[name+' '+weights[i]+'%']:[]).join(' · ');
  return '<p>위험 내  '+describe(['QQQ','SOX','S&P 500','타미당'],w)+'</p><p>안전 ETF 내  '+describe(shortSafe,safe)+'</p>';
 }
+function labGap(value,ref){
+ return (value>ref?'+':'')+compact(value-ref);
+}
 function labScenarios(r,data){
  return `<details><summary>시장 종합 ${r.robustRank}위 · 평균 ${r.meanRank.toFixed(1)}위</summary>
  <p class="hint">최종 조건을 통과한 후보끼리 환경별 연복리 순위를 동일하게 반영합니다. 각 ${data.scenarioN}개 경로로 가정을 비교합니다. 시장별 비교는 기본 시장에서 시작합니다. 성장률 실험과 마지막 달 급락은 GBM, 블록은 원래 과거 수익률을 사용합니다.</p>
@@ -6768,8 +6775,11 @@ function startLab(withGlide=false){
    const out=$('labOutput');out.hidden=false;
    if(!data.picks.length){out.textContent='최종 검증 후보 중 낙폭 조건을 만족한 안이 없습니다.';return;}
    out.innerHTML='<h2>상위 '+data.picks.length+'개 배분안</h2><p class="hint">DB '+compact(data.db)+' · 적용하면 현재 선택한 안과 공통 안전 ETF 비중이 바뀝니다.</p>'+
+    '<details><summary>현재 안 · '+compact(data.reference.mid)+'</summary>'+labNames(data.reference.w,data.reference.safe)+
+    '<p>연복리 '+percent(data.reference.rate)+' · 최대 낙폭 '+percent(data.reference.dd)+' · 하위 10% '+compact(data.reference.low)+'</p></details>'+
     data.picks.map((r,i)=>'<article class="pick"><h3>'+(i+1)+'위 · '+compact(r.mid)+'</h3>'+labNames(r.w,r.safe)+
     '<div class="labMetrics"><span>연복리 중앙값<b>'+percent(r.rate)+'</b></span><span>하위 10%<b>'+compact(r.low)+'</b></span><span>최대 낙폭 중앙값<b>'+percent(r.dd)+'</b></span><span>DB 초과<b>'+percent(r.above)+'</b></span></div>'+
+    '<p>현재 안 대비 중앙값 <b>'+labGap(r.mid,data.reference.mid)+'</b></p>'+
     (i&&Math.abs(r.score-data.picks[0].score)<=Math.abs(data.picks[0].score)*.005?'<p>선두와 점수 차이 0.5% 이내 · 근소한 차이</p>':'')+
     `<details><summary>반복 검증 · 평균 ${r.rank.toFixed(1)}위</summary><p>1위 ${percent(r.win)} · 5위 이내 ${percent(r.top)} · 현재 안보다 최종 금액이 큰 경로 ${percent(r.beat)}</p>
     <p class="hint">최종 조건 통과 후보끼리 난수를 바꿔 ${data.trials}회 × ${data.sample}경로로 비교했습니다. 동점은 순위를 나눕니다. 근소한 차이는 선두 점수 대비 표시 기준이며 통계적 유의성 검정은 하지 않습니다.</p></details>`+
