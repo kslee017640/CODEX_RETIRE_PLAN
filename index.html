@@ -1038,7 +1038,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1360,7 +1360,10 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <label>비중 탐색 간격<select id="labStep"><option value="20">20%p · 빠르게</option><option value="10" selected>10%p · 기본</option><option value="5">5%p · 촘촘하게</option></select></label>
  </div>
  <p>위험자산은 한도까지 우선 매수합니다. 초과 보유분은 팔지 않고 한도가 다시 생길 때까지 안전 ETF를 삽니다.</p>
- <details><summary>후보를 추리는 방법과 한계</summary><p>안전 ETF 5종의 배분을 과거 성장률과 하락폭 제곱합으로 각각 정렬해 상위 3개씩과 단일 상품 5개를 남깁니다. 여기에 위험자산 4종의 모든 격자 비중을 조합합니다.</p><p>64개 경로로 80안, 512개로 16안을 추린 뒤 별도 난수로 선택한 경로 수만큼 다시 계산합니다. 최종 후보 안에서의 순위이며 전체 최적을 보장하지 않습니다. 위험 대비 지표는 연복리 중앙값을 최대 낙폭 중앙값의 절댓값(최소 0.1%)으로 나눕니다. 낙폭 제한은 최종 검증에서 적용합니다.</p></details>
+ <label>탐색 방식<select id="labDepth"><option value="fast">빠른 탐색</option><option value="deep">정밀 탐색 · 주변 비중 추가 검증</option></select></label>
+ <details><summary>후보를 추리는 방법과 한계</summary><p>안전 ETF 단일 상품과 과거 성장률 상위·하락폭 제곱합 하위 각 3개 조합을 시험합니다. 빠른 탐색은 128경로 → 상위 80안 512경로 → 16안 순서입니다.</p>
+ <p>정밀 탐색은 각 7개 조합을 포함해 384경로로 시작합니다. 상위 160안과 선두 5안의 주변 비중을 1,536경로로 비교한 뒤 24안을 남깁니다. 주변 탐색은 한 번에 두 종목 사이에서 설정 간격의 절반(소수점 버림)을 옮깁니다.</p>
+ <p>최종 후보는 몬테카를로에서 선택한 횟수로 다시 계산합니다. 일부 후보를 먼저 거르므로 전체 최고값을 보장하지 않습니다. 안전 ETF는 공통 시장 경로를 만든 뒤 생성해 기존 버전과 같은 설정에서도 표본 결과가 달라질 수 있습니다.</p></details>
  <div class="buttons"><button type="button" class="btn primary" id="labRun">상위 10개 찾기</button><button type="button" class="btn" id="labStop" hidden>중단</button></div>
  <progress id="labProgress" hidden max="3" aria-label="후보 탐색 진행률"></progress><p id="labStatus" role="status"></p>
  </div>
@@ -4019,7 +4022,7 @@ function futureWorkerMain(){
     return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
    }
    if(data.lab){
-    const {step,goal,drawLimit,safeRows}=data.lab;
+    const {step,goal,drawLimit,safeRows,deep}=data.lab;
     const grid=(n,parts=[],left=100)=>{
      if(parts.length===n-1)return [[...parts,left]];
      const rows=[];
@@ -4039,7 +4042,7 @@ function futureWorkerMain(){
     safes.filter(w=>w.includes(100)).forEach(include);
     for(const key of ['log','loss']){
      screened.sort((a,b)=>key==='log'?b.log-a.log:a.loss-b.loss);
-     screened.slice(0,3).forEach(r=>include(r.w));
+     screened.slice(0,deep?7:3).forEach(r=>include(r.w));
     }
     const years=(Date.parse(dates.at(-1))-Date.parse(dates[0]))/86400000/365.2425;
     const limit=1-Math.max(.3,config.minSafe/100),net=1/(1+(config.commission+config.slippage)/10000);
@@ -4170,10 +4173,27 @@ function futureWorkerMain(){
      }
      return [...groups.values()];
     }
-    const first=batch([...keep.values()].map(safe=>({safe,list:risks})),64,0,2817);
-    const second=batch(regroup(first.slice(0,80)),512,1,7183);
-    const final=batch(regroup(second.slice(0,16)),count,2,2026);
-    self.postMessage({picks:final.filter(r=>goal!=='limit'||r.dd>=-drawLimit).slice(0,10),tried:first.length,safes:safes.length,kept:keep.size,db});
+    const id=r=>r.w.join()+"/"+r.safe.join();
+    const first=batch([...keep.values()].map(safe=>({safe,list:risks})),deep?384:128,0,2817);
+    const shortlist=new Map(first.slice(0,deep?160:80).map(r=>[id(r),r]));
+    let added=0;
+    if(deep){
+     const delta=Math.floor(step/2),seen=new Set(first.map(id));
+     for(const row of first.slice(0,5))for(const key of ['w','safe']){
+      const w=row[key];
+      for(let i=0;i<w.length;i++)for(let j=0;j<w.length;j++){
+       if(i===j||w[i]<delta)continue;
+       const next=w.slice();next[i]-=delta;next[j]+=delta;
+       const r={...row,[key]:next};
+       shortlist.set(id(r),r);
+       if(!seen.has(id(r))){seen.add(id(r));added++;}
+      }
+     }
+    }
+    const second=batch(regroup([...shortlist.values()]),deep?1536:512,1,7183);
+    const final=batch(regroup(second.slice(0,deep?24:16)),count,2,2026);
+    const eligible=final.filter(r=>goal!=='limit'||r.dd>=-drawLimit);
+    self.postMessage({picks:eligible.slice(0,10),tried:first.length+added,safes:safes.length,kept:keep.size,db});
     return;
    }
    function allocationSamples(weights){
@@ -4471,7 +4491,7 @@ function readFutureSetup(validation=false,overrides={}){
  if(last-first<requiredMonths)throw Error(`선택한 방식에는 서로 겹치는 가격 기록이 최소 ${requiredMonths+1}개월 필요합니다.`);
  const useFuture=!$('futurePanel').hidden||(!$('dcEntryPanel').hidden&&$('dcEntryMode').value==='future');
  const config=read({...overrides,...(useFuture?{wageGrowth:$('futureWageGrowth').valueAsNumber}:{}),start:DATA.dates[first],end:DATA.dates[last]});
- const keys=['nasdaq','world','bond',config.aceRule?'ace':'mix','fx',...(chip?['semiconductor']:[]),...(config.sp500||uses(2)?['sp500']:[]),...(hasSchd?['schd']:[])];
+ const keys=['nasdaq','world','bond','fx',...(chip?['semiconductor']:[]),...(config.sp500||uses(2)?['sp500']:[]),...(hasSchd?['schd']:[]),config.aceRule?'ace':'mix']; // 안전 ETF를 마지막에 생성해 다른 자산의 난수 경로를 고정
  const history={...DATA.price,schd:E.dividendPrices(DATA,hasSchd&&!config.schd?{...config,schd:1}:config),fx:DATA.fx,semiconductor:chip?.prices};
  if(config.aceRule)history.ace=E.safeSeries(DATA,{...config,equityData:'proxy'});
  const changes=Array.from({length:last-first},(_,i)=>keys.map(key=>history[key][first+i+1]/history[key][first+i]));
@@ -6632,7 +6652,7 @@ function startLab(withGlide=false){
    if(data.error)return resetLab(data.error);
    if(data.phase!==undefined){
     $('labProgress').value=withGlide?data.progress*3:data.phase+data.progress;
-    $('labStatus').textContent=['비중 탐색','80안 비교','16안 최종 검증','생애주기 비교'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
+    $('labStatus').textContent=['비중 탐색','상위 후보 재검증','최종 후보 검증','생애주기 비교'][data.phase]+' 계산 중 · '+Math.floor(data.progress*100)+'%';return;
    }
    if(data.glides){
     resetLab('생애주기 비교 완료 · '+number.format(count)+'개 공통 경로');
@@ -6656,7 +6676,7 @@ function startLab(withGlide=false){
     $('allocationPresets').scrollIntoView({block:'center'});
    });
   };
-  worker.postMessage({...setup,config,assumptions,count,dates:futureDates(years),...marketShock(years),glide,current,lab:{goal,drawLimit,step:Number($('labStep').value),safeRows}});
+  worker.postMessage({...setup,config,assumptions,count,dates:futureDates(years),...marketShock(years),glide,current,lab:{goal,drawLimit,deep:$('labDepth').value==='deep',step:Number($('labStep').value),safeRows}});
  }catch(e){resetLab(e.message);}
 }
 function init(){
