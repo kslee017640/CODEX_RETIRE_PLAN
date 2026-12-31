@@ -1038,7 +1038,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V15.3</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1346,6 +1346,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <p class="hint">선택한 기간과 검색 간격 안에서 비교한 순위입니다. 최대 낙폭은 월말 고점에서 이후 저점까지 가장 크게 하락한 비율입니다. 짧은 기간의 손실이나 실제 장중 하락폭은 더 클 수 있습니다. 퇴직연금 분류상 안전자산도 원금 손실이 가능합니다.</p>
 </section>
 </div>
+<script type="application/json" id="labHoldings">{"133690":{"date":"2026.12.31","weights":{"AAPL":7.56,"MSFT":5.2,"NVDA":5.12,"AMZN":4.49,"AVGO":4.3,"META":3.62,"SPCX":3.56,"AMD":3.46,"TSLA":3.44,"MU":3.28,"WMT":3.04,"ANT":2.85,"GOOGL":2.55,"GOOG":2.38,"CSCO":2.33,"PLTR":2.11,"COST":2.05,"PANW":1.83,"INTC":1.34,"CRWD":1.19,"TXN":1.17,"AMGN":1.13,"NFLX":1.13,"AMAT":1.04,"LIN":1.03,"LRCX":0.99,"SHOP":0.94,"GILD":0.9,"PEP":0.86,"KLAC":0.8}},"360750":{"date":"2026.12.31","weights":{"AAPL":7.83,"MSFT":5.38,"NVDA":5.3,"AMZN":4.23,"AVGO":2.98,"GOOGL":2.64,"META":2.51,"GOOG":2.12,"BRK/B":1.71,"TSLA":1.7,"LLY":1.69,"JPM":1.3,"MU":1.26,"AMD":1.23,"V":1.21,"XOM":1.04,"JNJ":0.98,"WMT":0.87,"MA":0.86,"CSCO":0.83,"ABBV":0.82,"PLTR":0.75,"COST":0.74,"CVX":0.66,"PANW":0.65,"PG":0.64,"KO":0.58,"GE":0.57,"MRK":0.53,"HD":0.52}}}</script>
 <section id="labPanel" class="tab-panel" role="tabpanel" aria-labelledby="labTab" hidden>
  <div class="card section input-zone">
  <h2>DC 포트폴리오 찾기</h2>
@@ -6652,6 +6653,31 @@ function labNames(w,safe){
  const describe=(labels,weights)=>labels.flatMap((name,i)=>weights[i]?[name+' '+weights[i]+'%']:[]).join(' · ');
  return '<p>위험 내  '+describe(['QQQ','SOX','S&P 500','타미당'],w)+'</p><p>안전 ETF 내  '+describe(shortSafe,safe)+'</p>';
 }
+function lookThrough(r,cap){
+ const funds=JSON.parse($('labHoldings').textContent),etfs=JSON.parse($('etfCandidates').textContent);
+ const chips=['NVDA','AVGO','AMD','TXN','MU','INTC','AMAT','LRCX','KLAC','QCOM','ASML','ADI','TSM'];
+ const tech=[...chips,'AAPL','MSFT','CSCO','PLTR','PANW','CRWD','SHOP'];
+ const symbols={'엔비디아':'NVDA','브로드컴':'AVGO','애플':'AAPL','마이크로소프트':'MSFT','퀄컴':'QCOM','텍사스 인스트루먼트':'TXN','어드밴스드마이크로디바이시스':'AMD','마이크론 테크놀로지':'MU','KLA':'KLAC','TSMC':'TSM','ASML 홀딩':'ASML','애널로그 디바이시스':'ADI'};
+ const total={};let semi=0,it=0;
+ const split=[...r.w.map(x=>x*cap/100),...r.safe.map(x=>x*(1-cap)/100)];
+ function add(code,weight){
+  const rows=funds[code]?Object.entries(funds[code].weights):etfs.find(x=>x.code===code).items;
+  if(code==='381180'){semi+=weight;it+=weight;}
+  for(const [name,p] of rows){
+   const key=symbols[name]||name,part=weight*p/100;
+   if(/QQQ|미국나스닥100/.test(name)){add('133690',part);continue;}
+   if(!tech.includes(key))continue;
+   total[key]=(total[key]||0)+part;
+   if(code!=='381180'){it+=part;if(chips.includes(key))semi+=part;}
+  }
+ }
+ ;['133690','381180','360750','458730','438100','435420','0019K0','472170','490490'].forEach((code,i)=>add(code,split[i]));
+ const stock=(1+cap)/2,usBond=(split[4]+split[8])/200;
+ const items=[['주식',stock],['미국채',usBond],['달러 노출',stock+usBond],['기술주 추정',it/100],['반도체 추정',semi/100],...['NVDA','AVGO','AAPL','MSFT'].map((k,i)=>[['엔비디아','브로드컴','애플','마이크로소프트'][i],total[k]?total[k]/100:null])];
+ return '<details><summary>중복 편입 · 반도체 약 '+percent(semi/100)+'</summary><div class="labMetrics">'+items.map(([k,x])=>'<span>'+k+'<b>'+(x===null?'미확인':percent(x))+'</b></span>').join('')+'</div>'+
+ '<p class="hint">위험자산 '+percent(cap)+'와 나머지 혼합 ETF를 모두 매수한 예시입니다. 주식·미국채·달러는 비교지수와 환노출 가정입니다. SOX 전체와 다른 ETF의 확인된 주요 기술주만 합산합니다. 일부 미공개 종목은 빠지며 QQQ 등 재간접 나스닥은 TIGER로 추정합니다. 반도체는 기술주에 포함됩니다. 대체 가격을 선택해도 편입 분석은 기본 ETF 기준입니다.</p>'+
+ '<p class="hint">미래에셋 주요 편입 공시 · <a href="https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7133690008" target="_blank" rel="noopener">나스닥 '+funds['133690'].date+'</a> · <a href="https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7360750004" target="_blank" rel="noopener">S&amp;P '+funds['360750'].date+'</a> · 그 외 종목 분석 자료 2026.12.16~24</p></details>';
+}
 function startLab(withGlide=false){
  resetLab();
  try{
@@ -6692,6 +6718,7 @@ function startLab(withGlide=false){
     (i&&Math.abs(r.score-data.picks[0].score)<=Math.abs(data.picks[0].score)*.005?'<p>선두와 점수 차이 0.5% 이내 · 근소한 차이</p>':'')+
     `<details><summary>반복 검증 · 평균 ${r.rank.toFixed(1)}위</summary><p>1위 ${percent(r.win)} · 5위 이내 ${percent(r.top)} · 현재 안보다 최종 금액이 큰 경로 ${percent(r.beat)}</p>
     <p class="hint">최종 조건 통과 후보끼리 난수를 바꿔 ${data.trials}회 × ${data.sample}경로로 비교했습니다. 동점은 순위를 나눕니다. 근소한 차이는 선두 점수 대비 표시 기준이며 통계적 유의성 검정은 하지 않습니다.</p></details>`+
+    lookThrough(r,Math.min(.7,1-config.minSafe/100))+
     (goal==='adjusted'?'<p>낙폭 대비 '+r.score.toFixed(2)+'</p>':'')+'<button class="btn" type="button" data-pick="'+i+'">이 비중 적용</button></article>').join('');
    out.querySelectorAll('[data-pick]').forEach((btn,i)=>btn.onclick=()=>{
     const r=data.picks[i];
