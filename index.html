@@ -961,7 +961,36 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #glideInputs fieldset{border:1px solid var(--line);border-radius:12px;margin:14px 0;min-width:0;padding:10px}
 #glideInputs .income-fields{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
 #glideInputs small{font-weight:750}
-#labTab{grid-column:span 2}
+#dcFactsPanel{max-width:980px;margin:auto}
+.factPicker{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:12px 0}
+.factPicker .btn{font-size:1.36rem;min-width:44px;padding:8px}
+.factPicker select{width:100%;font-weight:750}
+#dcFactBody{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#dcFactBody .card{margin:0;min-width:0;overflow-wrap:anywhere}
+#dcFactBody h2{font-size:1.2rem;line-height:1.45}
+#dcFactBody a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#dcFactBody .buttons{gap:14px;flex-wrap:wrap}
+.factType{font-weight:800;color:var(--green);font-size:.85rem;margin-bottom:10px}
+.factPrice{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0}
+.factPrice strong,.factAnnual{font-size:clamp(1.55rem,5vw,2.15rem);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.factPrice b{font-size:.85rem}
+.factAnnual{display:block;color:var(--green);margin-bottom:12px}
+.factHero figure{margin:12px 0}
+.factHero svg{width:100%;display:block;color:var(--blue)}
+.factHero figcaption{margin-top:8px;font-size:.77rem;line-height:1.6;color:var(--muted)}
+.factRing{position:relative;max-width:210px;margin:12px auto}
+.factRing svg{display:block;width:100%}
+.factRing circle{cursor:pointer}
+.factRing div{position:absolute;inset:20%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:.82rem;line-height:1.35;pointer-events:none}
+.factRing strong{font-size:1.32rem;margin-top:6px}
+.factLine,.factSlice{display:flex;gap:9px;align-items:center;padding:10px 3px;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:.93rem;text-align:left;width:100%;background:transparent;color:inherit;line-height:1.5}
+.factSlice{min-height:44px;cursor:pointer}
+.factSlice[aria-pressed=true]{background:#4589ff22;border-radius:10px}
+.factSlice i{height:12px;width:12px;border-radius:4px;flex-shrink:0}
+.factLine b,.factSlice b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dcFactBody details{margin-top:12px}
+@media(min-width:760px){#dcFactBody{grid-template-columns:1fr 1fr}.factPie{grid-column:2;grid-row:1/span 2}}
+@media(min-width:500px) and (max-width:759px){.factSplit{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:center}.factRing{width:100%}}
 #labPanel .fields{margin:15px 0}
 #labChoice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#849db721;border-radius:14px;padding:4px}
 #labChoice button{min-height:46px;line-height:1.25;color:inherit;border:0;border-radius:10px;background:transparent;font:inherit;font-size:clamp(.76rem,3.3vw,.94rem);font-weight:750;padding:6px 1px;word-break:keep-all}
@@ -970,6 +999,8 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #labLead>strong{display:block;font-size:clamp(1.45rem,6vw,2rem);line-height:1.4;color:var(--green);margin:3px 0 6px}
 #labLead p{margin:6px 0;overflow-wrap:anywhere}
 #labLead button{width:100%;margin:8px 0}
+.factLinks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#labLead .factLinks button{width:auto;font-size:.82rem;margin:0;padding:8px 11px}
 .labBars{margin:18px 0;padding:12px 0;border-block:1px solid var(--line)}
 .labBars>div{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:.89rem}
 .labBars>div+div{margin-top:12px}
@@ -1064,7 +1095,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V16.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V16.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1079,6 +1110,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   <button type="button" id="safeTab" class="analysis-mode-tab" role="tab" aria-controls="safePanel" aria-selected="false" tabindex="-1">안전자산 조합<small>5종 비교 · 최적 비중 찾기</small></button>
   <button type="button" id="etfTab" class="analysis-mode-tab" role="tab" aria-controls="etfPanel" aria-selected="false" tabindex="-1">종목 분석<small>43종 · 수익률과 비용</small></button>
  <button type="button" id="labTab" class="analysis-mode-tab" role="tab" aria-controls="labPanel" aria-selected="false" tabindex="-1">DC 최적화<small>내 비중과 비교</small></button>
+ <button type="button" id="dcFactsTab" class="analysis-mode-tab" role="tab" aria-controls="dcFactsPanel" aria-selected="false" tabindex="-1">ETF 상세<small>9종 · 보유 비중과 비용</small></button>
  </div>
 <section id="entryChoice" aria-label="목돈 비교 방식" class="fields card section input-zone" hidden>   <div class="field"><label for="dcEntryMode">비교 방식</label><select id="dcEntryMode"><option value="history">과거 백테스트</option><option value="future">미래 몬테카를로</option></select></div>
    <div class="field"><label for="dcEntryConditions">전액 분할 계산 기준</label><select id="dcEntryConditions"><option value="matched" selected>DC 전환과 같은 조건</option><option value="custom">목돈 탭에서 따로 설정</option></select></div>
@@ -1372,7 +1404,12 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  <p class="hint">선택한 기간과 검색 간격 안에서 비교한 순위입니다. 최대 낙폭은 월말 고점에서 이후 저점까지 가장 크게 하락한 비율입니다. 짧은 기간의 손실이나 실제 장중 하락폭은 더 클 수 있습니다. 퇴직연금 분류상 안전자산도 원금 손실이 가능합니다.</p>
 </section>
 </div>
+<script type="application/json" id="dcQuotes">{"133690":[["2026-12-02",159990,3257645],["2026-12-03",160615,3512017],["2026-12-04",157740,4368301],["2026-12-07",155225,3222382],["2026-12-08",155795,2454495],["2026-12-09",154115,2604021],["2026-12-10",155000,2849010],["2026-12-11",151275,2641696],["2026-12-14",154415,2964812],["2026-12-15",155500,3399175],["2026-12-16",155285,3908229],["2026-12-17",158265,3242166],["2026-12-18",160750,2353910],["2026-12-21",165150,1871212],["2026-12-22",164390,2058902],["2026-12-23",162260,1760532],["2026-12-24",164770,1576579],["2026-12-28",164325,1773359],["2026-12-29",164450,1118324],["2026-12-30",164560,1642046]],"381180":[["2026-12-02",33020,1757847],["2026-12-03",33390,2419862],["2026-12-04",32705,2557868],["2026-12-07",31385,5039980],["2026-12-08",31540,4276677],["2026-12-09",30025,3235036],["2026-12-10",31145,2044232],["2026-12-11",29750,2138936],["2026-12-14",31330,3645087],["2026-12-15",31380,1819335],["2026-12-16",31600,2969418],["2026-12-17",33445,5071592],["2026-12-18",34350,1706786],["2026-12-21",35250,1167745],["2026-12-22",34280,1517369],["2026-12-23",33145,2618340],["2026-12-24",33855,690075],["2026-12-28",33035,1084040],["2026-12-29",33870,533982],["2026-12-30",33700,445532]],"360750":[["2026-12-02",24270,23390284],["2026-12-03",24240,24987464],["2026-12-04",23990,32920252],["2026-12-07",23700,24176287],["2026-12-08",23740,17749274],["2026-12-09",23590,20276319],["2026-12-10",23630,21233827],["2026-12-11",23095,21069617],["2026-12-14",23300,20915148],["2026-12-15",23460,33699362],["2026-12-16",23220,31670136],["2026-12-17",23430,24147894],["2026-12-18",23790,32332583],["2026-12-21",24230,20333362],["2026-12-22",24400,36404398],["2026-12-23",24255,21224335],["2026-12-24",24500,16992189],["2026-12-28",24560,21774669],["2026-12-29",24525,12109921],["2026-12-30",24510,15895329]],"458730":[["2026-12-02",14840,1701523],["2026-12-03",14815,1689446],["2026-12-04",14830,1721536],["2026-12-07",14795,1727757],["2026-12-08",14765,1501517],["2026-12-09",14775,1116807],["2026-12-10",14725,1224554],["2026-12-11",14520,1628399],["2026-12-14",14375,1252246],["2026-12-15",14450,1242334],["2026-12-16",14210,1543849],["2026-12-17",14205,1556715],["2026-12-18",14405,1903521],["2026-12-21",14465,1307753],["2026-12-22",14625,927101],["2026-12-23",14630,741037],["2026-12-24",14710,977393],["2026-12-28",14820,1651582],["2026-12-29",14765,1038863],["2026-12-30",14850,1426378]],"438100":[["2026-12-02",14120,171403],["2026-12-03",14130,208876],["2026-12-04",13990,220679],["2026-12-07",13885,171400],["2026-12-08",13930,176497],["2026-12-09",13845,83932],["2026-12-10",13890,106828],["2026-12-11",13770,151251],["2026-12-14",13885,154954],["2026-12-15",14035,129586],["2026-12-16",14035,167328],["2026-12-17",14170,175225],["2026-12-18",14245,153676],["2026-12-21",14395,253879],["2026-12-22",14405,172594],["2026-12-23",14330,128678],["2026-12-24",14420,142659],["2026-12-28",14400,192697],["2026-12-29",14070,226227],["2026-12-30",14080,260633]],"435420":[["2026-12-02",13390,318772],["2026-12-03",13395,134668],["2026-12-04",13270,156621],["2026-12-07",13190,363233],["2026-12-08",13220,104839],["2026-12-09",13195,223956],["2026-12-10",13245,247096],["2026-12-11",13080,243917],["2026-12-14",13235,107520],["2026-12-15",13295,158375],["2026-12-16",13295,183558],["2026-12-17",13410,354566],["2026-12-18",13500,241505],["2026-12-21",13685,354202],["2026-12-22",13665,256852],["2026-12-23",13570,259706],["2026-12-24",13685,246436],["2026-12-28",13685,137409],["2026-12-29",13695,180560],["2026-12-30",13670,203163]],"0019K0":[["2026-12-02",11845,159489],["2026-12-03",11960,153452],["2026-12-04",11790,196103],["2026-12-07",11770,163794],["2026-12-08",11775,146684],["2026-12-09",11630,55542],["2026-12-10",11665,76988],["2026-12-11",11490,97396],["2026-12-14",11615,202240],["2026-12-15",11685,184080],["2026-12-16",11715,142679],["2026-12-17",11900,148250],["2026-12-18",11970,273228],["2026-12-21",12305,274985],["2026-12-22",12190,197854],["2026-12-23",12125,86594],["2026-12-24",12275,88668],["2026-12-28",12225,151774],["2026-12-29",12240,93310],["2026-12-30",12245,126655]],"472170":[["2026-12-02",13200,105509],["2026-12-03",13175,71498],["2026-12-04",12980,72211],["2026-12-07",12920,43042],["2026-12-08",12940,61577],["2026-12-09",12905,60958],["2026-12-10",12885,50841],["2026-12-11",12760,58461],["2026-12-14",12890,45423],["2026-12-15",12885,99297],["2026-12-16",12885,96296],["2026-12-17",13000,69240],["2026-12-18",13140,89409],["2026-12-21",13345,78962],["2026-12-22",13365,62720],["2026-12-23",13330,31565],["2026-12-24",13430,41307],["2026-12-28",13465,71366],["2026-12-29",13400,71024],["2026-12-30",13335,88912]],"490490":[["2026-12-02",10700,129829],["2026-12-03",10685,137737],["2026-12-04",10690,104674],["2026-12-07",10660,77374],["2026-12-08",10715,59414],["2026-12-09",10705,84353],["2026-12-10",10715,81803],["2026-12-11",10690,133198],["2026-12-14",10530,208880],["2026-12-15",10670,124626],["2026-12-16",10620,134436],["2026-12-17",10585,94460],["2026-12-18",10635,80413],["2026-12-21",10640,170622],["2026-12-22",10700,103122],["2026-12-23",10700,91386],["2026-12-24",10720,115355],["2026-12-28",10790,146271],["2026-12-29",10755,110055],["2026-12-30",10780,150014]]}</script>
 <script type="application/json" id="labHoldings">{"133690":{"date":"2026.12.31","weights":{"AAPL":7.56,"MSFT":5.2,"NVDA":5.12,"AMZN":4.49,"AVGO":4.3,"META":3.62,"SPCX":3.56,"AMD":3.46,"TSLA":3.44,"MU":3.28,"WMT":3.04,"ANT":2.85,"GOOGL":2.55,"GOOG":2.38,"CSCO":2.33,"PLTR":2.11,"COST":2.05,"PANW":1.83,"INTC":1.34,"CRWD":1.19,"TXN":1.17,"AMGN":1.13,"NFLX":1.13,"AMAT":1.04,"LIN":1.03,"LRCX":0.99,"SHOP":0.94,"GILD":0.9,"PEP":0.86,"KLAC":0.8}},"360750":{"date":"2026.12.31","weights":{"AAPL":7.83,"MSFT":5.38,"NVDA":5.3,"AMZN":4.23,"AVGO":2.98,"GOOGL":2.64,"META":2.51,"GOOG":2.12,"BRK/B":1.71,"TSLA":1.7,"LLY":1.69,"JPM":1.3,"MU":1.26,"AMD":1.23,"V":1.21,"XOM":1.04,"JNJ":0.98,"WMT":0.87,"MA":0.86,"CSCO":0.83,"ABBV":0.82,"PLTR":0.75,"COST":0.74,"CVX":0.66,"PANW":0.65,"PG":0.64,"KO":0.58,"GE":0.57,"MRK":0.53,"HD":0.52}}}</script>
+<section id="dcFactsPanel" class="tab-panel" role="tabpanel" aria-labelledby="dcFactsTab" hidden>
+ <div class="factPicker"><button id="dcFundPrev" type="button" class="btn" aria-label="이전 ETF">‹</button><select id="dcFundSelect" aria-label="DC 계좌 ETF 선택"></select><button id="dcFundNext" type="button" class="btn" aria-label="다음 ETF">›</button></div>
+ <div id="dcFactBody" aria-live="polite"></div>
+</section>
 <section id="labPanel" class="tab-panel" role="tabpanel" aria-labelledby="labTab" hidden>
  <div class="card section input-zone">
  <h2>DC 포트폴리오 찾기</h2>
@@ -3593,7 +3630,7 @@ function initDisplay(){
  actions.children[1].onclick=()=>entryChart(true);
  const dock=$('jumpbar');
  function update(){
-  dock.hidden=scrollY<370||!$('labPanel').hidden||!$('etfPanel').hidden||!$('safePanel').hidden||!$('toolsModePanel').hidden;
+  dock.hidden=scrollY<370||!$('dcFactsPanel').hidden||!$('labPanel').hidden||!$('etfPanel').hidden||!$('safePanel').hidden||!$('toolsModePanel').hidden;
   const past=!$('historicalModePanel').hidden;
   const hasResult=past?!dirty&&!$('pastPulse').hidden:!$('futurePanel').hidden?!$('futureResults').hidden:!$('dcEntryResults').hidden;
   const busy=!$('futurePanel').hidden&&!$('mcBusy').hidden&&!hasResult;
@@ -5490,10 +5527,107 @@ function initEtfAnalysis(updates){
  render();
  return render;
 }
+function initDcFacts(updates){
+ const base=JSON.parse($('etfCandidates').textContent),held=JSON.parse($('labHoldings').textContent);
+ const quotes=JSON.parse($('dcQuotes').textContent);
+ const aliases=['QQQ','SOX','S&P 500','타미당','ACE 나스닥','TIGER 나스닥','TIME','TIGER 테크','SOL 미국배당'];
+ const codes=['133690','381180','360750','458730','438100','435420','0019K0','472170','490490'];
+ const names={AAPL:'애플',MSFT:'마이크로소프트',NVDA:'엔비디아',AMZN:'아마존',AVGO:'브로드컴',GOOGL:'알파벳 A',GOOG:'알파벳 C',META:'메타',SPCX:'스페이스X',AMD:'AMD',TSLA:'테슬라',MU:'마이크론','BRK/B':'버크셔 해서웨이 B',WMT:'월마트',CSCO:'시스코',PLTR:'팔란티어',COST:'코스트코',PANW:'팔로알토 네트웍스',INTC:'인텔',CRWD:'크라우드스트라이크',TXN:'텍사스 인스트루먼트',AMGN:'암젠',NFLX:'넷플릭스',AMAT:'어플라이드 머티어리얼즈',LIN:'린데',LRCX:'램리서치',SHOP:'쇼피파이',GILD:'길리어드',PEP:'펩시코',KLAC:'KLA',LLY:'일라이 릴리',JPM:'JP모건',V:'비자',XOM:'엑슨모빌',JNJ:'존슨앤드존슨',MA:'마스터카드',ABBV:'애브비',CVX:'셰브론',PG:'프록터 앤드 갬블',KO:'코카콜라',GE:'GE 에어로스페이스',MRK:'머크',HD:'홈디포'};
+ const rows=codes.map((code,i)=>{
+  if(!held[code]){
+   const f=base.find(f=>f.code===code);
+   const readable=name=>name
+    .replace(/^T (\d+) (\d+)\/(\d+) (\d+)\/(\d+)\/(\d+)$/,(_,n,a,b,m,d,y)=>'미국채 '+(+n+a/b)+'% · 20'+y+'.'+m+'.'+d+' 만기')
+    .replace(/^US TREASURY N\/B (\d\d)(\d\d)(\d\d)$/,'미국채 · 20$1.$2.$3 만기')
+    .replace(/^국고(\d{5})-(\d\d)(\d\d)\(.+\)$/,(_,n,y,m)=>'국고채 '+n/1000+'% · 20'+y+'.'+m+' 만기')
+    .replace('NASDAQ 100 E-MINI INDEX DEC 2026','나스닥100 미니 선물 · 2026.12')
+    .replace('10년국채 F 202703','10년 국채 선물 · 2027.03');
+   return {...f,items:f.items.map(([name,w])=>[readable(name),w])};
+  }
+  const q=i===0,ter=q?.1068:.0668;
+  // Prospectus, interim results for 1 Jan to 30 Jun 2026. Unit is KRW million.
+  const trades=q?2059.279+9.122:2848.731+23.096,average=q?8918904.15:15965049.4;
+  return {code,name:q?'TIGER 미국나스닥100':'TIGER 미국S&P500',listed:q?'2010-10-18':'2020-08-07',
+   fee:.0068,ter,cost:ter+100*trades/average*365/181,estimate:true,
+   items:Object.entries(held[code].weights).map(([key,v])=>[names[key]||key,v]).sort((a,b)=>b[1]-a[1]),
+   source:'https://investments.miraeasset.com/tigeretf/upload/etf/'+(q?'2f31488c6402495bb2d32e65c8dce120':'b464e6fe977846c3afe7888c94aae22c')+'.pdf'};
+ });
+ const palette=['#437bea','#05aa94','#e99e34','#9666d7','#dd6283','#5aaad2','#8292aa55'];
+ const rate=x=>Number(x.toFixed(4))+'%';
+ const link=(url,name)=>'<a href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>';
+ function quote(code){
+  const history=quotes[code]||[],last=history.at(-1),[date,price]=updates.latest[code]||[];
+  const [volDate,vol]=updates.latestVolumes?.[code]||[];
+  if(!last||last[0]<date)return [date,price,volDate===date?vol:null];
+  return last;
+ }
+ const volume=v=>Number.isSafeInteger(v)?number.format(v)+'주':'미확인';
+ const detail=$('dcFactBody'),picker=$('dcFundSelect');
+ picker.innerHTML=['위험자산','채권혼합 ETF'].map((g,k)=>'<optgroup label="'+g+'">'+rows.map((f,i)=>(i<4)===(k===0)?'<option value="'+i+'">'+escape(aliases[i]+' · '+f.code)+'</option>':'').join('')+'</optgroup>').join('');
+ function render(){
+  const i=Number(picker.value),f=rows[i],code=f.code,[day,price,v]=quote(code),history=quotes[code]||[];
+  const fresh=history.at(-1)?.[0]===day,prev=fresh?history.at(-2)?.[1]:null;
+  const delta=prev?(price/prev-1):0;
+  const avg=fresh?Math.round(history.reduce((a,x)=>a+x[2],0)/history.length):null;
+  const levels=history.map(x=>x[1]),lo=Math.min(...levels),hi=Math.max(...levels);
+  const points=levels.map((x,j)=>[j*296/(levels.length-1),hi===lo?34:62-56*(x-lo)/(hi-lo)].join(',')).join(' ');
+  const div=code==='458730'||code==='490490';
+  const asOf=held[code]?.date||(div?'2026.12.24':'2026.12.16');
+  const main=f.items.slice(0,6),sum=arr=>arr.reduce((a,r)=>a+r[1],0);
+  const parts=[...main,['나머지',100-sum(main)]];
+  let at=0;
+  const rings=parts.map(([label,w],j)=>{
+   const arc=`<circle data-arc="${j}" cx="100" cy="100" r="78" pathLength="100" fill="none" stroke="${palette[j]}" stroke-width="29" stroke-dasharray="${w} ${100-w}" stroke-dashoffset="${-at}" transform="rotate(-90 100 100)"><title>${escape(label)} ${w.toFixed(2)}%</title></circle>`;
+   at+=w;return arc;
+  }).join('');
+  const row=(a,b)=>'<div class="factLine"><span>'+escape(a)+'</span><b>'+b+'</b></div>';
+  detail.innerHTML=`<div class="card section factHero">
+   <div class="factType">${i<4?'위험자산 · 주식':'안전자산 후보 · 채권혼합'}　${code}</div>
+   <h2>${escape(f.name)}</h2><p class="hint">상장 ${f.listed} · 시세 ${day} 종가</p>
+   <div class="factPrice"><strong>${price?won(price):'미확인'}</strong>${prev?'<b>전일 대비 '+(delta>0?'+':'')+percent(delta)+'</b>':''}</div>
+   ${fresh&&levels.length>1?`<figure><svg viewBox="0 0 296 68" role="img" aria-label="최근 ${levels.length}거래일 종가 추이"><polygon points="0,68 ${points} 296,68" fill="#5491f121"/><polyline fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" points="${points}"/></svg><figcaption>${history[0][0]} ~ ${day} · 최저 ${won(lo)} ~ 최고 ${won(hi)}</figcaption></figure>`:''}
+   <div class="labMetrics"><span>하루 거래량<b>${volume(v)}</b></span><span>${fresh?history.length:20}거래일 평균<b>${volume(avg)}</b></span>
+   <span>연 총보수·비용 (TER)<b>${rate(f.ter)}</b></span><span>연 실부담률${f.estimate?' 추정':''}<b>${rate(f.cost)}</b></span></div>
+   ${link('https://finance.naver.com/item/main.naver?code='+code,'현재가 확인')}
+   </div>
+   <div class="card section factPie"><h2>어디에 투자하나요?</h2><p class="hint">${asOf} 편입 비중 · 상위 3종 ${sum(main.slice(0,3)).toFixed(2)}%</p>
+   <div class="factSplit"><div class="factRing"><svg viewBox="0 0 200 200" aria-label="상위 6종과 나머지 편입 비중" role="img">${rings}</svg><div><span id="sliceName">상위 6종</span><strong id="sliceWeight">${sum(main).toFixed(2)}%</strong></div></div>
+   <div>${parts.map(([name,x],j)=>`<button class="factSlice" type="button" data-slice="${j}" aria-pressed="false"><i style="background:${palette[j]}"></i><span>${escape(name)}</span><b>${x.toFixed(2)}%</b></button>`).join('')}</div></div>
+   <details><summary>7~${f.items.length}위와 나머지 비중 보기</summary>${f.items.slice(6).map(([name,x])=>row(name,x.toFixed(2)+'%')).join('')}${row('표에 없는 나머지',(100-sum(f.items)).toFixed(2)+'%')}</details>
+   <p class="hint">직접 편입 기준입니다. 나머지는 7위 이하와 자료에 없는 자산을 합친 값입니다.${i>=4?' 채권혼합 ETF도 가격과 환율에 따라 손실이 날 수 있습니다.':''}</p></div>
+   <div class="card section"><h2>1,000만원을 1년 보유하면</h2><strong class="factAnnual">약 ${won(Math.round(f.cost*100000))}</strong>
+   ${row('총보수',rate(f.fee))}${row('기타비용',rate(f.ter-f.fee))}${row('총보수·비용 (TER)',rate(f.ter))}${row(f.estimate?'증권 거래비용률 추정':'매매·중개 비용률',rate(f.cost-f.ter))}${row('실부담비용률'+(f.estimate?' 추정':''),rate(f.cost))}
+   <p class="hint">총보수와 기타비용을 합한 TER에 펀드 내부 거래비용률을 더했습니다. 투자자 개인의 매매 수수료와 세금은 제외합니다.</p>
+   ${f.estimate?'<p class="hint">2026.12.04 투자설명서의 TER를 사용했습니다. 거래비용률은 2026년 상반기 주식·장내파생 거래비용을 평균 주식 보유액으로 나눠 연환산한 근사치입니다. 순자산 기준 실부담률과 차이가 날 수 있습니다.</p>':'<p class="hint">K-ETF 비용 조회 '+(div?'2026.12.28':'2026.12.17')+' · 실제 결산 기간에 따라 달라집니다.</p>'}
+   <div class="buttons">${link('https://www.k-etf.com/etf/'+code,'K-ETF')}${f.source?link(f.source,f.estimate?'투자설명서':'운용사'):''}${held[code]?link('https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund='+(i===0?'KR7133690008':'KR7360750004'),'편입 공시'):''}</div></div>`;
+  if(i>=4){
+   const note=document.createElement('p');
+   note.className='hint';
+   note.textContent='채권 이름 옆의 %는 표면금리이고 오른쪽 숫자는 ETF 내 편입 비중입니다.';
+   if(f.items.some(([name])=>name.includes('만기')))detail.querySelector('.factPie').append(note);
+  }
+  let chosen=-1;
+  function select(j){
+   chosen=chosen===j?-1:j;
+   const part=parts[chosen]||['상위 6종',sum(main)];
+   $('sliceName').textContent=part[0];$('sliceWeight').textContent=part[1].toFixed(2)+'%';
+   detail.querySelectorAll('[data-slice]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===chosen)));
+   detail.querySelectorAll('[data-arc]').forEach((arc,k)=>arc.style.opacity=chosen<0||chosen===k?1:.34);
+  }
+  detail.querySelectorAll('[data-slice]').forEach((b,j)=>b.onclick=()=>select(j));
+  detail.querySelectorAll('[data-arc]').forEach((arc,j)=>arc.onclick=()=>select(j));
+ }
+ picker.onchange=render;
+ $('dcFundPrev').onclick=()=>{picker.value=(Number(picker.value)+8)%9;render()};
+ $('dcFundNext').onclick=()=>{picker.value=(Number(picker.value)+1)%9;render()};
+ $('dcFactsTab').addEventListener('click',render);
+ render();
+ return render;
+}
 function initHoldings(){
  const catalog=JSON.parse($('holdingsData').textContent);
  const updates=JSON.parse($('holdingsUpdates').textContent);
- const refreshEtfs=initEtfAnalysis(updates);
+ const refreshEtfs=initEtfAnalysis(updates),refreshFacts=initDcFacts(updates);
  const tam=catalog.find(item=>item.code==='458730');
  const firstSchd=DATA.price.schd.findIndex(v=>v>0);
  const chain=E.series(DATA,{...E.defaults,schdTax:0,schd:100,semiconductor:0,sp500:0,start:DATA.dates[firstSchd],end:DATA.dates.at(-1)}).prices;
@@ -5657,7 +5791,7 @@ function initHoldings(){
      }
     }
     Object.assign(updates,snapshot);
-    refreshEtfs();
+    refreshEtfs();refreshFacts();
     months=catalogMonths();
     refreshMonths();
     showFreshness();
@@ -6766,6 +6900,7 @@ function decisionLab(data,years,config,apply){
    <b>현재 안 대비 ${labGap(r.mid,ref.mid)}</b>
    <div class="labBars">${rows.map(([name,x])=>`<div><span>${name}</span><b>${compact(x)}</b><div><i style="width:${x/max*100}%"></i></div></div>`).join('')}</div>
    ${labNames(r.w,r.safe)}
+   <div class="factLinks">${[...r.w,...r.safe].map((w,j)=>w?'<button type="button" class="btn" data-fact="'+j+'">'+['QQQ','SOX','S&P 500','타미당',...shortSafe][j]+' 상세 ↗</button>':'').join('')}</div>
    ${Math.max(...r.w)>=80?'<p class="hint"><b>집중 투자</b> · 위험자산 중 한 종목이 '+Math.max(...r.w)+'%입니다.</p>':''}
    <div class="labMetrics"><span>연복리 중앙값<b>${percent(r.rate)}</b></span><span>DB 초과 비율<b>${percent(r.above)}</b></span><span>하위 10% 경계<b>${compact(r.low)}</b></span><span>최대 낙폭 중앙값<b>${percent(r.dd)}</b></span></div>
    <p class="hint">현재 안의 하위 10% ${compact(ref.low)} · 낙폭 ${percent(ref.dd)}</p>
@@ -6775,6 +6910,10 @@ function decisionLab(data,years,config,apply){
    <details><summary>시장별 순위와 종목 노출</summary>
    <p>후보 ${pool.length}개 중 선택 기준 ${pool.indexOf(r)+1}위 · 시장 종합 ${r.robustRank}위</p>
    ${labScenarios(r,data)}${lookThrough(r,cap)}</details>`;
+  $('labLead').querySelectorAll('[data-fact]').forEach(b=>b.onclick=()=>{
+   $('dcFundSelect').value=b.dataset.fact;$('dcFactsTab').click();
+   $('dcFactsPanel').scrollIntoView({block:'start'});$('dcFundSelect').focus({preventScroll:true});
+  });
   $('leadApply').onclick=()=>apply(r);
  }
  $('labChoice').innerHTML=names.map((name,i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('');
@@ -6939,7 +7078,7 @@ function init(){
  }
  $('futureTrendYear').oninput=drawFutureTrend;
  $('futureTrendPlan').onchange=drawFutureTrend;
- const modeTabs=[$('historicalModeTab'),$('futureModeTab'),$('dcEntryModeTab'),$('toolsModeTab'),$('safeTab'),$('etfTab'),$('labTab')];
+ const modeTabs=[$('historicalModeTab'),$('futureModeTab'),$('dcEntryModeTab'),$('toolsModeTab'),$('safeTab'),$('etfTab'),$('labTab'),$('dcFactsTab')];
  $('driftBox').oninput=()=>{refreshDrift();invalidateFuture();$('dcEntryPanel').dispatchEvent(new Event('dc-entry-inputs-changed'));};
  refreshDrift();
  $('labSetup').onclick=()=>{selectMode(1);$('futureYears').focus();};
@@ -7094,7 +7233,7 @@ function init(){
   $('historicalModePanel').hidden=index!==0;
   $('toolsModePanel').hidden=index!==3;
   updateModeInputs();
-  switchPanel([historicalScreen,'futurePanel','dcEntryPanel',toolsScreen,'safePanel','etfPanel','labPanel'][index]);
+  switchPanel([historicalScreen,'futurePanel','dcEntryPanel',toolsScreen,'safePanel','etfPanel','labPanel','dcFactsPanel'][index]);
   if(index===6)labSummary();
   if(index===2)$('dcEntryPanel').dispatchEvent(new Event('dc-entry-opened'));
  }

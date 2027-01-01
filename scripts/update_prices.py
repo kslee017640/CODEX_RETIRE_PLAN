@@ -73,7 +73,7 @@ def main():
     for code, prices in downloaded.items():
         series[code] = dict(sorted((series.get(code, {}) | prices).items()))
     latest_volumes = {}
-    for code in sorted(listings):
+    for code in sorted(set(listings) | {"133690", "360750"}):
         day = next(reversed(series[code]))
         latest_volumes[code] = [day, quotes[code][1].get(day)]
     if encode(series) != previous or latest_volumes != archive.get("latestVolumes"):
