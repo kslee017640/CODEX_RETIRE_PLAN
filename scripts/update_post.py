@@ -2,6 +2,7 @@
 from datetime import datetime
 import json
 import re
+from time import sleep
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
@@ -14,9 +15,15 @@ TERMS = {3: "3개월~6개월미만", 6: "6개월~12개월미만", 12: "12개월~
 
 
 def request(path, params):
-    with urlopen("https://mall.epostbank.go.kr/" + path,
-                 data=urlencode(params).encode(), timeout=20) as response:
-        return json.load(response)
+    for attempt in range(3):
+        try:
+            with urlopen("https://mall.epostbank.go.kr/" + path,
+                         data=urlencode(params).encode(), timeout=12) as response:
+                return json.load(response)
+        except OSError:
+            if attempt == 2:
+                raise
+            sleep(2 ** attempt)
 
 
 def fetch(today):
@@ -50,14 +57,18 @@ if __name__ == "__main__":
         data = fetch(datetime.now(ZoneInfo("Asia/Seoul")).date())
         if data["effective"] < previous["effective"]:
             raise ValueError("Outdated disclosure")
-    except Exception:
+    except OSError as exc:
         PAGE.write_text(replace_script(html, "postData", dict(previous, failed=True)))
-        raise
+        print(f"::warning::Korea Post unavailable after retries ({exc}). Keeping {previous['checked']} rates.")
+        raise SystemExit(0)
     history = json.loads(re.search(r'id="postHistory">(.*?)</script>', html)[1])
     dates = json.loads(re.search(r'id="marketData">(.*?)</script>', html, re.S)[1])["dates"]
     for day in dates[-2:]:
         if day not in history:
-            history[day] = fetch(datetime.fromisoformat(day).date())["rates"]
+            try:
+                history[day] = fetch(datetime.fromisoformat(day).date())["rates"]
+            except OSError as exc:
+                print(f"::warning::Historical rates unavailable for {day} ({exc})")
     html = replace_script(html, "postHistory", history)
     PAGE.write_text(replace_script(html, "postData", data))
     print(data)

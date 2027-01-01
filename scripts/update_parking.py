@@ -4,7 +4,6 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import json
 import re
-import sys
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
@@ -35,7 +34,7 @@ def refresh(row, now):
     result = dict(row)
     errors = []
     try:
-        _, (prices, volumes) = closes(code, now, 6000)
+        _, (prices, volumes) = closes(code, now, 6000, listed=row.get("listed"), previous=row.get("date"))
         first, last = min(prices), max(prices)
         end = datetime.fromisoformat(last).date()
         if last < row.get("date", "") or first > row.get("listed", first):
@@ -75,9 +74,9 @@ def main():
     errors = [e for _, issues in results for e in issues]
     print(f"Parking ETFs: {len(rows)} · {len(errors)} data errors")
     for error in errors:
-        print(error, file=sys.stderr)
-    if errors:
-        sys.exit(1)
+        print(f"::warning::Keeping previous value for {error}")
+    if sum(" prices:" in e for e in errors) == len(rows):
+        raise RuntimeError("No parking ETF price series available")
 
 
 if __name__ == "__main__":

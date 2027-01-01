@@ -13,33 +13,36 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         id: checkout
         with:
           ref: main
+      - name: Check quote recovery and data preservation
+        id: checks
+        run: python3 tests/update_sources.py
       - name: Archive closing prices and update completed months
         run: python3 scripts/update_prices.py
       - name: Refresh parking ETF quotes, returns and net assets
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checks.outcome == 'success' }}
         run: python3 scripts/update_parking.py
       - name: Refresh Korea Post retirement rates
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checks.outcome == 'success' }}
         run: python3 scripts/update_post.py
       - name: Refresh disclosed Nasdaq and S&P holdings
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checks.outcome == 'success' }}
         run: python3 scripts/update_exposure.py
       - name: Refresh DC fund quotes and volume
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checks.outcome == 'success' }}
         run: python3 scripts/update_dc_quotes.py
       - name: Refresh ETF total return history
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checks.outcome == 'success' }}
         run: python3 scripts/update_fund_history.py
       - name: Publish successful updates
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.checks.outcome == 'success' }}
         run: |
           git add index.html data/domestic-daily-prices.json data/holdings-snapshot.json
           if ! git diff --cached --quiet; then
