@@ -934,6 +934,17 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 .alloc-grid em{display:block;font-size:.78rem;font-style:normal;font-weight:500}
 .alloc-grid .leader{background:#34ba991c;border-radius:8px}
 .alloc-grid span{display:inline-block}
+#termCompare{border-block:1px solid var(--line);padding:12px 0;margin:18px 0;font-variant-numeric:tabular-nums}
+#termCompare .termLine{display:grid;grid-template-columns:2.6em repeat(3,minmax(0,1fr));gap:4px;align-items:center;text-align:center;font-size:clamp(.76rem,3.45vw,1rem);line-height:1.5;padding:7px 0;overflow-wrap:anywhere}
+#termCompare .termHead b{border-top:4px solid;padding-top:4px}
+#termCompare .termYear{border-top:1px solid var(--line);padding-bottom:7px}
+#termCompare .termFocus{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+#termCompare small{display:block;text-align:center;color:var(--muted)}
+#termCompare .termBest{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+#termCompare .termBar{height:7px;border-radius:6px;position:relative;background:var(--line);margin:8px 4px 1px}
+#termCompare .termBar i{display:block;height:100%;border-radius:6px}
+#termCompare .termBar em{position:absolute;top:-3px;width:2px;height:13px;background:var(--ink)}
+#termCompare details{margin:10px 0}
 #futureAllocation .leader{background:#24b79429;font-weight:850;box-shadow:inset 0 -3px #239d83}
 #futureAllocation .alloc-grid>div{font-weight:700;font-variant-numeric:tabular-nums}
 #futureAllocation .score-note,#modelAlert{padding:10px;border-radius:10px;line-height:1.6;color:var(--ink);word-break:keep-all;background:#799bc31c}
@@ -1183,7 +1194,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V17.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V17.2</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -1545,7 +1556,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   <h2 id="futureInputTitle" class="zone-title">미래 시뮬레이션 입력</h2>
   <p>해외 대용 자료 전체에서 성장률과 변동성 등을 추정하거나 과거 여러 달을 묶어 다시 뽑습니다. 미래 결과는 선택한 가정에 따라 달라집니다.</p>
   <div class="fields plan-fields">
-   <div class="field"><label for="futureYears">미래 비교 기간 (년)</label><input type="number" id="futureYears" min="1" max="30" step="1" inputmode="numeric" value="15"></div>
+   <div class="field"><label for="futureYears">미래 비교 기간 (년)</label><input type="number" id="futureYears" min="1" max="30" step="1" inputmode="numeric" value="15"><small class="hint">선택 기간과 함께 5·10·15·20년 만기를 자동 비교합니다.</small></div>
    <div id="marketInputs"><div class="field"><label for="futureModel">미래 수익률 생성 방식</label> <button type="button" class="help-button" data-ticker="MC-MODEL" aria-label="미래 수익률을 어떻게 만들까요 설명" aria-haspopup="dialog">?</button><select id="futureModel" aria-describedby="bootstrapHint">
     <option value="gbm" selected>과거 성장률·변동성·상관관계로 계산 (GBM)</option>
     <option value="bootstrap">과거 3개월씩 다시 뽑기</option>
@@ -4061,7 +4072,98 @@ function stopScenarios(){
  scenarioWorker?.terminate();
  scenarioWorker=null;
 }
+let termWorker=null;
+function cancelTerms(){
+ termWorker?.terminate();
+ termWorker=null;
+}
+function compareTerms(input,base){
+ cancelTerms();
+ const host=document.createElement('section');
+ host.id='termCompare';
+ const years=[5,10,15,20],names=allocations.map(a=>a.name);
+ const {count,years:selected}=input;
+ const results=new Map();
+ if(years.includes(selected)){
+  results.set(selected,{db:base.example.db,rows:base.allocationRows.map(({mid,low,dd,samples})=>({
+   mid,low,dd,above:samples.reduce((s,v)=>s+(v>base.example.db),0)/count
+  }))});
+ }
+ host.innerHTML='<h3>DC 만기별 비교 · 15년 기준 순위</h3><div id="termContent"></div>';
+ const target=$('futureAllocation');
+ target.querySelector('.alloc-grid').after(host);
+ const content=$('termContent');
+ const jobs=years.filter(y=>!results.has(y));
+ const fmt=x=>compact(x).replace(' ','<br>');
+ function draw(){
+  const ref=results.get(15).rows;
+  const order=[0,1,2].sort((a,b)=>ref[b].mid-ref[a].mid);
+  const rank=(y,i)=>{
+   const rows=results.get(y).rows;
+   return 1+rows.filter(r=>Math.round(r.mid)>Math.round(rows[i].mid)).length;
+  };
+  const leaders=(y)=>names.filter((_,i)=>rank(y,i)===1).join(' · ');
+  const long=[10,15,20];
+  const stable=names.filter((_,i)=>long.every(y=>rank(y,i)===1));
+  const robust=names.filter((_,i)=>long.every(y=>results.get(y).rows[i].low>results.get(y).db));
+  const note=stable.length?'10·15·20년 모두 중앙값 1위 · '+stable.join(' · '):'10·15·20년의 중앙값 1위가 만기에 따라 달라집니다.';
+  const row=(title,render)=>'<div class="termLine"><span>'+title+'</span>'+order.map(i=>'<div>'+render(i)+'</div>').join('')+'</div>';
+  const header='<div class="termLine termHead"><span>만기</span>'+order.map(i=>'<b style="border-color:'+['#6287e7','#db9829','#20b795'][i]+'">'+rank(15,i)+'위<br>'+names[i]+'</b>').join('')+'</div>';
+  const metric=(title,key,format)=>'<details><summary>'+title+'</summary>'+header+years.map(y=>row(y+'년',i=>format(results.get(y).rows[i][key],y))).join('')+'</details>';
+  const medianTable=years.map(y=>{
+   const {rows,db}=results.get(y);
+   const peak=Math.max(1,db,...rows.map(r=>r.mid));
+   return '<div class="termYear'+(y===15?' termFocus':'')+'">'+row(y+'년',i=>{
+    const v=rows[i].mid;
+    return '<b class="'+(rank(y,i)===1?'termBest':'')+'" title="'+won(v)+'">'+fmt(v)+'</b><div class="termBar"><i style="width:'+100*v/peak+'%;background:'+['#6287e7','#db9829','#20b795'][i]+'"></i><em style="left:'+100*db/peak+'%"></em></div>';
+   })+'<small>DB '+compact(db)+'</small></div>';
+  }).join('');
+  content.innerHTML='<p class="score-note"><b>15년 중앙값 1위 · '+leaders(15)+' · '+compact(ref[order[0]].mid)+'</b><br>'+(rank(15,order[1])===1?'':'하위 10% 경계 '+compact(ref[order[0]].low)+' · DB 초과 '+percent(ref[order[0]].above)+'<br>')+note+'</p>'+
+   '<p class="hint">최종 평가액 중앙값 · 각 만기에서 가장 큰 값을 강조했습니다. 막대는 같은 행에서 비교하며 세로선은 DB입니다.</p>'+header+medianTable+
+   '<p class="hint">'+(robust.length?'10·15·20년 모두 하위 10% 경계가 DB보다 높은 안 · '+robust.join(' · '):'10·15·20년 모두 하위 10% 경계가 DB보다 높은 안은 없습니다.')+'</p>'+
+   metric('하위 10% 경계 · DB 대비 차이','low',(v,y)=>fmt(v)+'<small>'+(v>results.get(y).db?'+':'')+compact(v-results.get(y).db)+'</small>')+
+   metric('DB보다 많을 확률','above',percent)+metric('최대 낙폭 중앙값','dd',percent)+
+   '<details><summary>어떻게 비교했나요?</summary><p class="hint">'+(input.model==='gbm'?'GBM':input.block+'개월 부트스트랩')+' · 만기별 '+number.format(count)+'개 경로 · '+shockLabel()+'<br>각 기간을 별도 퇴직 만기로 계산합니다. 같은 만기의 세 안은 동일한 시장 경로를 사용합니다. 자동 매수액은 만기에 맞춰 다시 정합니다. '+(input.shock==='custom'?'급락 시점보다 먼저 만기가 오면 급락은 반영되지 않습니다. ':'')+'순위는 15년 최종 중앙값 기준이며 원 단위 동률은 공동 순위입니다. 하위 10% 경계는 모의 결과의 10번째 백분위입니다. DB 초과 확률은 전체 경로에서 DB보다 큰 비율입니다. 최대 낙폭은 납입 효과를 제외한 월말 기준입니다. 장기 일관성은 같은 가정 아래 만기별 비교이며 미래 성과를 보장하지 않습니다.</p></details>';
+  host.dataset.ready='true';
+ }
+ function pause(msg){
+  cancelTerms();
+  content.innerHTML='<p role="status"></p><button type="button" class="btn">남은 기간 계산</button>';
+  content.querySelector('p').textContent=msg;
+  content.querySelector('button').onclick=start;
+ }
+ function start(){
+  content.innerHTML='<p role="status"></p><progress style="width:100%"></progress><button type="button" class="btn" id="termStop">기간 비교 중단</button>';
+  $('termStop').onclick=()=>pause('만기 비교를 멈췄습니다. 기본 결과는 유지됩니다.');
+  const status=content.querySelector('p'),progress=content.querySelector('progress');
+  progress.max=count*years.length;
+  let worker;
+  const fail=()=>pause('만기 비교를 완료하지 못했습니다. 다시 시도하세요.');
+  function report(done){
+   status.textContent=jobs[0]+'년 세 배분안 계산 중 · '+number.format(done)+' / '+number.format(count)+'경로 · '+results.size+'개 만기 완료';
+   progress.value=results.size*count+done;
+  }
+  function next(){
+   if(!jobs.length){cancelTerms();draw();return;}
+   report(0);
+   worker.postMessage({...input,dates:futureDates(jobs[0]),termOnly:true});
+  }
+  try{
+   worker=createFutureWorker();termWorker=worker;
+   worker.onerror=()=>{if(termWorker===worker)fail()};
+   worker.onmessage=({data})=>{
+    if(termWorker!==worker)return;
+    if(data.error)return pause(data.error);
+    if(data.done!==undefined)return report(data.done);
+    results.set(jobs.shift(),data);next();
+   };
+   next();
+  }catch{fail();}
+ }
+ start();
+}
 function invalidateFuture(){
+ cancelTerms();
  resetLab();
  resetSpend();spendBase=null;
  stopScenarios();
@@ -4186,6 +4288,30 @@ function futureWorkerMain(){
      data.crisis.forEach((ratios,i)=>columns.forEach((column,j)=>column[start+i+1]=column[start+i]*ratios[j]));
     }
     return skipPlan?null:engine.plans(simulated,argumentsConfig,assumptions,runOptions);
+   }
+   if(data.termOnly){
+    const plans=data.comparePlans.map(w=>({...argumentsConfig,...w}));
+    const samples=plans.map(()=>({final:new Float64Array(count),drop:new Float64Array(count),wins:0}));
+    const opts={...runOptions,dcOnly:true};
+    let db;
+    for(let path=0;path<count;path++){
+     simulate(true);
+     if(!path)db=engine.plans(simulated,argumentsConfig,assumptions,runOptions).rows[0].total;
+     plans.forEach((cfg,i)=>{
+      const dc=engine.plans(simulated,cfg,assumptions,opts).dcResult;
+      const sample=samples[i];
+      sample.final[path]=dc.final;sample.drop[path]=dc.mdd;
+      if(dc.final>db)sample.wins++;
+     });
+     if(path%32===0&&performance.now()-lastProgress>180){
+      self.postMessage({done:path+1});lastProgress=performance.now();
+     }
+    }
+    self.postMessage({db,rows:samples.map(({final,drop,wins})=>{
+     final.sort();
+     return {mid:percentile(final,.5),low:percentile(final,.1),above:wins/count,dd:percentile(drop.sort(),.5)};
+    })});
+    return;
    }
    if(data.lab){
     const {step,goal,drawLimit,safeRows,deep}=data.lab;
@@ -4859,7 +4985,7 @@ function runFuture(validation=false,automatic=false){
  if(!validation){
   clearAllocation();
   $('futureAllocation').hidden=true;
-   stopScenarios();$('futureAllocation').replaceChildren();
+   cancelTerms();stopScenarios();$('futureAllocation').replaceChildren();
   $('walkForwardResults').hidden=true;
   $('replayJump').hidden=true;
   $('validation20Results').hidden=true;
@@ -4979,6 +5105,7 @@ function runFuture(validation=false,automatic=false){
    $('futureDividendNote').innerHTML=c.schd?dividendExplanation(c.schdTax):'';
    autoAllocation(true,{setup,config:c,assumptions,rows:data.allocationRows,variants:comparePlans,db:example.db});
    initDecision({ ...setup,config:c,assumptions,dates,count,years,comparePlans,selectedPlan:activePlan,...marketShock(years)},data);
+   compareTerms({...setup,config:c,assumptions,count,years,comparePlans,...marketShock(years)},data);
    goalResults(data.finalSamples,years,ranges,data.allocationRows);
    $('futureResults').hidden=false;
    $('futureRun').textContent='계산한 결과 보기';
@@ -7844,7 +7971,8 @@ function init(){
   runFuture();if(futureWorker)$('profileEdit').open=false;};
  $('modelCompareRun').onclick=()=>runModelStudy(false);
  $('walkForwardRun').onclick=()=>runModelStudy(true);
- $('stopExtra').onclick=$('modelStudyStop').onclick=()=>{
+ $('stopExtra').onclick=$('modelStudyStop').onclick=e=>{
+  if(e?.currentTarget===$('stopExtra'))$('termStop')?.click();
   if(!$('validation20Stop').hidden)return $('validation20Stop').click();
   finishFuture();
   $('modelStudyStatus').textContent='계산을 중단했습니다.';
