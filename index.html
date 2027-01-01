@@ -981,6 +981,22 @@ progress { width:100%; height:10px; border:0; border-radius:10px; accent-color:#
 #factCompare>.fcFold>summary{font-size:1rem;font-weight:800}
 #factCompare>.fcFold>h3{display:none}
 #dcFactsPanel,#factCompare{overflow:visible}
+.fcRanks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(130px,23%)),1fr));gap:14px 9px;margin:12px 0}
+.fcRank{border-top:4px solid;min-width:0;padding-top:7px;font-size:.84rem;overflow-wrap:anywhere}
+.fcRank small{display:block;color:var(--muted);margin:4px 0}
+@supports(grid-template-rows:subgrid){
+ .fcRanks{row-gap:0}
+ .fcRank{display:grid;grid-row:span 12;grid-template-rows:subgrid;margin-bottom:14px}
+ .fcRank ol{display:grid;grid-template-rows:subgrid;grid-row:span 10}
+ .fcRank li{align-content:space-between}
+}
+#fcRows{scroll-margin-top:95px}
+.fcRank ol{padding:0;margin:0;list-style:none}
+.fcRank li{display:grid;grid-template-columns:1.4em 1fr;align-items:baseline;gap:2px;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fcRank li span{color:var(--muted);font-size:.78rem}
+.fcRank li b{grid-column:2;color:var(--ink)}
+.fcRank li i{grid-column:2;height:3px;border-radius:4px}
+@media(max-width:540px){.fcRanks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fcKeys{padding:6px 0;border-bottom:1px solid var(--line)}
 .fcKeys>div{display:flex;gap:7px;align-items:center;margin-bottom:7px;font-size:.87rem;overflow-wrap:anywhere}
 .fcKeys span{border-left:5px solid;padding-left:6px;font-weight:850}
@@ -1167,7 +1183,7 @@ html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
  .analysis-mode-tab{min-height:43px!important;padding:8px!important}
 }
 </style></head><body>
-<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V17.0</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
+<header><div class="headrow"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#102747"/><path d="M9 33L20 21L26 26L38 12M29 12H38V21" fill="none" stroke="#61f0cd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 38L24 33L37 30" fill="none" stroke="#bca7ff" stroke-width="3" stroke-linecap="round"/></svg><div><div class="eyebrow">PENSION LAB　/　<span>V17.1</span></div><h1>퇴직연금 투자 실험실</h1></div></div><div class="theme-pick" role="group" aria-label="화면 테마">
 <button data-tone="auto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4M8 21h8"/></svg>기기 설정</button>
 <button data-tone="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>라이트</button>
 <button data-tone="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>다크</button>
@@ -5550,7 +5566,7 @@ function initEtfAnalysis(updates){
  let group=0;
  const rate=v=>v==null?'미확인':Number(v.toFixed(4))+'%';
  const pair=(label,value)=>`<div class="pair"><span>${escape(label)}</span><b>${value}</b></div>`;
- const top=f=>f.items.slice(0,3).reduce((v,item)=>v+item[1],0);
+ const top=f=>[...f.items].sort((a,b)=>b[1]-a[1]).slice(0,3).reduce((v,item)=>v+item[1],0);
  function render(){
   const rows=funds.filter(f=>f.group===group);
   const prices=updates.latest;
@@ -5589,15 +5605,15 @@ function initEtfAnalysis(updates){
   $('etfRows').innerHTML=rows.map(f=>{
    const {code,fee,ter,cost}=f,[day,price]=prices[code]??[];
    const link=(url,label)=>`<a rel="noopener noreferrer" target="_blank" href="${escape(url)}">${label} ↗</a>`;
-   const items=f.items.map(([name,v])=>pair(name,v.toFixed(2)+'%'));
+   const items=[...f.items].sort((a,b)=>b[1]-a[1]).map(([name,v],i)=>pair((i+1)+'위 · '+name,v.toFixed(2)+'%'));
    return `<tr id="fund-${code}"><td><b>${escape(f.name)}</b><small>${code} ${dates.size>1&&day?day:''}</small>
     <strong>${price?won(price):'미확인'}</strong>
     <div class="etfVolume">거래량 <b>${volumeText(f)}</b></div>
     <small>상장일 ${f.listed} · ${updates.listingCloses?.[code]?won(updates.listingCloses[code]):'미확인'}</small>
     <div class="etfYield">${pair('연평균 수익률',annualLabel(f))}${pair('누적 수익률',signed(performance(f).total))}</div>
     ${link('https://finance.naver.com/item/main.naver?code='+code,'현재가')}${link('https://www.k-etf.com/etf/'+code,'K-ETF')}${f.source?link(f.source,'운용사'):''}</td>
-    <td><b>상위 3종 · ${top(f).toFixed(2)}%</b>${items.slice(0,3).join('')}
-    <details><summary>4~${items.length}위 보기</summary>${items.slice(3).join('')}</details></td>
+    <td><b>${items.length<10?'공개 '+items.length+'개':'상위 10개'} · 상위 3종 ${top(f).toFixed(2)}%</b>${items.slice(0,10).join('')}
+    ${items.length>10?'<details><summary>11위부터 보기</summary>'+items.slice(10).join('')+'</details>':''}</td>
     <td>${pair('총보수',rate(fee))}${pair('기타비용',rate(ter==null?null:ter-fee))}
     ${pair('총보수·비용 (TER)',rate(ter))}${pair('매매·중개',rate(cost==null||ter==null?null:cost-ter))}</td>
     <td class="costSum"><div>실부담비용률<strong>${rate(cost)}</strong></div><div>1,000만원당 연간<strong>${cost==null?'미확인':won(Math.round(cost*100000))}</strong></div></td></tr>`;
@@ -5652,7 +5668,8 @@ function initDcFacts(updates){
    f.estimate=true;
   }
  }
- const palette=['#437bea','#05aa94','#e99e34','#9666d7','#dd6283','#5aaad2','#8292aa55'];
+ for(const f of rows)f.items.sort((a,b)=>b[1]-a[1]);
+ const palette=['#437bea','#05aa94','#e99e34','#9666d7','#dd6283','#5aaad2','#c67a43','#88ac43','#8463e6','#c54c53','#8292aa55'];
  const rate=x=>Number.isFinite(x)?Number(x.toFixed(4))+'%':'미확인';
  const link=(url,name)=>'<a href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>';
  function quote(code){
@@ -5772,8 +5789,8 @@ function initDcFacts(updates){
   const known=sorted.reduce((a,b)=>a+b.sum,0);
   const item=r=>`<div class="fcExposure"><span>${escape(r.name)}${r.n>1?' <small>'+r.n+'종 중복</small>':''}</span><b>${r.sum.toFixed(2)}%</b><i style="width:${r.sum*100/sorted[0].sum}%"></i></div>`;
   return `<p class="feeNotice">확인된 직접 편입 <b>${known.toFixed(2)}%</b> · 미확인·제외 ${Math.max(0,100-known).toFixed(2)}%</p>
-   ${sorted.slice(0,6).map(item).join('')}
-   ${sorted.length>6?'<details><summary>나머지 '+(sorted.length-6)+'개 보기</summary>'+sorted.slice(6).map(item).join('')+'</details>':''}
+   ${sorted.slice(0,10).map(item).join('')}
+   ${sorted.length>10?'<details><summary>11위부터 보기</summary>'+sorted.slice(10).map(item).join('')+'</details>':''}
    <p class="hint">ETF 투자 비중 × 공개 편입 비중의 합입니다. 막대는 최대 항목 기준입니다. 채권과 현금도 포함하며 다른 ETF 안의 종목은 펼치지 않습니다. 미공개분·합성·음수·합계 초과 자료는 합산에서 제외합니다.</p>`;
  }
  function dcView(){
@@ -5830,24 +5847,32 @@ function initDcFacts(updates){
    const values=ws.map(w=>w.get(name));
    return {name,values,seen:values.filter(Number.isFinite).length,peak:Math.max(...values.map(x=>Math.abs(x??0)))};
   }).sort((a,b)=>b.peak-a.peak);
+  const peakWeight=Math.max(0.01,...funds.flatMap(f=>f.items.map(x=>Math.abs(x[1]))));
   const shared=grid.filter(r=>r.seen===funds.length&&!funds.some(f=>!audit(f).ok));
   const head='<div class="fcGrid fcHead"><b>편입 항목</b>'+funds.map((_,i)=>'<b>'+letter(i)+'</b>').join('')+'</div>';
   const line=(name,values,bar=false)=>'<div class="fcGrid"><span>'+escape(name)+'</span>'+values.map((x,i)=>`<b>${x==null?'—':x.toFixed(2)+'%'}${bar&&x!=null?`<i style="width:${100*Math.abs(x)/(grid[0].peak||1)}%;background:${colors[i]}"></i>`:''}</b>`).join('')+'</div>';
   const totals=ws.map((m,i)=>m.size>=3&&audit(funds[i]).ok?[...m.values()].sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0):null);
   const missing=funds.flatMap((f,i)=>audit(f).ok?[]:[letter(i)]);
   function body(common=false,full=false){
+   if(!common&&!full)return '<div class="fcRanks">'+funds.map((f,i)=>{
+    const top=f.items.slice(0,10);
+    return `<div class="fcRank" style="border-color:${colors[i]}"><b>${letter(i)} · ${escape(f.name)}</b>
+     <small>${top.length?(top.length===10?'상위 10개':'공개 '+top.length+'개')+' · '+itemsDate(f):'편입 자료 없음'}</small>
+     <ol>${top.map(([name,w],j)=>`<li><span>${j+1}</span>${escape(name)}<b>${w.toFixed(2)}%</b><i style="background:${colors[i]};width:${100*Math.abs(w)/peakWeight}%"></i></li>`).join('')}</ol></div>`;
+   }).join('')+'</div>';
    const subset=common?shared:grid;
-   return subset.slice(0,full?subset.length:8).map(r=>line(r.name,r.values,true)).join('');
+   return head+line('상위 3개 합',totals)+subset.map(r=>line(r.name,r.values,true)).join('');
   }
   const html=`<h3>주요 보유 종목과 비중</h3>
    <p class="hint">${funds.map((f,i)=>letter(i)+' '+f.items.length+'항목').join(' · ')}<br>공개 목록 기준입니다. ${funds.map((f,i)=>warning(f)?'<br>'+letter(i)+' '+warning(f):'').join('')}</p>
    <p class="hint">${missing.length?missing.join('·')+' 공통 여부 판단 불가':'모든 선택 ETF에 함께 표시된 항목 '+shared.length+'개'} · — 는 미확인입니다.</p>
+   <div class="fcControls"><button class="btn" type="button" id="fcShared" aria-pressed="false" ${missing.length||!shared.length?'disabled':''}>공통만 보기</button><button class="btn" type="button" id="fcMore">전체 보기</button></div>
    <div class="fcMatrix" style="--funds:${funds.length}">
-   ${head}${line('상위 3개 합',totals)}
+
    <div id="fcRows">${body()}</div>
    </div>
-   <div class="fcControls"><button class="btn" type="button" id="fcShared" aria-pressed="false" ${missing.length||!shared.length?'disabled':''}>공통만 보기</button><button class="btn" type="button" id="fcMore">전체 보기</button></div>
-   <details><summary>비중과 기준일 읽는 법</summary><p>각 항목이 선택한 ETF 중 가장 많이 담긴 비중 순입니다. 막대는 같은 눈금입니다. 확인 가능한 같은 기업의 표기 차이와 종류주를 합쳤습니다. 예를 들어 알파벳 A·C와 삼성전자 보통주·우선주를 각각 합산합니다.</p><p>각 ETF의 공개된 직접 편입 항목만 비교합니다. 기준일과 항목 수가 다르며 채권·현금·파생상품도 포함될 수 있습니다. 스왑 등으로 비중이 100%를 넘을 수 있습니다.</p>
+
+   <details><summary>비중과 기준일 읽는 법</summary><p>기본 순위는 ETF별 공시 비중 순이며 종류주를 구분합니다. 막대는 선택한 ETF 중 가장 큰 절대 비중을 기준으로 합니다. 전체 비중표와 공통 보기에서는 각 항목의 최대 편입 비중 순으로 정렬합니다. 확인 가능한 같은 기업의 표기 차이와 종류주를 합쳤습니다. 예를 들어 알파벳 A·C와 삼성전자 보통주·우선주를 각각 합산합니다.</p><p>각 ETF의 공개된 직접 편입 항목만 비교합니다. 기준일과 항목 수가 다르며 채권·현금·파생상품도 포함될 수 있습니다. 스왑 등으로 비중이 100%를 넘을 수 있습니다.</p>
    ${funds.map((f,i)=>'<p>'+letter(i)+' · '+(f.items.length?itemsDate(f)+' · '+f.items.length+'개':'자료 없음')+'</p>').join('')}</details>`;
   return {html,bind(){
    const key=funds.map(f=>f.code).join();
@@ -5855,15 +5880,14 @@ function initDcFacts(updates){
    const more=$('fcMore'),only=$('fcShared');
    function paint(){
     savedFilters={key,full,common};
-    const n=common?shared.length:grid.length;
-    more.hidden=n<=8;
-    more.textContent=full?'8개만 보기':'전체 '+n+'개 보기';
-    only.textContent=common?'모두 보기':'공통만 보기';
+    more.hidden=!grid.length;
+    more.textContent=full?'ETF별 상위 10개':'전체 비중표';
+    only.textContent=common?'ETF별 상위 10개':'공통만 보기';
     only.setAttribute('aria-pressed',String(common));
     $('fcRows').innerHTML=body(common,full);
    }
    only.onclick=()=>{common=!common;full=false;paint()};
-   more.onclick=()=>{full=!full;paint()};
+   more.onclick=()=>{full=!full;common=false;paint()};
    paint();
   }};
  }
@@ -5948,7 +5972,7 @@ function initDcFacts(updates){
    <div class="fcKeys">${funds.map((f,i)=>`<div><span style="border-color:${colors[i]}">${letter(i)}</span><b>${escape(f.name)}</b><small>${f.code}</small></div>`).join('')}</div>
    ${summary}
    ${mixView(funds)}
-   <details class="fcFold" open><summary>보유 종목과 편입 비중</summary>${holdings.html}</details>
+   <details class="fcFold" open><summary>ETF별 상위 10개와 편입 비중</summary>${holdings.html}</details>
    <details class="fcFold"><summary>수익 추이 · 분배금 · 위험</summary>
    <h3>가격 추이와 거래량</h3>
    ${trendCompare(funds,dates,prices)}
@@ -6090,7 +6114,7 @@ function initDcFacts(updates){
   const points=levels.map((x,j)=>[j*296/(levels.length-1),hi===lo?34:62-56*(x-lo)/(hi-lo)].join(',')).join(' ');
   const div=f.group===4||code==='490490';
   const asOf=f.asOf||held[code]?.date||(div?'2026.12.24':f.group===3?'2026.12.17':'2026.12.16');
-  const main=f.items.slice(0,6),sum=arr=>arr.reduce((a,r)=>a+r[1],0);
+  const main=f.items.slice(0,10),sum=arr=>arr.reduce((a,r)=>a+r[1],0);
   const signed=f.items.some(x=>x[1]<0),gross=sum(f.items)>100.0001,rest=100-sum(main);
   const topLabel=f.name.includes('합성')?'담보·계약':signed?'순비중':'상위 '+main.length+'종';
   const parts=!gross&&!signed&&rest>.0001?[...main,['나머지',rest]]:main;
@@ -6101,7 +6125,7 @@ function initDcFacts(updates){
   let at=0;
   const rings=parts.map(([label,w],j)=>{
    w=Math.abs(w)*100/basis;
-   const arc=`<circle data-arc="${j}" cx="100" cy="100" r="78" pathLength="100" fill="none" stroke="${palette[j]}" stroke-width="29" stroke-dasharray="${w} ${100-w}" stroke-dashoffset="${-at}" transform="rotate(-90 100 100)"><title>${escape(label)} ${w.toFixed(2)}%</title></circle>`;
+   const arc=`<circle data-arc="${j}" cx="100" cy="100" r="78" pathLength="100" fill="none" stroke="${j===main.length?palette.at(-1):palette[j]}" stroke-width="29" stroke-dasharray="${w} ${100-w}" stroke-dashoffset="${-at}" transform="rotate(-90 100 100)"><title>${escape(label)} ${w.toFixed(2)}%</title></circle>`;
    at+=w;return arc;
   }).join('');
   const row=(a,b)=>'<div class="factLine"><span>'+escape(a)+'</span><b>'+b+'</b></div>';
@@ -6117,11 +6141,11 @@ function initDcFacts(updates){
    </div>
    <div class="card section factPie"><h2>${f.name.includes('합성')?'추종 지수와 담보 내역':'어디에 투자하나요?'}</h2>
    ${warning(f)?'<p class="feeNotice">'+warning(f)+'</p>':''}
-   ${f.items.length?`<p class="hint">${asOf} 편입 비중 · 상위 ${Math.min(3,main.length)}종 ${sum(main.slice(0,3)).toFixed(2)}%</p>
+   ${f.items.length?`<p class="hint">${asOf} 편입 비중 · ${main.length<10?'공개 '+main.length+'개':'상위 10개'} 합계 ${sum(main).toFixed(2)}%</p>
    <div class="factSplit"><div class="factRing" ${gross||signed?'hidden':''}><svg viewBox="0 0 200 200" aria-label="주요 편입 비중" role="img">${rings}</svg><div><span id="sliceName">${topLabel}</span><strong id="sliceWeight">${sum(main).toFixed(2)}%</strong></div></div>
-   <div>${parts.map(([name,x],j)=>`<button class="factSlice" type="button" data-slice="${j}" aria-pressed="false"><i style="background:${palette[j]}"></i><span>${escape(name)}</span><b>${x.toFixed(2)}%</b></button>`).join('')}</div></div>
-   ${f.items.length>6?'<details><summary>7~'+f.items.length+'위 보기</summary>'+f.items.slice(6).map(([name,x])=>row(name,x.toFixed(2)+'%')).join('')+(gross?'':row('표에 없는 나머지',(100-sum(f.items)).toFixed(2)+'%'))+'</details>':''}
-   <p class="hint">${signed?'음수 포지션이 있어 원형 차트를 생략했습니다.':gross?'공시 비중 합계가 100%를 넘습니다. 반올림이나 파생상품 등의 영향이 있을 수 있습니다. 원형은 상위 항목의 상대 크기이며 표에는 원자료를 표시합니다.':rest>.0001?'나머지는 표시한 항목 외의 자산을 합친 값입니다.':'제공 자료에 표시된 편입 비중입니다.'}</p>`:
+   <div>${parts.map(([name,x],j)=>`<button class="factSlice" type="button" data-slice="${j}" aria-pressed="false"><i style="background:${j===main.length?palette.at(-1):palette[j]}"></i><span>${j<main.length?(j+1)+'위 · ':''}${escape(name)}</span><b>${x.toFixed(2)}%</b></button>`).join('')}</div></div>
+   ${f.items.length>10?'<details><summary>11위부터 보기</summary>'+f.items.slice(10).map(([name,x],i)=>row((i+11)+'위 · '+name,x.toFixed(2)+'%')).join('')+(gross?'':row('표에 없는 나머지',(100-sum(f.items)).toFixed(2)+'%'))+'</details>':''}
+   <p class="hint">${signed?'음수 포지션이 있어 원형 차트를 생략했습니다.':gross?'공시 비중 합계가 100%를 넘습니다. 반올림이나 파생상품 등의 영향이 있을 수 있습니다. 원형 차트를 생략하고 공시 비중을 표시합니다.':rest>.0001?'나머지는 표시한 항목 외의 자산을 합친 값입니다.':'제공 자료에 표시된 편입 비중입니다.'}</p>`:
     '<p>보유 종목별 비중을 확인할 수 없어 원형그래프를 생략했습니다.</p>'}
     ${f.name.includes('합성')?'<p class="hint">합성 ETF는 스왑 계약으로 지수 수익률을 추종합니다. 담보나 계약 비중과 지수 구성은 다를 수 있습니다.</p>':''}
     ${groups[i]==='채권혼합'?'<p class="hint">혼합 ETF도 가격과 환율에 따라 손실이 날 수 있습니다.</p>':''}

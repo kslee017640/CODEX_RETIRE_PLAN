@@ -27,6 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.fill('#dcFind','360750');
   assert(await p.isDisabled('#factAdd'));
   assert.equal(await p.locator('#factCompare polyline').count(),4);
+  assert.deepEqual(await p.locator('.fcRank').evaluateAll(cards=>cards.map(c=>c.querySelectorAll('li').length)),[10,10,10,10]);
   assert.match(await p.innerText('#factCompare'),/총비용 미확인/);
   assert.match(await p.innerText('#factCompare'),/최대 낙폭/);
   await p.click('#fcMore');

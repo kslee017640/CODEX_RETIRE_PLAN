@@ -17,7 +17,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.deepEqual((await p.locator('#dcFundSelect option').allTextContents()).map(x=>x.slice(-6)),watch);
   await p.fill('#dcFind','0279g0');
   assert.match(await p.locator('#dcFactBody').innerText(),/ACE 미국AI TOP6 Plus/);
-  assert.equal(await p.locator('[data-slice]').count(),7);
+  assert.equal(await p.locator('[data-slice] span').filter({hasText:/위 ·/}).count(),10);
   await p.fill('#dcFind','없는상품');assert(!await p.isVisible('#dcFactBody'));
   await p.click('#dcClear');
   let chartCount=0;
