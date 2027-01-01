@@ -35,6 +35,9 @@ jobs:
       - name: Refresh DC fund quotes and volume
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: python3 scripts/update_dc_quotes.py
+      - name: Refresh ETF total return history
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: python3 scripts/update_fund_history.py
       - name: Publish successful updates
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |

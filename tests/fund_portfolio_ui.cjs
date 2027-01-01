@@ -1,0 +1,47 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+ try{
+  const p=await b.newPage({viewport:{width:360,height:820},reducedMotion:'reduce'});
+  p.setDefaultTimeout(6000);
+  const errors=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
+  await p.setContent(require('node:fs').readFileSync(__dirname+'/../index.html','utf8'));
+  const ev=fn=>p.evaluate(fn);
+  await p.click('#dcFactsTab');
+  const add=async code=>{await p.fill('#dcFind',code);await p.click('#factAdd')};
+  await add('133690');await add('381180');await p.click('#factShow');
+  await p.selectOption('#fcRange','36');
+  assert.match(await p.innerText('#fcPeriod'),/2023-12/);
+  const ret=await p.innerText('.fcOverview b:first-of-type');
+  await p.selectOption('#fcBasis','1');
+  assert.notEqual(ret,await p.innerText('.fcOverview b:first-of-type'));
+  await p.getByText('중복도와 내 투자 비중',{exact:true}).click();
+  assert.match(await p.innerText('#fcCombined'),/6.92%/);
+  await p.fill('.fcMix input:first-of-type >> nth=0','60');
+  assert(await p.isDisabled('#fcApply'));
+  await p.locator('.fcMix input').nth(1).fill('40');
+  await p.click('#fcApply');
+  assert.equal(await p.inputValue('#weightQqq'),'60');
+  assert.equal(await p.inputValue('#weightSp500'),'0');
+  await p.click('#dcLink summary');
+  await p.waitForSelector('#loadRisk');
+  assert.match(await p.innerText('#dcLook'),/42.00%/);
+  await p.click('#loadSafe');assert.equal(await p.inputValue('#dcFundSelect'),'4');
+  await add('435420');await p.click('#factShow');
+  await p.click('#fcApply');
+  assert.equal(await p.inputValue('#safeW1'),'50');
+  assert.equal(await p.inputValue('#weightQqq'),'60');
+  assert.equal(await p.inputValue('#minSafe'),'30');
+  await p.click('#factEmpty');await add('477080');await add('453010');await p.click('#factShow');
+  assert.match(await p.innerText('#factCompare'),/105.52%/);
+  assert(await p.isDisabled('#fcShared'));
+  assert(!await p.locator('#fcApply').count());
+  await p.getByText('연간 비용 비교',{exact:true}).click();
+  await p.getByText('미확인 비용 직접 보완',{exact:true}).click();
+  const inputs=p.locator('.feeInput input');await inputs.nth(0).fill('0.15');await inputs.nth(1).fill('0.01');
+  assert.match(await p.innerText('.feeInput >> nth=0'),/16,000원/);
+  assert.deepEqual(errors,[]);
+  console.log('History, overlap, fee input and DC group isolation passed');
+ }finally{await b.close()}
+})();

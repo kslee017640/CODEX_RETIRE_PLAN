@@ -1,0 +1,24 @@
+name: Save midday ETF spreads
+on:
+  schedule:
+    - cron: '13 2 * * 1-5'
+  workflow_dispatch:
+concurrency:
+  group: retirement-pages
+  cancel-in-progress: false
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/update_fund_history.py --book
+      - run: |
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update ETF bid and ask snapshots'
+            git push origin HEAD:main
+          fi
