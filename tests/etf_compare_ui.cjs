@@ -1,0 +1,48 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+ try{
+  const p=await b.newPage({viewport:{width:360,height:820},reducedMotion:'reduce'});
+  p.setDefaultTimeout(6000);
+  const errors=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
+  await p.setContent(require('node:fs').readFileSync(__dirname+'/../index.html','utf8'));
+  const ev=fn=>p.evaluate(fn);
+  await p.click('#dcFactsTab');
+  assert.equal(await p.innerText('.factAnnual'),'약 15,357원');
+  assert.deepEqual(await p.locator('.fundCharge>div:last-child b').allTextContents().then(x=>x.slice(0,3)),['680원','10,000원','4,677원']);
+  await p.click('#factAdd');
+  assert(await p.isDisabled('#factShow'));
+  await p.fill('#dcFind','381180');await p.click('#factAdd');await p.click('#factShow');
+  assert(await p.isVisible('#factCompare'));
+  assert.match(await p.innerText('#fcRows'),/엔비디아/);
+  await p.click('#fcShared');
+  assert.match(await p.innerText('#fcRows'),/브로드컴/);
+  await p.selectOption('#factAmount','50000000');
+  assert.match(await p.innerText('#factCompare'),/357,000원/);
+  await p.fill('#dcFind','0279g0');await p.click('#factAdd');
+  await p.fill('#dcFind','381170');await p.click('#factAdd');
+  await p.fill('#dcFind','360750');
+  assert(await p.isDisabled('#factAdd'));
+  assert.equal(await p.locator('#factCompare polyline').count(),4);
+  assert.match(await p.innerText('#factCompare'),/총비용 미확인/);
+  assert.match(await p.innerText('#factCompare'),/공통 기간 최대 낙폭/);
+  await p.click('#fcMore');
+  assert.equal(await p.locator('#fcRows .fcGrid').filter({hasText:'알파벳'}).count(),1);
+  await ev(()=>{document.querySelector('[data-tone=dark]').click();factCompare.scrollIntoView()});
+  if(process.env.SHOT)await p.screenshot({path:'/tmp/shot163.png'});
+  assert(await ev(()=>document.body.scrollWidth<=360));
+  await p.click('#factShow');
+  assert.equal(await p.inputValue('#factAmount'),'50000000');
+  assert(await p.isVisible('#dcFactBody'));
+  await p.click('#factShow');
+  await p.click('#factEmpty');
+  assert(await p.isHidden('#factCompare'));
+  assert(await p.isVisible('#factAmount'));
+  await p.fill('#dcFind','200250');await p.click('#factAdd');await p.fill('#dcFind','0190C0');await p.click('#factAdd');await p.click('#factShow');
+  assert(await p.isDisabled('#fcShared'));
+  assert(!/undefined|NaN|Infinity/.test(await p.innerText('#factCompare')));
+  assert.deepEqual(errors,[]);
+  console.log('ETF comparison, shared holdings, annual costs and incomplete data passed');
+ }finally{await b.close()}
+})();
