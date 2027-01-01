@@ -1,11 +1,18 @@
-# 퇴직연금 투자 실험실 V16.1 인수인계
+# 퇴직연금 투자 실험실 V16.2 인수인계
 
 ## 실행 및 버전 규칙
 
-- 현재 실행 파일은 [retirement_backtest_lab_V16.1.html](versions/retirement_backtest_lab_V16.1.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
-- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V16.2, V16.3 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
+- 현재 실행 파일은 [retirement_backtest_lab_V16.2.html](versions/retirement_backtest_lab_V16.2.html)입니다. 파일을 내려받아 Chrome 또는 Edge에서 열면 됩니다. 계산 엔진과 월말 데이터가 내장되어 있습니다.
+- 기준은 기존 HTML 화면에 표시된 V1.0입니다. 이후 변경은 V16.3, V16.4 순서로 새 HTML 파일을 `versions/`에 저장하고, 이전 HTML 파일은 보존합니다. 매 버전에서 이 `HANDOFF.MD`를 함께 갱신합니다.
 - 새 버전을 내면 저장소 루트의 `index.html`을 최신 실행 HTML로 교체하고, 동일한 파일을 `versions/`에 버전명과 함께 보관합니다. 두 HTML과 `HANDOFF.MD`를 같은 커밋으로 GitHub `main`에 올립니다. GitHub Pages 기본 주소에서 버전별 URL로 이동 없이 최신 화면이 열리는지 확인합니다.
 - 화면과 계산의 원래 요구사항은 [WORK_PROMPT_KO.md](WORK_PROMPT_KO.md)에 있습니다.
+
+## V16.2 변경
+
+- ETF 상세에서 프로그램의 국내 상장 ETF와 관심 종목을 합친 65종을 검색합니다. DC 기본 9종과 관심 12종은 별도 필터로 볼 수 있습니다. 신규 ACE 미국AI TOP6 Plus(0279G0)를 포함합니다.
+- scripts/update_dc_quotes.py는 종목 분석·파킹·추가 종목과 133690, 0279G0을 합쳐 최근 20거래일을 갱신합니다. 시뮬레이션의 투자 대상과 계좌 한도는 그대로입니다.
+- dcExtra에 추가 종목의 네이버 총보수와 K-ETF 상장일, 확인 가능한 운용사·TradingView·Stock Analysis의 편입 비중 및 출처를 저장합니다. 편입 비중이 없는 5종은 그래프를 생략합니다. 미확인 비용은 총보수에 포함하지 않습니다.
+- tests/dc_facts_ui.cjs에서 전체 65개, 관심 12개, 중복 제거, 미확인 처리와 화면 이동을 검증합니다.
 
 ## V16.1 변경
 

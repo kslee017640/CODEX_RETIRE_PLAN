@@ -8,7 +8,30 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.setContent(require('node:fs').readFileSync(__dirname+'/../index.html','utf8'));
   await p.click('#dcFactsTab',{timeout:4000});
   assert(await p.isVisible('#dcFactsPanel'));
-  assert.equal(await p.locator('#dcFundSelect option').count(),9);
+  assert.equal(await p.locator('#dcFundSelect option').count(),65);
+  const codes=await p.locator('#dcFundSelect option').allTextContents();
+  assert.equal(new Set(codes.map(x=>x.slice(-6))).size,65);
+  await p.selectOption('#dcFilter','2');
+  assert.equal(await p.locator('#dcFundSelect option').count(),12);
+  const watch='381170 481190 465580 0269N0 0279G0 381180 497570 0182R0 0167A0 446770 395160 0243M0'.split(' ');
+  assert.deepEqual((await p.locator('#dcFundSelect option').allTextContents()).map(x=>x.slice(-6)),watch);
+  await p.fill('#dcFind','0279g0');
+  assert.match(await p.locator('#dcFactBody').innerText(),/ACE 미국AI TOP6 Plus/);
+  assert.equal(await p.locator('[data-slice]').count(),7);
+  await p.fill('#dcFind','없는상품');assert(!await p.isVisible('#dcFactBody'));
+  await p.click('#dcClear');
+  let chartCount=0;
+  for(let i=0;i<65;i++){
+   await p.selectOption('#dcFundSelect',String(i));
+   const info=await p.locator('#dcFactBody').innerText();
+   assert(!/NaN|undefined|Infinity|시세 미확인|총보수\n미확인|거래량\n미확인/.test(info),info);
+   const slices=await p.locator('[data-slice]').count();
+   if(slices)chartCount++;
+   if(watch.includes(codes.find(x=>info.includes(x.slice(-6)))?.slice(-6)))assert(slices);
+   assert(await p.evaluate(()=>document.body.scrollWidth<=360));
+  }
+  assert(chartCount>=60);
+  await p.selectOption('#dcFilter','1');
   for(let i=0;i<9;i++){
    await p.selectOption('#dcFundSelect',String(i));
    const d=await p.evaluate(()=>[dcFactBody.textContent,document.body.scrollWidth,[...document.querySelectorAll('[data-slice] b')].reduce((s,b)=>s+parseFloat(b.textContent),0)]);
@@ -23,6 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.setViewportSize({width:1280,height:900});
   await p.evaluate(()=>dcFactsPanel.scrollIntoView());
   if(process.env.SHOT)await p.screenshot({path:'/tmp/facts161d.png'});
+  await p.fill('#dcFind','없는상품');
   await p.click('#labTab');assert(!await p.isVisible('#dcFactsPanel'));
   await p.evaluate(()=>{futureModeTab.click();futureYears.value=1;futurePaths.value=1000;labTab.click();labStep.value=20;labRun.click()});
   await p.waitForFunction(()=>!labRun.disabled,null,{timeout:60000});
@@ -34,6 +58,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.click('#labTab');
   assert(await p.isVisible('#labLead'));
   assert.deepEqual(errors,[]);
-  console.log('9 funds, quotes, costs, volume, charts and navigation passed');
+  console.log('65 funds, quotes, costs, volume, charts and navigation passed');
  }finally{await b.close()}
 })();

@@ -1,4 +1,4 @@
-"""Keep 20 recent completed KRX sessions for the nine DC funds independently of the long history."""
+"""Keep 20 recent completed KRX sessions for all domestic ETFs independently of the long history."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
@@ -7,7 +7,13 @@ import json
 import re
 from update_prices import PAGE, replace_script
 
-CODES = '133690 381180 360750 458730 438100 435420 0019K0 472170 490490'.split()
+def fund_codes(html):
+    codes = {"133690", "0279G0"}
+    for key in ("etfCandidates", "parkingData", "holdingsData"):
+        for fund in json.loads(re.search(f'id="{key}">(.*?)</script>', html)[1]):
+            if re.fullmatch(r"[0-9][0-9A-Z]{5}", fund["code"]):
+                codes.add(fund["code"])
+    return sorted(codes)
 
 def download(code):
     now = datetime.now(ZoneInfo("Asia/Seoul"))
@@ -32,7 +38,7 @@ if __name__ == '__main__':
     html = PAGE.read_text()
     quotes = json.loads(re.search('id="dcQuotes">(.*?)</script>', html)[1])
     with ThreadPoolExecutor(max_workers=4) as pool:
-        tasks = {code: pool.submit(download, code) for code in CODES}
+        tasks = {code: pool.submit(download, code) for code in fund_codes(html)}
         for code, task in tasks.items():
             try:
                 rows = task.result()
